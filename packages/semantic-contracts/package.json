@@ -39,7 +39,7 @@
     "tsup": "^8.5.0",
     "typescript": "^5.9.3",
     "tsx": "^4.20.0",
-    "vitest": "^4.0.18"
+    "vitest": "4.1.12"
   },
   "description": "Framework-independent Plugmatica semantic extension contracts, identity and standard surfaces.",
   "publishConfig": {
