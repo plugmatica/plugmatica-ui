@@ -1,0 +1,1 @@
+Disabled items remain visible but cannot be focused or expanded. The billing item is disabled **only in this local demo**; the component does not perform permission checks. Changing another open section updates the status text.

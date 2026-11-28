@@ -1,0 +1,394 @@
+@layer components {
+  .pm-breadcrumb {
+    position: relative;
+    min-width: 0;
+    container-name: pm-breadcrumb;
+    container-type: inline-size;
+  }
+
+  .pm-breadcrumb-list {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    gap: var(--pm-breadcrumb-gap);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    font-size: var(--pm-breadcrumb-font-size);
+    color: var(--pm-breadcrumb-fg);
+  }
+
+  .pm-breadcrumb-item {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--pm-breadcrumb-item-height);
+    align-items: center;
+
+    flex: 0 1 auto;
+  }
+
+  /*
+   * Home/root never truncates.
+   */
+  .pm-breadcrumb-item[data-breadcrumb-position="first"] {
+    max-width: none;
+    flex: 0 0 auto;
+  }
+
+  /*
+   * Keep the immediate parent for as long as possible, but allow it
+   * to truncate before consuming the whole breadcrumb.
+   */
+  .pm-breadcrumb-item[data-breadcrumb-position="parent"] {
+    max-width: var(--pm-breadcrumb-parent-max-width);
+    flex: 0 1 auto;
+  }
+
+  /*
+   * Current location receives the remaining space.
+   */
+  .pm-breadcrumb-item[data-breadcrumb-position="current"] {
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  /*
+   * Every breadcrumb destination/current page uses exactly the same
+   * fixed-height flex row. Vertical positioning belongs here, not on
+   * individual text spans.
+   */
+  .pm-breadcrumb-link,
+  .pm-breadcrumb-page {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--pm-breadcrumb-item-height);
+
+    align-items: center;
+    gap: var(--pm-breadcrumb-root-gap);
+
+    font: inherit;
+    font-size: inherit;
+    line-height: var(--pm-leading-base);
+    white-space: nowrap;
+  }
+
+  .pm-breadcrumb-link,
+  .pm-breadcrumb-link:visited {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition-property: color;
+    transition-duration: var(--pm-dur-2);
+  }
+
+  .pm-breadcrumb-link:hover {
+    color: var(--pm-breadcrumb-fg-active);
+  }
+
+  .pm-breadcrumb-link:focus-visible {
+    outline: none;
+    border-radius: var(--pm-breadcrumb-overflow-radius);
+    box-shadow: var(--pm-breadcrumb-focus-ring);
+  }
+
+  .pm-breadcrumb-page {
+    font-weight: var(--pm-font-weight-normal);
+    color: var(--pm-breadcrumb-fg-active);
+  }
+
+  /*
+   * All textual labels use the same typography.
+   *
+   * Do not give this element independent height, flex alignment or
+   * vertical transforms. Its parent owns vertical centering.
+   */
+  .pm-breadcrumb-label {
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font: inherit;
+    line-height: inherit;
+  }
+
+  /*
+   * Root/Home is special only in sizing, never typography.
+   *
+   * "Home" must either be fully visible or completely hidden when the
+   * compact icon-only state is activated.
+   */
+  .pm-breadcrumb-root-link {
+    min-width: max-content;
+    max-width: none;
+
+    flex: 0 0 auto;
+    overflow: visible;
+    padding-top: var(--pm-breadcrumb-root-optical-padding-top);
+  }
+
+  .pm-breadcrumb-root-link > .pm-breadcrumb-label {
+    flex: 0 0 auto;
+
+    overflow: visible;
+    text-overflow: clip;
+    padding-top: var(--pm-breadcrumb-root-optical-padding-top);
+  }
+
+  /*
+   * Small optical adjustment for the Lucide Home glyph only.
+   * Text is never translated.
+   */
+  .pm-breadcrumb-home-icon {
+    display: block;
+
+    width: var(--pm-breadcrumb-icon-size);
+    height: var(--pm-breadcrumb-icon-size);
+    min-width: var(--pm-breadcrumb-icon-size);
+
+    flex: 0 0 var(--pm-breadcrumb-icon-size);
+
+    transform: translateY(var(--pm-breadcrumb-home-icon-offset-y));
+  }
+
+  /*
+   * Separators have fixed geometry and cannot be compressed by long
+   * breadcrumb labels.
+   */
+  .pm-breadcrumb-separator,
+  .pm-breadcrumb-responsive-separator {
+    display: flex;
+
+    width: var(--pm-breadcrumb-separator-size);
+    min-width: var(--pm-breadcrumb-separator-size);
+    height: var(--pm-breadcrumb-item-height);
+
+    flex: 0 0 var(--pm-breadcrumb-separator-size);
+    align-items: center;
+    justify-content: center;
+
+    color: var(--pm-breadcrumb-separator-fg);
+    line-height: 1;
+  }
+
+  .pm-breadcrumb-separator svg,
+  .pm-breadcrumb-responsive-separator svg {
+    display: block;
+
+    width: var(--pm-breadcrumb-separator-size);
+    height: var(--pm-breadcrumb-separator-size);
+
+    flex: 0 0 var(--pm-breadcrumb-separator-size);
+  }
+
+  /*
+   * Overflow / ellipsis trigger.
+   */
+  .pm-breadcrumb-ellipsis,
+  .pm-breadcrumb-overflow-trigger {
+    display: inline-flex;
+
+    width: var(--pm-breadcrumb-overflow-size);
+    min-width: var(--pm-breadcrumb-overflow-size);
+    height: var(--pm-breadcrumb-item-height);
+
+    flex: 0 0 var(--pm-breadcrumb-overflow-size);
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: 0;
+    border-radius: var(--pm-breadcrumb-overflow-radius);
+
+    background: transparent;
+    color: inherit;
+
+    font: inherit;
+    line-height: 1;
+  }
+
+  .pm-breadcrumb-overflow-trigger {
+    cursor: pointer;
+  }
+
+  .pm-breadcrumb-overflow-trigger:hover {
+    background: var(--pm-breadcrumb-overflow-bg-hover);
+    color: var(--pm-breadcrumb-fg-active);
+  }
+
+  .pm-breadcrumb-overflow-trigger:focus-visible {
+    outline: none;
+    box-shadow: var(--pm-breadcrumb-focus-ring);
+  }
+
+  .pm-breadcrumb-ellipsis svg,
+  .pm-breadcrumb-overflow-trigger svg {
+    display: block;
+
+    width: var(--pm-breadcrumb-icon-size);
+    height: var(--pm-breadcrumb-icon-size);
+
+    flex: 0 0 var(--pm-breadcrumb-icon-size);
+  }
+
+  .pm-breadcrumb-overflow-menu {
+    min-width: var(--pm-breadcrumb-overflow-menu-min-width);
+  }
+
+  .pm-breadcrumb-overflow-link,
+  .pm-breadcrumb-overflow-link:visited {
+    display: block;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: inherit;
+    text-decoration: none;
+
+    font: inherit;
+    line-height: var(--pm-leading-base);
+  }
+
+  /*
+   * Responsive controls remain hidden until the appropriate container
+   * breakpoint enables them.
+   */
+  .pm-breadcrumb-responsive-overflow,
+  .pm-breadcrumb-responsive-separator {
+    display: none;
+  }
+
+  /*
+   * Compact
+   *
+   *   ⌂ › … › Parent › Current
+   *
+   * Home becomes a genuinely icon-only fixed-size control.
+   * Middle ancestors move into the overflow menu.
+   */
+  @container pm-breadcrumb (max-width: 32rem) {
+    .pm-breadcrumb-item[data-breadcrumb-position="first"] {
+      width: var(--pm-breadcrumb-item-height);
+      min-width: var(--pm-breadcrumb-item-height);
+      max-width: var(--pm-breadcrumb-item-height);
+      height: var(--pm-breadcrumb-item-height);
+
+      flex: 0 0 var(--pm-breadcrumb-item-height);
+      overflow: visible;
+    }
+
+    .pm-breadcrumb-root-link {
+      width: var(--pm-breadcrumb-item-height);
+      min-width: var(--pm-breadcrumb-item-height);
+      max-width: var(--pm-breadcrumb-item-height);
+      height: var(--pm-breadcrumb-item-height);
+
+      flex: 0 0 var(--pm-breadcrumb-item-height);
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 0;
+      padding: 0;
+
+      overflow: visible;
+    }
+
+    .pm-breadcrumb-root-link > .pm-breadcrumb-label {
+      display: none;
+    }
+
+    .pm-breadcrumb-item[data-breadcrumb-position="middle"],
+    .pm-breadcrumb-separator[data-after-position="middle"] {
+      display: none;
+    }
+
+    .pm-breadcrumb-responsive-overflow-medium,
+    .pm-breadcrumb-responsive-separator-medium {
+      display: flex;
+    }
+
+    .pm-breadcrumb-item[data-breadcrumb-position="parent"],
+    .pm-breadcrumb-item[data-breadcrumb-position="current"] {
+      min-width: 0;
+    }
+  }
+
+  /*
+   * Very narrow
+   *
+   *   ⌂ › … › Current
+   *
+   * Immediate parent also moves into the overflow menu.
+   */
+  @container pm-breadcrumb (max-width: 24rem) {
+    .pm-breadcrumb-list {
+      gap: var(--pm-breadcrumb-gap-narrow);
+    }
+
+    .pm-breadcrumb-item[data-breadcrumb-position="parent"],
+    .pm-breadcrumb-separator[data-after-position="parent"],
+    .pm-breadcrumb-responsive-overflow-medium,
+    .pm-breadcrumb-responsive-separator-medium {
+      display: none;
+    }
+
+    .pm-breadcrumb-responsive-overflow-narrow,
+    .pm-breadcrumb-responsive-separator-narrow {
+      display: flex;
+    }
+
+    .pm-breadcrumb-item[data-breadcrumb-position="current"] {
+      min-width: 0;
+      flex: 1 1 0;
+    }
+  }
+}
+
+/*
+ * Host isolation.
+ *
+ * Keep only host-sensitive anchor typography/link presentation outside the
+ * layer. Geometry stays entirely inside the Breadcrumb component layer.
+ *
+ * Docusaurus or another host can therefore not give linked crumbs a different
+ * font/line-height from the non-linked current-page crumb.
+ */
+.pm-breadcrumb .pm-breadcrumb-link,
+.pm-breadcrumb .pm-breadcrumb-link:visited {
+  font: inherit;
+  font-size: inherit;
+  line-height: var(--pm-leading-base);
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.pm-breadcrumb .pm-breadcrumb-overflow-link,
+.pm-breadcrumb .pm-breadcrumb-overflow-link:visited {
+  font: inherit;
+  font-size: inherit;
+  line-height: var(--pm-leading-base);
+
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Host link isolation is unlayered to defeat host stylesheets. The hover
+ * state must also be unlayered; otherwise the unlayered colour: inherit
+ * above silently defeats the layered :hover rule in both CSS entrypoints.
+ */
+.pm-breadcrumb .pm-breadcrumb-link:hover {
+  color: var(--pm-breadcrumb-fg-active);
+}

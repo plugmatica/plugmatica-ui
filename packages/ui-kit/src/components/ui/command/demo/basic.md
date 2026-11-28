@@ -1,0 +1,1 @@
+The grouped prop-driven API builds a searchable command list with icons, keyboard hints and a destructive-looking sample. Every item has a local `onSelect` action and the chosen label is displayed in a live status. No account change is executed.

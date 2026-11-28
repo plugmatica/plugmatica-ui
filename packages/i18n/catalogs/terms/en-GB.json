@@ -1,0 +1,13 @@
+{
+  "customer": "{count, plural, one {Customer} other {Customers}}",
+  "employee": "{count, plural, one {Employee} other {Employees}}",
+  "plugin": "{count, plural, one {Plugin} other {Plugins}}",
+  "permission": "{count, plural, one {Permission} other {Permissions}}",
+  "role": "{count, plural, one {Role} other {Roles}}",
+  "user": "{count, plural, one {User} other {Users}}",
+  "version": "{count, plural, one {Version} other {Versions}}",
+  "extension": "{count, plural, one {Extension} other {Extensions}}",
+  "provider": "{count, plural, one {Provider} other {Providers}}",
+  "event": "{count, plural, one {Event} other {Events}}",
+  "workflow": "{count, plural, one {Workflow} other {Workflows}}"
+}

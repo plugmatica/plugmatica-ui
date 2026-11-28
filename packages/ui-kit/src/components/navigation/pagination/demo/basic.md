@@ -1,0 +1,1 @@
+Shows the minimal controlled pattern and pages a real local dataset. The current page drives both the record list and the navigation state. Replace the local array with your own asynchronous data query; Pagination does not fetch for you.

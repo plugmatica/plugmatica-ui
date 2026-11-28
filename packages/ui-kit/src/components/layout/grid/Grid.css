@@ -1,0 +1,235 @@
+@layer components {
+  /**
+   * Grid
+   * ----
+   * Lightweight CSS grid helper.
+   *
+   * Use fixed columns when the host owns the shape of the layout. Use auto-fit
+   * for conventional adaptive strips, balanced for count-aware equal-row
+   * extension collections, and fluid for variable-height/spanning compositions.
+   */
+
+  .pm-grid {
+    @apply grid;
+    min-width: 0;
+    inline-size: 100%;
+  }
+
+  /* Fixed column count. */
+  .pm-grid[data-layout="fixed"][data-cols="1"] {
+    @apply grid-cols-1;
+  }
+
+  .pm-grid[data-layout="fixed"][data-cols="2"] {
+    @apply grid-cols-2;
+  }
+
+  .pm-grid[data-layout="fixed"][data-cols="3"] {
+    @apply grid-cols-3;
+  }
+
+  .pm-grid[data-layout="fixed"][data-cols="4"] {
+    @apply grid-cols-4;
+  }
+
+  .pm-grid[data-layout="fixed"][data-cols="6"] {
+    @apply grid-cols-6;
+  }
+
+  .pm-grid[data-layout="fixed"][data-cols="12"] {
+    @apply grid-cols-12;
+  }
+
+  /* Content-aware columns for equal-row extension-driven collections. */
+  .pm-grid[data-layout="auto-fit"] {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%), 1fr)
+    );
+  }
+
+  /**
+   * Count-aware equal-row composition.
+   *
+   * Before the runtime measurement is ready this deliberately behaves like
+   * auto-fit, so SSR/no-JS rendering stays useful. Once ready, Grid chooses a
+   * column count from both container capacity and the live direct-item count.
+   */
+  .pm-grid[data-layout="balanced"] {
+    position: relative;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(
+        min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%),
+        var(--pm-grid-max-item-width, 1fr)
+      )
+    );
+    justify-content: start;
+  }
+
+  /*
+   * Uniform rows keep the ordinary column definition, including the optional
+   * soft max width. Mixed rows switch to virtual equal tracks; runtime-applied
+   * spans let e.g. 7 items become 3 + 2 + 2 while every row still fills the
+   * Grid width. Full-row balance takes precedence over maxItemWidth here.
+   */
+  .pm-grid[data-layout="balanced"][data-pm-grid-balanced-ready="true"][data-pm-grid-balanced-mixed="false"] {
+    grid-template-columns: repeat(
+      var(--pm-grid-balanced-columns, 1),
+      minmax(
+        min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%),
+        var(--pm-grid-max-item-width, 1fr)
+      )
+    );
+  }
+
+  .pm-grid[data-layout="balanced"][data-pm-grid-balanced-ready="true"][data-pm-grid-balanced-mixed="true"] {
+    grid-template-columns: repeat(
+      var(--pm-grid-balanced-tracks, 1),
+      minmax(0, 1fr)
+    );
+  }
+
+  .pm-grid[data-layout="balanced"] > *:not([data-pm-grid-measure="true"]) {
+    min-width: 0;
+  }
+
+  /* Extension wrappers participate in the default stretch contract so a
+     contributed card fills the same row height as owner items. */
+  .pm-grid[data-layout="balanced"][data-align="stretch"]
+    > .pm-grid-contribution,
+  .pm-grid[data-layout="balanced"][data-align="stretch"] > .pm-grid-item {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .pm-grid[data-layout="balanced"][data-align="stretch"]
+    > .pm-grid-contribution
+    > *,
+  .pm-grid[data-layout="balanced"][data-align="stretch"] > .pm-grid-item > * {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pm-grid[data-layout="balanced"] > .pm-extension-loading,
+  .pm-grid[data-layout="balanced"] > .pm-extension-boundary-error {
+    grid-column: 1 / -1;
+  }
+
+  .pm-grid[data-collapsed="true"] {
+    display: none;
+  }
+
+  /* Gap scale */
+  .pm-grid[data-gap="none"] {
+    @apply gap-0;
+  }
+  .pm-grid[data-gap="sm"] {
+    gap: var(--pm-space-3);
+  }
+  .pm-grid[data-gap="md"] {
+    gap: var(--pm-space-4);
+  }
+  .pm-grid[data-gap="lg"] {
+    gap: var(--pm-space-6);
+  }
+  .pm-grid[data-gap="xl"] {
+    gap: var(--pm-space-8);
+  }
+
+  /* Optional align-items helper */
+  .pm-grid[data-align="start"] {
+    @apply items-start;
+  }
+
+  .pm-grid[data-align="center"] {
+    @apply items-center;
+  }
+
+  .pm-grid[data-align="end"] {
+    @apply items-end;
+  }
+
+  .pm-grid[data-align="stretch"] {
+    @apply items-stretch;
+  }
+
+  /* Optional auto-rows helper for conventional equal-height grids. */
+  .pm-grid[data-rows="auto"] {
+    grid-auto-rows: auto;
+  }
+
+  .pm-grid[data-rows="min"] {
+    grid-auto-rows: minmax(0, auto);
+  }
+
+  .pm-grid[data-rows="equal"] {
+    grid-auto-rows: 1fr;
+  }
+
+  /**
+   * Fluid composition mode.
+   *
+   * The tiny implicit row tracks let the runtime translate each item's natural
+   * rendered height into a row span. Unlike a conventional CSS Grid row, one
+   * tall card therefore does not reserve the same vertical space underneath
+   * every neighbouring column.
+   */
+  .pm-grid[data-layout="fluid"] {
+    container-type: inline-size;
+    grid-template-columns: repeat(
+      var(--pm-grid-fluid-columns, 1),
+      minmax(0, 1fr)
+    );
+    grid-auto-rows: var(--pm-grid-fluid-row-unit);
+    grid-auto-flow: row;
+    align-items: start;
+  }
+
+  .pm-grid[data-layout="fluid"][data-packing="dense"] {
+    grid-auto-flow: row dense;
+  }
+
+  .pm-grid[data-layout="fluid"] > * {
+    min-width: 0;
+    align-self: start;
+  }
+
+  .pm-grid-item,
+  .pm-grid-contribution {
+    min-width: 0;
+  }
+
+  /* Structured fixed tracks, not arbitrary consumer CSS. */
+  .pm-grid[data-layout="fixed"][data-tracks] {
+    grid-template-columns: var(--pm-grid-tracks);
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="1"] { grid-column-start: 1; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="2"] { grid-column-start: 2; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="3"] { grid-column-start: 3; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="4"] { grid-column-start: 4; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="5"] { grid-column-start: 5; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="6"] { grid-column-start: 6; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="7"] { grid-column-start: 7; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="8"] { grid-column-start: 8; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="9"] { grid-column-start: 9; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="10"] { grid-column-start: 10; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="11"] { grid-column-start: 11; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="12"] { grid-column-start: 12; }
+
+  /* Fixed-grid placement uses the same item span attributes as fluid layout. */
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="1"] { grid-column-end: span 1; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="2"] { grid-column-end: span 2; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="3"] { grid-column-end: span 3; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="4"] { grid-column-end: span 4; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="5"] { grid-column-end: span 5; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="6"] { grid-column-end: span 6; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="7"] { grid-column-end: span 7; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="8"] { grid-column-end: span 8; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="9"] { grid-column-end: span 9; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="10"] { grid-column-end: span 10; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="11"] { grid-column-end: span 11; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="12"] { grid-column-end: span 12; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="full"] { grid-column: 1 / -1; }
+}

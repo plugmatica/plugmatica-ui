@@ -1,0 +1,1 @@
+Use `type="multiple"` with an array `value` and `onValueChange` when the parent needs to control several open sections. The **Expand all** and **Collapse all** buttons update the very same array; the status text reports the resulting state.

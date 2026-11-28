@@ -1,0 +1,44 @@
+@layer components {
+  .pm-container {
+    width: 100%;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding-inline: var(--pm-container-padding-x);
+  }
+
+  .pm-container[data-size="sm"] {
+    max-width: var(--pm-container-max-sm);
+  }
+  .pm-container[data-size="md"] {
+    max-width: var(--pm-container-max-md);
+  }
+  .pm-container[data-size="lg"] {
+    max-width: var(--pm-container-max-lg);
+  }
+  .pm-container[data-size="xl"] {
+    max-width: var(--pm-container-max-xl);
+  }
+  .pm-container[data-size="full"] {
+    max-width: none;
+  }
+
+  .pm-container[data-padding="none"] {
+    padding-block: 0;
+  }
+  .pm-container[data-padding="sm"] {
+    padding-block: var(--pm-container-padding-y-sm);
+  }
+  .pm-container[data-padding="md"] {
+    padding-block: var(--pm-container-padding-y-md);
+  }
+  .pm-container[data-padding="lg"] {
+    padding-block: var(--pm-container-padding-y-lg);
+  }
+
+  /* Container owns application-level viewport gutters; this is intentionally viewport-responsive. */
+  @media (max-width: 48rem) {
+    .pm-container {
+      padding-inline: var(--pm-container-padding-x-compact);
+    }
+  }
+}

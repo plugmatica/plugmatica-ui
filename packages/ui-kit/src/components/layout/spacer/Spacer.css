@@ -1,0 +1,58 @@
+@layer components {
+  /**
+   * Spacer
+   * ------
+   * A simple, token-based gap element.
+   *
+   * Use for vertical or horizontal breathing room in layouts where utility
+   * classes would be noisy or repeated.
+   */
+
+  .pm-spacer {
+    @apply block;
+    /* A spacing step is fixed under flex pressure; `flex-1` explicitly opts into growth. */
+    flex-shrink: 0;
+  }
+
+  /* Axis control */
+  .pm-spacer[data-axis="y"] {
+    @apply w-full;
+  }
+
+  .pm-spacer[data-axis="x"] {
+    @apply h-full;
+  }
+
+  /* Size scale (maps to layout spacing) */
+  .pm-spacer[data-axis="y"][data-size="xs"] {
+    height: var(--pm-space-2);
+  }
+  .pm-spacer[data-axis="y"][data-size="sm"] {
+    height: var(--pm-space-3);
+  }
+  .pm-spacer[data-axis="y"][data-size="md"] {
+    height: var(--pm-space-4);
+  }
+  .pm-spacer[data-axis="y"][data-size="lg"] {
+    height: var(--pm-space-6);
+  }
+  .pm-spacer[data-axis="y"][data-size="xl"] {
+    height: var(--pm-space-8);
+  }
+
+  .pm-spacer[data-axis="x"][data-size="xs"] {
+    width: var(--pm-space-2);
+  }
+  .pm-spacer[data-axis="x"][data-size="sm"] {
+    width: var(--pm-space-3);
+  }
+  .pm-spacer[data-axis="x"][data-size="md"] {
+    width: var(--pm-space-4);
+  }
+  .pm-spacer[data-axis="x"][data-size="lg"] {
+    width: var(--pm-space-6);
+  }
+  .pm-spacer[data-axis="x"][data-size="xl"] {
+    width: var(--pm-space-8);
+  }
+}

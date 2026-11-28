@@ -1,0 +1,54 @@
+.pm-time-picker {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.pm-time-picker-trigger {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.pm-time-picker-content {
+  box-sizing: border-box;
+  min-width: min(
+    var(--radix-select-trigger-width),
+    calc(100vw - (2 * var(--pm-popover-viewport-inset)))
+  );
+  max-inline-size: calc(100vw - (2 * var(--pm-popover-viewport-inset)));
+  max-block-size: min(
+    var(--pm-time-picker-content-max-height),
+    var(--radix-select-content-available-height, 100dvh)
+  );
+}
+
+.pm-time-range-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-2);
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  container-name: pm-time-range-picker;
+  container-type: inline-size;
+}
+
+.pm-time-range-picker > .pm-time-picker {
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.pm-time-range-separator {
+  flex: 0 0 auto;
+  color: hsl(var(--pm-muted-foreground));
+}
+
+@container pm-time-range-picker (max-width: 30rem) {
+  .pm-time-range-picker > .pm-time-picker {
+    flex: 1 1 100%;
+  }
+
+  .pm-time-range-separator {
+    display: none;
+  }
+}

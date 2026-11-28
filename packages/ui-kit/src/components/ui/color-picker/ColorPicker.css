@@ -1,0 +1,151 @@
+.pm-color-picker {
+  width: 100%;
+  min-width: 0;
+}
+
+.pm-color-picker-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-color-picker-trigger-gap);
+  width: var(--pm-color-picker-trigger-width);
+  min-height: var(--pm-control-height-md);
+  padding: var(--pm-control-padding-y-sm) var(--pm-control-padding-x-md);
+  border: var(--pm-border-width-1) solid var(--pm-control-border);
+  border-radius: var(--pm-control-radius);
+  background-color: var(--pm-control-bg);
+  color: var(--pm-control-fg);
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    box-shadow var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    background-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease);
+}
+
+.pm-color-picker-trigger:hover:not(:disabled) {
+  border-color: var(--pm-control-border-hover);
+}
+
+.pm-color-picker-trigger:focus-visible {
+  border-color: var(--pm-control-border-focus);
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-color-picker-trigger:disabled {
+  border-color: var(--pm-control-border-disabled);
+  background: var(--pm-control-bg-disabled);
+  color: var(--pm-control-fg-disabled);
+  cursor: not-allowed;
+}
+
+.pm-color-picker-swatch {
+  width: var(--pm-color-picker-swatch-size);
+  height: var(--pm-color-picker-swatch-size);
+  flex-shrink: 0;
+  border: var(--pm-border-width-1) solid var(--pm-color-picker-swatch-border);
+  border-radius: var(--pm-color-picker-swatch-radius);
+}
+
+.pm-color-picker-value {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-family: var(--pm-font-mono);
+  font-size: var(--pm-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-color-picker-content {
+  display: flex;
+  box-sizing: border-box;
+  width: min(var(--pm-color-picker-width), calc(100vw - 2 * var(--pm-popover-viewport-inset)));
+  max-width: 100%;
+  padding: var(--pm-color-picker-content-padding);
+  flex-direction: column;
+  gap: var(--pm-color-picker-content-gap);
+}
+
+.pm-color-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    var(--pm-color-picker-grid-columns),
+    minmax(0, 1fr)
+  );
+  gap: var(--pm-color-picker-grid-gap);
+}
+
+.pm-color-picker-preset {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: var(--pm-border-width-1) solid var(--pm-color-picker-swatch-border);
+  border-radius: var(--pm-color-picker-preset-radius);
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform var(--pm-dur-1) var(--pm-ease-standard),
+    box-shadow var(--pm-dur-1) var(--pm-ease-standard);
+}
+
+.pm-color-picker-preset:hover:not(:disabled) {
+  transform: scale(var(--pm-color-picker-preset-hover-scale));
+}
+
+.pm-color-picker-preset:focus-visible,
+.pm-color-picker-preset[aria-pressed="true"] {
+  box-shadow: var(--pm-color-picker-focus-ring);
+}
+
+.pm-color-picker-preset:disabled {
+  cursor: not-allowed;
+  opacity: var(--pm-opacity-disabled);
+}
+
+.pm-color-picker-custom-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-2);
+  min-width: 0;
+}
+
+.pm-color-picker-hex-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pm-color-picker-native-input {
+  width: var(--pm-control-height-md);
+  height: var(--pm-control-height-md);
+  flex: 0 0 var(--pm-control-height-md);
+  padding: var(--pm-space-0_5);
+  border: var(--pm-border-width-1) solid var(--pm-control-border);
+  border-radius: var(--pm-control-radius);
+  background: var(--pm-control-bg);
+  cursor: pointer;
+  outline: none;
+}
+
+.pm-color-picker-native-input:focus-visible {
+  border-color: var(--pm-control-border-focus);
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-color-picker-native-input:disabled {
+  cursor: not-allowed;
+  opacity: var(--pm-opacity-disabled);
+}
+
+/* Narrow portals use fewer columns so swatches remain usable.
+   The mobile default is a component token; desktop density is unchanged. */
+@media (max-width: 400px) {
+  .pm-color-picker-content .pm-color-picker-grid {
+    grid-template-columns: repeat(
+      var(--pm-color-picker-grid-columns-compact), minmax(0, 1fr)
+    );
+  }
+}

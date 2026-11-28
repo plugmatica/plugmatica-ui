@@ -1,0 +1,167 @@
+.pm-transfer {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-3);
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  container-name: pm-transfer;
+  container-type: inline-size;
+}
+
+.pm-transfer-list {
+  width: var(--pm-transfer-list-width);
+  min-width: 0;
+  flex: 1 1 var(--pm-transfer-list-width);
+  height: var(--pm-transfer-list-height);
+  border: var(--pm-border-width-1) solid var(--pm-transfer-border);
+  border-radius: var(--pm-transfer-radius);
+  background: var(--pm-transfer-bg);
+  color: var(--pm-transfer-fg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pm-transfer-list-header {
+  min-height: var(--pm-control-height-sm);
+  padding: var(--pm-space-2) var(--pm-space-3);
+  border-bottom: var(--pm-border-width-1) solid var(--pm-transfer-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pm-space-2);
+  font-size: var(--pm-text-sm);
+  font-weight: var(--pm-font-weight-medium);
+}
+
+.pm-transfer-list-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-transfer-list-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--pm-size-2);
+  height: var(--pm-size-2);
+  padding-inline: var(--pm-space-1);
+  border-radius: var(--pm-radius-full);
+  background: hsl(var(--pm-muted));
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-xs);
+  font-weight: var(--pm-font-weight-medium);
+}
+
+.pm-transfer-list-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-block: var(--pm-space-1);
+}
+
+.pm-transfer-item {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--pm-space-2) var(--pm-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-2);
+  cursor: pointer;
+  font-size: var(--pm-text-sm);
+  transition: background-color var(--pm-dur-2) var(--pm-ease-standard);
+}
+
+.pm-transfer-item:hover:not([data-disabled="true"]),
+.pm-transfer-item:focus-within:not([data-disabled="true"]) {
+  background: var(--pm-transfer-item-bg-hover);
+}
+
+.pm-transfer-item[data-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.pm-transfer-item .pm-checkbox-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.pm-transfer-item-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-transfer-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: var(--pm-space-2);
+}
+
+.pm-transfer-action {
+  width: var(--pm-control-height-sm);
+  padding-inline: 0;
+}
+
+.pm-transfer-empty {
+  height: 100%;
+  min-height: var(--pm-size-5);
+  padding: var(--pm-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-sm);
+  text-align: center;
+}
+
+.pm-transfer[data-disabled="true"] {
+  opacity: var(--pm-opacity-disabled);
+}
+
+/* Logical target/source arrows follow the physical panel order in RTL.
+   In the stacked container layout both directions become down/up. */
+.pm-transfer:dir(rtl) .pm-transfer-action-to-target,
+.pm-transfer:dir(rtl) .pm-transfer-action-to-source {
+  transform: rotate(180deg);
+}
+
+@container pm-transfer (max-width: 34rem) {
+  .pm-transfer-list {
+    width: 100%;
+    flex: 1 1 100%;
+    height: min(
+      var(--pm-transfer-list-height),
+      var(--pm-transfer-list-height-compact)
+    );
+  }
+
+  .pm-transfer-actions {
+    flex: 1 1 100%;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+  }
+
+  .pm-transfer-action-to-target {
+    transform: rotate(90deg);
+  }
+
+  .pm-transfer-action-to-source {
+    transform: rotate(90deg);
+  }
+
+  .pm-transfer:dir(rtl) .pm-transfer-action-to-target,
+  .pm-transfer:dir(rtl) .pm-transfer-action-to-source {
+    transform: rotate(90deg);
+  }
+}

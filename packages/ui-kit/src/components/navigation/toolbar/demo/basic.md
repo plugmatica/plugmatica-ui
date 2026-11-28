@@ -1,0 +1,1 @@
+Use stable declarative action and group keys. Save and Clear formatting update local status, and the multiple-selection group owns its state in React via `onGroupValueChange`. Nothing is persisted to a server.

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "repository": {
+    "url": "https://github.com/plugmatica/plugmatica-ui"
+  },
+  "packages": {
+    "@plugmatica/semantic-contracts": {
+      "path": "packages/semantic-contracts",
+      "classification": "public-protocol",
+      "exports": {
+        ".": "public-protocol"
+      },
+      "apiEntryPoints": {
+        ".": "src/index.ts"
+      }
+    },
+    "@plugmatica/i18n": {
+      "path": "packages/i18n",
+      "classification": "public-plugin",
+      "exports": {
+        ".": "public-plugin",
+        "./core": "public-plugin",
+        "./catalogs/*": "public-plugin"
+      },
+      "apiEntryPoints": {
+        ".": "src/index.ts",
+        "./core": "src/core.ts"
+      }
+    },
+    "@plugmatica/ui-kit": {
+      "path": "packages/ui-kit",
+      "classification": "public-plugin",
+      "exports": {
+        ".": "public-plugin",
+        "./components.css": "public-plugin",
+        "./styles.css": "public-plugin",
+        "./tokens.css": "public-plugin",
+        "./tokens/tailwind-theme-bridge.css": "public-plugin",
+        "./tokens/component-tokens.css": "public-plugin",
+        "./host": "host-internal",
+        "./semantic": "host-internal"
+      },
+      "apiEntryPoints": {
+        ".": "src/index.ts",
+        "./host": "src/host.ts",
+        "./semantic": "src/semantic.ts"
+      }
+    },
+    "@plugmatica/data-viz": {
+      "path": "packages/data-viz",
+      "classification": "public-plugin",
+      "exports": {
+        ".": "public-plugin",
+        "./styles.css": "public-plugin"
+      },
+      "apiEntryPoints": {
+        ".": "src/index.ts"
+      }
+    },
+    "@plugmatica/graph": {
+      "path": "packages/graph",
+      "classification": "public-plugin",
+      "exports": {
+        ".": "public-plugin",
+        "./styles.css": "public-plugin"
+      },
+      "apiEntryPoints": {
+        ".": "src/index.ts"
+      }
+    }
+  },
+  "canonicalTypeScriptReexports": [
+    "@plugmatica/semantic-contracts"
+  ]
+}

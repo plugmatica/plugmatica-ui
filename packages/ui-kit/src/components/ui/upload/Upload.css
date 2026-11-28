@@ -1,0 +1,189 @@
+.pm-upload {
+  width: 100%;
+  min-width: 0;
+}
+
+.pm-upload-native-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pm-upload-select {
+  display: block;
+}
+
+.pm-upload-dropzone {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--pm-upload-dropzone-min-height);
+  padding: var(--pm-space-6) var(--pm-space-4);
+  border: var(--pm-upload-border-dashed);
+  border-radius: var(--pm-upload-radius);
+  background: var(--pm-upload-bg);
+  color: var(--pm-upload-fg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pm-space-2);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    background-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    box-shadow var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease);
+}
+
+.pm-upload-dropzone:hover:not(:disabled) {
+  border-color: var(--pm-upload-border-hover);
+  background: var(--pm-upload-bg-hover);
+}
+
+.pm-upload-dropzone:focus-visible {
+  border-color: var(--pm-control-border-focus);
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-upload-dropzone:disabled {
+  cursor: not-allowed;
+}
+
+.pm-upload-dropzone-icon {
+  width: var(--pm-size-4);
+  height: var(--pm-size-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--pm-primary-text));
+}
+
+.pm-upload-dropzone-icon svg {
+  width: var(--pm-indicator-5);
+  height: var(--pm-indicator-5);
+}
+
+.pm-upload-dropzone-label {
+  font-size: var(--pm-text-sm);
+  font-weight: var(--pm-font-weight-medium);
+}
+
+.pm-upload-dropzone-hint {
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-xs);
+  overflow-wrap: anywhere;
+}
+
+.pm-upload[data-dragging="true"] .pm-upload-dropzone {
+  border-color: var(--pm-upload-border-active);
+  background: var(--pm-upload-bg-active);
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-upload-list {
+  margin-top: var(--pm-space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-space-1);
+}
+
+.pm-upload-list-item {
+  min-height: var(--pm-upload-list-item-height);
+  padding: var(--pm-space-2);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--pm-space-2);
+  border-radius: var(--pm-upload-radius);
+  background: var(--pm-upload-item-bg);
+  color: var(--pm-upload-fg);
+  font-size: var(--pm-text-sm);
+}
+
+.pm-upload-file-icon {
+  width: var(--pm-control-icon-size);
+  height: var(--pm-control-icon-size);
+  margin-top: var(--pm-space-1);
+  color: hsl(var(--pm-muted-foreground));
+}
+
+.pm-upload-list-item-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pm-space-1);
+}
+
+.pm-upload-list-item-heading {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pm-space-2);
+}
+
+.pm-upload-list-item-name {
+  min-width: 0;
+  max-width: var(--pm-upload-max-width);
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-upload-status {
+  flex: 0 0 auto;
+  padding: var(--pm-space-0_5) var(--pm-space-1_5);
+  border-radius: var(--pm-radius-full);
+  background: hsl(var(--pm-muted));
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-xs);
+  line-height: var(--pm-leading-tight);
+}
+
+.pm-upload-status[data-status="done"] {
+  background: hsl(var(--pm-success) / 0.12);
+  color: hsl(var(--pm-success-text));
+}
+
+.pm-upload-status[data-status="error"] {
+  background: hsl(var(--pm-destructive) / 0.12);
+  color: hsl(var(--pm-destructive-text));
+}
+
+.pm-upload-status[data-status="uploading"] {
+  background: hsl(var(--pm-info) / 0.12);
+  color: hsl(var(--pm-info-text));
+}
+
+.pm-upload-list-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-1);
+}
+
+.pm-upload-progress {
+  width: min(var(--pm-upload-progress-width), 100%);
+  max-width: 100%;
+}
+
+.pm-upload-error {
+  color: hsl(var(--pm-destructive-text));
+  font-size: var(--pm-text-xs);
+  line-height: var(--pm-leading-base);
+}
+
+.pm-upload[data-disabled="true"] {
+  opacity: var(--pm-opacity-disabled);
+}

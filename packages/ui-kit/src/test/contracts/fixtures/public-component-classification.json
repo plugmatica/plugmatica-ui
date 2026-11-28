@@ -1,0 +1,9 @@
+{
+  "advanced": {
+    "extension-host": "Runtime bridge primitives are host-only and exported from @plugmatica/ui-kit/host.",
+    "patterns/slot-frame": "SlotFrame is an advanced host layout primitive and is not part of normal plugin-author docs."
+  },
+  "internal": {
+    "extensions": "Semantic adapters implement public components; they are not separate user components."
+  }
+}

@@ -1,0 +1,127 @@
+/* Checkbox.css */
+@layer components {
+  /**
+   * Checkbox control
+   *
+   * Fully token-driven:
+   * - size / radius → component tokens
+   * - colors → semantic tokens via component tokens
+   * - focus → component ring tokens (same philosophy as Button)
+   */
+
+  .pm-checkbox {
+    @apply inline-flex items-center justify-center shrink-0 outline-none;
+
+    width: var(--pm-checkbox-size);
+    height: var(--pm-checkbox-size);
+    box-sizing: border-box;
+    border-radius: var(--pm-checkbox-radius);
+
+    background: var(--pm-checkbox-bg);
+    border: var(--pm-border-width-1) solid var(--pm-checkbox-border);
+
+    /* base color (indicator uses currentColor when shown) */
+    color: hsl(var(--pm-foreground));
+    box-shadow: var(--pm-checkbox-shadow);
+    transition:
+      border-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      box-shadow var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      background-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease);
+  }
+
+  /* Hover (skip disabled) */
+  .pm-checkbox:not(:disabled):hover {
+    border-color: var(--pm-checkbox-border-hover);
+  }
+
+  /* Focus ring */
+  .pm-checkbox:focus-visible {
+    border-color: var(--pm-checkbox-focus-border);
+    box-shadow: var(--pm-checkbox-focus-ring);
+  }
+
+  /* Invalid state */
+  .pm-checkbox[aria-invalid="true"] {
+    border-color: var(--pm-checkbox-invalid-border);
+  }
+
+  .pm-checkbox[aria-invalid="true"]:focus-visible {
+    box-shadow: var(--pm-checkbox-invalid-ring);
+  }
+
+  /* Checked state */
+  .pm-checkbox[data-state="checked"] {
+    background: var(--pm-checkbox-checked-bg);
+    border-color: var(--pm-checkbox-checked-bg);
+    color: var(--pm-checkbox-check);
+  }
+
+  /* Disabled state */
+  .pm-checkbox:disabled {
+    cursor: not-allowed;
+    background: var(--pm-checkbox-disabled-bg);
+    border-color: var(--pm-checkbox-disabled-border);
+    color: var(--pm-checkbox-disabled-fg);
+    opacity: 1; /* avoid double-dimming */
+  }
+
+  /* Indicator */
+  .pm-checkbox-indicator {
+    display: grid;
+    place-content: center;
+    color: currentColor;
+  }
+
+  .pm-checkbox-icon {
+    width: var(--pm-checkbox-indicator-size);
+    height: var(--pm-checkbox-indicator-size);
+  }
+
+  /**
+   * Field layout (label + description)
+   *
+   * The wrapper provides the click target.
+   * Keyboard interaction remains on the Radix checkbox itself.
+   */
+
+  .pm-checkbox-field {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pm-space-3);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pm-checkbox-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pm-checkbox-label {
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+    line-height: var(--pm-leading-none);
+    color: hsl(var(--pm-foreground));
+  }
+
+  .pm-checkbox-description {
+    margin-top: var(--pm-space-1);
+    font-size: var(--pm-text-xs);
+    line-height: var(--pm-leading-tight);
+    color: hsl(var(--pm-muted-foreground));
+  }
+
+  /* Disabled field affordance */
+  .pm-checkbox-field[data-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .pm-checkbox-field[data-disabled="true"] .pm-checkbox-text {
+    opacity: var(--pm-opacity-disabled);
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.browser-library.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "noEmit": true,
+    "paths": {
+      "@plugmatica/graph": ["./src/index.ts"],
+      "@plugmatica/graph/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

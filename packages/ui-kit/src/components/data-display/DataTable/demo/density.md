@@ -1,0 +1,1 @@
+Use `density` (`compact`, `default`, `relaxed`) to change the table spacing consistently. Body cells, headers, and the persistent filter row follow the selected density; host/prose table styles do not override it.

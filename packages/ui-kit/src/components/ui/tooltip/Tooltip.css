@@ -1,0 +1,80 @@
+@layer components {
+  .pm-tooltip-content,
+  [data-slot="tooltip-content"] {
+    box-sizing: border-box;
+    max-width: min(var(--pm-tooltip-max-width), var(--radix-tooltip-content-available-width, 100vw));
+    overflow-wrap: anywhere;
+    border: var(--pm-border-width-1) solid var(--pm-tooltip-border);
+    border-radius: var(--pm-tooltip-radius);
+    background: var(--pm-tooltip-bg);
+    color: var(--pm-tooltip-fg);
+    padding: var(--pm-tooltip-padding);
+    font-size: var(--pm-tooltip-font-size);
+    line-height: var(--pm-leading-tight);
+    box-shadow: var(--pm-tooltip-shadow);
+    transform-origin: var(--radix-tooltip-content-transform-origin);
+    z-index: var(--pm-tooltip-z);
+  }
+
+  .pm-tooltip-content[data-state="open"],
+  [data-slot="tooltip-content"][data-state="open"],
+  .pm-tooltip-content[data-state="delayed-open"],
+  [data-slot="tooltip-content"][data-state="delayed-open"] {
+    animation: pm-tooltip-in var(--pm-dur-2) var(--pm-ease-standard) both;
+  }
+
+  .pm-tooltip-content[data-state="closed"],
+  [data-slot="tooltip-content"][data-state="closed"] {
+    animation: pm-tooltip-out var(--pm-dur-2) var(--pm-ease-standard) both;
+  }
+
+  .pm-tooltip-hover {
+    position: relative;
+  }
+
+  .pm-tooltip-hover:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + var(--pm-space-1));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: var(--pm-tooltip-max-width);
+    white-space: nowrap;
+    border: var(--pm-border-width-1) solid var(--pm-tooltip-border);
+    border-radius: var(--pm-tooltip-radius);
+    background: var(--pm-tooltip-bg);
+    color: var(--pm-tooltip-fg);
+    padding: var(--pm-tooltip-padding);
+    font-size: var(--pm-tooltip-font-size);
+    box-shadow: var(--pm-tooltip-shadow);
+    z-index: var(--pm-tooltip-z);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-tooltip-content[data-slot="tooltip-content"] {
+      animation: none;
+    }
+  }
+
+  @keyframes pm-tooltip-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes pm-tooltip-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}

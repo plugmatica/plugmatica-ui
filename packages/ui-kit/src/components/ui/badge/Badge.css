@@ -1,0 +1,222 @@
+@layer components {
+  .pm-badge {
+    --_badge-bg: var(--pm-badge-default-bg);
+    --_badge-fg: var(--pm-badge-default-fg);
+    --_badge-border: var(--pm-badge-default-border);
+    --_badge-height: var(--pm-badge-height-md);
+    --_badge-padding-x: var(--pm-badge-padding-x-md);
+    --_badge-font-size: var(--pm-badge-font-size-md);
+
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pm-badge-gap);
+    min-height: var(--_badge-height);
+    padding: var(--pm-badge-padding-y) var(--_badge-padding-x);
+    border: var(--pm-badge-border-width) solid var(--_badge-border);
+    border-radius: var(--pm-badge-radius);
+    background: var(--_badge-bg);
+    color: var(--_badge-fg);
+    font-size: var(--_badge-font-size);
+    font-weight: var(--pm-badge-font-weight);
+    line-height: var(--pm-badge-line-height);
+    white-space: nowrap;
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--pm-badge-transition-duration);
+    transition-timing-function: var(--pm-badge-transition-ease);
+  }
+
+  /* Indicators change badge content, never badge geometry. Status, metadata,
+     and ordinary semantic badges therefore remain one visual family. */
+  .pm-badge[data-has-indicator="true"] {
+    gap: var(--pm-badge-indicator-gap);
+  }
+
+  /* Indicated status badges are intentionally softer than generic semantic badges. The
+     label carries the state, while the indicator provides the scan anchor. */
+  .pm-badge[data-has-indicator="true"][data-variant="success"],
+  .pm-badge[data-has-indicator="true"][data-variant="warning"],
+  .pm-badge[data-has-indicator="true"][data-variant="info"],
+  .pm-badge[data-has-indicator="true"][data-variant="destructive"] {
+    border-color: transparent;
+  }
+
+  .pm-badge-indicator {
+    display: inline-flex;
+    width: var(--pm-badge-indicator-icon-size-md);
+    height: var(--pm-badge-indicator-icon-size-md);
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+    line-height: 0;
+  }
+
+  .pm-badge-indicator[data-indicator="dot"] {
+    width: var(--pm-badge-indicator-dot-size-md);
+    height: var(--pm-badge-indicator-dot-size-md);
+    border-radius: var(--pm-radius-full);
+    background: currentColor;
+    box-shadow: var(--pm-badge-indicator-dot-ring-shadow);
+  }
+
+  .pm-badge-indicator[data-indicator="pulse"] {
+    position: relative;
+    width: var(--pm-badge-indicator-pulse-size);
+    height: var(--pm-badge-indicator-pulse-size);
+  }
+
+  .pm-badge-indicator[data-indicator="pulse"]::before,
+  .pm-badge-indicator[data-indicator="pulse"]::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    border-radius: var(--pm-radius-full);
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+
+  .pm-badge-indicator[data-indicator="pulse"]::after {
+    width: var(--pm-badge-indicator-dot-size-md);
+    height: var(--pm-badge-indicator-dot-size-md);
+  }
+
+  .pm-badge-indicator[data-indicator="pulse"]::before {
+    width: var(--pm-badge-indicator-pulse-size);
+    height: var(--pm-badge-indicator-pulse-size);
+    opacity: var(--pm-badge-indicator-pulse-core-opacity);
+    animation: pm-badge-status-pulse
+      var(--pm-badge-indicator-pulse-duration)
+      var(--pm-badge-indicator-pulse-ease) infinite;
+  }
+
+  .pm-badge-indicator[data-indicator="icon"] > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pm-badge[data-size="sm"] .pm-badge-indicator[data-indicator="dot"],
+  .pm-badge[data-size="sm"] .pm-badge-indicator[data-indicator="pulse"]::after {
+    width: var(--pm-badge-indicator-dot-size-sm);
+    height: var(--pm-badge-indicator-dot-size-sm);
+  }
+
+  .pm-badge[data-size="sm"] .pm-badge-indicator[data-indicator="icon"] {
+    width: var(--pm-badge-indicator-icon-size-sm);
+    height: var(--pm-badge-indicator-icon-size-sm);
+  }
+
+  .pm-badge[data-size="lg"] .pm-badge-indicator[data-indicator="dot"],
+  .pm-badge[data-size="lg"] .pm-badge-indicator[data-indicator="pulse"]::after {
+    width: var(--pm-badge-indicator-dot-size-lg);
+    height: var(--pm-badge-indicator-dot-size-lg);
+  }
+
+  .pm-badge[data-size="lg"] .pm-badge-indicator[data-indicator="icon"] {
+    width: var(--pm-badge-indicator-icon-size-lg);
+    height: var(--pm-badge-indicator-icon-size-lg);
+  }
+
+  .pm-badge[data-size="sm"] {
+    --_badge-height: var(--pm-badge-height-sm);
+    --_badge-padding-x: var(--pm-badge-padding-x-sm);
+    --_badge-font-size: var(--pm-badge-font-size-sm);
+    font-weight: var(--pm-badge-font-weight-sm);
+    text-transform: var(--pm-badge-text-transform-sm);
+    letter-spacing: var(--pm-badge-letter-spacing-sm);
+  }
+
+  .pm-badge[data-size="md"] {
+    --_badge-height: var(--pm-badge-height-md);
+    --_badge-padding-x: var(--pm-badge-padding-x-md);
+    --_badge-font-size: var(--pm-badge-font-size-md);
+  }
+
+  .pm-badge[data-size="lg"] {
+    --_badge-height: var(--pm-badge-height-lg);
+    --_badge-padding-x: var(--pm-badge-padding-x-lg);
+    --_badge-font-size: var(--pm-badge-font-size-lg);
+  }
+
+  /* Single-glyph counters use the badge height as both dimensions. Longer
+     labels/counts retain the normal rounded badge geometry and inline padding. */
+  .pm-badge[data-compact="true"] {
+    width: var(--_badge-height);
+    min-width: var(--_badge-height);
+    height: var(--_badge-height);
+    min-height: var(--_badge-height);
+    padding-inline: 0;
+    border-radius: var(--pm-radius-full);
+  }
+
+  .pm-badge[data-numeric="true"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pm-badge[data-variant="default"] {
+    --_badge-bg: var(--pm-badge-default-bg);
+    --_badge-fg: var(--pm-badge-default-fg);
+    --_badge-border: var(--pm-badge-default-border);
+  }
+
+  .pm-badge[data-variant="secondary"] {
+    --_badge-bg: var(--pm-badge-secondary-bg);
+    --_badge-fg: var(--pm-badge-secondary-fg);
+    --_badge-border: var(--pm-badge-secondary-border);
+  }
+
+  .pm-badge[data-variant="success"] {
+    --_badge-bg: var(--pm-badge-success-bg);
+    --_badge-fg: var(--pm-badge-success-fg);
+    --_badge-border: var(--pm-badge-success-border);
+  }
+
+  .pm-badge[data-variant="warning"] {
+    --_badge-bg: var(--pm-badge-warning-bg);
+    --_badge-fg: var(--pm-badge-warning-fg);
+    --_badge-border: var(--pm-badge-warning-border);
+  }
+
+  .pm-badge[data-variant="info"] {
+    --_badge-bg: var(--pm-badge-info-bg);
+    --_badge-fg: var(--pm-badge-info-fg);
+    --_badge-border: var(--pm-badge-info-border);
+  }
+
+  .pm-badge[data-variant="destructive"] {
+    --_badge-bg: var(--pm-badge-destructive-bg);
+    --_badge-fg: var(--pm-badge-destructive-fg);
+    --_badge-border: var(--pm-badge-destructive-border);
+  }
+
+  .pm-badge[data-variant="outline"] {
+    --_badge-bg: var(--pm-badge-outline-bg);
+    --_badge-fg: var(--pm-badge-outline-fg);
+    --_badge-border: var(--pm-badge-outline-border);
+  }
+
+  @keyframes pm-badge-status-pulse {
+    0% {
+      opacity: var(--pm-badge-indicator-pulse-start-opacity);
+      transform: translate(-50%, -50%)
+        scale(var(--pm-badge-indicator-pulse-start-scale));
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%)
+        scale(var(--pm-badge-indicator-pulse-end-scale));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-badge-indicator[data-indicator="pulse"]::before {
+      animation: none;
+      opacity: var(--pm-badge-indicator-pulse-reduced-opacity);
+      transform: translate(-50%, -50%)
+        scale(var(--pm-badge-indicator-pulse-reduced-scale));
+    }
+  }
+}

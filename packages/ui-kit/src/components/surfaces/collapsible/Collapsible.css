@@ -1,0 +1,54 @@
+@layer components {
+  .pm-collapsible {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pm-collapsible-trigger {
+    cursor: pointer;
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-collapsible-content {
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-collapsible-content[data-state="closed"] {
+    animation: pm-collapsible-up var(--pm-collapsible-motion-duration) var(--pm-collapsible-motion-easing);
+  }
+
+  .pm-collapsible-content[data-state="open"] {
+    animation: pm-collapsible-down var(--pm-collapsible-motion-duration) var(--pm-collapsible-motion-easing);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-collapsible-content[data-state="closed"],
+    .pm-collapsible-content[data-state="open"] {
+      animation: none;
+    }
+  }
+
+  @keyframes pm-collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height);
+    }
+  }
+
+  @keyframes pm-collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}

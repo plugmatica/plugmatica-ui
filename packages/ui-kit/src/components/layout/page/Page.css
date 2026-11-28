@@ -1,0 +1,19 @@
+@layer components {
+  .pm-page {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--pm-page-gap);
+    padding: var(--pm-page-padding);
+  }
+
+  /* Page owns application-level viewport gutters; this is intentionally viewport-responsive. */
+  @media (max-width: 48rem) {
+    .pm-page {
+      padding: var(--pm-page-padding-compact);
+    }
+  }
+}

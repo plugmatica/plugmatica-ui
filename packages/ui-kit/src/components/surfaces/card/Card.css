@@ -1,0 +1,263 @@
+@layer components {
+  /* Base card layout */
+  .pm-card {
+    @apply flex flex-col;
+    box-sizing: border-box;
+    min-width: 0;
+
+    --_pm-card-bg: var(--pm-card-bg);
+    --_pm-card-fg: var(--pm-card-fg);
+    --_pm-card-border: var(--pm-card-border);
+    --_pm-card-shadow: var(--pm-card-shadow);
+    --_pm-card-radius: var(--pm-card-radius);
+
+    gap: var(--pm-card-section-gap);
+    border-radius: var(--_pm-card-radius);
+    padding-block: var(--pm-card-padding-y);
+
+    background-color: var(--_pm-card-bg);
+    color: var(--_pm-card-fg);
+    border: var(--pm-border-width-1) solid var(--_pm-card-border);
+    box-shadow: var(--_pm-card-shadow);
+  }
+
+  /* Density */
+  .pm-card[data-density="compact"] {
+    --pm-card-padding-x: var(--pm-card-padding-x-compact);
+    --pm-card-padding-y: var(--pm-card-padding-y-compact);
+    --pm-card-section-gap: var(--pm-card-section-gap-compact);
+  }
+
+  .pm-card[data-density="relaxed"] {
+    --pm-card-padding-x: var(--pm-card-padding-x-relaxed);
+    --pm-card-padding-y: var(--pm-card-padding-y-relaxed);
+    --pm-card-section-gap: var(--pm-card-section-gap-relaxed);
+  }
+
+  /* Variants resolve public tokens into private values. This keeps the
+     component-level contract overrideable without variants resetting it. */
+  .pm-card[data-variant="outline"] {
+    --_pm-card-bg: var(--pm-card-outline-bg);
+    --_pm-card-fg: var(--pm-card-outline-fg);
+    --_pm-card-border: var(--pm-card-outline-border);
+    --_pm-card-shadow: var(--pm-card-outline-shadow);
+  }
+
+  .pm-card[data-variant="subtle"] {
+    --_pm-card-bg: var(--pm-card-subtle-bg);
+    --_pm-card-fg: var(--pm-card-subtle-fg);
+    --_pm-card-border: var(--pm-card-subtle-border);
+    --_pm-card-shadow: var(--pm-card-subtle-shadow);
+  }
+
+  .pm-card[data-variant="ghost"] {
+    --_pm-card-bg: var(--pm-card-ghost-bg);
+    --_pm-card-fg: var(--pm-card-ghost-fg);
+    --_pm-card-border: var(--pm-card-ghost-border);
+    --_pm-card-shadow: var(--pm-card-ghost-shadow);
+  }
+
+  .pm-card[data-variant="ghost"]:hover {
+    --_pm-card-bg: var(--pm-card-ghost-bg-hover);
+  }
+
+  .pm-card[data-variant="elevated"] {
+    --_pm-card-bg: var(--pm-card-elevated-bg);
+    --_pm-card-fg: var(--pm-card-elevated-fg);
+    --_pm-card-border: var(--pm-card-elevated-border);
+    --_pm-card-shadow: var(--pm-card-elevated-shadow);
+  }
+
+  .pm-card[data-variant="panel"] {
+    --_pm-card-bg: var(--pm-card-panel-bg);
+    --_pm-card-fg: var(--pm-card-panel-fg);
+    --_pm-card-border: var(--pm-card-panel-border);
+    --_pm-card-shadow: var(--pm-card-panel-shadow);
+    --_pm-card-radius: var(--pm-card-panel-radius);
+  }
+
+  /* Slots */
+
+  .pm-card-header {
+    @apply flex items-start;
+    padding-inline: var(--pm-card-padding-x);
+    gap: var(--pm-card-header-gap);
+  }
+
+  /* title + description wrapper, if used */
+  .pm-card-header > :where(:not([data-slot="card-action"])) {
+    @apply flex flex-col min-w-0;
+    gap: var(--pm-card-title-gap);
+  }
+  .pm-card-title {
+    overflow-wrap: anywhere;
+    font-size: var(--pm-card-title-font-size);
+    font-weight: var(--pm-card-title-font-weight);
+    line-height: var(--pm-card-title-line-height);
+    letter-spacing: var(--pm-card-title-letter-spacing);
+  }
+
+  .pm-card-description {
+    overflow-wrap: anywhere;
+    font-size: var(--pm-card-description-font-size);
+    font-weight: var(--pm-card-description-font-weight);
+    line-height: var(--pm-card-description-line-height);
+    color: var(--pm-card-description-fg);
+  }
+
+  .pm-card-action {
+    @apply flex items-center self-start;
+    margin-inline-start: auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: var(--pm-card-action-gap);
+  }
+
+  .pm-card-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding-inline: var(--pm-card-padding-x);
+    font-size: var(--pm-card-content-font-size);
+    line-height: var(--pm-card-content-line-height);
+  }
+
+  .pm-card-content[data-inset="none"] {
+    padding-inline: 0;
+  }
+
+  .pm-card-footer {
+    @apply flex items-center;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: var(--pm-card-action-gap);
+    padding-inline: var(--pm-card-padding-x);
+    font-size: var(--pm-card-footer-font-size);
+    line-height: var(--pm-card-footer-line-height);
+  }
+
+  .pm-card[data-dividers="header"] > .pm-card-header,
+  .pm-card[data-dividers="both"] > .pm-card-header {
+    padding-bottom: var(--pm-card-section-gap);
+    border-bottom: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+  }
+
+  .pm-card[data-dividers="footer"] > .pm-card-footer,
+  .pm-card[data-dividers="both"] > .pm-card-footer {
+    padding-top: var(--pm-card-section-gap);
+    border-top: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+  }
+}
+
+@layer components {
+  /* Semantic Card keeps the public 3×3 extension contract, but visual chrome
+   * belongs to each rendered row. A missing center region must never split a
+   * header/footer divider or create independent section padding. */
+  .pm-card-spatial-grid {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .pm-card-spatial-row {
+    display: grid;
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+    align-items: start;
+    min-width: 0;
+    column-gap: var(--pm-card-spatial-column-gap);
+  }
+
+  .pm-card-spatial-row-top,
+  .pm-card-spatial-row-bottom {
+    padding-inline: var(--pm-card-padding-x);
+  }
+
+  .pm-card-zone[data-pm-extension-point$=".left"] {
+    grid-column: 1;
+  }
+
+  .pm-card-zone[data-pm-extension-point$=".center"] {
+    grid-column: 2;
+  }
+
+  .pm-card-zone[data-pm-extension-point$=".right"] {
+    grid-column: 3;
+  }
+
+  .pm-card-zone {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Middle regions retain their independent insets so contentInset="none"
+   * continues to affect only the owner body rather than neighboring extension
+   * regions. */
+  .pm-card-spatial-row-middle > .pm-card-zone {
+    padding-inline: var(--pm-card-padding-x);
+  }
+
+  .pm-card-zone-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-card-title-gap);
+  }
+
+  .pm-card-zone-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--pm-card-action-gap);
+  }
+
+  .pm-card-zone-body {
+    font-size: var(--pm-card-content-font-size);
+    line-height: var(--pm-card-content-line-height);
+  }
+
+  .pm-card-spatial-row-middle > .pm-card-zone-body-flush {
+    padding-inline: 0;
+  }
+
+  .pm-card-zone-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pm-card-action-gap);
+    font-size: var(--pm-card-footer-font-size);
+    line-height: var(--pm-card-footer-line-height);
+  }
+
+  /* Split the section gap across adjacent rows. This keeps divider lines
+   * visually centered in the inter-row spacing while rows that do not render
+   * contribute no DOM and no whitespace. */
+  .pm-card-spatial-row:has(+ .pm-card-spatial-row) {
+    padding-bottom: calc(var(--pm-card-section-gap) / 2);
+  }
+
+  .pm-card-spatial-row + .pm-card-spatial-row {
+    padding-top: calc(var(--pm-card-section-gap) / 2);
+  }
+
+  /* Dividers belong to the rendered semantic row, not to individual zones.
+   * This guarantees one continuous rule even when left/center/right regions
+   * are sparse (for example top.left + top.right with no top.center). */
+  .pm-card[data-dividers="header"] .pm-card-spatial-row-top,
+  .pm-card[data-dividers="both"] .pm-card-spatial-row-top {
+    border-bottom: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+  }
+
+  .pm-card[data-dividers="footer"] .pm-card-spatial-row-bottom,
+  .pm-card[data-dividers="both"] .pm-card-spatial-row-bottom {
+    border-top: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+  }
+
+  .pm-card[data-dividers="header"] .pm-card-spatial-row-top:last-child,
+  .pm-card[data-dividers="both"] .pm-card-spatial-row-top:last-child {
+    padding-bottom: calc(var(--pm-card-section-gap) / 2);
+  }
+
+  .pm-card[data-dividers="footer"] .pm-card-spatial-row-bottom:first-child,
+  .pm-card[data-dividers="both"] .pm-card-spatial-row-bottom:first-child {
+    padding-top: calc(var(--pm-card-section-gap) / 2);
+  }
+}

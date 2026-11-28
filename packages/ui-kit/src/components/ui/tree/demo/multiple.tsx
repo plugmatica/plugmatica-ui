@@ -1,0 +1,38 @@
+import { Button, Tree } from "@plugmatica/ui-kit";
+import * as React from "react";
+
+const treeData = [
+  {
+    key: "permissions",
+    title: "Plugin permissions",
+    children: [
+      { key: "view", title: "View reports" },
+      { key: "edit", title: "Edit dashboards" },
+      { key: "billing", title: "Manage billing", disabled: true },
+      { key: "audit", title: "Read audit log" },
+    ],
+  },
+];
+
+export default function MultipleTreeDemo() {
+  const [selected, setSelected] = React.useState<string[]>(["view"]);
+  return (
+    <div className="max-w-md space-y-3">
+      <Tree
+        aria-label="Permission selection"
+        treeData={treeData}
+        defaultExpandAll
+        multiple
+        selectedKeys={selected}
+        onSelectedKeysChange={setSelected}
+      />
+      <p role="status" className="text-sm text-muted-foreground">
+        {selected.length} enabled permissions selected: {selected.join(", ") || "none"}.
+        Billing is locked.
+      </p>
+      <Button variant="outlined" size="sm" onClick={() => setSelected([])}>
+        Clear permissions
+      </Button>
+    </div>
+  );
+}

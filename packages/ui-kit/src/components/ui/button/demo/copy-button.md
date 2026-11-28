@@ -1,0 +1,1 @@
+CopyButton uses the Button `action.click` lifecycle, inherits its visual props, and supports icon-only accessible names. Clipboard writes need browser permission and a secure context. The example reports either `onCopied` or `onCopyError` through a visible live region; none of the sample strings are real credentials.

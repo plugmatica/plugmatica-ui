@@ -1,0 +1,6 @@
+@layer components {
+  .pm-error-state .pm-empty-state-icon {
+    background: var(--pm-error-state-icon-bg);
+    color: var(--pm-error-state-icon-fg);
+  }
+}

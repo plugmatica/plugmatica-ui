@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.browser-library.json",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": {
+      "@plugmatica/data-viz": ["./src/index.ts"],
+      "@plugmatica/data-viz/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

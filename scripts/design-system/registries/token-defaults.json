@@ -1,0 +1,1458 @@
+[
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-dot-size-sm",
+    "value": "5px",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-dot-size-md",
+    "value": "var(--pm-space-1_5)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-dot-size-lg",
+    "value": "7px",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-icon-size-sm",
+    "value": "var(--pm-indicator-2)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-icon-size-md",
+    "value": "var(--pm-indicator-3)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-icon-size-lg",
+    "value": "var(--pm-indicator-4)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-size",
+    "value": "var(--pm-space-2)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-dot-ring-shadow",
+    "value": "0 0 0 var(--pm-border-width-2) color-mix(in srgb, currentColor 10%, transparent)",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-core-opacity",
+    "value": "0.26",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-start-opacity",
+    "value": "0.28",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-reduced-opacity",
+    "value": "0.14",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-start-scale",
+    "value": "0.9",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-end-scale",
+    "value": "1.85",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-reduced-scale",
+    "value": "1.45",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-badge-indicator-pulse-ease",
+    "value": "ease-out",
+    "purpose": "Badge status indicator appearance; same shipped visual defaults; theme inherits currentColor where relevant"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-btn-solid-hover-opacity",
+    "value": "0.9",
+    "purpose": "Button hover emphasis for solid; preserved shipping opacity value; inherits semantic intent colour for light/dark"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-btn-outline-hover-alpha",
+    "value": "0.05",
+    "purpose": "Button outlined/dashed shared hover wash; preserved shipping opacity value; inherits semantic intent colour for light/dark"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-btn-filled-alpha",
+    "value": "0.08",
+    "purpose": "Button filled default wash; preserved shipping opacity value; inherits semantic intent colour for light/dark"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-btn-filled-hover-alpha",
+    "value": "0.15",
+    "purpose": "Button filled hover wash; preserved shipping opacity value; inherits semantic intent colour for light/dark"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-btn-text-hover-alpha",
+    "value": "0.1",
+    "purpose": "Button text hover wash; preserved shipping opacity value; inherits semantic intent colour for light/dark"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-glyph-font-scale",
+    "value": "0.85em",
+    "purpose": "Relative font scale applied consistently to Kbd keycaps and separators"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-min-size-default",
+    "value": "1.5em",
+    "purpose": "Unspecified-size Kbd keycap fallback relative geometry"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-min-size-sm",
+    "value": "1.6em",
+    "purpose": "Small Kbd keycap proportional minimum width and height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-min-size-md",
+    "value": "1.8em",
+    "purpose": "Medium Kbd keycap proportional minimum width and height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-min-size-lg",
+    "value": "2em",
+    "purpose": "Large Kbd keycap proportional minimum width and height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-line-height",
+    "value": "var(--pm-leading-none)",
+    "purpose": "Compact key glyph line height preserving font-relative geometry"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-key-shadow",
+    "value": "0 var(--pm-border-width-1) 0 hsl(var(--pm-foreground) / 0.05)",
+    "purpose": "Subtle keycap depth shadow inheriting theme foreground"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-separator-fg",
+    "value": "hsl(var(--pm-muted-foreground))",
+    "purpose": "Shortcut separator semantic muted foreground"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-kbd-variant-border-foreground-mix",
+    "value": "15%",
+    "purpose": "Semantic variant border contrast overlay proportion from existing CSS"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-select-search-content-min-width",
+    "value": "18rem",
+    "purpose": "Popup min-width independent of trigger density while still clamped by viewport"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-select-search-content-max-width",
+    "value": "30rem",
+    "purpose": "Popup max-width independent of trigger density while still clamped by viewport"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-select-search-list-max-height",
+    "value": "20rem",
+    "purpose": "Search results scroll height capped independently of trigger density"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-select-search-list-viewport-max-height",
+    "value": "45vh",
+    "purpose": "Viewport-relative searchable list height ceiling for short screens"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-typography-subtle-alpha",
+    "value": "0.75",
+    "purpose": "Subtle Typography.Text foreground opacity as a distinct component colour role; preserve existing 75% muted semantic foreground in both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-grid-default-min-item-width",
+    "value": "16rem",
+    "purpose": "Default auto-fit/balanced minimum item width shared by CSS and JS measurement; preserves existing 16rem while enabling scoped changes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-grid-fluid-row-unit",
+    "value": "var(--pm-space-1)",
+    "purpose": "Fluid masonry row height granularity; reuse --pm-space-1 and respect inherited CSS variable instead of shadowing it with inline style"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-page-header-copy-min-width",
+    "value": "20rem",
+    "purpose": "Minimum copy column width before responsive wrapping; preserve shipped 20rem while allowing scoped override"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-page-header-copy-flex-basis",
+    "value": "24rem",
+    "purpose": "Flex basis of heading copy before owner action area wraps; preserve shipped 24rem without changing existing responsive breakpoints"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-focus-ring-color",
+    "value": "hsl(var(--pm-ring))",
+    "purpose": "Reusable Resizable focus ring color appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-focus-ring-offset",
+    "value": "var(--pm-border-width-1)",
+    "purpose": "Reusable Resizable focus ring offset appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-focus-ring-offset-color",
+    "value": "hsl(var(--pm-neutral-0))",
+    "purpose": "Reusable Resizable focus ring offset color appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-focus-ring-width",
+    "value": "var(--pm-border-width-1)",
+    "purpose": "Reusable Resizable focus ring width appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-bg",
+    "value": "hsl(var(--pm-border))",
+    "purpose": "Reusable Resizable grip bg appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-border-color",
+    "value": "hsl(var(--pm-border))",
+    "purpose": "Reusable Resizable grip border color appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-border-width",
+    "value": "var(--pm-border-width-1)",
+    "purpose": "Reusable Resizable grip border width appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-height",
+    "value": "var(--pm-space-4)",
+    "purpose": "Reusable Resizable grip height appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-icon-size",
+    "value": "calc(var(--pm-space-2) + var(--pm-space-0_5))",
+    "purpose": "Reusable Resizable grip icon size appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-radius",
+    "value": "var(--pm-radius-sm)",
+    "purpose": "Reusable Resizable grip radius appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-resizable-grip-width",
+    "value": "var(--pm-space-3)",
+    "purpose": "Reusable Resizable grip width appearance; preserve existing Track A separator/grip defaults and scoped override behaviour"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-action-compact-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Reusable Sidebar action compact font size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-action-compact-font-weight",
+    "value": "var(--pm-font-weight-medium)",
+    "purpose": "Reusable Sidebar action compact font weight appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-brand-max-width",
+    "value": "12rem",
+    "purpose": "Reusable Sidebar brand max width appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-brand-min-height",
+    "value": "var(--pm-size-4)",
+    "purpose": "Reusable Sidebar brand min height appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-brand-size",
+    "value": "var(--pm-sidebar-brand-min-height)",
+    "purpose": "Reusable Sidebar brand size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-control-height",
+    "value": "var(--pm-size-3)",
+    "purpose": "Reusable Sidebar control height appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-floating-padding",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar floating padding appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-floating-radius",
+    "value": "var(--pm-radius-lg)",
+    "purpose": "Reusable Sidebar floating radius appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-floating-shadow",
+    "value": "var(--pm-shadow-1)",
+    "purpose": "Reusable Sidebar floating shadow appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-focus-ring",
+    "value": "0 0 0 var(--pm-ring-width) hsl(var(--pm-sidebar-ring))",
+    "purpose": "Reusable Sidebar focus ring appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-group-action-hit-outset",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar group action hit outset appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-group-action-offset-end",
+    "value": "var(--pm-space-3)",
+    "purpose": "Reusable Sidebar group action offset end appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-group-action-offset-top",
+    "value": "calc(var(--pm-space-3) + var(--pm-space-0_5))",
+    "purpose": "Reusable Sidebar group action offset top appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-group-action-size",
+    "value": "var(--pm-space-5)",
+    "purpose": "Reusable Sidebar group action size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-group-label-duration",
+    "value": "var(--pm-dur-2)",
+    "purpose": "Reusable Sidebar group label duration appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-item-active-font-weight",
+    "value": "var(--pm-nav-item-font-weight-active)",
+    "purpose": "Reusable Sidebar item active font weight appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-item-foreground-opacity",
+    "value": "0.8",
+    "purpose": "Reusable Sidebar item foreground opacity appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-label-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Reusable Sidebar label font size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-label-font-weight",
+    "value": "var(--pm-font-weight-medium)",
+    "purpose": "Reusable Sidebar label font weight appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-label-foreground-opacity",
+    "value": "0.7",
+    "purpose": "Reusable Sidebar label foreground opacity appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-label-padding-x",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar label padding x appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-label-radius",
+    "value": "var(--pm-radius-sm)",
+    "purpose": "Reusable Sidebar label radius appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-meta-foreground-opacity",
+    "value": "0.65",
+    "purpose": "Reusable Sidebar meta foreground opacity appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-section-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar section gap appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-section-padding",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar section padding appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-transition-ease",
+    "value": "linear",
+    "purpose": "Reusable Sidebar transition ease appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar user gap appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-meta-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Reusable Sidebar user meta font size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-name-font-size",
+    "value": "var(--pm-text-sm)",
+    "purpose": "Reusable Sidebar user name font size appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-name-font-weight",
+    "value": "var(--pm-font-weight-medium)",
+    "purpose": "Reusable Sidebar user name font weight appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-padding",
+    "value": "var(--pm-space-2)",
+    "purpose": "Reusable Sidebar user padding appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-sidebar-user-radius",
+    "value": "var(--pm-radius-sm)",
+    "purpose": "Reusable Sidebar user radius appearance; keep existing Track A geometry, typography and theme state"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stack-gap-xs",
+    "value": "var(--pm-space-1)",
+    "purpose": "Stack gap=xs single-component override surface, preserving current Track A size and both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stack-gap-sm",
+    "value": "var(--pm-space-2)",
+    "purpose": "Stack gap=sm single-component override surface, preserving current Track A size and both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stack-gap-md",
+    "value": "var(--pm-space-3)",
+    "purpose": "Stack gap=md single-component override surface, preserving current Track A size and both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stack-gap-lg",
+    "value": "var(--pm-space-4)",
+    "purpose": "Stack gap=lg single-component override surface, preserving current Track A size and both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stack-gap-xl",
+    "value": "var(--pm-space-6)",
+    "purpose": "Stack gap=xl single-component override surface, preserving current Track A size and both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-breadcrumb-font-size",
+    "value": "var(--pm-text-sm)",
+    "purpose": "Breadcrumb-specific typography override; preserve 13px default and allow scoped host override"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-breadcrumb-gap-narrow",
+    "value": "var(--pm-space-1)",
+    "purpose": "Named narrow-container spacing override; preserve 4px at <=24rem"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-breadcrumb-root-optical-padding-top",
+    "value": "var(--pm-space-0_5)",
+    "purpose": "Replace two duplicated 2px root text optical offsets with one governed component alias"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-arrow-fg",
+    "value": "hsl(var(--pm-muted-foreground) / 0.75)",
+    "purpose": "Arrow foreground semantically aligned with muted navigation; preserve existing 75% alpha"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-arrow-stroke-width",
+    "value": "1.5px",
+    "purpose": "Visible disclosure-arrow stroke belongs to NavMenu, replace TSX vector attribute with governed component contract"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-initials-tracking",
+    "value": "-0.02em",
+    "purpose": "Initials icon fallback tracking in compact rail; scope the -0.02em optical default"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-flyout-width",
+    "value": "18rem",
+    "purpose": "Maximum preferred inline width of icon-mode hierarchy popover before viewport constraint"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-flyout-max-height",
+    "value": "32rem",
+    "purpose": "Scrollable icon-hierarchy flyout preferred max block height before viewport constraint"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-nav-flyout-viewport-gutter",
+    "value": "var(--pm-space-4)",
+    "purpose": "Symmetric safe viewport clearance for icon-mode flyouts in both axes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-pagination-link-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Separately govern arrow/text gap without mutating global --pm-space-2"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-pagination-item-padding-inline",
+    "value": "var(--pm-space-3)",
+    "purpose": "Standard page/arrow inline padding override; default stays 12px"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-pagination-item-padding-inline-narrow",
+    "value": "var(--pm-space-2)",
+    "purpose": "Container-compact page padding override; default stays 8px"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-pagination-icon-size",
+    "value": "var(--pm-indicator-4)",
+    "purpose": "Link and ellipsis glyph dimension independent of global indicator sizes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-pagination-ellipsis-fg",
+    "value": "hsl(var(--pm-muted-foreground))",
+    "purpose": "Semantic muted foreground for noninteractive omitted-page indicators"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-root-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Step-to-step flex spacing"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-control-gap",
+    "value": "var(--pm-space-3)",
+    "purpose": "Indicator to title/description flex spacing"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-content-gap",
+    "value": "var(--pm-space-0_5)",
+    "purpose": "Title to description text gap"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-title-fg",
+    "value": "hsl(var(--pm-foreground))",
+    "purpose": "Semantic primary text in both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-description-fg",
+    "value": "hsl(var(--pm-muted-foreground))",
+    "purpose": "Semantic muted helper text in both themes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-title-size",
+    "value": "var(--pm-text-sm)",
+    "purpose": "Step title font size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-title-weight",
+    "value": "var(--pm-font-weight-medium)",
+    "purpose": "Step title emphasis"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-description-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Step description font size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-glyph-size",
+    "value": "var(--pm-indicator-4)",
+    "purpose": "Status and custom icon geometry"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-number-size-sm",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Small indicator numeral typography"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-number-size-md",
+    "value": "var(--pm-text-sm)",
+    "purpose": "Medium indicator numeral typography"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-number-size-lg",
+    "value": "var(--pm-text-md)",
+    "purpose": "Large indicator numeral typography"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-number-weight",
+    "value": "var(--pm-font-weight-bold)",
+    "purpose": "Indicator numeral emphasis"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-stepper-indicator-border-width",
+    "value": "var(--pm-border-width-2)",
+    "purpose": "Indicator ring width independent of connector size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dialog-header-action-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Spacing between custom header actions"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dialog-footer-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Responsive footer action gap"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dialog-description-gap",
+    "value": "var(--pm-space-1)",
+    "purpose": "Separation between dialog title and description"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dialog-close-inset",
+    "value": "var(--pm-space-4)",
+    "purpose": "Logical close-control inset"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dialog-viewport-inset",
+    "value": "var(--pm-space-4)",
+    "purpose": "Viewport safety padding around a modal"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dropdown-menu-viewport-inset",
+    "value": "var(--pm-space-4)",
+    "purpose": "Viewport safe inset for collision-aware menu layer"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dropdown-menu-shortcut-space",
+    "value": "var(--pm-space-4)",
+    "purpose": "Logical separation before keyboard shortcut"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-dropdown-menu-line-height",
+    "value": "var(--pm-leading-base)",
+    "purpose": "Text line-height for menu commands"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-popover-line-height",
+    "value": "var(--pm-leading-base)",
+    "purpose": "Preserve Popover standard leading"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-popover-viewport-inset",
+    "value": "var(--pm-space-4)",
+    "purpose": "Responsive safe inset for Popover portalled content"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-popover-motion-scale",
+    "value": "0.98",
+    "purpose": "Preserve existing Popover entry/exit scale at standard motion setting"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-column-gap",
+    "value": "var(--pm-space-3)",
+    "purpose": "Keep existing Toast column gap design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-row-gap",
+    "value": "var(--pm-space-1)",
+    "purpose": "Keep existing Toast row gap design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-icon-block-offset",
+    "value": "var(--pm-space-0_5)",
+    "purpose": "Keep existing Toast icon block offset design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-content-gap",
+    "value": "var(--pm-space-1)",
+    "purpose": "Keep existing Toast content gap design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-title-weight",
+    "value": "var(--pm-font-weight-semibold)",
+    "purpose": "Keep existing Toast title weight design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-description-fg",
+    "value": "hsl(var(--pm-muted-foreground))",
+    "purpose": "Keep existing Toast description fg design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-description-line-height",
+    "value": "var(--pm-leading-relaxed)",
+    "purpose": "Keep existing Toast description line height design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-actions-block-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Keep existing Toast actions block gap design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-close-inset",
+    "value": "var(--pm-space-2)",
+    "purpose": "Keep existing Toast close inset design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-close-reserve",
+    "value": "var(--pm-btn-height-sm)",
+    "purpose": "Keep existing Toast close reserve design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-accent-success",
+    "value": "hsl(var(--pm-success))",
+    "purpose": "Keep existing Toast accent success design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-accent-warning",
+    "value": "hsl(var(--pm-warning))",
+    "purpose": "Keep existing Toast accent warning design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-accent-destructive",
+    "value": "hsl(var(--pm-danger))",
+    "purpose": "Keep existing Toast accent destructive design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-toast-accent-info",
+    "value": "hsl(var(--pm-info))",
+    "purpose": "Keep existing Toast accent info design decision scoped and overrideable; no default density change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-radius",
+    "value": "var(--pm-radius-lg)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-bg-start",
+    "value": "color-mix(in srgb, hsl(var(--pm-primary)) 8%, hsl(var(--pm-surface)))",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-bg-end",
+    "value": "color-mix(in srgb, hsl(var(--pm-surface)) 98%, hsl(var(--pm-background)))",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-border-width",
+    "value": "var(--pm-border-width-2)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-border-color",
+    "value": "color-mix(in srgb, hsl(var(--pm-primary)) 52%, transparent)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-inset-inline",
+    "value": "var(--pm-indicator-3)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-padding-block",
+    "value": "3px",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-padding-inline",
+    "value": "calc(var(--pm-space-2) + var(--pm-space-0_5))",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-radius",
+    "value": "var(--pm-radius-full)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-bg",
+    "value": "hsl(var(--pm-primary))",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-fg",
+    "value": "hsl(var(--pm-primary-foreground))",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-font-weight",
+    "value": "var(--pm-font-weight-semibold)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-letter-spacing",
+    "value": "0.02em",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-line-height",
+    "value": "1.2",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-debug-label-shadow",
+    "value": "0 4px 12px color-mix(in srgb, hsl(var(--pm-primary)) 30%, transparent)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-slot-frame-region-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Preserves existing SlotFrame host diagnostic component appearance; scoped override and semantic inheritance, not a new global size/density mode"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-drag-opacity",
+    "value": "var(--pm-opacity-disabled)",
+    "purpose": "Dragged event feedback opacity uses the already-governed disabled opacity value; exact previous 0.5"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-time-column-min-width",
+    "value": "80px",
+    "purpose": "Narrow seven-day time-grid legibility; 80px per day allows horizontal overflow inside the Calendar without changing desktop density"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-outside-bg",
+    "value": "hsl(var(--pm-muted) / 0.1)",
+    "purpose": "Existing out-of-month day background semantic alpha; preserve 0.1 over muted HSL"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-time-event-border",
+    "value": "hsl(var(--pm-background) / 0.5)",
+    "purpose": "Existing event outline contrast over calendar background at 0.5 alpha"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-time-event-hover-opacity",
+    "value": "0.9",
+    "purpose": "Existing event hover opacity 0.9; behavior independent of other component hover intensity"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-agenda-item-bg",
+    "value": "hsl(var(--pm-surface-hover) / 0.5)",
+    "purpose": "Existing agenda row hover surface 0.5 alpha, unchanged"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-agenda-item-hover-bg",
+    "value": "hsl(var(--pm-surface-hover) / 0.8)",
+    "purpose": "Existing agenda row hover state at 0.8 alpha; unchanged"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-calendar-slot-hover-bg",
+    "value": "hsl(var(--pm-primary) / 0.06)",
+    "purpose": "Existing selected time-slot pointer hint at 0.06 primary alpha"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-color-picker-grid-columns-compact",
+    "value": "6",
+    "purpose": "Small-screen readable swatch grid while desktop remains eight columns"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-item-disabled-opacity",
+    "value": "var(--pm-opacity-disabled)",
+    "purpose": "Preserve item disabled presentation"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-empty-padding-y",
+    "value": "var(--pm-space-6)",
+    "purpose": "Preserve empty-result vertical spacing"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-empty-font-size",
+    "value": "var(--pm-text-sm)",
+    "purpose": "Preserve empty-result font size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-empty-line-height",
+    "value": "var(--pm-leading-base)",
+    "purpose": "Preserve 1.5 empty-result line-height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-group-padding",
+    "value": "var(--pm-space-1)",
+    "purpose": "Preserve command group inset"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-shortcut-gap",
+    "value": "var(--pm-space-0)",
+    "purpose": "Scoped optional shortcut gutter; zero visual change by default"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-shortcut-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Preserve shortcut font size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-shortcut-line-height",
+    "value": "var(--pm-leading-tight)",
+    "purpose": "Preserve shortcut line-height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-shortcut-letter-spacing",
+    "value": "0.1em",
+    "purpose": "Exact existing Tailwind tracking-widest; scoped but no default change"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-footer-gap",
+    "value": "var(--pm-space-2)",
+    "purpose": "Footer multi-item gap, used only when multiple nodes"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-footer-padding-x",
+    "value": "var(--pm-space-3)",
+    "purpose": "Preserve command footer inline padding"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-footer-padding-y",
+    "value": "var(--pm-space-2)",
+    "purpose": "Preserve command footer block padding"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-footer-font-size",
+    "value": "var(--pm-text-xs)",
+    "purpose": "Preserve footer font-size"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-command-footer-line-height",
+    "value": "var(--pm-leading-tight)",
+    "purpose": "Preserve original 15px footer line height"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-date-picker-panel-gap",
+    "value": "var(--pm-space-4)",
+    "purpose": "Spacing between range month panels at the existing default density"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-date-picker-today-selected-border",
+    "value": "hsl(var(--pm-primary-foreground) / 0.7)",
+    "purpose": "Selected/today overlapping status accent, same pre-existing theme-relative contrast"
+  },
+  {
+    "status": "implemented",
+    "track": "A",
+    "layer": "component",
+    "name": "--pm-description-list-label-padding-inline-end",
+    "value": "var(--pm-description-list-label-padding-right)",
+    "purpose": "Logical label/value breathing space, preserving existing legacy override via alias"
+  }
+]

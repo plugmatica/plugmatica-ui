@@ -1,0 +1,1 @@
+Simulated asynchronous local search: typing clears stale results, shows a spinner, then offers sample entries after 500ms. The pending timeout is canceled on query changes. Selecting a row updates the local status; this demo does **not** call a network endpoint.

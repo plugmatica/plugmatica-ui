@@ -1,0 +1,1 @@
+`variant="link"` still renders a **button** and should trigger an action; it is not navigation by itself. For real navigation, use `asChild` with a single `<a href="...">` child so the result has native link semantics, including the fragment destination shown here. The example stays on this page and makes no external requests.

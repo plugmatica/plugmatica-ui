@@ -1,0 +1,1 @@
+A native-anchor application directory. Click a destination to navigate to a matching local anchor and update the selection status. Titles, avatars, badges, descriptions and trailing icons are supplied as data rather than manually composed row markup.

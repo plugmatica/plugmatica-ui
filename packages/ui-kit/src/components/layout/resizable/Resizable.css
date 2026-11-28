@@ -1,0 +1,64 @@
+.pm-resizable-handle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pm-resizable-handle-bg) !important;
+  transition: background-color var(--pm-dur-2) var(--pm-ease-standard);
+  z-index: 1;
+}
+
+.pm-resizable-handle:focus-visible {
+  outline: none;
+  /* Match the previous ring-1 + ring-offset-1 composite shadow. */
+  box-shadow:
+    0 0 0 var(--pm-resizable-focus-ring-offset) var(--pm-resizable-focus-ring-offset-color),
+    0 0 0 calc(var(--pm-resizable-focus-ring-offset) + var(--pm-resizable-focus-ring-width)) var(--pm-resizable-focus-ring-color);
+}
+
+.pm-resizable-handle:hover,
+.pm-resizable-handle[data-resize-handle-active] {
+  background-color: var(--pm-resizable-handle-bg-active) !important;
+}
+
+/* Horizontal Group -> Vertical Handle */
+.pm-resizable-handle[aria-orientation="vertical"] {
+  width: var(--pm-resizable-handle-width) !important;
+  height: 100% !important;
+  cursor: col-resize;
+}
+
+/* Vertical Group -> Horizontal Handle */
+.pm-resizable-handle[aria-orientation="horizontal"] {
+  width: 100% !important;
+  height: var(--pm-resizable-handle-width) !important;
+  cursor: row-resize;
+}
+
+/* Redundant but safe check using our custom data attribute */
+.pm-resizable-handle[data-direction="horizontal"] {
+  width: var(--pm-resizable-handle-width) !important;
+  height: 100% !important;
+  cursor: col-resize;
+}
+
+.pm-resizable-handle[data-direction="vertical"] {
+  width: 100% !important;
+  height: var(--pm-resizable-handle-width) !important;
+  cursor: row-resize;
+}
+
+/* The grip uses component tokens and a local stacking layer (.z-10). */
+.pm-resizable-grip {
+  height: var(--pm-resizable-grip-height);
+  width: var(--pm-resizable-grip-width);
+  flex-shrink: 0; /* A grip wider than the separator must not silently compress. */
+  border-radius: var(--pm-resizable-grip-radius);
+  border: var(--pm-resizable-grip-border-width) solid var(--pm-resizable-grip-border-color);
+  background-color: var(--pm-resizable-grip-bg);
+}
+
+.pm-resizable-grip-icon {
+  width: var(--pm-resizable-grip-icon-size);
+  height: var(--pm-resizable-grip-icon-size);
+}

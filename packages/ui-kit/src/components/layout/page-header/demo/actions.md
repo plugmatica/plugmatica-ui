@@ -1,0 +1,3 @@
+`actions` uses stable `ActionDefinition.key` values; `onAction` owns execution. The **Reset sample** and **Add sample customer** buttons change an in-memory list, with visible results below the heading. The labelled **Show customers** select is passed through `actionContent`, demonstrating the supported escape hatch for an owner-provided control not described by `ActionDefinition`.
+
+`order` values and owner keys are stable anchors for the ordered extension collection, but this example does **not** simulate a third-party contribution or network persistence. Test actual extension placement in a host configured with the runtime.

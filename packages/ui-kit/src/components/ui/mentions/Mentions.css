@@ -1,0 +1,59 @@
+.pm-mentions {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.pm-mentions-popover {
+  position: absolute;
+  top: calc(100% + var(--pm-mentions-offset));
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  z-index: var(--pm-popover-z);
+  width: min(var(--pm-mentions-popover-width), 100%);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  max-height: var(--pm-mentions-popover-max-height);
+  overflow-y: auto;
+  padding: var(--pm-mentions-popover-padding-y) 0;
+  border: var(--pm-border-width-1) solid var(--pm-popover-border);
+  border-radius: var(--pm-popover-radius);
+  background-color: var(--pm-popover-bg);
+  color: var(--pm-popover-fg);
+  box-shadow: var(--pm-popover-shadow);
+}
+
+.pm-mentions-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pm-mentions-item {
+  padding: var(--pm-mentions-item-padding);
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--pm-text-sm);
+  overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
+  transition: background-color var(--pm-dur-1) var(--pm-ease-standard);
+}
+
+.pm-mentions-item:hover,
+.pm-mentions-item[data-selected="true"] {
+  background-color: var(--pm-mentions-item-bg-hover);
+}
+
+.pm-mentions-state {
+  padding: var(--pm-space-3);
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.pm-mentions-item[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: var(--pm-opacity-disabled);
+}

@@ -1,0 +1,104 @@
+@layer components {
+  .pm-switch {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--pm-switch-width);
+    height: var(--pm-switch-height);
+    box-sizing: border-box;
+    align-items: center;
+    padding-inline: var(--pm-switch-padding);
+    cursor: pointer;
+    border: var(--pm-border-width-1) solid var(--pm-switch-border);
+    border-radius: var(--pm-switch-radius);
+    background: var(--pm-switch-bg);
+    outline: none;
+    transition:
+      border-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      box-shadow var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      background-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease);
+  }
+
+  .pm-switch:not(:disabled):hover {
+    border-color: var(--pm-switch-border-hover);
+  }
+
+  .pm-switch:focus-visible {
+    border-color: var(--pm-switch-focus-border);
+    box-shadow: var(--pm-switch-focus-ring);
+  }
+
+  .pm-switch:disabled {
+    cursor: not-allowed;
+    border-color: var(--pm-switch-border-disabled);
+    background: var(--pm-switch-bg-disabled);
+  }
+
+  .pm-switch[data-state="checked"] {
+    border-color: var(--pm-switch-border-checked);
+    background: var(--pm-switch-bg-checked);
+  }
+
+  .pm-switch:disabled[data-state="checked"] {
+    border-color: var(--pm-switch-border-checked-disabled);
+    background: var(--pm-switch-bg-checked-disabled);
+  }
+
+  .pm-switch-thumb {
+    display: block;
+    width: var(--pm-switch-thumb-size);
+    height: var(--pm-switch-thumb-size);
+    border-radius: var(--pm-radius-pill);
+    background: var(--pm-switch-thumb-bg);
+    box-shadow: var(--pm-switch-thumb-shadow);
+    transform: translateX(0);
+    transition: transform var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease);
+  }
+
+  .pm-switch[data-state="checked"] .pm-switch-thumb {
+    transform: translateX(var(--pm-switch-thumb-translate));
+  }
+
+  .pm-switch:disabled .pm-switch-thumb {
+    background: var(--pm-switch-thumb-bg-disabled);
+    box-shadow: none;
+  }
+
+  .pm-switch-field {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pm-space-3);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pm-switch-text {
+    display: flex;
+    flex-direction: column;
+    line-height: var(--pm-leading-none);
+  }
+
+  .pm-switch-label {
+    color: hsl(var(--pm-foreground));
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+  }
+
+  .pm-switch-description {
+    margin-top: var(--pm-space-1);
+    color: hsl(var(--pm-muted-foreground));
+    font-size: var(--pm-text-xs);
+    line-height: var(--pm-leading-tight);
+  }
+
+  .pm-switch-field[data-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .pm-switch-field[data-disabled="true"] .pm-switch-text {
+    opacity: var(--pm-switch-disabled-opacity);
+  }
+}

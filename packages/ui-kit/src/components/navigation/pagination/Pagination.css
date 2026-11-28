@@ -1,0 +1,120 @@
+@layer components {
+  .pm-pagination {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    justify-content: safe center;
+    overflow-x: auto;
+    container-name: pm-pagination;
+    container-type: inline-size;
+  }
+
+  .pm-pagination-content {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--pm-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pm-pagination-item {
+    flex: 0 0 auto;
+  }
+
+  .pm-pagination-link {
+    display: inline-flex;
+    height: var(--pm-pagination-item-size);
+    min-width: var(--pm-pagination-item-size);
+    align-items: center;
+    justify-content: center;
+    gap: var(--pm-pagination-link-gap);
+    box-sizing: border-box;
+    border: var(--pm-border-width-1) solid transparent;
+    border-radius: var(--pm-pagination-item-radius);
+    padding-inline: var(--pm-pagination-item-padding-inline);
+    background: transparent;
+    color: var(--pm-pagination-item-fg);
+    font: inherit;
+    font-size: var(--pm-pagination-font-size);
+    font-weight: var(--pm-pagination-font-weight);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+    transition:
+      background-color var(--pm-pagination-transition-duration)
+        var(--pm-pagination-transition-ease),
+      border-color var(--pm-pagination-transition-duration)
+        var(--pm-pagination-transition-ease),
+      box-shadow var(--pm-pagination-transition-duration)
+        var(--pm-pagination-transition-ease);
+  }
+
+  .pm-pagination-link:hover:not(:disabled):not(.pm-pagination-link--active) {
+    background: var(--pm-pagination-item-bg-hover);
+  }
+
+  .pm-pagination-link:focus-visible {
+    box-shadow: var(--pm-pagination-focus-ring);
+  }
+
+  .pm-pagination-link:disabled {
+    cursor: not-allowed;
+    opacity: var(--pm-pagination-disabled-opacity);
+  }
+
+  .pm-pagination-link--active {
+    border-color: var(--pm-pagination-item-border-active);
+    background: var(--pm-pagination-item-bg-active);
+  }
+
+  .pm-pagination-ellipsis {
+    display: flex;
+    width: var(--pm-pagination-item-size);
+    height: var(--pm-pagination-item-size);
+    align-items: center;
+    justify-content: center;
+    color: var(--pm-pagination-ellipsis-fg);
+  }
+
+  /* Chevron glyphs follow logical Previous/Next in RTL navigation. */
+  .pm-pagination:dir(rtl) .pm-pagination-prev svg,
+  .pm-pagination:dir(rtl) .pm-pagination-next svg {
+    transform: scaleX(-1);
+  }
+
+  .pm-pagination-ellipsis svg,
+  .pm-pagination-link svg {
+    width: var(--pm-pagination-icon-size);
+    height: var(--pm-pagination-icon-size);
+    flex: 0 0 auto;
+  }
+
+  @container pm-pagination (max-width: 30rem) {
+    .pm-pagination-prev > span,
+    .pm-pagination-next > span {
+      display: none;
+    }
+
+    .pm-pagination-item[data-page-distance="2"]:not([data-page-edge="true"]) {
+      display: none;
+    }
+
+    .pm-pagination-link {
+      padding-inline: var(--pm-pagination-item-padding-inline-narrow);
+    }
+  }
+
+  /* This host-width threshold is below the existing 30rem compact mode.
+     Hide redundant middle controls rather than overlap interactive targets. */
+  @container pm-pagination (max-width: 20rem) {
+    .pm-pagination-item[data-page-ellipsis="true"],
+    .pm-pagination-item[data-page-distance="1"]:not([data-page-edge="true"]) {
+      display: none;
+    }
+  }
+}

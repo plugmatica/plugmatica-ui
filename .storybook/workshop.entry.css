@@ -1,0 +1,6 @@
+/* Reuse the owner stylesheet, including canonical tokens and components.
+   Expand the utility scan to workshop demos without changing public CSS. */
+@import "../packages/ui-kit/src/foundations/css/tailwind-entry.css";
+@source "../packages/data-viz/src";
+@source "../packages/graph/src";
+@source "./preview.tsx";

@@ -1,0 +1,27 @@
+@layer components {
+  .pm-separator,
+  [data-slot="separator"] {
+    @apply shrink-0;
+    background-color: hsl(var(--pm-border));
+  }
+
+  .pm-separator[data-orientation="horizontal"],
+  [data-slot="separator"][data-orientation="horizontal"] {
+    @apply w-full;
+    margin-block: var(--pm-space-2);
+    height: var(--pm-border-width-1);
+  }
+
+  .pm-separator[data-orientation="vertical"],
+  [data-slot="separator"][data-orientation="vertical"] {
+    width: var(--pm-border-width-1);
+    height: var(--pm-separator-vertical-height);
+    margin-inline: var(--pm-separator-inline-margin);
+  }
+
+  .pm-separator[data-orientation="vertical"][data-stretch],
+  [data-slot="separator"][data-orientation="vertical"][data-stretch] {
+    @apply self-stretch;
+    height: auto;
+  }
+}

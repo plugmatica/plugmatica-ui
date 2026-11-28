@@ -1,0 +1,1 @@
+Use the simple `title` and `description` props for a page's primary heading. The heading is a native `<h1>`, so only one PageHeader should own that level on a page. Omitting actions leaves the action collection visually empty without adding a reserved blank row. No JavaScript interaction is needed for this minimal example.

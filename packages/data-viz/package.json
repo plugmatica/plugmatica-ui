@@ -1,0 +1,84 @@
+{
+  "name": "@plugmatica/data-viz",
+  "version": "0.1.0",
+  "description": "Strict Plugmatica data visualisation components backed internally by Apache ECharts",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./src/internal/styles.ts",
+    "./dist/index.js"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsup src/index.ts --format esm --dts --splitting --clean --inject-style --minify && node ../../scripts/copy-package-styles.mjs",
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "verify": "pnpm run typecheck && pnpm run verify:docs && pnpm run test && pnpm run build && pnpm run verify:package",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm run verify && pnpm -w run release:guard",
+    "verify:docs": "node ../../scripts/audit-public-component-docs.mjs --package data-viz",
+    "verify:package": "pnpm run verify:package:source && vitest run --config vitest.checks.config.ts scripts/release/verify-bundle-isolation.check.test.ts scripts/verify-public-boundary.check.test.ts",
+    "verify:package:source": "node scripts/release/source-policy.mjs"
+  },
+  "peerDependencies": {
+    "@plugmatica/ui-kit": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0"
+  },
+  "devDependencies": {
+    "@plugmatica/ui-kit": "^0.1.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "@testing-library/react": "^16.3.2",
+    "jsdom": "^28.1.0",
+    "vitest": "^4.0.18"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "tag": "beta",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "plugmatica": {
+    "owner": "Plugmatica OSS",
+    "stability": "beta",
+    "staticPolicy": "strict public chart model; ECharts is implementation-private"
+  },
+  "style": "./dist/styles.css",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plugmatica/plugmatica-ui.git",
+    "directory": "packages/data-viz"
+  },
+  "homepage": "https://plugmatica.com",
+  "bugs": {
+    "url": "https://github.com/plugmatica/plugmatica-ui/issues"
+  }
+}

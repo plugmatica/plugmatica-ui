@@ -1,0 +1,159 @@
+@layer components {
+  .pm-description-list {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(
+      var(--pm-description-list-columns, 1),
+      minmax(0, 1fr)
+    );
+    color: var(--pm-description-list-fg);
+    font-size: var(--pm-description-list-font-size);
+    container-name: pm-description-list;
+    container-type: inline-size;
+  }
+
+  .pm-description-list-item {
+    display: flex;
+    min-width: 0;
+    padding: var(--pm-description-list-item-padding-y)
+      var(--pm-description-list-item-padding-x);
+    grid-column: span 1;
+    transition: background-color var(--pm-description-list-transition-duration)
+      var(--pm-ease-standard);
+  }
+
+  .pm-description-list-item[data-span="2"] {
+    grid-column: span 2;
+  }
+
+  .pm-description-list-item[data-span="3"] {
+    grid-column: span 3;
+  }
+
+  .pm-description-list-item[data-span="4"] {
+    grid-column: span 4;
+  }
+
+  .pm-description-list-item[data-span="full"] {
+    grid-column: 1 / -1;
+  }
+
+  .pm-description-list[data-orientation="vertical"] .pm-description-list-item {
+    flex-direction: column;
+    gap: var(--pm-description-list-item-gap);
+  }
+
+  .pm-description-list[data-orientation="horizontal"]
+    .pm-description-list-item {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .pm-description-list[data-density="compact"] .pm-description-list-item {
+    padding-block: var(--pm-description-list-item-padding-y-compact);
+  }
+
+  .pm-description-list[data-zebra="true"]
+    .pm-description-list-item:nth-child(even) {
+    background: var(--pm-description-list-zebra-bg);
+  }
+
+  .pm-description-list[data-dividers="true"]
+    .pm-description-list-item:not(:last-child) {
+    border-bottom: var(--pm-description-list-divider-width) solid
+      var(--pm-description-list-divider);
+  }
+
+  .pm-description-list-label {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow-wrap: anywhere;
+    color: var(--pm-description-list-label-fg);
+    font-weight: var(--pm-description-list-label-weight);
+    letter-spacing: var(--pm-description-list-label-letter-spacing);
+  }
+
+  .pm-description-list[data-orientation="horizontal"]
+    .pm-description-list-label {
+    max-inline-size: 50%;
+    padding-inline-end: var(--pm-description-list-label-padding-inline-end);
+  }
+
+  .pm-description-list[data-fixed-label="true"][data-orientation="horizontal"]
+    .pm-description-list-label {
+    width: var(--pm-description-list-label-width);
+    flex-shrink: 0;
+  }
+
+  .pm-description-list-value {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+    gap: var(--pm-description-list-value-gap);
+    margin: 0;
+    color: var(--pm-description-list-fg);
+    line-height: var(--pm-description-list-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .pm-description-list-status-dot {
+    width: var(--pm-description-list-status-size);
+    height: var(--pm-description-list-status-size);
+    flex-shrink: 0;
+    border-radius: var(--pm-radius-full);
+    background: var(--pm-description-list-status-default);
+  }
+
+  .pm-description-list-item[data-status="success"]
+    .pm-description-list-status-dot {
+    background: var(--pm-description-list-status-success);
+  }
+
+  .pm-description-list-item[data-status="warning"]
+    .pm-description-list-status-dot {
+    background: var(--pm-description-list-status-warning);
+  }
+
+  .pm-description-list-item[data-status="error"]
+    .pm-description-list-status-dot {
+    background: var(--pm-description-list-status-error);
+  }
+
+  .pm-description-list-item[data-status="info"]
+    .pm-description-list-status-dot {
+    background: var(--pm-description-list-status-info);
+  }
+
+  /*
+   * Keep the horizontal layout useful in normal cards. The previous 40rem
+   * threshold made most documentation and settings cards stack labels above
+   * values even when there was ample room. Only truly narrow containers now
+   * switch each item to a full-width vertical presentation.
+   */
+  @container pm-description-list (max-width: 24rem) {
+    .pm-description-list-item {
+      grid-column: 1 / -1;
+    }
+
+    .pm-description-list[data-orientation="horizontal"]
+      .pm-description-list-item {
+      flex-direction: column;
+      gap: var(--pm-description-list-item-gap);
+    }
+
+    .pm-description-list[data-orientation="horizontal"]
+      .pm-description-list-label {
+      max-inline-size: none;
+      padding-inline-end: 0;
+    }
+
+    .pm-description-list[data-fixed-label="true"][data-orientation="horizontal"]
+      .pm-description-list-label {
+      width: auto;
+    }
+  }
+}

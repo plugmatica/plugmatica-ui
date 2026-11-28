@@ -1,0 +1,1 @@
+Buttons support `leading` and `trailing` icons independently of the label. Toggle the sample direction to check logical icon spacing in left-to-right and right-to-left hosts; buttons retain their semantic labels and callbacks. Use `iconSize` when glyph size differs from button chrome.

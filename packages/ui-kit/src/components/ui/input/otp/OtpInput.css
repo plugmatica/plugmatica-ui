@@ -1,0 +1,33 @@
+@layer components {
+  .pm-otp {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+    gap: var(--pm-otp-gap);
+    align-items: center;
+    container-name: pm-otp;
+    container-type: inline-size;
+  }
+
+  .pm-otp-box {
+    width: var(--pm-otp-cell-width);
+    min-width: var(--pm-otp-cell-width);
+    max-width: var(--pm-otp-cell-width);
+    flex: 0 0 var(--pm-otp-cell-width);
+    text-align: center;
+    letter-spacing: 0.02em;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Compact against the control's own available width, not the viewport. */
+  @container pm-otp (max-width: 26rem) {
+    .pm-otp-box {
+      width: var(--pm-otp-cell-width-compact);
+      min-width: var(--pm-otp-cell-width-compact);
+      max-width: var(--pm-otp-cell-width-compact);
+      flex-basis: var(--pm-otp-cell-width-compact);
+    }
+  }
+}

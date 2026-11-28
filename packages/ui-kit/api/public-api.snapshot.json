@@ -1,0 +1,3085 @@
+{
+  "schemaVersion": 2,
+  "package": "@plugmatica/ui-kit",
+  "entrypoints": {
+    "root": {
+      "classification": "plugin-author",
+      "symbols": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionProps",
+        "ActionDefinition",
+        "ActionHandler",
+        "ActionInvocationPayload",
+        "AdvancedFilterValue",
+        "AppToastOptions",
+        "AppToastProvider",
+        "AppToastProviderProps",
+        "Avatar",
+        "AvatarProps",
+        "AvatarShape",
+        "AvatarSize",
+        "Badge",
+        "BadgeIndicator",
+        "BadgeProps",
+        "BadgeSize",
+        "BadgeVariant",
+        "Banner",
+        "BannerProps",
+        "BannerVariant",
+        "Breadcrumb",
+        "BreadcrumbItem",
+        "BreadcrumbProps",
+        "Button",
+        "ButtonColor",
+        "ButtonDensity",
+        "ButtonIconSize",
+        "ButtonJustify",
+        "ButtonProps",
+        "ButtonShape",
+        "ButtonSize",
+        "ButtonVariant",
+        "Calendar",
+        "CalendarEvent",
+        "CalendarProps",
+        "CalendarView",
+        "Callout",
+        "CalloutProps",
+        "CalloutSize",
+        "CalloutVariant",
+        "Card",
+        "CardContent",
+        "CardContentInset",
+        "CardDensity",
+        "CardDescription",
+        "CardDividers",
+        "CardFooter",
+        "CardHeader",
+        "CardProps",
+        "CardTitle",
+        "CardVariant",
+        "Cascader",
+        "CascaderOption",
+        "CascaderProps",
+        "Checkbox",
+        "CheckboxProps",
+        "Collapsible",
+        "CollapsibleProps",
+        "ColorPicker",
+        "ColorPickerProps",
+        "ColorPreset",
+        "Command",
+        "CommandDialog",
+        "CommandDialogProps",
+        "CommandEmpty",
+        "CommandFooter",
+        "CommandGroup",
+        "CommandGroupProp",
+        "CommandInput",
+        "CommandItem",
+        "CommandItemProp",
+        "CommandList",
+        "CommandListProps",
+        "CommandProps",
+        "CommandSeparator",
+        "CommandShortcut",
+        "Container",
+        "ContainerPadding",
+        "ContainerProps",
+        "ContainerSize",
+        "CopyButton",
+        "CopyButtonProps",
+        "DataTable",
+        "DataTableActions",
+        "DataTableAdvancedFilterPlacement",
+        "DataTableColumnLayout",
+        "DataTableColumnMeta",
+        "DataTableDensity",
+        "DataTableFacetedFilterDefinition",
+        "DataTableFacetedFilterOption",
+        "DataTableFacetedFilterSearch",
+        "DataTableGridLines",
+        "DataTableGridViewContext",
+        "DataTableProps",
+        "DataTableRowAction",
+        "DataTableRowActionCondition",
+        "DataTableRowActionErrorHandler",
+        "DataTableRowActionPreset",
+        "DataTableRowActionsMode",
+        "DataTableViewMode",
+        "DatePicker",
+        "DatePickerFirstDayOfWeek",
+        "DatePickerProps",
+        "DateTimePicker",
+        "DateTimePickerProps",
+        "DescriptionList",
+        "DescriptionListColumns",
+        "DescriptionListDensity",
+        "DescriptionListItem",
+        "DescriptionListOrientation",
+        "DescriptionListProps",
+        "DescriptionListSpan",
+        "Dialog",
+        "DialogActionContribution",
+        "DialogActionDefinition",
+        "DialogProps",
+        "DialogSize",
+        "DropdownMenu",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuCheckboxItemProps",
+        "DropdownMenuContent",
+        "DropdownMenuContentProps",
+        "DropdownMenuGroup",
+        "DropdownMenuItem",
+        "DropdownMenuItemProps",
+        "DropdownMenuLabel",
+        "DropdownMenuLabelProps",
+        "DropdownMenuPortal",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuRadioItemProps",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubContent",
+        "DropdownMenuSubContentProps",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubTriggerProps",
+        "DropdownMenuTrigger",
+        "EmptyState",
+        "EmptyStateProps",
+        "EmptyStateSize",
+        "EmptyStateVariant",
+        "ErrorState",
+        "ErrorStateActionDefinition",
+        "ErrorStateProps",
+        "ErrorStateRetryAction",
+        "ExtensionPlacement",
+        "Form",
+        "FormActionContribution",
+        "FormActions",
+        "FormCascader",
+        "FormCheckbox",
+        "FormColorPicker",
+        "FormComponent",
+        "FormControl",
+        "FormDatePicker",
+        "FormDateTimePicker",
+        "FormDescription",
+        "FormErrorSummary",
+        "FormErrorSummaryProps",
+        "FormField",
+        "FormFieldContribution",
+        "FormFieldWrapper",
+        "FormFieldWrapperExtensionProps",
+        "FormFields",
+        "FormInput",
+        "FormInputNumber",
+        "FormItem",
+        "FormLabel",
+        "FormMentions",
+        "FormMessage",
+        "FormNumberRange",
+        "FormProps",
+        "FormRadio",
+        "FormRadioProps",
+        "FormRangePicker",
+        "FormRate",
+        "FormSelect",
+        "FormSelectProps",
+        "FormSlider",
+        "FormSwitch",
+        "FormTextArea",
+        "FormTimePicker",
+        "FormTimeRangePicker",
+        "FormTransfer",
+        "FormTreeSelect",
+        "FormUpload",
+        "Grid",
+        "GridAlign",
+        "GridAutoRows",
+        "GridBreakpoint",
+        "GridCols",
+        "GridGap",
+        "GridItem",
+        "GridItemContribution",
+        "GridItemProps",
+        "GridLayout",
+        "GridPacking",
+        "GridProps",
+        "GridResponsiveColumns",
+        "GridResponsiveSpan",
+        "GridSpan",
+        "HStack",
+        "Icon",
+        "IconName",
+        "IconProps",
+        "Icons",
+        "Input",
+        "InputProps",
+        "Kbd",
+        "KbdProps",
+        "KbdSize",
+        "KbdVariant",
+        "List",
+        "ListDensity",
+        "ListItemActionData",
+        "ListItemData",
+        "ListProps",
+        "ListVariant",
+        "MentionOption",
+        "Mentions",
+        "MentionsProps",
+        "NavMenu",
+        "NavMenuDisplay",
+        "NavMenuItem",
+        "NavMenuItemContribution",
+        "NavMenuItemData",
+        "NavMenuItemProps",
+        "NavMenuProps",
+        "NavMenuVariant",
+        "NumberInput",
+        "NumberInputProps",
+        "NumberRange",
+        "NumberRangeProps",
+        "OrderedExtensionItem",
+        "OrderedOwnerItem",
+        "OtpInput",
+        "OtpInputProps",
+        "Page",
+        "PageHeader",
+        "PageHeaderActionContribution",
+        "PageHeaderProps",
+        "PageItemContribution",
+        "PageProps",
+        "Pagination",
+        "PaginationProps",
+        "Panel",
+        "PanelProps",
+        "PasswordInput",
+        "PasswordInputProps",
+        "Popover",
+        "PopoverAnchor",
+        "PopoverContent",
+        "PopoverContentProps",
+        "PopoverTrigger",
+        "Progress",
+        "ProgressColor",
+        "ProgressProps",
+        "Radio",
+        "RadioGroup",
+        "RadioGroupProps",
+        "RadioProps",
+        "RangePicker",
+        "RangePickerProps",
+        "Rate",
+        "RateProps",
+        "ResizableHandle",
+        "ResizableHandleProps",
+        "ResizablePanel",
+        "ResizablePanelGroup",
+        "ResizablePanelGroupProps",
+        "ResizablePanelProps",
+        "ScrollArea",
+        "ScrollAreaProps",
+        "SearchInput",
+        "SearchInputProps",
+        "Select",
+        "SelectContent",
+        "SelectContentProps",
+        "SelectGroup",
+        "SelectItem",
+        "SelectItemProps",
+        "SelectLabel",
+        "SelectLabelProps",
+        "SelectOption",
+        "SelectProps",
+        "SelectRoot",
+        "SelectSeparator",
+        "SelectSeparatorProps",
+        "SelectSize",
+        "SelectTrigger",
+        "SelectTriggerProps",
+        "SelectValue",
+        "SemanticExtensionProps",
+        "Separator",
+        "SeparatorProps",
+        "SettingsSection",
+        "SettingsSectionActionContribution",
+        "SettingsSectionActionDefinition",
+        "SettingsSectionProps",
+        "Sheet",
+        "SheetBody",
+        "SheetClose",
+        "SheetContent",
+        "SheetContentProps",
+        "SheetDescription",
+        "SheetFooter",
+        "SheetHeader",
+        "SheetOverlay",
+        "SheetPortal",
+        "SheetPortalProps",
+        "SheetSide",
+        "SheetSize",
+        "SheetTitle",
+        "SheetTrigger",
+        "Sidebar",
+        "SidebarAction",
+        "SidebarActionProps",
+        "SidebarContent",
+        "SidebarContentItem",
+        "SidebarContentProps",
+        "SidebarContextProps",
+        "SidebarFooter",
+        "SidebarFooterConfig",
+        "SidebarFooterProps",
+        "SidebarGroup",
+        "SidebarGroupAction",
+        "SidebarGroupActionProps",
+        "SidebarGroupContent",
+        "SidebarGroupContentProps",
+        "SidebarGroupLabel",
+        "SidebarGroupLabelProps",
+        "SidebarGroupProps",
+        "SidebarHeader",
+        "SidebarHeaderConfig",
+        "SidebarHeaderProps",
+        "SidebarInput",
+        "SidebarInputProps",
+        "SidebarInset",
+        "SidebarInsetProps",
+        "SidebarMenu",
+        "SidebarMenuButton",
+        "SidebarMenuButtonProps",
+        "SidebarMenuProps",
+        "SidebarNavItem",
+        "SidebarNavigationConfig",
+        "SidebarNavigationItem",
+        "SidebarProps",
+        "SidebarProvider",
+        "SidebarProviderProps",
+        "SidebarRailProps",
+        "SidebarSeparator",
+        "SidebarSeparatorProps",
+        "SidebarTrigger",
+        "SidebarTriggerProps",
+        "SidebarUser",
+        "SidebarUserProps",
+        "Skeleton",
+        "SkeletonAvatar",
+        "SkeletonButton",
+        "SkeletonProps",
+        "SkeletonText",
+        "SkeletonTitle",
+        "Slider",
+        "SliderProps",
+        "Spacer",
+        "SpacerAxis",
+        "SpacerProps",
+        "SpacerSize",
+        "Spinner",
+        "SpinnerProps",
+        "SpinnerSize",
+        "Stack",
+        "StackAlign",
+        "StackDirection",
+        "StackGap",
+        "StackJustify",
+        "StackProps",
+        "StepItem",
+        "StepStatus",
+        "Stepper",
+        "StepperProps",
+        "Switch",
+        "SwitchProps",
+        "TabContribution",
+        "TabItem",
+        "TableColumnContribution",
+        "Tabs",
+        "TabsProps",
+        "Text",
+        "Textarea",
+        "TextareaProps",
+        "TextareaSize",
+        "TimePicker",
+        "TimePickerProps",
+        "TimeRangePicker",
+        "TimeRangePickerProps",
+        "Timeline",
+        "TimelineEvent",
+        "TimelineLayout",
+        "TimelineLineStyle",
+        "TimelineMarkerSize",
+        "TimelineOrientation",
+        "TimelineProps",
+        "TimelineStatus",
+        "Toast",
+        "ToastProps",
+        "ToastProvider",
+        "ToastSize",
+        "ToastVariant",
+        "ToastViewport",
+        "Toolbar",
+        "ToolbarActionItem",
+        "ToolbarChoice",
+        "ToolbarItem",
+        "ToolbarMultipleGroup",
+        "ToolbarProps",
+        "ToolbarSeparatorItem",
+        "ToolbarSingleGroup",
+        "ToolbarToggleItem",
+        "Tooltip",
+        "TooltipProps",
+        "TooltipProvider",
+        "TooltipProviderProps",
+        "Transfer",
+        "TransferItem",
+        "TransferProps",
+        "Tree",
+        "TreeDataNode",
+        "TreeProps",
+        "TreeSelect",
+        "TreeSelectProps",
+        "Typography",
+        "TypographyTextColor",
+        "TypographyTextElement",
+        "TypographyTextLeading",
+        "TypographyTextProps",
+        "TypographyTextSize",
+        "TypographyTextWeight",
+        "UiExtensionValidationError",
+        "UiNavigate",
+        "UiNavigationOptions",
+        "UiNavigationProvider",
+        "Upload",
+        "UploadFile",
+        "UploadProps",
+        "UploadRejection",
+        "UploadRejectionReason",
+        "UploadStatus",
+        "WizardProps",
+        "WizardStepContribution",
+        "WizardStepProps",
+        "advancedFilterFn",
+        "cn",
+        "facetedFilterFn",
+        "getDataTableFilterRowText",
+        "getInitials",
+        "hasIcon",
+        "isPlainPrimaryClick",
+        "resolveIcon",
+        "updateDataTableFilterRowValue",
+        "useFormField",
+        "useFormLayoutContext",
+        "useSidebar",
+        "useToast",
+        "useUiI18n",
+        "useUiNavigation",
+        "validateMinuteStep"
+      ]
+    },
+    "host": {
+      "classification": "advanced-host-runtime",
+      "symbols": [
+        "CustomExtensionSurface",
+        "ExtensionActionStrip",
+        "ExtensionBoundary",
+        "ExtensionBoundaryFallbackProps",
+        "ExtensionBoundaryProps",
+        "ExtensionErrorState",
+        "ExtensionFieldHost",
+        "ExtensionLoadingState",
+        "ExtensionPanelHost",
+        "ExtensionPlacement",
+        "ExtensionSettingsSectionHost",
+        "ExtensionSlot",
+        "ExtensionSlotContainer",
+        "ExtensionSlotContainerProps",
+        "ExtensionSlotProps",
+        "ExtensionTabsHost",
+        "OrderedExtensionItem",
+        "OrderedOwnerItem",
+        "RuntimeExtensionIdentity",
+        "SemanticExtensionProps",
+        "SlotFrame",
+        "SlotFrameProps",
+        "UiExtensionDiagnosticRequest",
+        "UiExtensionEventRequest",
+        "UiExtensionOperationExecution",
+        "UiExtensionOperationRequest",
+        "UiExtensionOperationResult",
+        "UiExtensionOperationStatus",
+        "UiExtensionProviderRequest",
+        "UiExtensionRenderOptions",
+        "UiExtensionRenderRequest",
+        "UiExtensionResolveRequest",
+        "UiExtensionRuntime",
+        "UiExtensionRuntimeProvider",
+        "UiExtensionSurfaceDescriptor",
+        "UiExtensionValidationError",
+        "UiResolvedContribution",
+        "mergeOrderedItems",
+        "useUiExtensionEnvironmentKey",
+        "useUiExtensionRuntime"
+      ]
+    },
+    "semantic": {
+      "classification": "platform-companion-internal",
+      "symbols": [
+        "CompiledExtensionCarrier",
+        "ExtensionOwnerProvider",
+        "SemanticExtensionProps",
+        "SemanticExtensionScope",
+        "resolveSemanticComponentRuntime",
+        "useSemanticExtension"
+      ]
+    },
+    "css": [
+      {
+        "key": "./components.css",
+        "target": "./dist/components.css"
+      },
+      {
+        "key": "./styles.css",
+        "target": "./dist/styles.css"
+      },
+      {
+        "key": "./tokens.css",
+        "target": "./dist/foundations/tokens/tokens.css"
+      },
+      {
+        "key": "./tokens/component-tokens.css",
+        "target": "./dist/foundations/tokens/component-tokens.css"
+      },
+      {
+        "key": "./tokens/tailwind-theme-bridge.css",
+        "target": "./dist/foundations/css/tailwind-theme-bridge.css"
+      }
+    ]
+  },
+  "props": [
+    {
+      "name": "AccordionProps",
+      "kind": "type",
+      "source": "src/components/surfaces/accordion/Accordion.tsx",
+      "declaration": "export type AccordionProps = ( | AccordionPrimitive.AccordionSingleProps | AccordionPrimitive.AccordionMultipleProps ) &",
+      "props": [
+        "contentClassName",
+        "itemClassName",
+        "items",
+        "triggerClassName"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "AppToastProviderProps",
+      "kind": "interface",
+      "source": "src/components/overlay/toast/use-toast.tsx",
+      "declaration": "export interface AppToastProviderProps extends React.ComponentPropsWithoutRef< typeof RadixToastProvider >",
+      "props": [
+        "children",
+        "duration"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "AvatarProps",
+      "kind": "interface",
+      "source": "src/components/ui/avatar/Avatar.tsx",
+      "declaration": "export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "alt",
+        "fallback",
+        "imgProps",
+        "shape",
+        "size",
+        "src"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "BadgeProps",
+      "kind": "interface",
+      "source": "src/components/ui/badge/Badge.tsx",
+      "declaration": "export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>",
+      "props": [
+        "indicator",
+        "size",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "BannerProps",
+      "kind": "interface",
+      "source": "src/components/feedback/banner/Banner.tsx",
+      "declaration": "export interface BannerProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "props": [
+        "action",
+        "description",
+        "icon",
+        "onClose",
+        "title",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onClose"
+      ],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "BreadcrumbProps",
+      "kind": "interface",
+      "source": "src/components/navigation/breadcrumb/Breadcrumb.tsx",
+      "declaration": "export interface BreadcrumbProps extends Omit< React.ComponentPropsWithoutRef<\"nav\">, \"children\" >",
+      "props": [
+        "items",
+        "listClassName",
+        "separator"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ButtonProps",
+      "kind": "interface",
+      "source": "src/components/ui/button/Button.tsx",
+      "declaration": "export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, SemanticExtensionProps",
+      "props": [
+        "action",
+        "actionData",
+        "asChild",
+        "color",
+        "density",
+        "extensionOrder",
+        "fullWidth",
+        "iconSize",
+        "justify",
+        "leading",
+        "loading",
+        "multiline",
+        "onActionError",
+        "onActionResult",
+        "shape",
+        "size",
+        "trailing",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onActionError",
+        "onActionResult"
+      ],
+      "states": [
+        "loading"
+      ],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "CalendarProps",
+      "kind": "interface",
+      "source": "src/components/ui/calendar/types.ts",
+      "declaration": "export interface CalendarProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"onSelect\" >",
+      "props": [
+        "className",
+        "date",
+        "events",
+        "firstDayOfWeek",
+        "hideHeader",
+        "hourHeight",
+        "onDateChange",
+        "onDateSelect",
+        "onEventClick",
+        "onEventMove",
+        "onSlotActivate",
+        "onViewChange",
+        "renderEvent",
+        "view"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onDateChange",
+        "onDateSelect",
+        "onEventClick",
+        "onEventMove",
+        "onSlotActivate",
+        "onViewChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CalloutProps",
+      "kind": "interface",
+      "source": "src/components/feedback/callout/Callout.tsx",
+      "declaration": "export interface CalloutProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "props": [
+        "actions",
+        "description",
+        "icon",
+        "size",
+        "title",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "CardProps",
+      "kind": "interface",
+      "source": "src/components/surfaces/card/Card.tsx",
+      "declaration": "export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">, SemanticExtensionProps",
+      "props": [
+        "actions",
+        "contentClassName",
+        "contentInset",
+        "density",
+        "description",
+        "dividers",
+        "footer",
+        "title",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": true
+    },
+    {
+      "name": "CascaderProps",
+      "kind": "interface",
+      "source": "src/components/ui/cascader/Cascader.tsx",
+      "declaration": "export interface CascaderProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"className\" | \"defaultValue\" | \"onChange\" | \"value\" >",
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "options",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CheckboxProps",
+      "kind": "interface",
+      "source": "src/components/ui/checkbox/Checkbox.tsx",
+      "declaration": "export interface CheckboxProps extends CheckboxPrimitive.CheckboxProps",
+      "props": [
+        "description",
+        "descriptionClassName",
+        "fieldClassName",
+        "indicator",
+        "label",
+        "labelClassName"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description",
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "CollapsibleProps",
+      "kind": "interface",
+      "source": "src/components/surfaces/collapsible/Collapsible.tsx",
+      "declaration": "export interface CollapsibleProps extends React.ComponentPropsWithoutRef< typeof CollapsiblePrimitive.Root >",
+      "props": [
+        "contentClassName",
+        "trigger",
+        "triggerClassName"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ColorPickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/color-picker/ColorPicker.tsx",
+      "declaration": "export interface ColorPickerProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" >",
+      "props": [
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "presets",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CommandDialogProps",
+      "kind": "interface",
+      "source": "src/components/ui/command/Command.tsx",
+      "declaration": "export interface CommandDialogProps extends DialogProps, CommandProps",
+      "props": [
+        "accessibleTitle"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CommandListProps",
+      "kind": "interface",
+      "source": "src/components/ui/command/Command.tsx",
+      "declaration": "export interface CommandListProps extends React.ComponentPropsWithoutRef< typeof CommandPrimitive.List >",
+      "props": [
+        "fill"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CommandProps",
+      "kind": "interface",
+      "source": "src/components/ui/command/Command.tsx",
+      "declaration": "export interface CommandProps extends React.ComponentPropsWithoutRef< typeof CommandPrimitive >",
+      "props": [
+        "emptyContent",
+        "footer",
+        "groups",
+        "items",
+        "loading",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "loading"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ContainerProps",
+      "kind": "interface",
+      "source": "src/components/layout/container/Container.tsx",
+      "declaration": "export interface ContainerProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "padding",
+        "size"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "CopyButtonProps",
+      "kind": "interface",
+      "source": "src/components/ui/button/CopyButton.tsx",
+      "declaration": "export interface CopyButtonProps extends CopyButtonBaseProps, SemanticExtensionProps",
+      "props": [
+        "copiedIcon",
+        "copiedLabel",
+        "copyIcon",
+        "iconOnlyCopiedLabel",
+        "iconOnlyLabel",
+        "label",
+        "onCopied",
+        "onCopyError",
+        "timeoutMs",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [],
+      "callbacks": [
+        "onCopied",
+        "onCopyError"
+      ],
+      "states": [],
+      "accessibility": [
+        "label"
+      ],
+      "semanticExtension": true
+    },
+    {
+      "name": "DataTableProps",
+      "kind": "interface",
+      "source": "src/components/data-display/DataTable/DataTable.tsx",
+      "declaration": "export interface DataTableProps<TData> extends Partial<Omit<TableOptions<TData>, \"getCoreRowModel\">>, SemanticExtensionProps",
+      "props": [
+        "className",
+        "columnLayout",
+        "columns",
+        "data",
+        "defaultViewMode",
+        "density",
+        "emptyState",
+        "enableAdvancedFiltering",
+        "enableColumnReordering",
+        "enableColumnResizing",
+        "enableFilterRow",
+        "error",
+        "errorState",
+        "facetedFilters",
+        "filteredEmptyState",
+        "gridLines",
+        "hidePagination",
+        "hideToolbar",
+        "loading",
+        "loadingState",
+        "onExport",
+        "onRefresh",
+        "onRowActionError",
+        "onRowSelect",
+        "onViewModeChange",
+        "renderCustomToolbar",
+        "renderGridView",
+        "renderRowActions",
+        "rowActions",
+        "rowActionsHeader",
+        "rowActionsMode",
+        "searchPlaceholder",
+        "showSelection",
+        "tableClassName",
+        "viewMode",
+        "virtualized"
+      ],
+      "controlled": [],
+      "uncontrolled": [
+        "defaultViewMode"
+      ],
+      "callbacks": [
+        "onExport",
+        "onRefresh",
+        "onRowActionError",
+        "onRowSelect",
+        "onViewModeChange"
+      ],
+      "states": [
+        "emptyState",
+        "error",
+        "filteredEmptyState",
+        "loading",
+        "loadingState"
+      ],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "DatePickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/date-picker/DatePicker.tsx",
+      "declaration": "export interface DatePickerProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"defaultValue\" | \"onChange\" | \"value\" >",
+      "props": [
+        "className",
+        "clearLabel",
+        "defaultValue",
+        "disabled",
+        "firstDayOfWeek",
+        "onClear",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onClear",
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DateTimePickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/date-picker/DatePicker.tsx",
+      "declaration": "export interface DateTimePickerProps extends Omit<DatePickerProps, \"onClear\" | \"clearLabel\">",
+      "props": [
+        "minuteStep"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DescriptionListProps",
+      "kind": "interface",
+      "source": "src/components/ui/description-list/DescriptionList.tsx",
+      "declaration": "export interface DescriptionListProps extends React.HTMLAttributes<HTMLDListElement>",
+      "props": [
+        "columns",
+        "density",
+        "dividers",
+        "fixedLabelWidth",
+        "items",
+        "orientation",
+        "zebra"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DialogProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dialog/Dialog.tsx",
+      "declaration": "export interface DialogProps extends Omit< React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>, \"title\" | \"onAction\" >, SemanticExtensionProps",
+      "props": [
+        "accessibleTitle",
+        "actions",
+        "busy",
+        "closeButton",
+        "closeButtonLabel",
+        "description",
+        "footer",
+        "headerActions",
+        "onAction",
+        "onActionError",
+        "onOpenChange",
+        "open",
+        "size",
+        "title",
+        "trigger"
+      ],
+      "controlled": [
+        "open"
+      ],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction",
+        "onActionError",
+        "onOpenChange"
+      ],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": true
+    },
+    {
+      "name": "DropdownMenuCheckboxItemProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuCheckboxItemProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.CheckboxItem >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuContentProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuContentProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.Content >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuItemProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.Item >",
+      "props": [
+        "destructive",
+        "inset"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuLabelProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuLabelProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.Label >",
+      "props": [
+        "inset"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuRadioItemProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuRadioItemProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.RadioItem >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuSubContentProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuSubContentProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.SubContent >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "DropdownMenuSubTriggerProps",
+      "kind": "interface",
+      "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
+      "declaration": "export interface DropdownMenuSubTriggerProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.SubTrigger >",
+      "props": [
+        "inset"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "EmptyStateProps",
+      "kind": "interface",
+      "source": "src/components/feedback/empty-state/EmptyState.tsx",
+      "declaration": "export interface EmptyStateProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "props": [
+        "actionContent",
+        "actions",
+        "description",
+        "icon",
+        "onAction",
+        "primaryAction",
+        "secondaryAction",
+        "size",
+        "title",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction"
+      ],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "ErrorStateProps",
+      "kind": "interface",
+      "source": "src/components/feedback/error-state/ErrorState.tsx",
+      "declaration": "export interface ErrorStateProps extends Omit< EmptyStateProps, \"variant\" | \"title\" | \"actions\" >",
+      "props": [
+        "actions",
+        "retryAction",
+        "title"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "FormErrorSummaryProps",
+      "kind": "interface",
+      "source": "src/components/form/Form.tsx",
+      "declaration": "export interface FormErrorSummaryProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "props": [
+        "title"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "FormFieldWrapperExtensionProps",
+      "kind": "type",
+      "source": "src/components/form/FormField.tsx",
+      "declaration": "export type FormFieldWrapperExtensionProps = SemanticExtensionProps &",
+      "props": [
+        "compiledExtensionKey",
+        "extensionOrder",
+        "onExtensionOperationError"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onExtensionOperationError"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "FormProps",
+      "kind": "interface",
+      "source": "src/components/form/Form.tsx",
+      "declaration": "export interface FormProps< TFieldValues extends FieldValues = FieldValues, TResult = void, > extends Omit<React.FormHTMLAttributes<HTMLFormElement>, \"onSubmit\">, SemanticExtensionProps",
+      "props": [
+        "children",
+        "fill",
+        "form",
+        "layout",
+        "onExtensionValidationError",
+        "onSubmit",
+        "onSubmitError",
+        "resetOnSuccess",
+        "submitErrorMessage"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onExtensionValidationError",
+        "onSubmit",
+        "onSubmitError"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "FormRadioProps",
+      "kind": "interface",
+      "source": "src/components/form/FormWrappers.tsx",
+      "declaration": "export interface FormRadioProps",
+      "props": [
+        "options"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "FormSelectProps",
+      "kind": "interface",
+      "source": "src/components/form/FormWrappers.tsx",
+      "declaration": "export interface FormSelectProps extends Omit< SelectProps, \"children\" | \"defaultValue\" | \"name\" | \"onValueChange\" | \"value\" >",
+      "props": [
+        "onValueChange",
+        "options"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "GridItemProps",
+      "kind": "interface",
+      "source": "src/components/layout/grid/Grid.tsx",
+      "declaration": "export interface GridItemProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "span",
+        "start"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "GridProps",
+      "kind": "interface",
+      "source": "src/components/layout/grid/Grid.tsx",
+      "declaration": "export interface GridProps extends React.HTMLAttributes<HTMLDivElement>, SemanticExtensionProps",
+      "props": [
+        "align",
+        "autoRows",
+        "collapseWhenEmpty",
+        "cols",
+        "columns",
+        "gap",
+        "layout",
+        "maxItemWidth",
+        "minItemWidth",
+        "packing",
+        "tracks"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "IconProps",
+      "kind": "interface",
+      "source": "src/components/ui/icons/Icon.tsx",
+      "declaration": "export interface IconProps extends Omit<LucideProps, \"name\" | \"ref\">",
+      "props": [
+        "decorative",
+        "fallbackIcon",
+        "name",
+        "renderFallback"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "InputProps",
+      "kind": "interface",
+      "source": "src/components/ui/input/Input.tsx",
+      "declaration": "export interface InputProps extends NativeInputProps",
+      "props": [
+        "endAction",
+        "invalid",
+        "prefix",
+        "size",
+        "startAction",
+        "suffix",
+        "wrapperClassName"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "KbdProps",
+      "kind": "interface",
+      "source": "src/components/ui/kbd/types.ts",
+      "declaration": "export interface KbdProps extends React.HTMLAttributes<HTMLElement>",
+      "props": [
+        "autoParse",
+        "separator",
+        "size",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ListProps",
+      "kind": "interface",
+      "source": "src/components/data-display/list/List.tsx",
+      "declaration": "export interface ListProps extends Omit< React.HTMLAttributes<HTMLUListElement>, \"onSelect\" >",
+      "props": [
+        "density",
+        "dividers",
+        "emptyContent",
+        "items",
+        "onAction",
+        "onItemSelect",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction",
+        "onItemSelect"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "MentionsProps",
+      "kind": "type",
+      "source": "src/components/ui/mentions/Mentions.tsx",
+      "declaration": "export type MentionsProps = Omit< TextareaProps, \"value\" | \"defaultValue\" | \"onChange\" > &",
+      "props": [
+        "defaultValue",
+        "emptyState",
+        "loadingState",
+        "onSearch",
+        "onValueChange",
+        "options",
+        "searchPending",
+        "trigger",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onSearch",
+        "onValueChange"
+      ],
+      "states": [
+        "emptyState",
+        "loadingState"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "NavMenuItemProps",
+      "kind": "interface",
+      "source": "src/components/navigation/nav-menu/NavMenu.tsx",
+      "declaration": "export interface NavMenuItemProps extends Omit< React.LiHTMLAttributes<HTMLLIElement>, \"onClick\" >",
+      "props": [
+        "badge",
+        "collapsible",
+        "defaultOpen",
+        "disabled",
+        "download",
+        "href",
+        "icon",
+        "isActive",
+        "label",
+        "open",
+        "rel",
+        "reserveIconSpace",
+        "target",
+        "tooltip",
+        "tooltipSide",
+        "variant"
+      ],
+      "controlled": [
+        "open"
+      ],
+      "uncontrolled": [
+        "defaultOpen"
+      ],
+      "callbacks": [],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "NavMenuProps",
+      "kind": "interface",
+      "source": "src/components/navigation/nav-menu/NavMenu.tsx",
+      "declaration": "export interface NavMenuProps extends React.HTMLAttributes<HTMLUListElement>, SemanticExtensionProps",
+      "props": [
+        "display",
+        "flyoutSide",
+        "footerItems",
+        "items",
+        "reserveIconSpace",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "NumberInputProps",
+      "kind": "interface",
+      "source": "src/components/ui/input/number/NumberInput.tsx",
+      "declaration": "export interface NumberInputProps extends NativeInputProps",
+      "props": [
+        "allowEmpty",
+        "allowNegative",
+        "clampOnCommit",
+        "commitMode",
+        "defaultValue",
+        "format",
+        "max",
+        "min",
+        "onValueChange",
+        "parse",
+        "precision",
+        "step",
+        "stepper",
+        "value",
+        "wheelStep",
+        "wheelStepAmount"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "NumberRangeProps",
+      "kind": "interface",
+      "source": "src/components/ui/number-range/NumberRange.tsx",
+      "declaration": "export interface NumberRangeProps",
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "max",
+        "min",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "OtpInputProps",
+      "kind": "interface",
+      "source": "src/components/ui/input/otp/OtpInput.tsx",
+      "declaration": "export interface OtpInputProps",
+      "props": [
+        "alphanumeric",
+        "autoComplete",
+        "className",
+        "defaultValue",
+        "disabled",
+        "inputMode",
+        "length",
+        "name",
+        "onValueChange",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "PageHeaderProps",
+      "kind": "interface",
+      "source": "src/components/layout/page-header/PageHeader.tsx",
+      "declaration": "export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\" | \"children\">, SemanticExtensionProps",
+      "props": [
+        "actionContent",
+        "actions",
+        "description",
+        "onAction",
+        "title"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction"
+      ],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": true
+    },
+    {
+      "name": "PageProps",
+      "kind": "interface",
+      "source": "src/components/layout/page/Page.tsx",
+      "declaration": "export interface PageProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">, SemanticExtensionProps",
+      "props": [
+        "children"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "PaginationProps",
+      "kind": "interface",
+      "source": "src/components/navigation/pagination/Pagination.tsx",
+      "declaration": "export interface PaginationProps extends React.ComponentPropsWithoutRef<\"nav\">",
+      "props": [
+        "hideOnSinglePage",
+        "onPageChange",
+        "page",
+        "pageSize",
+        "total"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onPageChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "PanelProps",
+      "kind": "type",
+      "source": "src/components/surfaces/panel/Panel.tsx",
+      "declaration": "export type PanelProps = SemanticExtensionProps & Omit<React.HTMLAttributes<HTMLElement>, \"title\"> &",
+      "props": [
+        "actions",
+        "children",
+        "className",
+        "footer",
+        "onOpenChange",
+        "open",
+        "title"
+      ],
+      "controlled": [
+        "open"
+      ],
+      "uncontrolled": [],
+      "callbacks": [
+        "onOpenChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "PasswordInputProps",
+      "kind": "interface",
+      "source": "src/components/ui/input/password/PasswordInput.tsx",
+      "declaration": "export interface PasswordInputProps extends Omit< InputProps, \"type\" | \"endAction\" >",
+      "props": [
+        "toggleLabel"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "PopoverContentProps",
+      "kind": "interface",
+      "source": "src/components/overlay/popover/Popover.tsx",
+      "declaration": "export interface PopoverContentProps extends React.ComponentPropsWithoutRef< typeof PopoverPrimitive.Content >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ProgressProps",
+      "kind": "interface",
+      "source": "src/components/feedback/progress/types.ts",
+      "declaration": "export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "color",
+        "label",
+        "max",
+        "showValue",
+        "size",
+        "thickness",
+        "type",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "RadioGroupProps",
+      "kind": "type",
+      "source": "src/components/ui/radio/RadioGroup.tsx",
+      "declaration": "export type RadioGroupProps = RadioGroupPrimitive.RadioGroupProps",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "RadioProps",
+      "kind": "interface",
+      "source": "src/components/ui/radio/RadioGroup.tsx",
+      "declaration": "export interface RadioProps extends RadioGroupPrimitive.RadioGroupItemProps",
+      "props": [
+        "description",
+        "label"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description",
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "RangePickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/date-picker/DatePicker.tsx",
+      "declaration": "export interface RangePickerProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"defaultValue\" | \"onChange\" | \"value\" >",
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "firstDayOfWeek",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "RateProps",
+      "kind": "interface",
+      "source": "src/components/ui/rate/Rate.tsx",
+      "declaration": "export interface RateProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"onChange\" >",
+      "props": [
+        "allowClear",
+        "count",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ResizableHandleProps",
+      "kind": "interface",
+      "source": "src/components/layout/resizable/Resizable.tsx",
+      "declaration": "export interface ResizableHandleProps extends ResizablePrimitive.SeparatorProps",
+      "props": [
+        "className",
+        "withHandle"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ResizablePanelGroupProps",
+      "kind": "interface",
+      "source": "src/components/layout/resizable/Resizable.tsx",
+      "declaration": "export interface ResizablePanelGroupProps extends ResizablePrimitive.GroupProps",
+      "props": [
+        "children",
+        "className",
+        "direction"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ResizablePanelProps",
+      "kind": "interface",
+      "source": "src/components/layout/resizable/Resizable.tsx",
+      "declaration": "export interface ResizablePanelProps extends ResizablePrimitive.PanelProps",
+      "props": [
+        "children",
+        "className"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ScrollAreaProps",
+      "kind": "interface",
+      "source": "src/components/ui/scroll-area/ScrollArea.tsx",
+      "declaration": "export interface ScrollAreaProps extends React.ComponentPropsWithoutRef< typeof ScrollAreaPrimitive.Root >",
+      "props": [
+        "orientation",
+        "showShadow",
+        "visibility"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SearchInputProps",
+      "kind": "interface",
+      "source": "src/components/ui/input/search/SearchInput.tsx",
+      "declaration": "export interface SearchInputProps extends Omit<InputProps, \"type\">",
+      "props": [
+        "clearLabel",
+        "clearable"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectContentProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectContentProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Content >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectItemProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectItemProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Item >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectLabelProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectLabelProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Label >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectProps extends Omit<SelectRootProps, \"children\">",
+      "props": [
+        "children",
+        "defaultSearchValue",
+        "emptyContent",
+        "hasMore",
+        "loadMoreLabel",
+        "loading",
+        "loadingMore",
+        "minSearchLength",
+        "minimumSearchContent",
+        "onLoadMore",
+        "onSearchValueChange",
+        "options",
+        "placeholder",
+        "searchPlaceholder",
+        "searchValue",
+        "searchable",
+        "size",
+        "triggerProps",
+        "triggerRef"
+      ],
+      "controlled": [],
+      "uncontrolled": [
+        "defaultSearchValue"
+      ],
+      "callbacks": [
+        "onLoadMore",
+        "onSearchValueChange"
+      ],
+      "states": [
+        "loading"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectSeparatorProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectSeparatorProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Separator >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SelectTriggerProps",
+      "kind": "interface",
+      "source": "src/components/ui/select/Select.tsx",
+      "declaration": "export interface SelectTriggerProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Trigger >",
+      "props": [
+        "placeholder",
+        "size"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SemanticExtensionProps",
+      "kind": "type",
+      "source": "src/extensions/types.ts",
+      "declaration": "export type SemanticExtensionProps =",
+      "props": [
+        "extension",
+        "extensionContext",
+        "instanceKey"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "SeparatorProps",
+      "kind": "interface",
+      "source": "src/components/ui/separator/Separator.tsx",
+      "declaration": "export interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "decorative",
+        "orientation",
+        "stretch"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SettingsSectionProps",
+      "kind": "type",
+      "source": "src/components/surfaces/settings-section/SettingsSection.tsx",
+      "declaration": "export type SettingsSectionProps = SemanticExtensionProps &",
+      "props": [
+        "actionContent",
+        "actions",
+        "children",
+        "className",
+        "description",
+        "dirty",
+        "disabled",
+        "onAction",
+        "onError",
+        "onReset",
+        "onSave",
+        "pending",
+        "title",
+        "validate"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction",
+        "onError",
+        "onReset",
+        "onSave"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": true
+    },
+    {
+      "name": "SheetContentProps",
+      "kind": "interface",
+      "source": "src/components/ui/sheet/Sheet.tsx",
+      "declaration": "export interface SheetContentProps extends React.ComponentPropsWithoutRef< typeof DialogPrimitive.Content >",
+      "props": [
+        "closeButton",
+        "closeButtonLabel",
+        "portalClassName",
+        "showOverlay",
+        "side",
+        "size"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SheetPortalProps",
+      "kind": "interface",
+      "source": "src/components/ui/sheet/Sheet.tsx",
+      "declaration": "export interface SheetPortalProps extends DialogPrimitive.DialogPortalProps",
+      "props": [
+        "className"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarActionProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarFooterItems.tsx",
+      "declaration": "export interface SidebarActionProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"color\" >",
+      "props": [
+        "icon",
+        "label"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarContentProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarContentProps extends React.ComponentProps<\"div\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarContextProps",
+      "kind": "type",
+      "source": "src/components/layout/sidebar/SidebarProvider.tsx",
+      "declaration": "export type SidebarContextProps =",
+      "props": [
+        "isMobile",
+        "open",
+        "openMobile",
+        "setOpen",
+        "setOpenMobile",
+        "state",
+        "toggleSidebar"
+      ],
+      "controlled": [
+        "open"
+      ],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarFooterProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarFooterProps extends React.ComponentProps<\"div\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarGroupActionProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarGroupActionProps extends React.ComponentProps<\"button\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarGroupContentProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarGroupContentProps extends React.ComponentProps<\"div\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarGroupLabelProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarGroupLabelProps extends React.ComponentProps<\"div\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarGroupProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarGroupProps extends React.ComponentProps<\"div\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarHeaderProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarHeaderProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "icon",
+        "label"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarInputProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarInputProps extends InputProps",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarInsetProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarRoot.tsx",
+      "declaration": "export interface SidebarInsetProps extends React.ComponentProps<\"main\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarMenuButtonProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarMenu.tsx",
+      "declaration": "export interface SidebarMenuButtonProps extends NavMenuItemProps",
+      "props": [
+        "tooltipLabel"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarMenuProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarMenu.tsx",
+      "declaration": "export interface SidebarMenuProps extends NavMenuProps",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarRoot.tsx",
+      "declaration": "export interface SidebarProps extends React.ComponentProps<\"aside\">",
+      "props": [
+        "collapsible",
+        "footer",
+        "header",
+        "items",
+        "navigation",
+        "position",
+        "side",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarProviderProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarProvider.tsx",
+      "declaration": "export interface SidebarProviderProps extends React.ComponentProps<\"div\">",
+      "props": [
+        "defaultOpen",
+        "keyboardShortcut",
+        "onOpenChange",
+        "open"
+      ],
+      "controlled": [
+        "open"
+      ],
+      "uncontrolled": [
+        "defaultOpen"
+      ],
+      "callbacks": [
+        "onOpenChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarRailProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarRoot.tsx",
+      "declaration": "export interface SidebarRailProps extends React.ComponentProps<\"button\">",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarSeparatorProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarSections.tsx",
+      "declaration": "export interface SidebarSeparatorProps extends SeparatorProps",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarTriggerProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarTrigger.tsx",
+      "declaration": "export interface SidebarTriggerProps extends Omit< ButtonProps, \"children\" | \"leading\" | \"type\" >",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SidebarUserProps",
+      "kind": "interface",
+      "source": "src/components/layout/sidebar/SidebarFooterItems.tsx",
+      "declaration": "export interface SidebarUserProps",
+      "props": [
+        "avatar",
+        "className",
+        "disabled",
+        "email",
+        "fallback",
+        "name",
+        "onClick"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onClick"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SkeletonProps",
+      "kind": "interface",
+      "source": "src/components/ui/skeleton/Skeleton.tsx",
+      "declaration": "export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SliderProps",
+      "kind": "interface",
+      "source": "src/components/ui/slider/Slider.tsx",
+      "declaration": "export interface SliderProps extends React.ComponentPropsWithoutRef< typeof SliderPrimitive.Root >",
+      "props": [
+        "thumbAriaLabels"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SpacerProps",
+      "kind": "interface",
+      "source": "src/components/layout/spacer/Spacer.tsx",
+      "declaration": "export interface SpacerProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "axis",
+        "size"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SpinnerProps",
+      "kind": "interface",
+      "source": "src/components/ui/spinner/Spinner.tsx",
+      "declaration": "export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement>",
+      "props": [
+        "size"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "StackProps",
+      "kind": "interface",
+      "source": "src/components/layout/stack/Stack.tsx",
+      "declaration": "export interface StackProps extends React.HTMLAttributes<HTMLDivElement>",
+      "props": [
+        "align",
+        "direction",
+        "fullWidth",
+        "gap",
+        "grow",
+        "indent",
+        "justify",
+        "padding",
+        "paddingBlock",
+        "shrink",
+        "wrap"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "StepperProps",
+      "kind": "interface",
+      "source": "src/components/navigation/stepper/types.ts",
+      "declaration": "export interface StepperProps extends Omit< React.OlHTMLAttributes<HTMLOListElement>, \"onChange\" >",
+      "props": [
+        "defaultValue",
+        "direction",
+        "disabled",
+        "items",
+        "onValueChange",
+        "showStepNumbers",
+        "size",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "SwitchProps",
+      "kind": "interface",
+      "source": "src/components/ui/switch/Switch.tsx",
+      "declaration": "export interface SwitchProps extends SwitchPrimitive.SwitchProps",
+      "props": [
+        "description",
+        "label"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description",
+        "label"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "TabsProps",
+      "kind": "interface",
+      "source": "src/components/navigation/tabs/Tabs.tsx",
+      "declaration": "export interface TabsProps extends Omit< React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>, \"children\" | \"onValueChange\" >, SemanticExtensionProps",
+      "props": [
+        "contentClassName",
+        "items",
+        "listClassName",
+        "onValueChange",
+        "tabListAriaLabel",
+        "tabListAriaLabelledBy",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "TextareaProps",
+      "kind": "interface",
+      "source": "src/components/ui/textarea/Textarea.tsx",
+      "declaration": "export interface TextareaProps extends Omit< React.TextareaHTMLAttributes<HTMLTextAreaElement>, \"size\" | \"value\" | \"defaultValue\" | \"onChange\" >",
+      "props": [
+        "autoResize",
+        "defaultValue",
+        "invalid",
+        "maxRows",
+        "minLength",
+        "minRows",
+        "onChange",
+        "showCount",
+        "size",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TimelineProps",
+      "kind": "interface",
+      "source": "src/components/ui/timeline/Timeline.tsx",
+      "declaration": "export interface TimelineProps",
+      "props": [
+        "className",
+        "estimateItemSize",
+        "events",
+        "groupBy",
+        "layout",
+        "lineStyle",
+        "orientation",
+        "relativeTime",
+        "reverse",
+        "virtualized"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TimePickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/time-picker/TimePicker.tsx",
+      "declaration": "export interface TimePickerProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"defaultValue\" | \"onChange\" | \"value\" >",
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "minuteStep",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TimeRangePickerProps",
+      "kind": "interface",
+      "source": "src/components/ui/time-picker/TimePicker.tsx",
+      "declaration": "export interface TimeRangePickerProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" >",
+      "props": [
+        "className",
+        "defaultValue",
+        "disabled",
+        "minuteStep",
+        "onValueChange",
+        "placeholder",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "ToastProps",
+      "kind": "interface",
+      "source": "src/components/overlay/toast/Toast.tsx",
+      "declaration": "export interface ToastProps extends Omit< React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>, \"title\" >",
+      "props": [
+        "actions",
+        "closeButton",
+        "closeButtonLabel",
+        "description",
+        "duration",
+        "icon",
+        "size",
+        "title",
+        "variant"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [
+        "description"
+      ],
+      "semanticExtension": false
+    },
+    {
+      "name": "ToolbarProps",
+      "kind": "interface",
+      "source": "src/components/navigation/toolbar/Toolbar.tsx",
+      "declaration": "export interface ToolbarProps extends Omit< React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root>, \"children\" >",
+      "props": [
+        "children",
+        "items",
+        "onAction",
+        "onGroupValueChange",
+        "onToggleChange"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [
+        "onAction",
+        "onGroupValueChange",
+        "onToggleChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TooltipProps",
+      "kind": "interface",
+      "source": "src/components/ui/tooltip/Tooltip.tsx",
+      "declaration": "export interface TooltipProps extends Omit< TooltipContentPrimitiveProps, \"children\" | \"content\" >",
+      "props": [
+        "children",
+        "content",
+        "disabled"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TooltipProviderProps",
+      "kind": "interface",
+      "source": "src/components/ui/tooltip/Tooltip.tsx",
+      "declaration": "export interface TooltipProviderProps extends TooltipPrimitive.TooltipProviderProps",
+      "props": [],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TransferProps",
+      "kind": "interface",
+      "source": "src/components/ui/transfer/Transfer.tsx",
+      "declaration": "export interface TransferProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" >",
+      "props": [
+        "className",
+        "dataSource",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "titles",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TreeProps",
+      "kind": "interface",
+      "source": "src/components/ui/tree/Tree.tsx",
+      "declaration": "export interface TreeProps extends Pick< React.AriaAttributes, \"aria-label\" | \"aria-labelledby\" >",
+      "props": [
+        "allowParentSelection",
+        "className",
+        "defaultExpandAll",
+        "defaultExpandedKeys",
+        "defaultSelectedKeys",
+        "expandedKeys",
+        "multiple",
+        "onExpandedKeysChange",
+        "onSelectedKeysChange",
+        "selectedKeys",
+        "treeData"
+      ],
+      "controlled": [],
+      "uncontrolled": [
+        "defaultExpandAll",
+        "defaultExpandedKeys",
+        "defaultSelectedKeys"
+      ],
+      "callbacks": [
+        "onExpandedKeysChange",
+        "onSelectedKeysChange"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TreeSelectProps",
+      "kind": "interface",
+      "source": "src/components/ui/tree-select/TreeSelect.tsx",
+      "declaration": "export interface TreeSelectProps extends Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"className\" | \"defaultValue\" | \"onChange\" | \"value\" >",
+      "props": [
+        "allowParentSelection",
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "placeholder",
+        "treeData",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "TypographyTextProps",
+      "kind": "interface",
+      "source": "src/components/ui/typography/Typography.tsx",
+      "declaration": "export interface TypographyTextProps extends React.HTMLAttributes<HTMLElement>",
+      "props": [
+        "as",
+        "color",
+        "htmlFor",
+        "leading",
+        "nowrap",
+        "size",
+        "truncate",
+        "weight"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "UploadProps",
+      "kind": "interface",
+      "source": "src/components/ui/upload/Upload.tsx",
+      "declaration": "export interface UploadProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" >",
+      "props": [
+        "accept",
+        "children",
+        "defaultValue",
+        "disabled",
+        "dragAndDrop",
+        "maxCount",
+        "maxSize",
+        "multiple",
+        "onCancel",
+        "onReject",
+        "onRemove",
+        "onValueChange",
+        "validateFile",
+        "value"
+      ],
+      "controlled": [
+        "value"
+      ],
+      "uncontrolled": [
+        "defaultValue"
+      ],
+      "callbacks": [
+        "onCancel",
+        "onReject",
+        "onRemove",
+        "onValueChange"
+      ],
+      "states": [
+        "disabled"
+      ],
+      "accessibility": [],
+      "semanticExtension": false
+    },
+    {
+      "name": "WizardProps",
+      "kind": "interface",
+      "source": "src/components/form/Wizard.tsx",
+      "declaration": "export interface WizardProps< TFieldValues extends FieldValues = FieldValues, > extends SemanticExtensionProps",
+      "props": [
+        "children",
+        "className",
+        "currentStep",
+        "defaultCurrentStep",
+        "onCancel",
+        "onCurrentStepChange",
+        "onError",
+        "onFinish"
+      ],
+      "controlled": [
+        "currentStep"
+      ],
+      "uncontrolled": [
+        "defaultCurrentStep"
+      ],
+      "callbacks": [
+        "onCancel",
+        "onCurrentStepChange",
+        "onError",
+        "onFinish"
+      ],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": true
+    },
+    {
+      "name": "WizardStepProps",
+      "kind": "interface",
+      "source": "src/components/form/Wizard.tsx",
+      "declaration": "export interface WizardStepProps",
+      "props": [
+        "children",
+        "order",
+        "stepKey",
+        "title",
+        "validationFields"
+      ],
+      "controlled": [],
+      "uncontrolled": [],
+      "callbacks": [],
+      "states": [],
+      "accessibility": [],
+      "semanticExtension": false
+    }
+  ]
+}

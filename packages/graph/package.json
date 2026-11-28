@@ -1,0 +1,75 @@
+{
+  "name": "@plugmatica/graph",
+  "version": "0.1.0",
+  "description": "Theme-aware graph and node-canvas primitives for Plugmatica plugins, powered by React Flow",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsup src/index.ts --format esm --dts --splitting --clean && node ../../scripts/copy-package-styles.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm -w run release:guard"
+  },
+  "peerDependencies": {
+    "@plugmatica/ui-kit": "^0.1.0",
+    "@xyflow/react": "^12.11.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@plugmatica/ui-kit": "^0.1.0",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@xyflow/react": "^12.11.6",
+    "jsdom": "^28.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "tag": "beta",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "plugmatica": {
+    "owner": "Plugmatica OSS",
+    "stability": "beta",
+    "staticPolicy": "React Flow is a host-shared peer; Plugmatica owns reusable graph styling and defaults"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plugmatica/plugmatica-ui.git",
+    "directory": "packages/graph"
+  },
+  "homepage": "https://plugmatica.com",
+  "bugs": {
+    "url": "https://github.com/plugmatica/plugmatica-ui/issues"
+  }
+}

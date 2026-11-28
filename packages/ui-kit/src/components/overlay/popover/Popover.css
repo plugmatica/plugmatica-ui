@@ -1,0 +1,72 @@
+@layer components {
+  .pm-popover-content {
+    transform-origin: var(--radix-popover-content-transform-origin);
+    z-index: var(--pm-popover-z);
+  }
+
+  .pm-popover-content[data-state="open"] {
+    animation: pm-popover-in var(--pm-dur-2) var(--pm-ease-standard) both;
+  }
+
+  .pm-popover-content[data-state="closed"] {
+    animation: pm-popover-out var(--pm-dur-2) var(--pm-ease-standard) both;
+  }
+
+  .pm-popover-surface {
+    /* Prevent a portalled panel from escaping a narrow viewport. Radix's
+       available dimensions apply when collision avoidance reduces its space. */
+    box-sizing: border-box;
+    min-width: min(
+      var(--pm-popover-min-width),
+      var(--radix-popover-content-available-width, 100vw),
+      calc(100vw - 2 * var(--pm-popover-viewport-inset))
+    );
+    max-width: min(
+      var(--radix-popover-content-available-width, 100vw),
+      calc(100vw - 2 * var(--pm-popover-viewport-inset))
+    );
+    max-height: min(
+      var(--radix-popover-content-available-height, 100dvh),
+      calc(100dvh - 2 * var(--pm-popover-viewport-inset))
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--pm-border-width-1) solid var(--pm-popover-border);
+    border-radius: var(--pm-popover-radius);
+    background: var(--pm-popover-bg);
+    color: var(--pm-popover-fg);
+    padding: var(--pm-popover-padding-y) var(--pm-popover-padding-x);
+    font-size: var(--pm-popover-font-size);
+    line-height: var(--pm-popover-line-height);
+    box-shadow: var(--pm-popover-shadow);
+  }
+
+  @keyframes pm-popover-in {
+    from {
+      opacity: 0;
+      transform: scale(var(--pm-popover-motion-scale));
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-popover-content[data-state="open"],
+    .pm-popover-content[data-state="closed"] {
+      animation: none;
+    }
+  }
+
+  @keyframes pm-popover-out {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(var(--pm-popover-motion-scale));
+    }
+  }
+}

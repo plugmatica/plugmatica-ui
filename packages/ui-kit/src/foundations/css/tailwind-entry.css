@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Tailwind v4 does not auto-discover JavaScript config files. */
+@config "../../../tailwind.config.js";
+
+@import "./animations.css";
+
+/* Tell Tailwind v4 where to scan for class names in your source */
+@source "../../**/*.{ts,tsx}";
+
+/* Keep Tailwind dark utilities on the same explicit theme contract as tokens. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens first */
+@import "../tokens/tokens.css";
+@import "../tokens/component-tokens.css";
+@import "./tailwind-theme-bridge.css";
+
+/* Tailwind v4 theme aliases for utility names like bg-card, ring-ring, etc. */
+@import "./theme.aliases.css";
+
+/* Then all component layers */
+@import "./components.index.css";
+@import "./resilience.css";
+
+/* Base page styles (optional, primarily for your app/docs shell) */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: hsl(var(--pm-background));
+  color: hsl(var(--pm-foreground));
+  font-family: var(--pm-font-sans);
+  font-size: var(--pm-text-md);
+}
+
+@layer base {
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+}

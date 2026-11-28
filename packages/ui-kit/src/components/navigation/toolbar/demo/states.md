@@ -1,0 +1,1 @@
+Notify increments a local counter, Pin toggles a controlled `aria-pressed` button, and Locked is disabled. These actions are purposefully distinct from rich text grouping in the other examples and show visible feedback for every enabled control.

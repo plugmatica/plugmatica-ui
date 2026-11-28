@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "normalTextMinimum": 4.5,
+  "notes": [
+    "This contract covers critical normal-sized readable text roles in both Light and Dark themes.",
+    "Disabled/inactive controls are intentionally excluded from the normal-text contrast release gate.",
+    "Chart palette colours are data encodings rather than text/surface pairs and are validated separately by the Data Viz visual contract."
+  ],
+  "groups": [
+    {
+      "label": "Core text",
+      "foreground": "--pm-foreground",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card",
+        "--pm-popover"
+      ]
+    },
+    {
+      "label": "Card text",
+      "foreground": "--pm-card-foreground",
+      "backgrounds": ["--pm-card"]
+    },
+    {
+      "label": "Popover text",
+      "foreground": "--pm-popover-foreground",
+      "backgrounds": ["--pm-popover"]
+    },
+    {
+      "label": "Muted text",
+      "foreground": "--pm-muted-foreground",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card",
+        "--pm-popover"
+      ]
+    },
+    {
+      "label": "Primary solid action",
+      "foreground": "--pm-primary-foreground",
+      "backgrounds": [
+        "--pm-primary",
+        "--pm-primary-hover",
+        "--pm-primary-active"
+      ]
+    },
+    {
+      "label": "Secondary solid action",
+      "foreground": "--pm-secondary-foreground",
+      "backgrounds": ["--pm-secondary"]
+    },
+    {
+      "label": "Accent solid action",
+      "foreground": "--pm-accent-foreground",
+      "backgrounds": ["--pm-accent"]
+    },
+    {
+      "label": "Destructive solid action",
+      "foreground": "--pm-destructive-foreground",
+      "backgrounds": ["--pm-destructive"]
+    },
+    {
+      "label": "Info solid status",
+      "foreground": "--pm-info-foreground",
+      "backgrounds": ["--pm-info"]
+    },
+    {
+      "label": "Success solid status",
+      "foreground": "--pm-success-foreground",
+      "backgrounds": ["--pm-success"]
+    },
+    {
+      "label": "Warning solid status",
+      "foreground": "--pm-warning-foreground",
+      "backgrounds": ["--pm-warning"]
+    },
+    {
+      "label": "Danger solid status",
+      "foreground": "--pm-danger-foreground",
+      "backgrounds": ["--pm-danger"]
+    },
+    {
+      "label": "Primary text action",
+      "foreground": "--pm-primary-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Destructive text status",
+      "foreground": "--pm-destructive-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Info text status",
+      "foreground": "--pm-info-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Success text status",
+      "foreground": "--pm-success-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Warning text status",
+      "foreground": "--pm-warning-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Danger text status",
+      "foreground": "--pm-danger-text",
+      "backgrounds": [
+        "--pm-background",
+        "--pm-background-elevated",
+        "--pm-card"
+      ]
+    },
+    {
+      "label": "Sidebar text",
+      "foreground": "--pm-sidebar-foreground",
+      "backgrounds": ["--pm-sidebar-background"]
+    },
+    {
+      "label": "Sidebar primary action",
+      "foreground": "--pm-sidebar-primary-foreground",
+      "backgrounds": ["--pm-sidebar-primary"]
+    },
+    {
+      "label": "Sidebar accent action",
+      "foreground": "--pm-sidebar-accent-foreground",
+      "backgrounds": ["--pm-sidebar-accent"]
+    }
+  ]
+}

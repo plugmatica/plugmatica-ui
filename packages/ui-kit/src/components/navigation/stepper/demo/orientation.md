@@ -1,0 +1,1 @@
+**Read-only orientation and sizing.** Compare a small horizontal list with a large vertical one. There is deliberately no `onValueChange`, so these steps are progress indicators rather than navigation controls. Horizontal items stack automatically inside a sufficiently narrow host. Prefer separate meaningful steps over repeating the same demo in every size and direction.

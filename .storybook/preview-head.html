@@ -1,0 +1,6 @@
+<!-- Establish the same cascade before any Vite module injects component CSS.
+     Kbd/Stepper import their own @layer components rules from live source.
+     A first-seen components layer must never precede Tailwind's base reset. -->
+<style id="plugmatica-workshop-layer-order">
+  @layer properties, theme, base, components, utilities;
+</style>

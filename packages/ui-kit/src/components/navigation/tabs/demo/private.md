@@ -1,0 +1,1 @@
+A local `DemoExtensionHost` simulates an extension contribution; the `Audit` tab is ordered after `One` via `placement`. Clicking it displays contributed content using the standard tabs collection. This is a deterministic demo runtime, not a persisted plugin installation.

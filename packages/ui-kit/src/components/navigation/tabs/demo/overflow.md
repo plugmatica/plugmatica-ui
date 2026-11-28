@@ -1,0 +1,1 @@
+Toggle narrow/wide preview width, scroll horizontally to reach later tabs, and watch the controlled selection readout. The labels do not wrap into multiple rows. The overflow fade is an affordance, not a replacement for keyboard focus or scroll interaction.

@@ -1,0 +1,1 @@
+**Non-linear and gated selection.** Providing `onValueChange` makes each enabled item a native button. Click a non-adjacent step or use Tab then Enter/Space. The Publish step stays disabled until the local approval checkbox is checked. Clearing approval while Publish is active sends the selection back to Review; this is a demo prerequisite, not a production permission service.

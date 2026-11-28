@@ -1,0 +1,1 @@
+Demonstrates boundary disabled states without no-op event handlers. Jump buttons select first/last and disable at their respective endpoints; native Previous/Next buttons update the same controlled page.

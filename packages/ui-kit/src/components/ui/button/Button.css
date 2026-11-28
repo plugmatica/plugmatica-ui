@@ -1,0 +1,343 @@
+@reference "../../../foundations/css/tailwind-reference.css";
+
+@layer components {
+  .pm-btn {
+    /* Base Reset */
+    -webkit-appearance: none;
+    appearance: none;
+    border-width: var(--pm-border-width-1);
+    border-style: solid;
+    border-color: transparent;
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+
+    @apply relative inline-flex items-center whitespace-nowrap
+           disabled:pointer-events-none
+           [&_svg]:pointer-events-none [&_svg]:shrink-0;
+
+    gap: var(--pm-btn-gap);
+    border-radius: var(--pm-btn-radius);
+    font-size: var(--pm-btn-font-size-md);
+    font-weight: var(--pm-btn-font-weight);
+    transition-property:
+      background-color, border-color, color, box-shadow, opacity, transform;
+    transition-duration: var(--pm-btn-transition-duration);
+    transition-timing-function: var(--pm-btn-transition-ease);
+  }
+
+  /*
+     Color Variable Mapping (Raw HSL Triples)
+     --btn-main: The primary color for text/borders
+     --btn-main-fg: Contrast text for solid backgrounds
+     --btn-accent: The color used for hover states or solid variants
+  */
+
+  /* ============================
+     Color Intents (Data Mapping)
+     ============================ */
+
+  .pm-btn[data-color="default"] {
+    --btn-main: var(--pm-btn-default-main);
+    --btn-main-fg: var(--pm-btn-default-fg);
+    --btn-accent: var(--pm-btn-default-accent);
+    --btn-border: var(--pm-btn-default-border);
+  }
+
+  .pm-btn[data-color="primary"] {
+    --btn-main: var(--pm-btn-primary-main);
+    --btn-main-fg: var(--pm-btn-primary-fg);
+    --btn-accent: var(--pm-btn-primary-accent);
+    --btn-border: var(--pm-btn-primary-border);
+  }
+
+  .pm-btn[data-color="secondary"] {
+    --btn-main: var(--pm-btn-secondary-main);
+    --btn-main-fg: var(--pm-btn-secondary-fg);
+    --btn-accent: var(--pm-btn-secondary-accent);
+    --btn-border: var(--pm-btn-secondary-border);
+  }
+
+  .pm-btn[data-color="destructive"] {
+    --btn-main: var(--pm-btn-destructive-main);
+    --btn-main-fg: var(--pm-btn-destructive-fg);
+    --btn-accent: var(--pm-btn-destructive-accent);
+    --btn-border: var(--pm-btn-destructive-border);
+  }
+
+  .pm-btn[data-color="success"] {
+    --btn-main: var(--pm-btn-success-main);
+    --btn-main-fg: var(--pm-btn-success-fg);
+    --btn-accent: var(--pm-btn-success-accent);
+    --btn-border: var(--pm-btn-success-border);
+  }
+
+  .pm-btn[data-color="warning"] {
+    --btn-main: var(--pm-btn-warning-main);
+    --btn-main-fg: var(--pm-btn-warning-fg);
+    --btn-accent: var(--pm-btn-warning-accent);
+    --btn-border: var(--pm-btn-warning-border);
+  }
+
+  .pm-btn[data-color="info"] {
+    --btn-main: var(--pm-btn-info-main);
+    --btn-main-fg: var(--pm-btn-info-fg);
+    --btn-accent: var(--pm-btn-info-accent);
+    --btn-border: var(--pm-btn-info-border);
+  }
+
+  /* ============================
+     Variants (Visual Style)
+     ============================ */
+
+  /* SOLID (Always uses Accent color) */
+  .pm-btn[data-variant="solid"] {
+    background-color: hsl(var(--btn-accent));
+    color: hsl(var(--btn-main-fg));
+    border-color: transparent;
+    box-shadow: var(--pm-btn-shadow);
+  }
+  .pm-btn[data-variant="solid"]:not(:disabled):hover {
+    opacity: var(--pm-btn-solid-hover-opacity);
+  }
+
+  /* Special case: Default solid is "Primary" styled */
+  .pm-btn[data-variant="solid"]:where(
+      [data-color="default"],
+      [data-color="primary"]
+    ) {
+    background-color: hsl(var(--pm-primary));
+    color: hsl(var(--pm-primary-foreground));
+  }
+
+  /* OUTLINED (Neutral -> Accent on hover) */
+  .pm-btn[data-variant="outlined"] {
+    background-color: transparent;
+    color: hsl(var(--btn-main));
+    border-color: hsl(var(--btn-border));
+  }
+  .pm-btn[data-variant="outlined"]:not(:disabled):hover {
+    background-color: hsl(var(--btn-accent) / var(--pm-btn-outline-hover-alpha));
+    border-color: hsl(var(--btn-accent));
+    color: hsl(var(--btn-main));
+  }
+
+  /* DASHED (Neutral -> Accent on hover) */
+  .pm-btn[data-variant="dashed"] {
+    background-color: transparent;
+    color: hsl(var(--btn-main));
+    border-color: hsl(var(--btn-border));
+    border-style: dashed;
+  }
+  .pm-btn[data-variant="dashed"]:not(:disabled):hover {
+    background-color: hsl(var(--btn-accent) / var(--pm-btn-outline-hover-alpha));
+    border-color: hsl(var(--btn-accent));
+    color: hsl(var(--btn-main));
+  }
+
+  /* FILLED (Subtle -> Accent subtle on hover) */
+  .pm-btn[data-variant="filled"] {
+    background-color: hsl(var(--btn-main) / var(--pm-btn-filled-alpha));
+    color: hsl(var(--btn-main));
+    border-color: transparent;
+  }
+  .pm-btn[data-variant="filled"]:not(:disabled):hover {
+    background-color: hsl(var(--btn-accent) / var(--pm-btn-filled-hover-alpha));
+    color: hsl(var(--btn-main));
+  }
+
+  /* TEXT (Neutral -> Accent subtle on hover) */
+  .pm-btn[data-variant="text"] {
+    background-color: transparent;
+    color: hsl(var(--btn-main));
+    border-color: transparent;
+  }
+  .pm-btn[data-variant="text"]:not(:disabled):hover {
+    background-color: hsl(var(--btn-accent) / var(--pm-btn-text-hover-alpha));
+    color: hsl(var(--btn-main));
+  }
+
+  /* LINK */
+  .pm-btn[data-variant="link"] {
+    background-color: transparent;
+    border-color: transparent;
+    color: hsl(var(--btn-main));
+    text-decoration: none;
+    padding-inline: 0;
+  }
+  .pm-btn[data-variant="link"]:not(:disabled):hover {
+    color: hsl(var(--btn-main));
+    text-decoration: underline;
+    text-underline-offset: var(--pm-btn-underline-offset);
+  }
+
+  /* Keep focus after variant rules so a variant cannot erase it. */
+  .pm-btn:focus-visible {
+    border-color: var(--pm-btn-focus-border);
+    box-shadow: var(--pm-btn-focus-ring);
+    outline: none;
+  }
+
+  .pm-btn:disabled,
+  .pm-btn[data-disabled] {
+    pointer-events: none;
+    opacity: var(--pm-btn-disabled-opacity);
+    cursor: default;
+  }
+
+  /* Loading is non-interactive, but it represents active work rather than an
+     unavailable action. Keep more visual emphasis than a disabled button. */
+  .pm-btn[data-loading] {
+    opacity: var(--pm-btn-loading-opacity);
+  }
+
+  /* ============================
+     Layout & Utils
+     ============================ */
+
+  .pm-btn[data-justify="start"] {
+    @apply justify-start;
+  }
+  .pm-btn[data-justify="center"] {
+    @apply justify-center;
+  }
+  .pm-btn[data-justify="end"] {
+    @apply justify-end;
+  }
+
+  .pm-btn-content {
+    @apply inline-flex items-center leading-none w-full;
+    gap: var(--pm-btn-gap);
+  }
+
+  .pm-btn-content[data-justify="start"] {
+    @apply justify-start;
+  }
+  .pm-btn-content[data-justify="center"] {
+    @apply justify-center;
+  }
+  .pm-btn-content[data-justify="end"] {
+    @apply justify-end;
+  }
+
+  .pm-btn[data-justify="start"] .pm-btn-label {
+    flex: 1 1 0%;
+    text-align: start;
+  }
+
+  /* ============================
+     Shape
+     ============================ */
+
+  .pm-btn[data-shape="round"] {
+    --pm-btn-radius: var(--pm-radius-pill);
+  }
+
+  .pm-btn[data-shape="circle"] {
+    --pm-btn-radius: var(--pm-radius-pill);
+  }
+
+  .pm-btn .pm-btn-icon :where(svg) {
+    width: var(--pm-btn-icon-size, var(--pm-btn-icon-size-md));
+    height: var(--pm-btn-icon-size, var(--pm-btn-icon-size-md));
+  }
+
+  .pm-btn[data-size="sm"] {
+    height: var(--pm-btn-height-sm);
+    padding-inline: var(--pm-btn-padding-x-sm);
+    font-size: var(--pm-btn-font-size-sm);
+    --pm-btn-icon-size: var(--pm-btn-icon-size-sm);
+  }
+
+  .pm-btn[data-size="md"] {
+    height: var(--pm-btn-height-md);
+    padding-inline: var(--pm-btn-padding-x-md);
+    font-size: var(--pm-btn-font-size-md);
+    --pm-btn-icon-size: var(--pm-btn-icon-size-md);
+  }
+
+  .pm-btn[data-size="lg"] {
+    height: var(--pm-btn-height-lg);
+    padding-inline: var(--pm-btn-padding-x-lg);
+    font-size: var(--pm-btn-font-size-lg);
+    --pm-btn-icon-size: var(--pm-btn-icon-size-lg);
+  }
+
+  .pm-btn[data-icon-size="sm"] {
+    --pm-btn-icon-size: var(--pm-btn-icon-size-sm);
+  }
+  .pm-btn[data-icon-size="md"] {
+    --pm-btn-icon-size: var(--pm-btn-icon-size-md);
+  }
+  .pm-btn[data-icon-size="lg"] {
+    --pm-btn-icon-size: var(--pm-btn-icon-size-lg);
+  }
+
+  .pm-btn[data-density="compact"][data-size="sm"] {
+    height: var(--pm-btn-height-compact-sm);
+    padding-inline: var(--pm-btn-padding-x-compact-sm);
+  }
+
+  .pm-btn[data-density="compact"][data-size="md"] {
+    height: var(--pm-btn-height-compact-md);
+    padding-inline: var(--pm-btn-padding-x-compact-md);
+  }
+
+  .pm-btn[data-density="compact"][data-size="lg"] {
+    height: var(--pm-btn-height-compact-lg);
+    padding-inline: var(--pm-btn-padding-x-compact-lg);
+  }
+
+  .pm-btn[data-variant="link"] {
+    padding-inline: 0;
+  }
+
+  .pm-btn[data-icon-only] {
+    padding-inline: 0;
+  }
+  .pm-btn[data-icon-only][data-size="sm"] {
+    width: var(--pm-btn-height-sm);
+  }
+  .pm-btn[data-icon-only][data-size="md"] {
+    width: var(--pm-btn-height-md);
+  }
+  .pm-btn[data-icon-only][data-size="lg"] {
+    width: var(--pm-btn-height-lg);
+  }
+  .pm-btn[data-density="compact"][data-icon-only][data-size="sm"] {
+    width: var(--pm-btn-height-compact-sm);
+  }
+  .pm-btn[data-density="compact"][data-icon-only][data-size="md"] {
+    width: var(--pm-btn-height-compact-md);
+  }
+  .pm-btn[data-density="compact"][data-icon-only][data-size="lg"] {
+    width: var(--pm-btn-height-compact-lg);
+  }
+
+  .pm-btn-icon {
+    @apply inline-flex items-center justify-center;
+  }
+  .pm-btn-icon-start {
+    margin-inline-start: calc(-1 * var(--pm-space-0_5));
+  }
+  .pm-btn-icon-end {
+    margin-inline-end: calc(-1 * var(--pm-space-0_5));
+  }
+  .pm-btn-icon-only {
+    @apply h-full w-full;
+  }
+
+  .pm-btn[data-full-width] { inline-size: 100%; min-inline-size: 0; }
+  .pm-btn[data-full-width] .pm-btn-content { inline-size: 100%; min-inline-size: 0; }
+  /* Keep a single-line action inside its control without clipping multiline rows. */
+  .pm-btn[data-full-width]:not([data-multiline]) .pm-btn-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pm-btn[data-justify="between"],
+  .pm-btn-content[data-justify="between"] { justify-content: space-between; }
+  .pm-btn[data-justify="between"] .pm-btn-label { min-inline-size: 0; text-align: start; }
+  .pm-btn[data-multiline] { height: auto; padding-block: var(--pm-space-2); }
+  .pm-btn[data-multiline] .pm-btn-label { white-space: normal; overflow-wrap: anywhere; }
+}

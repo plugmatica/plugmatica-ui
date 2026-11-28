@@ -1,0 +1,1 @@
+Use `gridLines` to choose `both` (the default), `horizontal`, `vertical`, or `none`. The outer table viewport border is independent of this setting, so enabling both directions does not create doubled cell borders.

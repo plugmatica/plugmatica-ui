@@ -1,0 +1,21 @@
+@layer components {
+  .pm-settings-section {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .pm-settings-section > .pm-card > .pm-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--pm-settings-section-footer-gap);
+  }
+  /* Long owner action names should not force the entire settings form wider.
+     Normal-length buttons retain their original single-line size. */
+  .pm-settings-section > .pm-card > .pm-card-footer > .pm-btn {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

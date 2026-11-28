@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+
+linkWorkspacePackages: true
+preferWorkspacePackages: true
+
+# Dependencies allowed to run installation build scripts.
+allowBuilds:
+  "@parcel/watcher": true
+  core-js: true
+  esbuild: true

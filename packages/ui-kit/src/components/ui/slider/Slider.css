@@ -1,0 +1,96 @@
+.pm-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.pm-slider[data-orientation="horizontal"] {
+  width: 100%;
+  height: var(--pm-slider-hit-height);
+}
+
+.pm-slider[data-orientation="vertical"] {
+  flex-direction: column;
+  width: var(--pm-slider-hit-height);
+  height: var(--pm-slider-vertical-length);
+}
+
+.pm-slider-track {
+  position: relative;
+  flex-grow: 1;
+  border-radius: var(--pm-slider-track-radius);
+  background-color: var(--pm-slider-track-bg);
+  overflow: hidden;
+}
+
+.pm-slider[data-orientation="horizontal"] .pm-slider-track {
+  width: 100%;
+  height: var(--pm-slider-track-height);
+}
+
+.pm-slider[data-orientation="vertical"] .pm-slider-track {
+  width: var(--pm-slider-track-height);
+  height: 100%;
+}
+
+.pm-slider-range {
+  position: absolute;
+  border-radius: inherit;
+  background-color: var(--pm-slider-range-bg);
+}
+
+.pm-slider[data-orientation="horizontal"] .pm-slider-range {
+  height: 100%;
+}
+
+.pm-slider[data-orientation="vertical"] .pm-slider-range {
+  width: 100%;
+}
+
+.pm-slider-thumb {
+  display: block;
+  width: var(--pm-slider-thumb-size);
+  height: var(--pm-slider-thumb-size);
+  border: var(--pm-slider-thumb-border-width) solid
+    var(--pm-slider-thumb-border);
+  border-radius: var(--pm-slider-thumb-radius);
+  background-color: var(--pm-slider-thumb-bg);
+  box-shadow: var(--pm-slider-thumb-shadow);
+  outline: none;
+  transition:
+    transform var(--pm-slider-transition-duration)
+      var(--pm-slider-transition-ease),
+    box-shadow var(--pm-slider-transition-duration)
+      var(--pm-slider-transition-ease);
+}
+
+.pm-slider-thumb:hover {
+  transform: scale(var(--pm-slider-thumb-hover-scale));
+}
+
+.pm-slider-thumb:focus-visible {
+  box-shadow: var(--pm-slider-focus-ring);
+}
+
+.pm-slider[data-disabled] {
+  cursor: not-allowed;
+  opacity: var(--pm-slider-disabled-opacity);
+}
+
+.pm-slider[data-disabled] .pm-slider-track {
+  background-color: var(--pm-slider-track-bg-disabled);
+}
+
+.pm-slider[data-disabled] .pm-slider-range {
+  background-color: var(--pm-slider-range-bg-disabled);
+}
+
+.pm-slider[data-disabled] .pm-slider-thumb {
+  border-color: var(--pm-slider-thumb-border-disabled);
+  background-color: var(--pm-slider-thumb-bg-disabled);
+  cursor: not-allowed;
+  transform: none;
+}

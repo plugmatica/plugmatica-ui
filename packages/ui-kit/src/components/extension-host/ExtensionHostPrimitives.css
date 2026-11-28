@@ -1,0 +1,49 @@
+/* Extension hosts use existing foundation roles, not an independent density scale. */
+@layer components {
+  .pm-extension-slot,
+  .pm-extension-slot-content,
+  .pm-extension-field-host,
+  .pm-extension-field-body,
+  .pm-extension-panel-host,
+  .pm-extension-settings-host {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pm-extension-slot-header,
+  .pm-extension-slot-actions,
+  .pm-extension-action-strip,
+  .pm-extension-tabs-host {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pm-space-2);
+    min-width: 0;
+  }
+
+  .pm-extension-slot-header { justify-content: space-between; }
+  .pm-extension-slot-header > * { min-width: 0; }
+  .pm-extension-slot-title {
+    margin: 0;
+    color: hsl(var(--pm-foreground));
+    font-size: var(--pm-text-md);
+    font-weight: var(--pm-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  .pm-extension-slot-description {
+    margin: 0;
+    color: hsl(var(--pm-muted-foreground));
+    font-size: var(--pm-text-sm);
+    overflow-wrap: anywhere;
+  }
+  .pm-extension-field-label {
+    display: block;
+    color: var(--pm-form-label-color);
+    font-size: var(--pm-form-label-font-size);
+    font-weight: var(--pm-form-label-font-weight);
+    margin-block-end: var(--pm-space-1);
+  }
+  .pm-extension-loading { color: hsl(var(--pm-muted-foreground)); }
+  .pm-extension-boundary-error { color: hsl(var(--pm-destructive-text)); }
+}

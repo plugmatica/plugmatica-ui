@@ -1,0 +1,3 @@
+Resize this **component's own container**, not the browser window. The three buttons switch between wide (680px), compact (460px), and narrow (300px) scenarios. The rendered width is capped at 100% of the preview host, so a narrow docs pane may stay narrower than the selected target. At compact widths the older ancestors move into a keyboard-accessible dropdown; at narrow widths the immediate parent moves there too.
+
+Selecting a menu link invokes a **local** `UiNavigationProvider` callback and prints the selected pathname below the example. It does **not** modify the browser URL or persist navigation. In an application, supply your real host navigator instead.

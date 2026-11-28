@@ -1,0 +1,526 @@
+@layer components {
+  /* ===================================================================
+   * 1) WRAPPER / LAYOUT HOST
+   * =================================================================== */
+  .pm-sidebar-wrapper {
+    @apply flex min-h-0 w-full;
+  }
+
+  .pm-sidebar-wrapper:has(.pm-sidebar-root[data-variant="inset"]) {
+    background-color: hsl(var(--pm-sidebar-background));
+  }
+
+  /* ===================================================================
+   * 2) DESKTOP ROOT SHELL (state/variant host)
+   * =================================================================== */
+  .pm-sidebar-root {
+    /*@apply relative hidden md:block;*/
+    /*color: hsl(var(--pm-sidebar-foreground));*/
+    @apply relative hidden md:block shrink-0;
+    color: hsl(var(--pm-sidebar-foreground));
+    --_pm-nav-display-icon-item-size: var(--pm-sidebar-rail-item-size);
+    --_pm-nav-display-icon-glyph-size: var(--pm-sidebar-rail-icon-size);
+  }
+
+  /* Gap reserves layout width so inset sits beside */
+  .pm-sidebar-gap {
+    @apply relative bg-transparent transition-[width] shrink-0;
+    width: var(--pm-sidebar-width);
+    transition-duration: var(--pm-dur-2);
+    transition-timing-function: var(--pm-sidebar-transition-ease);
+  }
+
+  /* offcanvas collapsed => no gap */
+  .pm-sidebar-root[data-collapsible="offcanvas"][data-state="collapsed"]
+    .pm-sidebar-gap {
+    @apply w-0;
+  }
+
+  /* icon collapsed => rail gap */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-gap {
+    @apply w-[var(--pm-sidebar-width-icon)];
+  }
+
+  /* ===================================================================
+   * 3) DESKTOP CONTAINER (position + slide/width)
+   * =================================================================== */
+  .pm-sidebar-container {
+    @apply hidden min-w-0 w-[var(--pm-sidebar-width)]
+             transition-[left,right,width]
+             md:flex;
+    transition-duration: var(--pm-dur-2);
+    transition-timing-function: var(--pm-sidebar-transition-ease);
+  }
+
+  .pm-sidebar-root[data-position="fixed"] .pm-sidebar-gap {
+    height: calc(100svh - var(--pm-sidebar-top-offset));
+    max-height: calc(100svh - var(--pm-sidebar-top-offset));
+  }
+
+  .pm-sidebar-root[data-position="fixed"] .pm-sidebar-container {
+    @apply fixed;
+    top: var(--pm-sidebar-top-offset);
+    bottom: 0;
+    height: auto;
+    max-height: calc(100svh - var(--pm-sidebar-top-offset));
+  }
+
+  .pm-sidebar-root[data-position="embedded"] {
+    @apply self-stretch min-h-0;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .pm-sidebar-root[data-position="embedded"] .pm-sidebar-gap {
+    display: none;
+  }
+
+  .pm-sidebar-root[data-position="embedded"] .pm-sidebar-container {
+    position: relative;
+    inset: auto;
+    height: auto;
+    flex-shrink: 0;
+  }
+
+  .pm-sidebar-root[data-position="embedded"] .pm-sidebar-inner {
+    height: auto;
+  }
+
+  .pm-sidebar-root[data-position="embedded"][data-collapsible="offcanvas"][data-state="collapsed"] {
+    width: 0;
+  }
+
+  .pm-sidebar-root[data-collapsible="none"],
+  .pm-sidebar-root[data-collapsible="none"] .pm-sidebar-container {
+    display: flex;
+  }
+
+  /* left/right anchoring */
+  .pm-sidebar-root[data-side="left"] .pm-sidebar-container {
+    @apply left-0;
+  }
+  .pm-sidebar-root[data-side="right"] .pm-sidebar-container {
+    @apply right-0;
+  }
+
+  /* offcanvas slide out */
+  .pm-sidebar-root[data-collapsible="offcanvas"][data-state="collapsed"][data-side="left"]
+    .pm-sidebar-container {
+    left: calc(var(--pm-sidebar-width) * -1);
+  }
+  .pm-sidebar-root[data-collapsible="offcanvas"][data-state="collapsed"][data-side="right"]
+    .pm-sidebar-container {
+    right: calc(var(--pm-sidebar-width) * -1);
+  }
+
+  /* variant borders/padding */
+  .pm-sidebar-root[data-variant="sidebar"][data-side="left"]
+    .pm-sidebar-container {
+    border-inline-end: var(--pm-border-width-1) solid hsl(var(--pm-sidebar-border));
+  }
+  .pm-sidebar-root[data-variant="sidebar"][data-side="right"]
+    .pm-sidebar-container {
+    border-inline-start: var(--pm-border-width-1) solid hsl(var(--pm-sidebar-border));
+  }
+
+  /* icon rail width for sidebar variant */
+  .pm-sidebar-root[data-variant="sidebar"][data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-container {
+    @apply w-[var(--pm-sidebar-width-icon)];
+  }
+
+  /* floating / inset padding */
+  .pm-sidebar-root[data-variant="floating"] .pm-sidebar-container,
+  .pm-sidebar-root[data-variant="inset"] .pm-sidebar-container {
+    padding: var(--pm-sidebar-floating-padding);
+  }
+
+  /* floating / inset rail width */
+  .pm-sidebar-root[data-variant="floating"][data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-container,
+  .pm-sidebar-root[data-variant="inset"][data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-container {
+    width: calc(var(--pm-sidebar-width-icon) + var(--pm-sidebar-floating-padding) + var(--pm-sidebar-floating-padding));
+  }
+
+  /* ===================================================================
+   * 4) PANEL SURFACES
+   * =================================================================== */
+  /* used for collapsible="none" */
+  .pm-sidebar {
+    @apply flex h-full min-h-0 w-[var(--pm-sidebar-width)] flex-col overflow-hidden;
+    background-color: hsl(var(--pm-sidebar-background));
+    color: hsl(var(--pm-sidebar-foreground));
+  }
+
+  /* used in desktop container */
+  .pm-sidebar-inner {
+    @apply flex h-full min-h-0 w-full flex-col overflow-hidden;
+    background-color: hsl(var(--pm-sidebar-background));
+  }
+
+  .pm-sidebar-root[data-variant="floating"] .pm-sidebar-inner {
+    border: var(--pm-border-width-1) solid hsl(var(--pm-sidebar-border));
+    border-radius: var(--pm-sidebar-floating-radius);
+    box-shadow: var(--pm-sidebar-floating-shadow);
+  }
+
+  /* ===================================================================
+   * 5) NAVMENU SKIN (what actually styles items)
+   * =================================================================== */
+  .pm-sidebar-root .pm-nav-item-main[data-variant="default"] {
+    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-item-foreground-opacity));
+  }
+
+  .pm-sidebar-root
+    button.pm-nav-item-main[data-variant="default"]:not(:disabled):hover,
+  .pm-sidebar-root
+    a.pm-nav-item-main[data-variant="default"]:not(
+      [aria-disabled="true"]
+    ):hover {
+    background-color: hsl(var(--pm-sidebar-accent));
+    color: hsl(var(--pm-sidebar-accent-foreground));
+  }
+
+  .pm-sidebar-root
+    .pm-nav-item-main[data-variant="default"][data-active="true"] {
+    font-weight: var(--pm-sidebar-item-active-font-weight);
+    background-color: hsl(var(--pm-sidebar-accent));
+    color: hsl(var(--pm-sidebar-accent-foreground));
+  }
+
+  /* Sidebar owns rail width/group placement; NavMenu owns the icon-only
+   * navigation presentation itself. */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-group {
+    padding-inline: calc(
+      (var(--pm-sidebar-width-icon) - var(--pm-sidebar-rail-item-size)) / 2
+    );
+  }
+
+  /* ===================================================================
+   * 6) SIDEBAR STRUCTURE (header/content/footer/groups)
+   * =================================================================== */
+
+  .pm-sidebar-footer {
+    @apply mt-auto flex flex-col;
+    gap: var(--pm-sidebar-section-gap);
+    padding: var(--pm-sidebar-section-padding);
+  }
+
+  /* Footer primitives consume Sidebar presentation directly instead of being
+   * forced through NavMenu just to understand full/rail/mobile state. */
+  .pm-sidebar-action {
+    @apply w-full;
+  }
+
+  .pm-sidebar-action[data-presentation="icon"] {
+    width: var(--pm-sidebar-rail-item-size);
+    min-width: var(--pm-sidebar-rail-item-size);
+    height: var(--pm-sidebar-rail-item-size);
+    padding-inline: 0;
+    align-self: center;
+  }
+
+  .pm-sidebar-action-compact {
+    @apply inline-flex items-center justify-center;
+    font-size: var(--pm-sidebar-action-compact-font-size);
+    font-weight: var(--pm-sidebar-action-compact-font-weight);
+    line-height: var(--pm-leading-none);
+  }
+
+  .pm-sidebar-action-compact > svg {
+    width: var(--pm-sidebar-rail-icon-size);
+    height: var(--pm-sidebar-rail-icon-size);
+  }
+
+  .pm-sidebar-user {
+    @apply flex w-full min-w-0 items-center text-left outline-hidden;
+    gap: var(--pm-sidebar-user-gap);
+    border-radius: var(--pm-sidebar-user-radius);
+    padding: var(--pm-sidebar-user-padding);
+    border: 0;
+    background: transparent;
+    color: hsl(var(--pm-sidebar-foreground));
+    font: inherit;
+  }
+
+  button.pm-sidebar-user {
+    cursor: pointer;
+  }
+
+  button.pm-sidebar-user:not(:disabled):hover {
+    background-color: hsl(var(--pm-sidebar-accent));
+    color: hsl(var(--pm-sidebar-accent-foreground));
+  }
+
+  button.pm-sidebar-user:focus-visible {
+    box-shadow: var(--pm-focus-ring);
+  }
+
+  button.pm-sidebar-user:disabled {
+    cursor: not-allowed;
+    opacity: var(--pm-opacity-disabled);
+  }
+
+  .pm-sidebar-user[data-presentation="icon"] {
+    width: var(--pm-sidebar-rail-item-size);
+    min-width: var(--pm-sidebar-rail-item-size);
+    height: var(--pm-sidebar-rail-item-size);
+    padding: 0;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .pm-sidebar-user-avatar {
+    @apply shrink-0;
+  }
+
+  .pm-sidebar-user-copy {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .pm-sidebar-user-name {
+    @apply truncate;
+    font-size: var(--pm-sidebar-user-name-font-size);
+    line-height: var(--pm-leading-base);
+    font-weight: var(--pm-sidebar-user-name-font-weight);
+  }
+
+  .pm-sidebar-user-email {
+    @apply truncate;
+    font-size: var(--pm-sidebar-user-meta-font-size);
+    line-height: var(--pm-leading-tight);
+    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-meta-foreground-opacity));
+  }
+
+  .pm-sidebar-content {
+    @apply min-h-0 flex-1 overflow-y-auto;
+  }
+
+  /* Optional: in icon-rail mode, prevent scrollbars (often nicer) */
+  /*.pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"] .pm-sidebar-content {
+     @apply overflow-hidden;
+   }*/
+
+  .pm-sidebar-separator {
+    @apply mx-0;
+    background-color: hsl(var(--pm-sidebar-border));
+  }
+
+  .pm-sidebar-input {
+    @apply w-full shadow-none;
+    height: var(--pm-sidebar-control-height);
+    background-color: hsl(var(--pm-background));
+  }
+
+  /* Hide input in icon-rail mode (you already do this for header input) */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-input {
+    @apply hidden;
+  }
+
+  .pm-sidebar-group {
+    @apply relative flex w-full min-w-0 flex-col;
+    padding: var(--pm-sidebar-section-padding);
+  }
+
+  .pm-sidebar-group-label {
+    @apply flex shrink-0 items-center outline-hidden;
+    padding-inline: var(--pm-sidebar-label-padding-x);
+    border-radius: var(--pm-sidebar-label-radius);
+    font-size: var(--pm-sidebar-label-font-size);
+    line-height: var(--pm-leading-tight);
+    font-weight: var(--pm-sidebar-label-font-weight);
+    height: var(--pm-sidebar-control-height);
+    @apply transition-[margin,opacity];
+    transition-timing-function: var(--pm-sidebar-transition-ease);
+    transition-duration: var(--pm-sidebar-group-label-duration);
+    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-label-foreground-opacity));
+  }
+
+  /* icon rail behavior: hide labels */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-group-label {
+    @apply sr-only;
+  }
+
+  /* The action button */
+  .pm-sidebar-group-action {
+    @apply absolute flex aspect-square items-center justify-center p-0 outline-hidden;
+    border-radius: var(--pm-sidebar-label-radius);
+    top: var(--pm-sidebar-group-action-offset-top);
+    inset-inline-end: var(--pm-sidebar-group-action-offset-end);
+    width: var(--pm-sidebar-group-action-size);
+    @apply transition-transform;
+    border: 0;
+    background: transparent;
+    color: hsl(var(--pm-sidebar-foreground));
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .pm-sidebar-group-label:focus-visible,
+  .pm-sidebar-group-action:focus-visible {
+    box-shadow: var(--pm-sidebar-focus-ring);
+  }
+
+  .pm-sidebar-group-action:disabled {
+    cursor: not-allowed;
+    opacity: var(--pm-opacity-disabled);
+  }
+
+  .pm-sidebar-group-action:not(:disabled):hover {
+    background-color: hsl(var(--pm-sidebar-accent));
+    color: hsl(var(--pm-sidebar-accent-foreground));
+  }
+
+  /* increase hit area on mobile */
+  .pm-sidebar-group-action::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--pm-sidebar-group-action-hit-outset));
+  }
+  @media (min-width: 768px) {
+    .pm-sidebar-group-action::after {
+      display: none;
+    }
+  }
+
+  /* hide action in icon-rail mode */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-group-action {
+    display: none;
+  }
+
+  .pm-sidebar-group-content {
+    @apply w-full;
+    font-size: var(--pm-text-sm);
+    line-height: var(--pm-leading-base);
+  }
+
+  .pm-sidebar-menu {
+    @apply flex w-full min-w-0 flex-col;
+    gap: var(--pm-nav-gap);
+  }
+  .pm-sidebar-menu-item {
+    @apply relative;
+  }
+
+  /* ===================================================================
+   * 7) MOBILE SHEET
+   * =================================================================== */
+  .pm-sidebar-sheet {
+    @apply w-[var(--pm-sidebar-width-mobile)] p-0 [&>button]:hidden;
+    background-color: hsl(var(--pm-sidebar-background));
+    color: hsl(var(--pm-sidebar-foreground));
+  }
+
+  /* ===================================================================
+   * 8) BRAND / HEADER RAIL BEHAVIOR
+   * =================================================================== */
+  .pm-sidebar-header {
+    @apply flex flex-col;
+    gap: var(--pm-sidebar-section-gap);
+    padding: var(--pm-sidebar-section-padding);
+  }
+
+  .pm-sidebar-header [data-sidebar="input"] {
+    margin-block: var(--pm-space-1); /* legacy 4px vertical spacing */
+  }
+
+  .pm-sidebar-header-row {
+    @apply flex items-center;
+    gap: var(--pm-space-2);
+    padding-inline: var(--pm-space-2);
+    min-height: max(var(--pm-sidebar-brand-min-height), var(--pm-sidebar-brand-size));
+  }
+
+  .pm-sidebar-brand {
+    @apply transition-[opacity,transform,max-width];
+    transition-duration: var(--pm-dur-2);
+    transition-timing-function: var(--pm-sidebar-transition-ease);
+    @apply opacity-100 translate-x-0;
+    max-width: var(--pm-sidebar-brand-max-width);
+    @apply whitespace-nowrap overflow-hidden shrink-0;
+  }
+
+  .pm-sidebar-brand-icon {
+    @apply inline-flex shrink-0 grow-0 basis-auto items-center justify-center text-primary;
+  }
+
+  .pm-sidebar-brand-icon > svg {
+    @apply shrink-0;
+  }
+
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-brand {
+    @apply opacity-0 max-w-0;
+    translate: calc(-1 * var(--pm-space-1)) 0;
+  }
+
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-header-row {
+    @apply gap-0;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* A label-only header has nothing visible in rail mode. Collapse its row and
+   * vertical spacing so navigation begins at the same top position as a rail
+   * with no header instead of leaving a blank brand-sized block. */
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-header[data-has-icon="false"] {
+    gap: 0;
+    padding-block: 0;
+  }
+
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-header[data-has-icon="false"]
+    .pm-sidebar-header-row {
+    display: none;
+  }
+
+  .pm-sidebar-root[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-brand-icon {
+    @apply mx-auto;
+  }
+}
+
+@layer components {
+  .pm-sidebar-trigger {
+    width: var(--pm-sidebar-trigger-size);
+    height: var(--pm-sidebar-trigger-size);
+    min-width: var(--pm-sidebar-trigger-size);
+    padding: 0;
+  }
+
+  .pm-sidebar-inset {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+    background: var(--pm-sidebar-inset-bg);
+  }
+
+  @media (min-width: 768px) {
+    .pm-sidebar-root[data-variant="inset"] ~ .pm-sidebar-inset {
+      border-radius: var(--pm-sidebar-inset-radius);
+      box-shadow: var(--pm-sidebar-inset-shadow);
+    }
+
+    .pm-sidebar-root[data-variant="inset"][data-side="left"]
+      ~ .pm-sidebar-inset {
+      margin: var(--pm-sidebar-inset-margin) var(--pm-sidebar-inset-margin)
+        var(--pm-sidebar-inset-margin) 0;
+    }
+
+    .pm-sidebar-root[data-variant="inset"][data-side="right"]
+      ~ .pm-sidebar-inset {
+      margin: var(--pm-sidebar-inset-margin) 0 var(--pm-sidebar-inset-margin)
+        var(--pm-sidebar-inset-margin);
+    }
+  }
+}

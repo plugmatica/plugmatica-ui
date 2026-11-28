@@ -1,0 +1,107 @@
+@layer components {
+  .pm-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-radio-group-gap);
+  }
+
+  .pm-radio {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--pm-radio-size);
+    height: var(--pm-radio-size);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    border: var(--pm-border-width-1) solid var(--pm-radio-border);
+    border-radius: var(--pm-radius-pill);
+    background: var(--pm-radio-bg);
+    color: var(--pm-radio-dot-bg);
+    outline: none;
+    transition:
+      border-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      box-shadow var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      background-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease);
+  }
+
+  .pm-radio:not(:disabled):hover {
+    border-color: var(--pm-radio-border-hover);
+  }
+
+  .pm-radio:focus-visible {
+    border-color: var(--pm-radio-focus-border);
+    box-shadow: var(--pm-radio-focus-ring);
+  }
+
+  .pm-radio:disabled {
+    cursor: not-allowed;
+    background: var(--pm-radio-bg-disabled);
+    border-color: var(--pm-radio-border-disabled);
+  }
+
+  .pm-radio[data-state="checked"] {
+    border-color: var(--pm-radio-border-checked);
+  }
+
+  .pm-radio:disabled[data-state="checked"] {
+    border-color: var(--pm-radio-dot-bg-disabled);
+  }
+
+  .pm-radio-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pm-radio-dot {
+    width: var(--pm-radio-dot-size);
+    height: var(--pm-radio-dot-size);
+    border-radius: var(--pm-radius-pill);
+    background: var(--pm-radio-dot-bg);
+  }
+
+  .pm-radio:disabled .pm-radio-dot {
+    background: var(--pm-radio-dot-bg-disabled);
+  }
+
+  .pm-radio-field {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pm-radio-field-gap);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pm-radio-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-direction: column;
+    line-height: var(--pm-leading-none);
+  }
+
+  .pm-radio-label {
+    color: hsl(var(--pm-foreground));
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+  }
+
+  .pm-radio-description {
+    margin-top: var(--pm-space-1);
+    color: hsl(var(--pm-muted-foreground));
+    font-size: var(--pm-text-xs);
+    line-height: var(--pm-leading-tight);
+  }
+
+  .pm-radio-field[data-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .pm-radio-field[data-disabled="true"] .pm-radio-text {
+    opacity: var(--pm-radio-disabled-opacity);
+  }
+}

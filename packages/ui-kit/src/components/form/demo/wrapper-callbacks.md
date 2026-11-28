@@ -1,0 +1,1 @@
+Supply an optional consumer `onChange`, `onValueChange`, or `onCheckedChange` to observe input updates without replacing FormFieldWrapper’s React Hook Form change operation. The example is entirely local: edit fields, blur the Reference input, and submit to inspect the actual form values. Callbacks are not an alternate form state store.

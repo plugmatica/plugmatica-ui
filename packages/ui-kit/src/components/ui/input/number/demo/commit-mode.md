@@ -1,0 +1,1 @@
+Two controlled NumberInput values demonstrate **when the owner receives changes**. Edit both fields: `commitMode="change"` updates the live status as you type, while `commitMode="commit"` holds the previous value until blur, Enter or a step button. Both fields accept decimal and negative numbers when allowed.

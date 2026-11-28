@@ -1,0 +1,1655 @@
+/*
+Component tokens define defaults, not variants.
+Variants and sizes may override component tokens locally,
+but global overrides should happen only via component tokens
+or semantic tokens.
+*/
+
+:root {
+  /* SettingsSection: footer-only spacing, standard 8px default. */
+  --pm-settings-section-footer-gap: var(--pm-space-2);
+
+  /* NumberRange: same standard 8px spacing and muted separator.
+     These component roles are inheritable; scoped overrides stay local. */
+  --pm-number-range-gap: var(--pm-space-2);
+  --pm-number-range-separator-fg: hsl(var(--pm-muted-foreground));
+
+  /* Radio: preserve grouping/field gaps while permitting
+     component-scoped overrides without mutating global space primitives. */
+  --pm-radio-group-gap: var(--pm-space-2);
+  --pm-radio-field-gap: var(--pm-space-3);
+
+  /* Avatar */
+  --pm-avatar-size-sm: calc(var(--pm-size-2) + var(--pm-space-1));
+  --pm-avatar-size-md: var(--pm-size-3);
+  --pm-avatar-size-lg: var(--pm-size-4);
+  --pm-avatar-size-xl: var(--pm-size-5);
+  --pm-avatar-radius-circle: var(--pm-radius-full);
+  --pm-avatar-radius-square: var(--pm-radius-md);
+  --pm-avatar-bg: hsl(var(--pm-muted));
+  --pm-avatar-fg: hsl(var(--pm-muted-foreground));
+  --pm-avatar-font-size-sm: var(--pm-text-xs);
+  --pm-avatar-font-size-md: var(--pm-text-sm);
+  --pm-avatar-font-size-lg: var(--pm-text-md);
+  --pm-avatar-font-size-xl: var(--pm-text-lg);
+  --pm-avatar-font-weight: var(--pm-font-weight-medium);
+
+  /* Grid: equal-column minimum and fluid masonry row quantisation.
+     Preserve the existing 16rem and 4px defaults while allowing scoped
+     consumer overrides to flow through both CSS and runtime measurement. */
+  /* Stack: Stack-only gap aliases. Keep current spacing defaults unchanged;
+     a scoped override should not resize other consumers of --pm-space-*. */
+  --pm-stack-gap-xs: var(--pm-space-1);
+  --pm-stack-gap-sm: var(--pm-space-2);
+  --pm-stack-gap-md: var(--pm-space-3);
+  --pm-stack-gap-lg: var(--pm-space-4);
+  --pm-stack-gap-xl: var(--pm-space-6);
+
+  --pm-grid-default-min-item-width: 16rem;
+  --pm-grid-fluid-row-unit: var(--pm-space-1);
+
+  /* Separator */
+  --pm-separator-vertical-height: var(--pm-size-2);
+  --pm-separator-inline-margin: var(--pm-space-2);
+
+  /* Badge */
+  --pm-badge-height-sm: var(--pm-space-5);
+  --pm-badge-height-md: var(--pm-space-5);
+  --pm-badge-height-lg: var(--pm-size-2);
+  --pm-badge-padding-x-sm: var(--pm-space-1);
+  --pm-badge-padding-x-md: var(--pm-space-2);
+  --pm-badge-padding-x-lg: var(--pm-space-3);
+  --pm-badge-radius: var(--pm-radius-sm);
+  --pm-badge-border-width: var(--pm-border-width-1);
+  --pm-badge-padding-y: var(--pm-space-0_5);
+  --pm-badge-gap: var(--pm-space-0_5);
+  --pm-badge-indicator-gap: var(--pm-space-1);
+  /* preserve the original 5/6/7px status-dot and 12/14/16px icon
+     presets. Indicator geometry belongs to Badge; do not change density here. */
+  --pm-badge-indicator-dot-size-sm: 5px;
+  --pm-badge-indicator-dot-size-md: var(--pm-space-1_5);
+  --pm-badge-indicator-dot-size-lg: 7px;
+  --pm-badge-indicator-icon-size-sm: var(--pm-indicator-2);
+  --pm-badge-indicator-icon-size-md: var(--pm-indicator-3);
+  --pm-badge-indicator-icon-size-lg: var(--pm-indicator-4);
+  --pm-badge-indicator-pulse-size: var(--pm-space-2);
+  --pm-badge-indicator-dot-ring-shadow: 0 0 0 var(--pm-border-width-2)
+    color-mix(in srgb, currentColor 10%, transparent);
+  --pm-badge-indicator-pulse-core-opacity: 0.26;
+  --pm-badge-indicator-pulse-start-opacity: 0.28;
+  --pm-badge-indicator-pulse-reduced-opacity: 0.14;
+  --pm-badge-indicator-pulse-start-scale: 0.9;
+  --pm-badge-indicator-pulse-end-scale: 1.85;
+  --pm-badge-indicator-pulse-reduced-scale: 1.45;
+  --pm-badge-indicator-pulse-duration: 1.8s;
+  --pm-badge-indicator-pulse-ease: ease-out;
+  --pm-badge-font-size-sm: 11px;
+  --pm-badge-font-size-md: var(--pm-text-xs);
+  --pm-badge-font-size-lg: var(--pm-text-sm);
+  --pm-badge-font-weight: var(--pm-font-weight-medium);
+  --pm-badge-font-weight-sm: var(--pm-font-weight-bold);
+  --pm-badge-line-height: var(--pm-leading-tight);
+  --pm-badge-text-transform-sm: uppercase;
+  --pm-badge-letter-spacing-sm: 0.025em;
+  --pm-badge-default-bg: hsl(var(--pm-primary));
+  --pm-badge-default-fg: hsl(var(--pm-primary-foreground));
+  --pm-badge-default-border: transparent;
+  --pm-badge-secondary-bg: hsl(var(--pm-secondary));
+  --pm-badge-secondary-fg: hsl(var(--pm-secondary-foreground));
+  --pm-badge-secondary-border: transparent;
+  --pm-badge-success-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 14%,
+    hsl(var(--pm-card))
+  );
+  --pm-badge-success-fg: hsl(var(--pm-success-text));
+  --pm-badge-success-border: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-badge-warning-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 14%,
+    hsl(var(--pm-card))
+  );
+  --pm-badge-warning-fg: hsl(var(--pm-warning-text));
+  --pm-badge-warning-border: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-badge-info-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 14%,
+    hsl(var(--pm-card))
+  );
+  --pm-badge-info-fg: hsl(var(--pm-info-text));
+  --pm-badge-info-border: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-badge-destructive-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-destructive)) 14%,
+    hsl(var(--pm-card))
+  );
+  --pm-badge-destructive-fg: hsl(var(--pm-destructive-text));
+  --pm-badge-destructive-border: color-mix(
+    in srgb,
+    hsl(var(--pm-destructive)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-badge-outline-bg: transparent;
+  --pm-badge-outline-fg: hsl(var(--pm-foreground));
+  --pm-badge-outline-border: hsl(var(--pm-border));
+  --pm-badge-transition-duration: var(--pm-dur-2);
+  --pm-badge-transition-ease: var(--pm-ease-standard);
+
+  /* Skeleton */
+  --pm-skeleton-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-muted-foreground)) 14%,
+    hsl(var(--pm-muted))
+  );
+  --pm-skeleton-shimmer: hsl(var(--pm-muted-foreground) / 0.1);
+  --pm-skeleton-radius: var(--pm-radius-md);
+  --pm-skeleton-shimmer-width: 50%;
+  --pm-skeleton-duration: var(--pm-dur-3);
+  --pm-skeleton-ease: var(--pm-ease-standard);
+  --pm-skeleton-text-height: var(--pm-space-3);
+  --pm-skeleton-title-height: var(--pm-space-5);
+  --pm-skeleton-title-width: 50%;
+  --pm-skeleton-avatar-size: var(--pm-size-4);
+  --pm-skeleton-button-width: calc(var(--pm-size-6) + var(--pm-space-8));
+  --pm-skeleton-button-height: var(--pm-size-3);
+
+  /* Spinner */
+  --pm-spinner-size-sm: var(--pm-indicator-3);
+  --pm-spinner-size-md: var(--pm-indicator-5);
+  --pm-spinner-size-lg: var(--pm-indicator-6);
+  --pm-spinner-border-width: var(--pm-border-width-2);
+  --pm-spinner-duration: var(--pm-dur-3);
+
+  /* Button */
+  --pm-btn-radius: var(--pm-radius-md);
+  /* Default control heights; explicit compact sizes are defined below. */
+  --pm-btn-height-sm: calc(var(--pm-size-2) + var(--pm-space-1));
+  --pm-btn-height-md: var(--pm-size-3);
+  --pm-btn-height-lg: calc(var(--pm-size-3) + var(--pm-space-1));
+  --pm-btn-height-compact-sm: var(--pm-size-2);
+  --pm-btn-height-compact-md: calc(var(--pm-size-2) + var(--pm-space-1));
+  --pm-btn-height-compact-lg: var(--pm-size-3);
+  --pm-btn-padding-x-sm: var(--pm-space-2);
+  --pm-btn-padding-x-md: var(--pm-space-3);
+  --pm-btn-padding-x-lg: var(--pm-space-4);
+  --pm-btn-padding-x-compact-sm: var(--pm-space-2);
+  --pm-btn-padding-x-compact-md: var(--pm-space-2);
+  --pm-btn-padding-x-compact-lg: var(--pm-space-3);
+  --pm-btn-font-size-sm: var(--pm-text-xs);
+  --pm-btn-font-size-md: var(--pm-text-sm);
+  --pm-btn-font-size-lg: var(--pm-text-md);
+  --pm-btn-icon-size-sm: var(--pm-indicator-3);
+  --pm-btn-icon-size-md: var(--pm-indicator-4);
+  --pm-btn-icon-size-lg: var(--pm-indicator-5);
+  --pm-btn-icon-size: var(--pm-btn-icon-size-md);
+  --pm-btn-underline-offset: var(--pm-space-1);
+  --pm-btn-gap: var(--pm-space-2);
+  --pm-btn-font-weight: var(--pm-font-weight-medium);
+  --pm-btn-transition-duration: var(--pm-dur-2);
+  --pm-btn-transition-ease: var(--pm-ease-standard);
+  --pm-btn-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-btn-loading-opacity: var(--pm-opacity-loading);
+  /* Existing visual defaults; per-variant state intensities are overrideable. */
+  --pm-btn-solid-hover-opacity: 0.9;
+  --pm-btn-outline-hover-alpha: 0.05;
+  --pm-btn-filled-alpha: 0.08;
+  --pm-btn-filled-hover-alpha: 0.15;
+  --pm-btn-text-hover-alpha: 0.1;
+  --pm-btn-focus-border: var(--pm-focus-border);
+  --pm-btn-focus-ring: var(--pm-focus-ring);
+
+  /* Shared */
+  --pm-btn-shadow: var(--pm-shadow-none);
+
+  /* --- Variants (Visual styles) --- */
+  /* Solid: background from color intent, contrast foreground */
+  /* Outlined: transparent bg, border and text from color intent */
+  /* Dashed: same as outlined but dashed border */
+  /* Filled: very subtle bg from color intent, text from color intent */
+  /* Text: transparent bg, text from color intent, subtle bg on hover */
+  /* Link: transparent bg, text from color intent, underline on hover */
+
+  /* --- Color Intents (HSL Triplets for point-of-use application) --- */
+  /* These map to the --btn-main, --btn-main-fg, and --btn-accent in Button.css */
+
+  /* Standard/Default mapping: Neutral text -> Primary accent */
+  --pm-btn-default-main: var(--pm-foreground);
+  --pm-btn-default-fg: var(--pm-primary-foreground);
+  --pm-btn-default-accent: var(--pm-primary);
+  --pm-btn-default-border: var(--pm-border);
+
+  /* Primary mapping: Primary text -> Primary accent */
+  --pm-btn-primary-main: var(--pm-primary-text);
+  --pm-btn-primary-fg: var(--pm-primary-foreground);
+  --pm-btn-primary-accent: var(--pm-primary);
+  --pm-btn-primary-border: var(--pm-primary);
+
+  /* Destructive mapping */
+  --pm-btn-destructive-main: var(--pm-destructive-text);
+  --pm-btn-destructive-fg: var(--pm-destructive-foreground);
+  --pm-btn-destructive-accent: var(--pm-destructive);
+  --pm-btn-destructive-border: var(--pm-destructive);
+
+  /* Success mapping */
+  --pm-btn-success-main: var(--pm-success-text);
+  --pm-btn-success-fg: var(--pm-success-foreground);
+  --pm-btn-success-accent: var(--pm-success);
+  --pm-btn-success-border: var(--pm-success);
+
+  /* Warning mapping */
+  --pm-btn-warning-main: var(--pm-warning-text);
+  --pm-btn-warning-fg: var(--pm-warning-foreground);
+  --pm-btn-warning-accent: var(--pm-warning);
+  --pm-btn-warning-border: var(--pm-warning);
+
+  /* Info mapping */
+  --pm-btn-info-main: var(--pm-info-text);
+  --pm-btn-info-fg: var(--pm-info-foreground);
+  --pm-btn-info-accent: var(--pm-info);
+  --pm-btn-info-border: var(--pm-info);
+
+  /* Secondary/Muted mapping */
+  --pm-btn-secondary-main: var(--pm-secondary-foreground);
+  --pm-btn-secondary-fg: var(--pm-secondary-foreground);
+  --pm-btn-secondary-accent: var(--pm-secondary);
+  --pm-btn-secondary-border: var(--pm-border);
+
+  /* Shared form control foundation */
+  --pm-control-height-sm: calc(var(--pm-size-2) + var(--pm-space-1));
+  --pm-control-height-md: var(--pm-size-3);
+  --pm-control-height-lg: calc(var(--pm-size-3) + var(--pm-space-1));
+  --pm-control-radius: var(--pm-radius-md);
+  --pm-control-padding-x-sm: var(--pm-space-2);
+  --pm-control-padding-x-md: var(--pm-space-3);
+  --pm-control-padding-x-lg: var(--pm-space-4);
+  --pm-control-padding-y-sm: var(--pm-space-1_5);
+  --pm-control-padding-y-md: var(--pm-space-2);
+  --pm-control-font-size-sm: var(--pm-text-xs);
+  --pm-control-font-size-md: var(--pm-text-sm);
+  --pm-control-font-size-lg: var(--pm-text-md);
+  --pm-control-icon-size: var(--pm-indicator-4);
+  --pm-control-bg: hsl(var(--pm-card));
+  --pm-control-bg-readonly: hsl(var(--pm-muted));
+  --pm-control-bg-disabled: hsl(var(--pm-disabled-bg));
+  --pm-control-fg: hsl(var(--pm-foreground));
+  --pm-control-fg-disabled: hsl(var(--pm-disabled-fg));
+  --pm-control-placeholder: hsl(var(--pm-muted-foreground));
+  --pm-control-border: hsl(var(--pm-input));
+  --pm-control-border-hover: hsl(var(--pm-border-hover));
+  --pm-control-border-focus: var(--pm-focus-border);
+  --pm-control-border-disabled: hsl(var(--pm-disabled-border));
+  --pm-control-focus-ring: var(--pm-focus-ring);
+  --pm-control-focus-ring-danger: var(--pm-focus-ring-danger);
+  --pm-control-border-danger: var(--pm-focus-border-danger);
+  --pm-control-shadow: var(--pm-shadow-none);
+  --pm-control-transition-duration: var(--pm-dur-2);
+  --pm-control-transition-ease: var(--pm-ease-standard);
+
+  /* Input */
+  --pm-input-height-sm: var(--pm-control-height-sm);
+  --pm-input-height-md: var(--pm-control-height-md);
+  --pm-input-height-lg: var(--pm-control-height-lg);
+  --pm-input-radius: var(--pm-control-radius);
+  --pm-input-padding-x: var(--pm-control-padding-x-md);
+  --pm-input-padding-y-sm: var(--pm-space-1);
+  --pm-input-padding-y-md: var(--pm-space-1);
+  --pm-input-padding-y-lg: var(--pm-space-1_5);
+  --pm-input-font-size-sm: var(--pm-control-font-size-sm);
+  --pm-input-font-size-md: var(--pm-control-font-size-md);
+  --pm-input-font-size-lg: var(--pm-control-font-size-lg);
+  --pm-input-bg: var(--pm-control-bg);
+  --pm-input-bg-readonly: var(--pm-control-bg-readonly);
+  --pm-input-bg-disabled: var(--pm-control-bg-disabled);
+  --pm-input-fg: var(--pm-control-fg);
+  --pm-input-fg-disabled: var(--pm-control-fg-disabled);
+  --pm-input-placeholder: var(--pm-control-placeholder);
+  --pm-input-border: var(--pm-control-border);
+  --pm-input-border-hover: var(--pm-control-border-hover);
+  --pm-input-border-focus: var(--pm-control-border-focus);
+  --pm-input-border-disabled: var(--pm-control-border-disabled);
+  --pm-input-focus-ring: var(--pm-control-focus-ring);
+  --pm-input-focus-ring-danger: var(--pm-control-focus-ring-danger);
+  --pm-input-border-danger: var(--pm-control-border-danger);
+  --pm-input-shadow: var(--pm-control-shadow);
+  --pm-input-transition-duration: var(--pm-control-transition-duration);
+  --pm-input-transition-ease: var(--pm-control-transition-ease);
+
+  /* Input adornments */
+  --pm-input-affix-inset: var(--pm-space-3);
+  --pm-input-action-inset: var(--pm-space-1);
+  /* Keep inset actions inside 28/32/36px input heights. */
+  --pm-input-action-size-sm: var(--pm-space-5);
+  --pm-input-action-size-md: var(--pm-size-2);
+  --pm-input-action-size-lg: var(--pm-size-3);
+  --pm-input-icon-size-sm: var(--pm-indicator-3);
+  --pm-input-icon-size-md: var(--pm-indicator-4);
+  --pm-input-icon-size-lg: var(--pm-indicator-5);
+  --pm-input-affix-fg: var(--pm-input-placeholder);
+  --pm-input-action-fg: var(--pm-input-placeholder);
+
+  /* Textarea */
+  --pm-textarea-radius: var(--pm-control-radius);
+  --pm-textarea-bg: var(--pm-control-bg);
+  --pm-textarea-bg-readonly: var(--pm-control-bg-readonly);
+  --pm-textarea-bg-disabled: var(--pm-control-bg-disabled);
+  --pm-textarea-fg: var(--pm-control-fg);
+  --pm-textarea-fg-disabled: var(--pm-control-fg-disabled);
+  --pm-textarea-placeholder: var(--pm-control-placeholder);
+  --pm-textarea-border: var(--pm-control-border);
+  --pm-textarea-border-hover: var(--pm-control-border-hover);
+  --pm-textarea-border-focus: var(--pm-control-border-focus);
+  --pm-textarea-border-disabled: var(--pm-control-border-disabled);
+  --pm-textarea-border-danger: var(--pm-control-border-danger);
+  --pm-textarea-focus-ring: var(--pm-control-focus-ring);
+  --pm-textarea-focus-ring-danger: var(--pm-control-focus-ring-danger);
+  --pm-textarea-shadow: var(--pm-control-shadow);
+  --pm-textarea-min-height-sm: calc(var(--pm-size-5) + var(--pm-space-2));
+  --pm-textarea-min-height-md: calc(var(--pm-size-6) + var(--pm-space-4));
+  --pm-textarea-min-height-lg: calc(var(--pm-size-6) + var(--pm-space-10));
+  --pm-textarea-padding-x-sm: var(--pm-control-padding-x-sm);
+  --pm-textarea-padding-x-md: var(--pm-control-padding-x-md);
+  --pm-textarea-padding-x-lg: var(--pm-control-padding-x-lg);
+  --pm-textarea-padding-y-sm: var(--pm-control-padding-y-sm);
+  --pm-textarea-padding-y-md: var(--pm-control-padding-y-md);
+  --pm-textarea-padding-y-lg: calc(var(--pm-space-2) + var(--pm-space-0_5));
+  --pm-textarea-font-size-sm: var(--pm-control-font-size-sm);
+  --pm-textarea-font-size-md: var(--pm-control-font-size-md);
+  --pm-textarea-font-size-lg: var(--pm-control-font-size-lg);
+  --pm-textarea-count-bg: color-mix(
+    in srgb,
+    var(--pm-textarea-bg) 88%,
+    transparent
+  );
+  --pm-textarea-count-fg: hsl(var(--pm-muted-foreground));
+  --pm-textarea-count-font-size: var(--pm-text-xs);
+  --pm-textarea-count-radius: var(--pm-radius-xs);
+  --pm-textarea-error-fg: hsl(var(--pm-destructive-text));
+
+  /* Select */
+  --pm-select-height-sm: var(--pm-control-height-sm);
+  --pm-select-height-md: var(--pm-control-height-md);
+  --pm-select-height-lg: var(--pm-control-height-lg);
+  --pm-select-radius: var(--pm-control-radius);
+  --pm-select-bg: var(--pm-control-bg);
+  --pm-select-bg-disabled: var(--pm-control-bg-disabled);
+  --pm-select-fg: var(--pm-control-fg);
+  --pm-select-fg-disabled: var(--pm-control-fg-disabled);
+  --pm-select-placeholder: var(--pm-control-placeholder);
+  --pm-select-border: var(--pm-control-border);
+  --pm-select-border-hover: var(--pm-control-border-hover);
+  --pm-select-border-focus: var(--pm-control-border-focus);
+  --pm-select-border-disabled: var(--pm-control-border-disabled);
+  --pm-select-focus-ring: var(--pm-control-focus-ring);
+  --pm-select-shadow: var(--pm-control-shadow);
+  --pm-select-padding-x-sm: var(--pm-control-padding-x-sm);
+  --pm-select-padding-x-md: var(--pm-control-padding-x-md);
+  --pm-select-padding-x-lg: var(--pm-control-padding-x-lg);
+  --pm-select-font-size-sm: var(--pm-control-font-size-sm);
+  --pm-select-font-size-md: var(--pm-control-font-size-md);
+  --pm-select-font-size-lg: var(--pm-control-font-size-lg);
+  --pm-select-icon-size: var(--pm-indicator-4);
+  --pm-select-content-bg: hsl(var(--pm-popover));
+  --pm-select-content-fg: hsl(var(--pm-popover-foreground));
+  --pm-select-content-border: hsl(var(--pm-border));
+  --pm-select-content-radius: var(--pm-radius-md);
+  --pm-select-content-shadow: var(--pm-shadow-2);
+  --pm-select-content-z: var(--pm-z-popover);
+  --pm-select-content-padding: var(--pm-space-1);
+  --pm-select-item-radius: var(--pm-radius-sm);
+  --pm-select-item-padding-y: var(--pm-space-1_5);
+  --pm-select-item-padding-right: var(--pm-space-2);
+  --pm-select-item-padding-left: var(--pm-space-8);
+  --pm-select-item-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-select-item-fg-hover: hsl(var(--pm-foreground));
+  --pm-select-label-fg: hsl(var(--pm-muted-foreground));
+  /* Searchable popup bounds stay independent of control density. */
+  --pm-select-search-content-min-width: 18rem;
+  --pm-select-search-content-max-width: 30rem;
+  --pm-select-search-list-max-height: 20rem;
+  --pm-select-search-list-viewport-max-height: 45vh;
+
+  /* Radio */
+  --pm-radio-size: var(--pm-size-1);
+  --pm-radio-dot-size: var(--pm-space-2);
+  --pm-radio-bg: var(--pm-control-bg);
+  --pm-radio-border: var(--pm-control-border);
+  --pm-radio-border-hover: var(--pm-control-border-hover);
+  --pm-radio-border-checked: hsl(var(--pm-primary));
+  --pm-radio-dot-bg: hsl(var(--pm-primary));
+  --pm-radio-focus-border: var(--pm-control-border-focus);
+  --pm-radio-focus-ring: var(--pm-control-focus-ring);
+  --pm-radio-bg-disabled: var(--pm-control-bg-disabled);
+  --pm-radio-border-disabled: var(--pm-control-border-disabled);
+  --pm-radio-dot-bg-disabled: var(--pm-control-fg-disabled);
+  --pm-radio-disabled-opacity: var(--pm-opacity-disabled);
+
+  /* Switch */
+  --pm-switch-width: 36px;
+  --pm-switch-height: var(--pm-space-5);
+  --pm-switch-padding: var(--pm-space-0_5);
+  --pm-switch-radius: var(--pm-radius-pill);
+  --pm-switch-bg: hsl(var(--pm-input));
+  --pm-switch-border: hsl(var(--pm-input));
+  --pm-switch-border-hover: hsl(var(--pm-border-hover));
+  --pm-switch-bg-checked: hsl(var(--pm-primary));
+  --pm-switch-border-checked: hsl(var(--pm-primary));
+  --pm-switch-thumb-size: var(--pm-indicator-3);
+  --pm-switch-thumb-bg: hsl(var(--pm-primary-foreground));
+  --pm-switch-thumb-shadow: var(--pm-shadow-1);
+  --pm-switch-thumb-translate: var(--pm-size-1);
+  --pm-switch-focus-border: var(--pm-control-border-focus);
+  --pm-switch-focus-ring: var(--pm-control-focus-ring);
+  --pm-switch-bg-disabled: var(--pm-control-bg-disabled);
+  --pm-switch-border-disabled: var(--pm-control-border-disabled);
+  --pm-switch-bg-checked-disabled: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 45%,
+    var(--pm-control-bg-disabled)
+  );
+  --pm-switch-border-checked-disabled: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 45%,
+    var(--pm-control-border-disabled)
+  );
+  --pm-switch-thumb-bg-disabled: hsl(var(--pm-muted-foreground));
+  --pm-switch-disabled-opacity: var(--pm-opacity-disabled);
+
+  /* OTP */
+  --pm-otp-gap: var(--pm-space-2);
+  --pm-otp-cell-width: var(--pm-control-height-md);
+  --pm-otp-cell-width-compact: var(--pm-control-height-sm);
+
+  /* Card */
+  --pm-card-bg: hsl(var(--pm-card));
+  --pm-card-fg: hsl(var(--pm-card-foreground));
+  --pm-card-border: hsl(var(--pm-border));
+  --pm-card-shadow: var(--pm-surface-elevation-shadow);
+  --pm-card-radius: var(--pm-radius-lg);
+  /* Define defaults here so ancestor-scoped custom properties reach the card. */
+  --pm-card-padding-x: var(--pm-space-4);
+  --pm-card-padding-y: var(--pm-space-4);
+  --pm-card-section-gap: var(--pm-space-4);
+  --pm-card-padding-x-compact: var(--pm-space-3);
+  --pm-card-padding-y-compact: var(--pm-space-3);
+  --pm-card-section-gap-compact: var(--pm-space-3);
+  --pm-card-padding-x-relaxed: var(--pm-space-6);
+  --pm-card-padding-y-relaxed: var(--pm-space-6);
+  --pm-card-section-gap-relaxed: var(--pm-space-6);
+  --pm-card-title-gap: var(--pm-space-1);
+  --pm-card-header-gap: var(--pm-space-3);
+  --pm-card-spatial-column-gap: var(--pm-space-3);
+  --pm-card-action-gap: var(--pm-space-2);
+  --pm-card-divider-width: var(--pm-border-width-1);
+  --pm-card-divider-color: hsl(var(--pm-border));
+  --pm-card-description-fg: hsl(var(--pm-muted-foreground));
+
+  --pm-card-outline-bg: transparent;
+  --pm-card-outline-fg: hsl(var(--pm-foreground));
+  --pm-card-outline-border: hsl(var(--pm-border));
+  --pm-card-outline-shadow: var(--pm-shadow-none);
+
+  --pm-card-subtle-bg: hsl(var(--pm-surface-subtle));
+  --pm-card-subtle-fg: hsl(var(--pm-foreground));
+  --pm-card-subtle-border: transparent;
+  --pm-card-subtle-shadow: var(--pm-shadow-none);
+
+  --pm-card-ghost-bg: transparent;
+  --pm-card-ghost-bg-hover: hsl(var(--pm-accent) / 0.4);
+  --pm-card-ghost-fg: hsl(var(--pm-foreground));
+  --pm-card-ghost-border: transparent;
+  --pm-card-ghost-shadow: var(--pm-shadow-none);
+
+  --pm-card-elevated-bg: hsl(var(--pm-card));
+  --pm-card-elevated-fg: hsl(var(--pm-card-foreground));
+  --pm-card-elevated-border: hsl(var(--pm-border-hover));
+  --pm-card-elevated-shadow: var(--pm-shadow-2);
+
+  --pm-card-title-font-size: var(--pm-text-md);
+  --pm-card-title-font-weight: var(--pm-font-weight-semibold);
+  --pm-card-title-line-height: var(--pm-leading-tight);
+  --pm-card-title-letter-spacing: -0.01em;
+
+  --pm-card-description-font-size: var(--pm-text-sm);
+  --pm-card-description-font-weight: var(--pm-font-weight-regular);
+  --pm-card-description-line-height: var(--pm-leading-base);
+
+  --pm-card-content-font-size: var(--pm-text-sm);
+  --pm-card-content-line-height: var(--pm-leading-base);
+
+  --pm-card-footer-font-size: var(--pm-text-sm);
+  --pm-card-footer-line-height: var(--pm-leading-base);
+
+  /* Card (Panel Variant) */
+  --pm-card-panel-bg: hsl(var(--pm-muted));
+  --pm-card-panel-fg: hsl(var(--pm-foreground));
+  --pm-card-panel-border: hsl(var(--pm-border));
+  --pm-card-panel-shadow: var(--pm-shadow-none);
+  --pm-card-panel-radius: var(--pm-radius-md);
+
+  /* List */
+  --pm-list-bg: hsl(var(--pm-card));
+  --pm-list-fg: hsl(var(--pm-foreground));
+  --pm-list-border: hsl(var(--pm-border));
+  --pm-list-outline-bg: transparent;
+  --pm-list-outline-border: hsl(var(--pm-border));
+  --pm-list-subtle-bg: hsl(var(--pm-surface-subtle));
+  --pm-list-subtle-border: hsl(var(--pm-border));
+  --pm-list-divider: hsl(var(--pm-border));
+  --pm-list-item-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-list-radius: var(--pm-radius-lg);
+  --pm-list-gap: var(--pm-space-3);
+  --pm-list-copy-gap: var(--pm-space-1);
+  --pm-list-metadata-gap: var(--pm-space-2);
+  --pm-list-action-gap: var(--pm-space-1);
+  --pm-list-item-padding-x: var(--pm-space-4);
+  --pm-list-item-padding-y: var(--pm-space-3);
+  --pm-list-item-padding-x-compact: var(--pm-space-3);
+  --pm-list-item-padding-y-compact: var(--pm-space-2);
+  --pm-list-item-padding-x-relaxed: var(--pm-space-5);
+  --pm-list-item-padding-y-relaxed: var(--pm-space-4);
+  --pm-list-leading-size: var(--pm-size-4);
+  --pm-list-leading-size-compact: var(--pm-size-3);
+  --pm-list-leading-size-relaxed: var(--pm-size-5);
+  --pm-list-leading-fg: hsl(var(--pm-muted-foreground));
+  --pm-list-title-fg: hsl(var(--pm-foreground));
+  --pm-list-title-font-size: var(--pm-text-sm);
+  --pm-list-title-font-weight: var(--pm-font-weight-semibold);
+  --pm-list-title-line-height: var(--pm-leading-tight);
+  --pm-list-description-fg: hsl(var(--pm-muted-foreground));
+  --pm-list-description-font-size: var(--pm-text-sm);
+  --pm-list-description-line-height: var(--pm-leading-base);
+  --pm-list-trailing-fg: hsl(var(--pm-muted-foreground));
+  --pm-list-transition-duration: var(--pm-dur-1);
+
+  /* Banner */
+  --pm-banner-radius: var(--pm-radius-lg);
+  --pm-banner-padding-x: var(--pm-space-4);
+  --pm-banner-padding-y: var(--pm-space-3);
+  --pm-banner-gap: var(--pm-space-3);
+  --pm-banner-font-size: var(--pm-text-sm);
+  --pm-banner-icon-size: var(--pm-indicator-5);
+  --pm-banner-title-weight: var(--pm-font-weight-medium);
+  --pm-banner-body-min-inline-size: 18rem;
+  --pm-banner-neutral-bg: hsl(var(--pm-surface-subtle));
+  --pm-banner-neutral-fg: hsl(var(--pm-foreground));
+  --pm-banner-neutral-border: hsl(var(--pm-border));
+  --pm-banner-neutral-icon: hsl(var(--pm-muted-foreground));
+  --pm-banner-info-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 7%,
+    hsl(var(--pm-card))
+  );
+  --pm-banner-info-border: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 24%,
+    hsl(var(--pm-border))
+  );
+  --pm-banner-info-icon: hsl(var(--pm-info-text));
+  --pm-banner-success-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 7%,
+    hsl(var(--pm-card))
+  );
+  --pm-banner-success-border: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 24%,
+    hsl(var(--pm-border))
+  );
+  --pm-banner-success-icon: hsl(var(--pm-success-text));
+  --pm-banner-warning-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 7%,
+    hsl(var(--pm-card))
+  );
+  --pm-banner-warning-border: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 24%,
+    hsl(var(--pm-border))
+  );
+  --pm-banner-warning-icon: hsl(var(--pm-warning-text));
+  --pm-banner-danger-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-danger)) 7%,
+    hsl(var(--pm-card))
+  );
+  --pm-banner-danger-border: color-mix(
+    in srgb,
+    hsl(var(--pm-danger)) 24%,
+    hsl(var(--pm-border))
+  );
+  --pm-banner-danger-icon: hsl(var(--pm-danger-text));
+
+  /* Callout */
+  --pm-callout-radius: var(--pm-radius-lg);
+  --pm-callout-gap: var(--pm-space-3);
+  --pm-callout-padding-x-sm: var(--pm-space-3);
+  --pm-callout-padding-y-sm: var(--pm-space-2);
+  --pm-callout-padding-x-md: var(--pm-space-4);
+  --pm-callout-padding-y-md: var(--pm-space-3);
+  --pm-callout-font-size-sm: var(--pm-text-xs);
+  --pm-callout-font-size-md: var(--pm-text-sm);
+  --pm-callout-title-weight: var(--pm-font-weight-medium);
+  --pm-callout-body-min-inline-size: 16rem;
+  --pm-callout-neutral-bg: hsl(var(--pm-surface-subtle));
+  --pm-callout-neutral-border: hsl(var(--pm-border));
+  --pm-callout-neutral-icon: hsl(var(--pm-muted-foreground));
+  --pm-callout-info-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 9%,
+    hsl(var(--pm-card))
+  );
+  --pm-callout-info-border: color-mix(
+    in srgb,
+    hsl(var(--pm-info)) 28%,
+    hsl(var(--pm-border))
+  );
+  --pm-callout-info-icon: hsl(var(--pm-info-text));
+  --pm-callout-success-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 9%,
+    hsl(var(--pm-card))
+  );
+  --pm-callout-success-border: color-mix(
+    in srgb,
+    hsl(var(--pm-success)) 28%,
+    hsl(var(--pm-border))
+  );
+  --pm-callout-success-icon: hsl(var(--pm-success-text));
+  --pm-callout-warning-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 9%,
+    hsl(var(--pm-card))
+  );
+  --pm-callout-warning-border: color-mix(
+    in srgb,
+    hsl(var(--pm-warning)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-callout-warning-icon: hsl(var(--pm-warning-text));
+  --pm-callout-danger-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-danger)) 9%,
+    hsl(var(--pm-card))
+  );
+  --pm-callout-danger-border: color-mix(
+    in srgb,
+    hsl(var(--pm-danger)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-callout-danger-icon: hsl(var(--pm-danger-text));
+  --pm-callout-fg: hsl(var(--pm-foreground));
+
+  /* Empty / error state */
+  --pm-empty-state-bg: hsl(var(--pm-card));
+  --pm-empty-state-fg: hsl(var(--pm-card-foreground));
+  --pm-empty-state-border: hsl(var(--pm-border));
+  --pm-empty-state-radius: var(--pm-radius-lg);
+  --pm-empty-state-padding-sm: var(--pm-space-4);
+  --pm-empty-state-padding-md: var(--pm-space-8);
+  --pm-empty-state-padding-lg: var(--pm-space-10);
+  --pm-empty-state-gap: var(--pm-space-3);
+  --pm-empty-state-max-width: 28rem;
+  --pm-empty-state-icon-size: var(--pm-size-5);
+  --pm-empty-state-icon-bg: hsl(var(--pm-muted));
+  --pm-empty-state-icon-fg: hsl(var(--pm-foreground));
+  --pm-empty-state-info-icon-bg: hsl(var(--pm-info) / 0.12);
+  --pm-empty-state-info-icon-fg: hsl(var(--pm-info-text));
+  --pm-error-state-icon-bg: hsl(var(--pm-danger) / 0.12);
+  --pm-error-state-icon-fg: hsl(var(--pm-danger-text));
+
+  /* Page composition */
+  --pm-page-gap: var(--pm-space-4);
+  --pm-page-padding: var(--pm-space-5);
+  --pm-page-padding-compact: var(--pm-space-3);
+  --pm-page-header-gap: var(--pm-space-4);
+  --pm-page-header-copy-gap: var(--pm-space-1);
+  --pm-page-header-copy-min-width: 20rem;
+  --pm-page-header-copy-flex-basis: 24rem;
+  --pm-page-header-title-size: var(--pm-text-2xl);
+  --pm-page-header-title-weight: var(--pm-font-weight-bold);
+  --pm-page-header-description-fg: hsl(var(--pm-muted-foreground));
+  --pm-page-header-description-font-size: var(--pm-text-sm);
+  --pm-container-padding-x: var(--pm-space-5);
+  --pm-container-padding-x-compact: var(--pm-space-3);
+  --pm-container-max-sm: 36rem;
+  --pm-container-max-md: 48rem;
+  --pm-container-max-lg: 56rem;
+  --pm-container-max-xl: 72rem;
+  --pm-container-padding-y-sm: var(--pm-space-4);
+  --pm-container-padding-y-md: var(--pm-space-4);
+  --pm-container-padding-y-lg: var(--pm-space-10);
+
+  /* Toolbar */
+  --pm-toolbar-bg: hsl(var(--pm-background));
+  /* isolated toolbar geometry and accessible focus overrides. */
+  --pm-toolbar-border-width: var(--pm-border-width-1);
+  --pm-toolbar-group-gap: var(--pm-space-1);
+  --pm-toolbar-separator-width: var(--pm-border-width-1);
+  --pm-toolbar-separator-margin-inline: var(--pm-space-1);
+  --pm-toolbar-item-focus-width: var(--pm-border-width-2);
+  --pm-toolbar-item-focus-color: hsl(var(--pm-primary));
+  --pm-toolbar-border: hsl(var(--pm-border));
+  --pm-toolbar-radius: var(--pm-radius-md);
+  --pm-toolbar-padding: var(--pm-space-1);
+  --pm-toolbar-gap: var(--pm-space-1);
+  --pm-toolbar-height: var(--pm-size-3);
+  --pm-toolbar-item-radius: var(--pm-radius-sm);
+  --pm-toolbar-item-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-toolbar-item-bg-active: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 10%,
+    hsl(var(--pm-card))
+  );
+  --pm-toolbar-item-fg-active: hsl(var(--pm-primary-text));
+  --pm-toolbar-item-border-active: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 34%,
+    hsl(var(--pm-border))
+  );
+
+  /* Checkbox */
+  --pm-checkbox-size: var(--pm-indicator-4);
+  --pm-checkbox-radius: var(--pm-radius-xs);
+  --pm-checkbox-indicator-size: var(--pm-indicator-3);
+  --pm-checkbox-bg: var(--pm-control-bg);
+  --pm-checkbox-border: var(--pm-control-border);
+  --pm-checkbox-border-hover: var(--pm-control-border-hover);
+  --pm-checkbox-check: hsl(var(--pm-primary-foreground));
+  --pm-checkbox-checked-bg: hsl(var(--pm-primary));
+  --pm-checkbox-disabled-bg: var(--pm-control-bg-disabled);
+  --pm-checkbox-disabled-fg: var(--pm-control-fg-disabled);
+  --pm-checkbox-disabled-border: var(--pm-control-border-disabled);
+  --pm-checkbox-focus-border: var(--pm-control-border-focus);
+  --pm-checkbox-focus-ring: var(--pm-control-focus-ring);
+  --pm-checkbox-invalid-border: var(--pm-control-border-danger);
+  --pm-checkbox-invalid-ring: var(--pm-control-focus-ring-danger);
+  --pm-checkbox-shadow: var(--pm-control-shadow);
+
+  /* Popover */
+  --pm-popover-bg: hsl(var(--pm-popover));
+  --pm-popover-fg: hsl(var(--pm-popover-foreground));
+  --pm-popover-border: hsl(var(--pm-border));
+  --pm-popover-shadow: var(--pm-shadow-2);
+  --pm-popover-radius: var(--pm-radius-md);
+  --pm-popover-z: var(--pm-z-popover);
+  --pm-popover-min-width: 12rem;
+  --pm-popover-padding-x: var(--pm-space-3);
+  --pm-popover-padding-y: var(--pm-space-2);
+  --pm-popover-font-size: var(--pm-text-sm);
+  --pm-popover-line-height: var(--pm-leading-base);
+  --pm-popover-viewport-inset: var(--pm-space-4);
+  --pm-popover-motion-scale: 0.98;
+
+  /* Dropdown Menu */
+  --pm-dropdown-menu-bg: var(--pm-popover-bg);
+  --pm-dropdown-menu-fg: var(--pm-popover-fg);
+  --pm-dropdown-menu-border: var(--pm-popover-border);
+  --pm-dropdown-menu-shadow: var(--pm-popover-shadow);
+  --pm-dropdown-menu-radius: var(--pm-popover-radius);
+  --pm-dropdown-menu-z: var(--pm-popover-z);
+  --pm-dropdown-menu-min-width: var(--pm-popover-min-width);
+  --pm-dropdown-menu-max-width: 22rem;
+  --pm-dropdown-menu-viewport-inset: var(--pm-space-4);
+  --pm-dropdown-menu-shortcut-space: var(--pm-space-4);
+  --pm-dropdown-menu-line-height: var(--pm-leading-base);
+  --pm-dropdown-menu-padding: var(--pm-space-1);
+  --pm-dropdown-menu-font-size: var(--pm-text-sm);
+  --pm-dropdown-menu-item-height: var(--pm-size-3);
+  --pm-dropdown-menu-item-gap: var(--pm-space-2);
+  --pm-dropdown-menu-item-padding-x: var(--pm-space-2);
+  --pm-dropdown-menu-item-padding-y: var(--pm-space-1_5);
+  --pm-dropdown-menu-item-radius: var(--pm-radius-sm);
+  --pm-dropdown-menu-item-bg-highlighted: hsl(var(--pm-accent));
+  --pm-dropdown-menu-item-fg-highlighted: hsl(var(--pm-accent-foreground));
+  --pm-dropdown-menu-item-fg-disabled: hsl(var(--pm-muted-foreground));
+  --pm-dropdown-menu-item-fg-destructive: hsl(var(--pm-destructive-text));
+  --pm-dropdown-menu-item-bg-destructive-highlighted: hsl(
+    var(--pm-destructive) / 0.1
+  );
+  --pm-dropdown-menu-item-fg-destructive-highlighted: hsl(
+    var(--pm-destructive-text)
+  );
+  --pm-dropdown-menu-inset-padding: var(--pm-space-8);
+  --pm-dropdown-menu-indicator-size: var(--pm-indicator-2);
+  --pm-dropdown-menu-icon-size: var(--pm-indicator-4);
+  --pm-dropdown-menu-label-padding-y: var(--pm-space-1_5);
+  --pm-dropdown-menu-label-fg: hsl(var(--pm-muted-foreground));
+  --pm-dropdown-menu-label-font-size: var(--pm-text-xs);
+  --pm-dropdown-menu-label-font-weight: var(--pm-font-weight-semibold);
+  --pm-dropdown-menu-separator: hsl(var(--pm-border));
+  --pm-dropdown-menu-separator-margin-y: var(--pm-space-1);
+  --pm-dropdown-menu-shortcut-fg: hsl(var(--pm-muted-foreground));
+  --pm-dropdown-menu-shortcut-font-size: var(--pm-text-xs);
+
+  /* Tooltip */
+  --pm-tooltip-bg: hsl(var(--pm-popover));
+  --pm-tooltip-fg: hsl(var(--pm-popover-foreground));
+  --pm-tooltip-border: hsl(var(--pm-border));
+  --pm-tooltip-shadow: var(--pm-shadow-2);
+  --pm-tooltip-radius: var(--pm-radius-xs);
+  --pm-tooltip-padding: var(--pm-space-1) var(--pm-space-1_5);
+  --pm-tooltip-font-size: var(--pm-text-xs);
+  --pm-tooltip-max-width: 20rem;
+  --pm-tooltip-z: var(--pm-z-tooltip);
+
+  /* Overlay stack */
+  --pm-overlay-bg: hsl(var(--pm-overlay));
+  --pm-overlay-backdrop-blur: 2px;
+  --pm-modal-backdrop-z: var(--pm-z-modal-backdrop);
+  --pm-modal-z: var(--pm-z-modal);
+
+  /* Dialog */
+  --pm-dialog-bg: hsl(var(--pm-popover));
+  --pm-dialog-fg: hsl(var(--pm-popover-foreground));
+  --pm-dialog-border: hsl(var(--pm-border));
+  --pm-dialog-shadow: var(--pm-shadow-3);
+  --pm-dialog-radius: var(--pm-radius-lg);
+  --pm-dialog-gap: var(--pm-space-3);
+  --pm-dialog-padding-x: var(--pm-space-5);
+  --pm-dialog-padding-y: var(--pm-space-4);
+  --pm-dialog-max-width-sm: 24rem;
+  --pm-dialog-max-width-md: 32rem;
+  --pm-dialog-max-width-lg: 42rem;
+  --pm-dialog-max-width-xl: 48rem;
+  --pm-dialog-header-gap: var(--pm-space-2);
+  /* Use existing spacing primitives; preserve all shipped defaults. */
+  --pm-dialog-header-action-gap: var(--pm-space-2);
+  --pm-dialog-footer-gap: var(--pm-space-2);
+  --pm-dialog-description-gap: var(--pm-space-1);
+  --pm-dialog-close-inset: var(--pm-space-4);
+  --pm-dialog-viewport-inset: var(--pm-space-4);
+  --pm-dialog-title-font-size: var(--pm-text-lg);
+  --pm-dialog-title-font-weight: var(--pm-font-weight-semibold);
+  --pm-dialog-description-font-size: var(--pm-text-sm);
+  --pm-dialog-description-fg: hsl(var(--pm-muted-foreground));
+
+  /* Sheet */
+  --pm-sheet-bg: hsl(var(--pm-popover));
+  --pm-sheet-fg: hsl(var(--pm-popover-foreground));
+  --pm-sheet-border: hsl(var(--pm-border));
+  --pm-sheet-shadow: var(--pm-shadow-3);
+  --pm-sheet-gap: var(--pm-space-3);
+  --pm-sheet-padding: var(--pm-space-4);
+  --pm-sheet-inline-max-width-sm: 24rem;
+  --pm-sheet-inline-max-width-md: 26rem;
+  --pm-sheet-inline-max-width-lg: 42rem;
+  --pm-sheet-inline-max-width-xl: 48rem;
+  --pm-sheet-block-max-height: 75dvh;
+  --pm-sheet-header-gap: var(--pm-space-1_5);
+  --pm-sheet-footer-gap: var(--pm-space-2);
+  --pm-sheet-title-font-size: var(--pm-text-md);
+  --pm-sheet-title-font-weight: var(--pm-font-weight-semibold);
+  --pm-sheet-description-font-size: var(--pm-text-sm);
+  --pm-sheet-description-fg: hsl(var(--pm-muted-foreground));
+
+  /* Toast */
+  --pm-toast-bg: hsl(var(--pm-popover));
+  --pm-toast-fg: hsl(var(--pm-popover-foreground));
+  --pm-toast-border: hsl(var(--pm-border));
+  --pm-toast-shadow: var(--pm-shadow-2);
+  --pm-toast-radius: var(--pm-radius-md);
+  --pm-toast-font-size: var(--pm-text-sm);
+  --pm-toast-padding-sm: var(--pm-space-3);
+  --pm-toast-padding-md: var(--pm-space-4);
+  --pm-toast-padding-lg: var(--pm-space-5);
+  --pm-toast-title-font-size-sm: var(--pm-text-sm);
+  --pm-toast-title-font-size-md: var(--pm-text-sm);
+  --pm-toast-title-font-size-lg: var(--pm-text-md);
+  --pm-toast-description-font-size-sm: var(--pm-text-xs);
+  --pm-toast-description-font-size-md: var(--pm-text-xs);
+  --pm-toast-description-font-size-lg: var(--pm-text-sm);
+  --pm-toast-column-gap: var(--pm-space-3);
+  --pm-toast-row-gap: var(--pm-space-1);
+  --pm-toast-icon-block-offset: var(--pm-space-0_5);
+  --pm-toast-content-gap: var(--pm-space-1);
+  --pm-toast-title-weight: var(--pm-font-weight-semibold);
+  --pm-toast-description-fg: hsl(var(--pm-muted-foreground));
+  --pm-toast-description-line-height: var(--pm-leading-relaxed);
+  --pm-toast-actions-block-gap: var(--pm-space-2);
+  --pm-toast-close-inset: var(--pm-space-2);
+  --pm-toast-close-reserve: var(--pm-btn-height-sm);
+  --pm-toast-accent-success: hsl(var(--pm-success));
+  --pm-toast-accent-warning: hsl(var(--pm-warning));
+  --pm-toast-accent-destructive: hsl(var(--pm-danger));
+  --pm-toast-accent-info: hsl(var(--pm-info));
+  --pm-toast-viewport-gap: var(--pm-space-2);
+  --pm-toast-viewport-offset: var(--pm-space-4);
+  --pm-toast-viewport-max-width: 24rem;
+  --pm-toast-accent-width: 3px;
+  --pm-toast-z: var(--pm-z-toast);
+
+  /* Navigation menu */
+  --pm-nav-gap: var(--pm-space-1);
+  --pm-nav-sub-gap: var(--pm-space-0_5);
+  --pm-nav-item-gap: var(--pm-space-2);
+  --pm-nav-item-padding-x: var(--pm-space-3);
+  --pm-nav-item-padding-y: var(--pm-space-1);
+  --pm-nav-item-radius: var(--pm-radius-md);
+  --pm-nav-item-radius-pill: var(--pm-radius-pill);
+  --pm-nav-item-font-size: var(--pm-text-sm);
+  --pm-nav-item-font-weight-active: var(--pm-font-weight-medium);
+  --pm-nav-item-fg: hsl(var(--pm-muted-foreground));
+  --pm-nav-item-fg-hover: hsl(var(--pm-foreground));
+  --pm-nav-item-bg-hover: hsl(var(--pm-muted));
+  --pm-nav-item-bg-soft-hover: hsl(var(--pm-muted) / 0.7);
+  /* Selected navigation is a soft state, not a second primary button. */
+  --pm-nav-item-bg-active: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 9%,
+    hsl(var(--pm-sidebar-background))
+  );
+  --pm-nav-item-fg-active: hsl(var(--pm-primary-text));
+  --pm-nav-item-bg-soft-active: hsl(var(--pm-muted));
+  --pm-nav-item-fg-soft-active: hsl(var(--pm-foreground));
+  --pm-nav-item-focus-ring: var(--pm-focus-ring);
+  --pm-nav-arrow-fg: hsl(var(--pm-muted-foreground) / 0.75);
+  --pm-nav-arrow-stroke-width: 1.5px;
+  --pm-nav-initials-tracking: -0.02em;
+  --pm-nav-flyout-width: 18rem;
+  --pm-nav-flyout-max-height: 32rem;
+  --pm-nav-flyout-viewport-gutter: var(--pm-space-4);
+  --pm-nav-icon-size: var(--pm-indicator-4);
+  --pm-nav-display-icon-item-size: 2.25rem;
+  --pm-nav-display-icon-glyph-size: 1.25rem;
+  --pm-nav-sub-indent: var(--pm-space-4);
+  --pm-nav-sub-margin: var(--pm-space-3);
+  --pm-nav-sub-border: hsl(var(--pm-border));
+  --pm-nav-sub-offset: var(--pm-space-1);
+  --pm-nav-footer-margin: var(--pm-space-2);
+  --pm-nav-footer-padding: var(--pm-space-2);
+  --pm-nav-footer-border: hsl(var(--pm-border));
+  --pm-nav-transition-duration: var(--pm-dur-2);
+  --pm-nav-transition-ease: var(--pm-ease-standard);
+
+  /* Sidebar */
+  --pm-sidebar-top-offset: var(--pm-topbar-height, 0px);
+  --pm-sidebar-width: 12.5rem;
+  --pm-sidebar-width-mobile: 18rem;
+  --pm-sidebar-width-icon: 3rem;
+  --pm-sidebar-rail-item-size: var(--pm-nav-display-icon-item-size);
+  --pm-sidebar-rail-icon-size: var(--pm-nav-display-icon-glyph-size);
+  --pm-sidebar-trigger-size: var(--pm-size-3);
+  --pm-sidebar-inset-bg: hsl(var(--pm-background));
+  --pm-sidebar-inset-margin: var(--pm-space-2);
+  --pm-sidebar-inset-radius: var(--pm-radius-lg);
+  --pm-sidebar-inset-shadow: var(--pm-shadow-1);
+  /* Sidebar: preserve existing Sidebar geometry and visual defaults.
+   * Scoped overrides let consumers adjust Sidebar without editing utility CSS. */
+  --pm-sidebar-floating-padding: var(--pm-space-2);
+  --pm-sidebar-floating-radius: var(--pm-radius-lg);
+  --pm-sidebar-floating-shadow: var(--pm-shadow-1);
+  --pm-sidebar-section-padding: var(--pm-space-2);
+  --pm-sidebar-section-gap: var(--pm-space-2);
+  --pm-sidebar-control-height: var(--pm-size-3);
+  --pm-sidebar-group-action-size: var(--pm-space-5);
+  --pm-sidebar-group-action-hit-outset: var(--pm-space-2);
+  --pm-sidebar-group-action-offset-top: calc(var(--pm-space-3) + var(--pm-space-0_5));
+  --pm-sidebar-group-action-offset-end: var(--pm-space-3);
+  --pm-sidebar-brand-min-height: var(--pm-size-4);
+  --pm-sidebar-brand-max-width: 12rem;
+  --pm-sidebar-brand-size: var(--pm-sidebar-brand-min-height);
+  --pm-sidebar-item-foreground-opacity: 0.8;
+  --pm-sidebar-meta-foreground-opacity: 0.65;
+  --pm-sidebar-label-foreground-opacity: 0.7;
+  --pm-sidebar-group-label-duration: var(--pm-dur-2);
+  /* Account for Tailwind's actual legacy 4px rounded-md
+   * default. Do not silently substitute --pm-radius-md (6px). */
+  --pm-sidebar-user-gap: var(--pm-space-2);
+  --pm-sidebar-user-padding: var(--pm-space-2);
+  --pm-sidebar-user-radius: var(--pm-radius-sm);
+  --pm-sidebar-user-name-font-size: var(--pm-text-sm);
+  --pm-sidebar-user-name-font-weight: var(--pm-font-weight-medium);
+  --pm-sidebar-user-meta-font-size: var(--pm-text-xs);
+  --pm-sidebar-action-compact-font-size: var(--pm-text-xs);
+  --pm-sidebar-action-compact-font-weight: var(--pm-font-weight-medium);
+  --pm-sidebar-label-padding-x: var(--pm-space-2);
+  --pm-sidebar-label-radius: var(--pm-radius-sm);
+  --pm-sidebar-label-font-size: var(--pm-text-xs);
+  --pm-sidebar-label-font-weight: var(--pm-font-weight-medium);
+  --pm-sidebar-item-active-font-weight: var(--pm-nav-item-font-weight-active);
+  --pm-sidebar-focus-ring: 0 0 0 var(--pm-ring-width) hsl(var(--pm-sidebar-ring));
+  --pm-sidebar-transition-ease: linear;
+
+
+  /* Tabs */
+  /* vertical orientation is owned by Tabs rather than application flex classes. */
+  --pm-tabs-vertical-gap: var(--pm-space-4);
+  --pm-tabs-min-height: var(--pm-size-3);
+  --pm-tabs-radius: var(--pm-radius-md);
+  --pm-tabs-bg: hsl(var(--pm-muted));
+  --pm-tabs-fg: hsl(var(--pm-muted-foreground));
+  --pm-tabs-border: hsl(var(--pm-border));
+  --pm-tabs-border-width: var(--pm-border-width-1);
+  --pm-tabs-list-padding: var(--pm-space-1);
+  --pm-tabs-list-gap: var(--pm-space-1);
+  --pm-tabs-underline-gap: var(--pm-space-4);
+  --pm-tabs-trigger-radius: var(--pm-radius-md);
+  --pm-tabs-trigger-padding-x: var(--pm-space-3);
+  --pm-tabs-trigger-padding-y: var(--pm-space-1_5);
+  --pm-tabs-underline-padding-y: var(--pm-space-2);
+  --pm-tabs-trigger-bg-active: hsl(var(--pm-card));
+  --pm-tabs-trigger-fg-active: hsl(var(--pm-foreground));
+  --pm-tabs-trigger-border-solid-active: hsl(var(--pm-border-hover));
+  --pm-tabs-trigger-fg-hover: hsl(var(--pm-foreground));
+  --pm-tabs-trigger-border-active: hsl(var(--pm-primary));
+  --pm-tabs-trigger-shadow-active: var(--pm-shadow-1);
+  --pm-tabs-active-border-width: var(--pm-border-width-2);
+  --pm-tabs-font-size: var(--pm-text-sm);
+  --pm-tabs-font-weight: var(--pm-font-weight-medium);
+  --pm-tabs-content-margin-top: var(--pm-space-2);
+  --pm-tabs-focus-ring: var(--pm-focus-ring);
+  --pm-tabs-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-tabs-transition-duration: var(--pm-dur-2);
+  --pm-tabs-transition-ease: var(--pm-ease-standard);
+  --pm-tabs-overflow-fade-size: var(--pm-space-6);
+
+  /* Breadcrumb: additive aliases keep typography and root optical spacing locally overridable. */
+  --pm-breadcrumb-font-size: var(--pm-text-sm);
+  --pm-breadcrumb-root-optical-padding-top: var(--pm-space-0_5);
+  --pm-breadcrumb-fg: hsl(var(--pm-muted-foreground));
+  --pm-breadcrumb-fg-active: hsl(var(--pm-foreground));
+  --pm-breadcrumb-gap: var(--pm-space-2);
+  --pm-breadcrumb-gap-narrow: var(--pm-space-1);
+  --pm-breadcrumb-root-gap: var(--pm-space-1);
+  --pm-breadcrumb-item-height: var(--pm-size-2);
+  --pm-breadcrumb-icon-size: var(--pm-indicator-3);
+  --pm-breadcrumb-home-icon-offset-y: 1px;
+  --pm-breadcrumb-separator-size: var(--pm-indicator-3);
+  --pm-breadcrumb-separator-fg: hsl(var(--pm-muted-foreground));
+  --pm-breadcrumb-parent-max-width: 14rem;
+  --pm-breadcrumb-overflow-size: var(--pm-size-2);
+  --pm-breadcrumb-overflow-radius: var(--pm-radius-md);
+  --pm-breadcrumb-overflow-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-breadcrumb-overflow-menu-min-width: 12rem;
+  --pm-breadcrumb-focus-ring: var(--pm-focus-ring);
+
+  /* Pagination */
+  /* Visual-neutral, individually overridable Pagination affordances. */
+  --pm-pagination-link-gap: var(--pm-space-2);
+  --pm-pagination-item-padding-inline: var(--pm-space-3);
+  --pm-pagination-item-padding-inline-narrow: var(--pm-space-2);
+  --pm-pagination-icon-size: var(--pm-indicator-4);
+  --pm-pagination-ellipsis-fg: hsl(var(--pm-muted-foreground));
+  --pm-pagination-gap: var(--pm-space-1);
+  --pm-pagination-item-size: var(--pm-size-3);
+  --pm-pagination-item-radius: var(--pm-radius-md);
+  --pm-pagination-item-fg: hsl(var(--pm-foreground));
+  --pm-pagination-item-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-pagination-item-bg-active: hsl(var(--pm-surface-active));
+  --pm-pagination-item-border-active: hsl(var(--pm-border));
+  --pm-pagination-font-size: var(--pm-text-sm);
+  --pm-pagination-font-weight: var(--pm-font-weight-medium);
+  --pm-pagination-focus-ring: var(--pm-focus-ring);
+  --pm-pagination-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-pagination-transition-duration: var(--pm-dur-2);
+  --pm-pagination-transition-ease: var(--pm-ease-standard);
+
+  /* host-only SlotFrame: diagnostic appearance is a component-owned
+     contract; visual defaults match its original CSS. No global density change. */
+  --pm-slot-frame-radius: var(--pm-radius-lg);
+  --pm-slot-frame-debug-bg-start: color-mix(in srgb, hsl(var(--pm-primary)) 8%, hsl(var(--pm-surface)));
+  --pm-slot-frame-debug-bg-end: color-mix(in srgb, hsl(var(--pm-surface)) 98%, hsl(var(--pm-background)));
+  --pm-slot-frame-debug-border-width: var(--pm-border-width-2);
+  --pm-slot-frame-debug-border-color: color-mix(in srgb, hsl(var(--pm-primary)) 52%, transparent);
+  --pm-slot-frame-debug-label-inset-inline: var(--pm-indicator-3);
+  --pm-slot-frame-debug-label-padding-block: 3px;
+  --pm-slot-frame-debug-label-padding-inline: calc(var(--pm-space-2) + var(--pm-space-0_5));
+  --pm-slot-frame-debug-label-radius: var(--pm-radius-full);
+  --pm-slot-frame-debug-label-bg: hsl(var(--pm-primary));
+  --pm-slot-frame-debug-label-fg: hsl(var(--pm-primary-foreground));
+  --pm-slot-frame-debug-label-font-size: var(--pm-text-xs);
+  --pm-slot-frame-debug-label-font-weight: var(--pm-font-weight-semibold);
+  --pm-slot-frame-debug-label-letter-spacing: 0.02em;
+  --pm-slot-frame-debug-label-line-height: 1.2;
+  --pm-slot-frame-debug-label-shadow: 0 4px 12px color-mix(in srgb, hsl(var(--pm-primary)) 30%, transparent);
+  --pm-slot-frame-region-gap: var(--pm-space-2);
+
+  /* Accordion */
+  --pm-accordion-border: hsl(var(--pm-border));
+  --pm-accordion-item-border: hsl(var(--pm-border));
+  --pm-accordion-border-width: var(--pm-border-width-1);
+  --pm-accordion-trigger-fg: hsl(var(--pm-foreground));
+  --pm-accordion-trigger-fg-hover: hsl(var(--pm-foreground));
+  --pm-accordion-trigger-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-accordion-trigger-padding-x: var(--pm-space-2);
+  --pm-accordion-trigger-padding-y: var(--pm-space-4);
+  --pm-accordion-trigger-gap: var(--pm-space-3);
+  --pm-accordion-trigger-radius: var(--pm-radius-sm);
+  --pm-accordion-content-fg: hsl(var(--pm-foreground));
+  --pm-accordion-content-padding: 0 var(--pm-space-2) var(--pm-space-4);
+  --pm-accordion-font-size: var(--pm-text-sm);
+  --pm-accordion-font-weight: var(--pm-font-weight-medium);
+  --pm-accordion-icon-size: var(--pm-indicator-4);
+  --pm-accordion-icon-fg: hsl(var(--pm-muted-foreground));
+  --pm-accordion-focus-ring: var(--pm-focus-ring);
+  --pm-accordion-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-accordion-transition-duration: var(--pm-dur-2);
+  --pm-accordion-transition-ease: var(--pm-ease-standard);
+
+  /* Form */
+  --pm-form-item-margin-bottom: var(--pm-space-4);
+  --pm-form-vertical-label-margin-bottom: var(--pm-space-1);
+  --pm-form-horizontal-label-margin-right: var(--pm-space-4);
+  --pm-form-horizontal-label-width: 7.5rem;
+  --pm-form-message-margin-top: var(--pm-space-0_5);
+  --pm-form-message-font-size: var(--pm-text-sm);
+  --pm-form-label-font-size: var(--pm-text-sm);
+  --pm-form-label-font-weight: var(--pm-font-weight-medium);
+  --pm-form-label-color: hsl(var(--pm-foreground));
+  --pm-form-error-summary-padding: var(--pm-space-4);
+  --pm-form-error-summary-border-width: var(--pm-border-width-1);
+  --pm-form-error-summary-border: hsl(var(--pm-destructive) / 0.4);
+  --pm-form-error-summary-radius: var(--pm-radius-md);
+  --pm-form-error-summary-bg: hsl(var(--pm-destructive) / 0.05);
+  --pm-form-error-summary-fg: hsl(var(--pm-foreground));
+  --pm-form-error-summary-title-fg: hsl(var(--pm-destructive-text));
+  --pm-form-error-summary-title-weight: var(--pm-font-weight-medium);
+  --pm-form-error-summary-list-margin-top: var(--pm-space-2);
+  --pm-form-error-summary-list-padding-left: var(--pm-space-5);
+  --pm-form-error-summary-item-gap: var(--pm-space-1);
+  --pm-form-error-summary-underline-offset: var(--pm-space-0_5);
+  --pm-form-error-summary-focus-ring: var(--pm-focus-ring-danger);
+  --pm-wizard-progress-margin-bottom: var(--pm-space-8);
+  --pm-wizard-footer-gap: var(--pm-space-2);
+  --pm-wizard-footer-margin-top: var(--pm-space-8);
+  --pm-wizard-footer-padding-top: var(--pm-space-4);
+  --pm-wizard-footer-border-width: var(--pm-border-width-1);
+  --pm-wizard-footer-border: hsl(var(--pm-border));
+
+  /* Slider */
+  --pm-slider-track-bg: hsl(var(--pm-input));
+  --pm-slider-range-bg: hsl(var(--pm-primary));
+  --pm-slider-track-height: var(--pm-space-1);
+  --pm-slider-track-radius: var(--pm-radius-full);
+  --pm-slider-hit-height: var(--pm-size-3);
+  --pm-slider-vertical-length: calc(var(--pm-size-6) * 2);
+  --pm-slider-thumb-bg: hsl(var(--pm-background));
+  --pm-slider-thumb-border: hsl(var(--pm-primary));
+  --pm-slider-thumb-bg-disabled: hsl(var(--pm-disabled-bg));
+  --pm-slider-thumb-border-disabled: hsl(var(--pm-disabled-border));
+  --pm-slider-track-bg-disabled: hsl(var(--pm-disabled-border));
+  --pm-slider-range-bg-disabled: hsl(var(--pm-disabled-fg));
+  --pm-slider-thumb-size: var(--pm-space-5);
+  --pm-slider-thumb-border-width: var(--pm-border-width-2);
+  --pm-slider-thumb-radius: var(--pm-radius-full);
+  --pm-slider-thumb-shadow: var(--pm-shadow-1);
+  --pm-slider-thumb-hover-scale: 1.08;
+  --pm-slider-focus-ring: var(--pm-focus-ring);
+  --pm-slider-disabled-opacity: 1;
+  --pm-slider-transition-duration: var(--pm-dur-2);
+  --pm-slider-transition-ease: var(--pm-ease-standard);
+
+  /* Rate */
+  --pm-rate-star-size: var(--pm-space-5);
+  --pm-rate-star-color: hsl(var(--pm-muted));
+  --pm-rate-star-color-active: hsl(var(--pm-warning));
+  --pm-rate-gap: var(--pm-space-0_5);
+  --pm-rate-hit-padding: var(--pm-space-1);
+  --pm-rate-focus-radius: var(--pm-radius-sm);
+  --pm-rate-focus-ring: var(--pm-focus-ring);
+  --pm-rate-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-rate-hover-scale: 1.08;
+  --pm-rate-transition-duration: var(--pm-dur-1);
+  --pm-rate-transition-ease: var(--pm-ease-standard);
+
+  /* ColorPicker */
+  --pm-color-picker-width: 15rem;
+  --pm-color-picker-swatch-size: var(--pm-space-5);
+  --pm-color-picker-swatch-border: hsl(var(--pm-border));
+  --pm-color-picker-swatch-radius: var(--pm-radius-sm);
+  --pm-color-picker-trigger-width: 100%;
+  --pm-color-picker-trigger-gap: var(--pm-space-2);
+  --pm-color-picker-content-padding: var(--pm-space-3);
+  --pm-color-picker-content-gap: var(--pm-space-3);
+  --pm-color-picker-grid-columns: 8;
+  --pm-color-picker-grid-columns-compact: 6;
+  --pm-color-picker-grid-gap: var(--pm-space-1);
+  --pm-color-picker-preset-radius: var(--pm-radius-xs);
+  --pm-color-picker-preset-hover-scale: 1.08;
+  --pm-color-picker-focus-ring: var(--pm-focus-ring);
+
+  /* Mentions */
+  --pm-mentions-popover-width: 12.5rem;
+  --pm-mentions-popover-max-height: 15.625rem;
+  --pm-mentions-popover-padding-y: var(--pm-space-1);
+  --pm-mentions-offset: var(--pm-space-1);
+  --pm-mentions-item-padding: var(--pm-space-2) var(--pm-space-3);
+  --pm-mentions-item-bg-hover: hsl(var(--pm-surface-hover));
+
+  /* Tree */
+  --pm-tree-node-height: var(--pm-size-3);
+  --pm-tree-node-padding-x: var(--pm-space-2);
+  --pm-tree-node-icon-size: var(--pm-size-2);
+  --pm-tree-icon-glyph-size: var(--pm-indicator-4);
+  --pm-tree-node-icon-margin: var(--pm-space-1);
+  --pm-tree-node-content-margin: var(--pm-space-2);
+  --pm-tree-indent: var(--pm-size-2);
+  --pm-tree-node-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-tree-node-bg-selected: hsl(var(--pm-primary) / 0.12);
+
+  /* TreeSelect */
+  --pm-tree-select-content-width: 300px;
+  --pm-tree-select-content-max-height: 320px;
+
+  /* Cascader */
+  --pm-cascader-menu-width: 180px;
+  --pm-cascader-menu-height: 240px;
+  --pm-cascader-menu-max-height: var(--pm-cascader-menu-height);
+  --pm-cascader-item-bg-selected: hsl(var(--pm-primary) / 0.08);
+  --pm-cascader-item-bg-terminal-selected: hsl(var(--pm-primary) / 0.14);
+
+  /* TimePicker */
+  --pm-time-picker-content-max-height: 240px;
+
+  /* Transfer */
+  --pm-transfer-list-width: 200px;
+  --pm-transfer-list-height: 300px;
+  --pm-transfer-list-height-compact: 15rem;
+  --pm-transfer-bg: var(--pm-control-bg);
+  --pm-transfer-fg: var(--pm-control-fg);
+  --pm-transfer-border: var(--pm-control-border);
+  --pm-transfer-radius: var(--pm-control-radius);
+  --pm-transfer-item-bg-hover: hsl(var(--pm-surface-hover));
+
+  /* Upload */
+  --pm-upload-list-item-height: var(--pm-size-4);
+  --pm-upload-dropzone-min-height: 7rem;
+  --pm-upload-border-dashed: var(--pm-border-width-1) dashed
+    var(--pm-control-border);
+  --pm-upload-border-hover: var(--pm-control-border-hover);
+  --pm-upload-border-active: var(--pm-control-border-focus);
+  --pm-upload-radius: var(--pm-control-radius);
+  --pm-upload-bg: var(--pm-control-bg);
+  --pm-upload-bg-hover: hsl(var(--pm-surface-hover) / 0.45);
+  --pm-upload-bg-active: hsl(var(--pm-primary) / 0.06);
+  --pm-upload-fg: var(--pm-control-fg);
+  --pm-upload-item-bg: hsl(var(--pm-surface-hover));
+  --pm-upload-max-width: 200px;
+  --pm-upload-progress-width: 10rem;
+
+  /* DatePicker */
+  --pm-date-picker-min-width: 320px;
+  --pm-date-picker-cell-size: 36px;
+  --pm-date-picker-grid-gap: 2px;
+  --pm-date-picker-range-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 14%,
+    transparent
+  );
+  --pm-date-picker-range-radius: var(--pm-radius-sm);
+  --pm-date-picker-content-padding: var(--pm-space-3);
+  --pm-date-picker-panel-gap: var(--pm-space-4);
+  --pm-date-picker-today-selected-border: hsl(var(--pm-primary-foreground) / 0.7);
+
+  /* Stepper — governed local aliases preserve original visual defaults. */
+  --pm-stepper-root-gap: var(--pm-space-2);
+  --pm-stepper-control-gap: var(--pm-space-3);
+  --pm-stepper-content-gap: var(--pm-space-0_5);
+  --pm-stepper-title-fg: hsl(var(--pm-foreground));
+  --pm-stepper-description-fg: hsl(var(--pm-muted-foreground));
+  --pm-stepper-title-size: var(--pm-text-sm);
+  --pm-stepper-title-weight: var(--pm-font-weight-medium);
+  --pm-stepper-description-size: var(--pm-text-xs);
+  --pm-stepper-glyph-size: var(--pm-indicator-4);
+  --pm-stepper-number-size-sm: var(--pm-text-xs);
+  --pm-stepper-number-size-md: var(--pm-text-sm);
+  --pm-stepper-number-size-lg: var(--pm-text-md);
+  --pm-stepper-number-weight: var(--pm-font-weight-bold);
+  --pm-stepper-indicator-border-width: var(--pm-border-width-2);
+  --pm-stepper-icon-size-sm: var(--pm-space-6);
+  --pm-stepper-icon-size-md: var(--pm-space-8);
+  --pm-stepper-icon-size-lg: var(--pm-space-10);
+  --pm-stepper-connector-width: var(--pm-border-width-2);
+  --pm-stepper-active-bg: hsl(var(--pm-primary));
+  --pm-stepper-active-fg: hsl(var(--pm-primary-foreground));
+  --pm-stepper-completed-bg: hsl(var(--pm-primary));
+  --pm-stepper-completed-fg: hsl(var(--pm-primary-foreground));
+  --pm-stepper-error-bg: hsl(var(--pm-danger));
+  --pm-stepper-error-fg: hsl(var(--pm-destructive-foreground));
+  --pm-stepper-pending-bg: hsl(var(--pm-card));
+  --pm-stepper-pending-fg: hsl(var(--pm-muted-foreground));
+  --pm-stepper-connector-color: hsl(var(--pm-border-hover));
+  --pm-stepper-connector-color-completed: hsl(var(--pm-primary));
+  --pm-stepper-focus-ring: var(--pm-focus-ring);
+  --pm-stepper-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-stepper-conn-pos-sm: var(--pm-space-3);
+  --pm-stepper-conn-pos-md: var(--pm-space-4);
+  --pm-stepper-conn-pos-lg: var(--pm-space-5);
+  --pm-stepper-conn-offset-sm: var(--pm-space-4);
+  --pm-stepper-conn-offset-md: var(--pm-space-5);
+  --pm-stepper-conn-offset-lg: var(--pm-space-6);
+  /* Preserve the old 15/11/19px defaults; scoped icon size overrides should also
+     set the matching offset (computed custom properties inherit resolved values). */
+  --pm-stepper-conn-left-vertical: calc(
+    (var(--pm-stepper-icon-size-md) - var(--pm-stepper-connector-width)) / 2
+  );
+  --pm-stepper-conn-left-vertical-sm: calc(
+    (var(--pm-stepper-icon-size-sm) - var(--pm-stepper-connector-width)) / 2
+  );
+  --pm-stepper-conn-left-vertical-lg: calc(
+    (var(--pm-stepper-icon-size-lg) - var(--pm-stepper-connector-width)) / 2
+  );
+
+  /* Command */
+  --pm-command-bg: var(--pm-popover);
+  --pm-command-fg: var(--pm-foreground);
+  --pm-command-border: var(--pm-border);
+  --pm-command-radius: var(--pm-radius-lg);
+
+  --pm-command-input-height: var(--pm-control-height-md);
+  --pm-command-input-padding-x: var(--pm-control-padding-x-md);
+  --pm-command-input-focus-border: var(--pm-control-border-focus);
+  --pm-command-list-max-height: 300px;
+  --pm-command-scrollbar-width: var(--pm-space-1_5);
+  --pm-command-scrollbar-thumb: hsl(var(--pm-muted-foreground) / 0.3);
+  --pm-command-scrollbar-track: transparent;
+
+  --pm-command-item-radius: var(--pm-radius-md);
+  /* direct aliases preserve existing Tailwind defaults, but enable
+     scoped consumer overrides without changing shared typography/spacing. */
+  --pm-command-item-disabled-opacity: var(--pm-opacity-disabled);
+  --pm-command-empty-padding-y: var(--pm-space-6);
+  --pm-command-empty-font-size: var(--pm-text-sm);
+  --pm-command-empty-line-height: var(--pm-leading-base);
+  --pm-command-group-padding: var(--pm-space-1);
+  --pm-command-shortcut-gap: var(--pm-space-0);
+  --pm-command-shortcut-font-size: var(--pm-text-xs);
+  --pm-command-shortcut-line-height: var(--pm-leading-tight);
+  --pm-command-shortcut-letter-spacing: 0.1em;
+  --pm-command-footer-gap: var(--pm-space-2);
+  --pm-command-footer-padding-x: var(--pm-space-3);
+  --pm-command-footer-padding-y: var(--pm-space-2);
+  --pm-command-footer-font-size: var(--pm-text-xs);
+  --pm-command-footer-line-height: var(--pm-leading-tight);
+
+  --pm-command-group-heading-padding: var(--pm-space-2) var(--pm-space-4);
+  --pm-command-group-heading-font-size: var(--pm-text-xs);
+  --pm-command-group-heading-font-weight: var(--pm-font-weight-medium);
+  --pm-command-group-heading-fg: var(--pm-muted-foreground);
+
+  /* Typography: subtle-text alpha retains the existing 75% muted foreground,
+     independently overrideable without changing the semantic colour. */
+  --pm-typography-subtle-alpha: 0.75;
+
+  /* Kbd */
+  --pm-kbd-radius: var(--pm-radius-sm);
+  --pm-kbd-font-family: var(--pm-font-mono);
+  --pm-kbd-key-bg: hsl(var(--pm-muted));
+  --pm-kbd-key-fg: hsl(var(--pm-muted-foreground));
+  --pm-kbd-key-border: hsl(var(--pm-border));
+  --pm-kbd-border-bottom-sm: 1.5px;
+  --pm-kbd-border-bottom-md: var(--pm-border-width-2);
+  --pm-kbd-border-bottom-lg: 2.5px;
+  /* Relative keycap geometry retains the current 0.85em / em-based scale.
+     Values are Kbd-owned because em units intentionally follow Kbd size. */
+  --pm-kbd-glyph-font-scale: 0.85em;
+  --pm-kbd-key-min-size-default: 1.5em;
+  --pm-kbd-key-min-size-sm: 1.6em;
+  --pm-kbd-key-min-size-md: 1.8em;
+  --pm-kbd-key-min-size-lg: 2em;
+  --pm-kbd-key-line-height: var(--pm-leading-none);
+  --pm-kbd-key-shadow: 0 var(--pm-border-width-1) 0 hsl(var(--pm-foreground) / 0.05);
+  --pm-kbd-separator-fg: hsl(var(--pm-muted-foreground));
+  --pm-kbd-variant-border-foreground-mix: 15%;
+
+  /* Collapsible motion follows the existing animation contract. */
+  --pm-collapsible-motion-duration: var(--pm-dur-2);
+  --pm-collapsible-motion-easing: var(--pm-ease-standard);
+
+  /* Panel */
+  --pm-panel-bg: hsl(var(--pm-card));
+  --pm-panel-fg: hsl(var(--pm-foreground));
+  --pm-panel-border: hsl(var(--pm-border));
+  --pm-panel-border-width: var(--pm-border-width-1);
+  --pm-panel-radius: var(--pm-radius-lg);
+  --pm-panel-shadow: var(--pm-surface-elevation-shadow);
+  --pm-panel-padding: var(--pm-space-3);
+  --pm-panel-title-fg: hsl(var(--pm-foreground));
+  --pm-panel-title-font-size: var(--pm-text-md);
+  --pm-panel-title-font-weight: var(--pm-font-weight-semibold);
+  --pm-panel-title-line-height: var(--pm-leading-tight);
+  --pm-panel-actions-gap: var(--pm-space-2);
+  --pm-panel-error-padding-y: var(--pm-space-2);
+  --pm-panel-error-fg: hsl(var(--pm-destructive-text));
+  --pm-panel-error-font-size: var(--pm-text-sm);
+
+  /* DataTable */
+  --pm-datatable-header-bg: hsl(var(--pm-muted));
+  --pm-datatable-header-fg: hsl(var(--pm-muted-foreground));
+  --pm-datatable-header-border: hsl(var(--pm-border));
+  --pm-datatable-header-font-weight: var(--pm-font-weight-semibold);
+  --pm-datatable-header-font-size: var(--pm-text-xs);
+  --pm-datatable-header-padding-x: var(--pm-space-2);
+  --pm-datatable-header-padding-y: var(--pm-space-1_5);
+  --pm-datatable-viewport-height: 400px;
+  --pm-datatable-resizer-width: var(--pm-space-1);
+  --pm-datatable-faceted-filter-width: 200px;
+  --pm-datatable-filter-menu-width: 220px;
+  --pm-datatable-filter-panel-width: 400px;
+  --pm-datatable-filter-panel-max-height: 520px;
+  --pm-datatable-view-options-width: 13.5rem;
+  --pm-datatable-view-options-icon-size: var(--pm-indicator-2);
+  --pm-datatable-column-option-reorder-icon-size: var(--pm-indicator-2);
+  --pm-datatable-page-size-trigger-width: var(--pm-size-3);
+  --pm-datatable-page-size-content-width: var(--pm-size-5);
+  --pm-datatable-row-actions-menu-width: 11.25rem;
+  --pm-datatable-header-z: 10;
+  --pm-datatable-sticky-cell-z: 20;
+  --pm-datatable-sticky-header-cell-z: 30;
+  --pm-datatable-drag-z: 40;
+  --pm-datatable-drag-overlay-z: 40;
+
+  /* Row */
+  --pm-datatable-row-bg: hsl(var(--pm-card));
+  --pm-datatable-row-hover-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-muted)) 72%,
+    hsl(var(--pm-card))
+  );
+  --pm-datatable-row-border: hsl(var(--pm-border));
+  --pm-datatable-row-padding-x: var(--pm-space-2);
+  --pm-datatable-row-padding-y: var(--pm-space-1_5);
+  --pm-datatable-row-font-size: var(--pm-text-sm);
+  --pm-datatable-row-fg: hsl(var(--pm-foreground));
+
+  /* Selected Row */
+  --pm-datatable-row-selected-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 10%,
+    hsl(var(--pm-card))
+  );
+  --pm-datatable-reorder-handle-opacity: 0.38;
+  --pm-datatable-header-action-size: var(--pm-size-2);
+  --pm-datatable-header-action-icon-size: var(--pm-indicator-2);
+  --pm-datatable-filter-trigger-opacity: 0.48;
+  --pm-datatable-filter-trigger-active-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 10%,
+    hsl(var(--pm-card))
+  );
+  --pm-datatable-filter-trigger-active-border: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 30%,
+    hsl(var(--pm-border))
+  );
+  --pm-datatable-filter-trigger-active-fg: hsl(var(--pm-primary));
+
+  /* Selection Bar */
+  --pm-datatable-selection-bar-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 6%,
+    hsl(var(--pm-card))
+  );
+  --pm-datatable-selection-bar-border: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 22%,
+    hsl(var(--pm-border))
+  );
+  --pm-datatable-selection-bar-fg: hsl(var(--pm-foreground));
+  --pm-datatable-selection-bar-radius: var(--pm-radius-md);
+  --pm-datatable-selection-clear-height: var(--pm-btn-height-compact-sm);
+
+  /* Borders */
+  --pm-datatable-border-width: var(--pm-border-width-1);
+  --pm-datatable-radius: var(--pm-radius-md);
+
+  /* Virtualization */
+  --pm-datatable-virtual-scrollbar-width: var(--pm-space-2);
+  --pm-datatable-virtual-scrollbar-thumb: hsl(var(--pm-muted-foreground) / 0.3);
+  --pm-datatable-virtual-scrollbar-track: transparent;
+
+  /* Timeline */
+  --pm-timeline-dot-size: var(--pm-indicator-3);
+  --pm-timeline-dot-inner-size: var(--pm-space-2);
+  --pm-timeline-connector-width: var(--pm-border-width-2);
+  --pm-timeline-connector-color: hsl(var(--pm-border-hover));
+  --pm-timeline-dot-color: hsl(var(--pm-primary));
+  --pm-timeline-timestamp-fg: color-mix(
+    in srgb,
+    hsl(var(--pm-muted-foreground)) 78%,
+    hsl(var(--pm-foreground))
+  );
+  --pm-timeline-title-fg: hsl(var(--pm-foreground));
+  --pm-timeline-description-fg: hsl(var(--pm-muted-foreground));
+  --pm-timeline-item-padding-bottom: var(--pm-space-4);
+  --pm-timeline-horizontal-item-min-width: 200px;
+
+  /* ScrollArea */
+  --pm-scroll-area-scrollbar-size: 10px;
+  --pm-scroll-area-scrollbar-padding: var(--pm-space-0_5);
+  --pm-scroll-area-hit-target: 44px;
+  --pm-scroll-area-thumb-bg: hsl(var(--pm-muted-foreground) / 0.3);
+  --pm-scroll-area-thumb-bg-hover: hsl(var(--pm-muted-foreground) / 0.5);
+  --pm-scroll-area-track-bg: transparent;
+  --pm-scroll-area-track-bg-hover: hsl(var(--pm-muted) / 0.1);
+  --pm-scroll-area-thumb-radius: var(--pm-radius-pill);
+  --pm-scroll-area-shadow-size: var(--pm-size-2);
+  --pm-scroll-area-shadow-bg: hsl(var(--pm-background) / 0.4);
+  --pm-scroll-area-transition-duration: var(--pm-dur-1);
+  --pm-scroll-area-shadow-transition-duration: var(--pm-dur-2);
+
+  /* Resizable */
+  --pm-resizable-handle-bg: hsl(var(--pm-border));
+  --pm-resizable-handle-bg-active: hsl(var(--pm-primary));
+  --pm-resizable-handle-width: var(--pm-space-2);
+  /* Resizable grip: visual-neutral aliases for the existing grip. */
+  --pm-resizable-grip-height: var(--pm-space-4);
+  --pm-resizable-grip-width: var(--pm-space-3);
+  --pm-resizable-grip-icon-size: calc(var(--pm-space-2) + var(--pm-space-0_5));
+  --pm-resizable-grip-radius: var(--pm-radius-sm);
+  --pm-resizable-grip-border-width: var(--pm-border-width-1);
+  --pm-resizable-grip-bg: hsl(var(--pm-border));
+  --pm-resizable-grip-border-color: hsl(var(--pm-border));
+  /* preserve Tailwind's 1px ring and 1px white-offset legacy
+   * without hardcoding them in TSX. Consumers may scope a semantic offset. */
+  --pm-resizable-focus-ring-width: var(--pm-border-width-1);
+  --pm-resizable-focus-ring-offset: var(--pm-border-width-1);
+  --pm-resizable-focus-ring-color: hsl(var(--pm-ring));
+  --pm-resizable-focus-ring-offset-color: hsl(var(--pm-neutral-0));
+
+  /* Progress */
+  --pm-progress-height: var(--pm-space-1);
+  --pm-progress-track-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-muted-foreground)) 18%,
+    hsl(var(--pm-muted))
+  );
+  --pm-progress-radius: var(--pm-radius-pill);
+  --pm-progress-primary-bg: hsl(var(--pm-primary));
+  --pm-progress-success-bg: hsl(var(--pm-success));
+  --pm-progress-warning-bg: hsl(var(--pm-warning));
+  --pm-progress-destructive-bg: hsl(var(--pm-destructive));
+  --pm-progress-label-fg: hsl(var(--pm-foreground));
+  --pm-progress-value-fg: hsl(var(--pm-muted-foreground));
+  --pm-progress-label-font-size: var(--pm-text-sm);
+  --pm-progress-value-font-size: var(--pm-text-sm);
+  --pm-progress-overlay-font-size: var(--pm-text-xs);
+  --pm-progress-label-font-weight: var(--pm-font-weight-medium);
+  --pm-progress-header-gap: var(--pm-space-2);
+  --pm-progress-header-margin-bottom: var(--pm-space-1);
+  --pm-progress-circular-size: var(--pm-size-4);
+  --pm-progress-circular-stroke-width: var(--pm-border-width-2);
+  --pm-progress-transition-duration: var(--pm-dur-3);
+  --pm-progress-transition-ease: var(--pm-ease-standard);
+  --pm-progress-indeterminate-duration: 1.5s;
+
+  /* DescriptionList */
+  --pm-description-list-label-width: 8.75rem;
+  --pm-description-list-item-padding-x: var(--pm-space-3);
+  --pm-description-list-item-padding-y: var(--pm-space-2);
+  --pm-description-list-item-padding-y-compact: var(--pm-space-1_5);
+  --pm-description-list-item-gap: var(--pm-space-1_5);
+  --pm-description-list-label-padding-right: var(--pm-space-4);
+  /* Logical alias keeps pre-existing caller overrides working in RTL. */
+  --pm-description-list-label-padding-inline-end: var(--pm-description-list-label-padding-right);
+  --pm-description-list-value-gap: var(--pm-space-2);
+  --pm-description-list-fg: hsl(var(--pm-foreground));
+  --pm-description-list-label-fg: hsl(var(--pm-muted-foreground));
+  --pm-description-list-font-size: var(--pm-text-sm);
+  --pm-description-list-label-weight: var(--pm-font-weight-semibold);
+  --pm-description-list-label-letter-spacing: -0.01em;
+  --pm-description-list-line-height: var(--pm-leading-base);
+  --pm-description-list-zebra-bg: hsl(var(--pm-muted) / 0.3);
+  --pm-description-list-divider: hsl(var(--pm-border) / 0.5);
+  --pm-description-list-divider-width: var(--pm-border-width-1);
+  --pm-description-list-status-size: var(--pm-space-2);
+  --pm-description-list-status-success: hsl(var(--pm-success));
+  --pm-description-list-status-warning: hsl(var(--pm-warning));
+  --pm-description-list-status-error: hsl(var(--pm-destructive));
+  --pm-description-list-status-info: hsl(var(--pm-info));
+  --pm-description-list-status-default: hsl(var(--pm-muted-foreground) / 0.4);
+  --pm-description-list-transition-duration: var(--pm-dur-2);
+
+  /* Calendar */
+  --pm-calendar-bg: hsl(var(--pm-card));
+  --pm-calendar-border: hsl(var(--pm-border));
+  --pm-calendar-grid-border: color-mix(
+    in srgb,
+    var(--pm-calendar-border) 82%,
+    transparent
+  );
+  --pm-calendar-height: 40rem;
+  --pm-calendar-radius: var(--pm-radius-md);
+  --pm-calendar-cell-min-height: 100px;
+  --pm-calendar-cell-min-height-compact: 80px;
+  --pm-calendar-header-bg: hsl(var(--pm-muted));
+  --pm-calendar-header-fg: hsl(var(--pm-muted-foreground));
+  --pm-calendar-day-bg-hover: hsl(var(--pm-surface-hover));
+  --pm-calendar-event-bg: hsl(var(--pm-primary));
+  --pm-calendar-event-fg: hsl(var(--pm-primary-foreground));
+  --pm-calendar-event-radius: var(--pm-radius-sm);
+  --pm-calendar-event-padding-x: var(--pm-space-1);
+  --pm-calendar-event-padding-y: var(--pm-space-0_5);
+  --pm-calendar-outside-text: hsl(var(--pm-muted-foreground));
+  --pm-calendar-time-axis-width: 60px;
+  --pm-calendar-time-axis-width-compact: 48px;
+  --pm-calendar-time-event-inset: var(--pm-space-1);
+  --pm-calendar-agenda-time-width: 120px;
+  --pm-calendar-drop-bg: hsl(var(--pm-primary) / 0.1);
+  --pm-calendar-drop-bg-strong: hsl(var(--pm-primary) / 0.2);
+  --pm-calendar-drag-z: 4;
+  /* Pre-existing Calendar state colours/opacity now owned centrally;
+     values remain identical in both light and dark themes. */
+  --pm-calendar-outside-bg: hsl(var(--pm-muted) / 0.1);
+  --pm-calendar-time-event-border: hsl(var(--pm-background) / 0.5);
+  --pm-calendar-time-event-hover-opacity: 0.9;
+  --pm-calendar-agenda-item-bg: hsl(var(--pm-surface-hover) / 0.5);
+  --pm-calendar-agenda-item-hover-bg: hsl(var(--pm-surface-hover) / 0.8);
+  --pm-calendar-slot-hover-bg: hsl(var(--pm-primary) / 0.06);
+  /* Visual-neutral drag feedback, with a separately scoped semantic role. */
+  --pm-calendar-drag-opacity: var(--pm-opacity-disabled);
+  /* Keeps week columns readable when the calendar itself becomes narrow. */
+  --pm-calendar-time-column-min-width: 80px;
+}

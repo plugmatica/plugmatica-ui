@@ -1,0 +1,13 @@
+.pm-search-input-clear {
+  color: hsl(var(--pm-muted-foreground));
+}
+
+/* Keep this rule (still needed) */
+.pm-input[type="search"]::-webkit-search-decoration,
+.pm-input[type="search"]::-webkit-search-cancel-button,
+.pm-input[type="search"]::-webkit-search-results-button,
+.pm-input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}

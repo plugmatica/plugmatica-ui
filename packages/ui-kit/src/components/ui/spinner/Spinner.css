@@ -1,0 +1,39 @@
+@layer components {
+  .pm-spinner {
+    display: block;
+    width: var(--pm-spinner-size-md);
+    height: var(--pm-spinner-size-md);
+    border: var(--pm-spinner-border-width) solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--pm-radius-full);
+    animation: pm-spinner-spin var(--pm-spinner-duration) linear infinite;
+  }
+
+  .pm-spinner[data-size="sm"] {
+    width: var(--pm-spinner-size-sm);
+    height: var(--pm-spinner-size-sm);
+  }
+
+  .pm-spinner[data-size="md"] {
+    width: var(--pm-spinner-size-md);
+    height: var(--pm-spinner-size-md);
+  }
+
+  .pm-spinner[data-size="lg"] {
+    width: var(--pm-spinner-size-lg);
+    height: var(--pm-spinner-size-lg);
+  }
+
+  /* Motion-sensitive users retain the visible ring, without continuous rotation. */
+  @media (prefers-reduced-motion: reduce) {
+    .pm-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes pm-spinner-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

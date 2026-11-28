@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "standardSemanticProps": {
+    "ButtonProps": "action",
+    "CopyButtonProps": "action",
+    "CardProps": "card",
+    "DataTableProps": "table",
+    "FormFieldWrapperExtensionProps": "field",
+    "FormProps": "form",
+    "GridProps": "grid",
+    "NavMenuProps": "nav_menu",
+    "PageHeaderProps": "page_header",
+    "PageProps": "page",
+    "PanelProps": "panel",
+    "SettingsSectionProps": "settings_section",
+    "TabsProps": "tabs",
+    "WizardProps": "wizard"
+  },
+  "structuredActions": {
+    "ToolbarProps": {
+      "modelProps": ["items"],
+      "handlerProps": ["onAction", "onToggleChange", "onGroupValueChange"],
+      "escapeHatch": "children"
+    },
+    "PageHeaderProps": {
+      "modelProps": ["actions"],
+      "handlerProps": ["onAction"],
+      "escapeHatch": "actionContent"
+    },
+    "EmptyStateProps": {
+      "modelProps": ["primaryAction", "secondaryAction"],
+      "handlerProps": ["onAction"],
+      "escapeHatch": "actionContent"
+    },
+    "ErrorStateProps": {
+      "modelProps": ["retryAction"],
+      "inherits": "EmptyStateProps"
+    }
+  },
+  "intentionallyComposedActionRegions": {
+    "CardProps": ["actions"],
+    "PanelProps": ["actions"],
+    "SettingsSectionProps": ["actions"],
+    "DialogProps": ["headerActions", "footer"],
+    "ToastProps": ["actions"],
+    "CalloutProps": ["actions"]
+  }
+}

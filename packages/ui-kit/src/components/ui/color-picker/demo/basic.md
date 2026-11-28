@@ -1,0 +1,1 @@
+Uncontrolled picker via `defaultValue` and `onValueChange`; the picker owns the internal selection, and the preview simply observes local changes. Select swatches, edit a hex value or use the native color input. No changes are persisted.

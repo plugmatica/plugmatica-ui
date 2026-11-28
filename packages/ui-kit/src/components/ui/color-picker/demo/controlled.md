@@ -1,0 +1,1 @@
+The `value` is owned by the parent. Select a color inside the picker or press either external button; all paths update the same state and status. Shows why `onValueChange` is essential in controlled use.

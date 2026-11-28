@@ -1,0 +1,1 @@
+Three distinct owner-driven states are shown: an unfiltered empty collection, an initial loading placeholder and a recoverable error. `loading` does not fetch data; the owner supplies its own loading and error state.

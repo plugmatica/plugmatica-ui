@@ -1,0 +1,124 @@
+.pm-typography-text {
+  margin: 0;
+  font-family: var(--pm-font-sans);
+  color: hsl(var(--pm-foreground));
+}
+
+/* ============================
+     Size
+     ============================ */
+
+.pm-typography-text[data-size="xs"] {
+  font-size: var(--pm-text-xs);
+}
+
+.pm-typography-text[data-size="sm"] {
+  font-size: var(--pm-text-sm);
+}
+
+.pm-typography-text[data-size="md"] {
+  font-size: var(--pm-text-md);
+}
+
+.pm-typography-text[data-size="lg"] {
+  font-size: var(--pm-text-lg);
+}
+
+.pm-typography-text[data-size="xl"] {
+  font-size: var(--pm-text-xl);
+}
+
+.pm-typography-text[data-size="2xl"] {
+  font-size: var(--pm-text-2xl);
+}
+
+/* ============================
+     Weight
+     ============================ */
+
+.pm-typography-text[data-weight="regular"] {
+  font-weight: var(--pm-font-weight-regular);
+}
+
+.pm-typography-text[data-weight="medium"] {
+  font-weight: var(--pm-font-weight-medium);
+}
+
+.pm-typography-text[data-weight="semibold"] {
+  font-weight: var(--pm-font-weight-semibold);
+}
+
+.pm-typography-text[data-weight="bold"] {
+  font-weight: var(--pm-font-weight-bold);
+}
+
+/* ============================
+     Color
+     ============================ */
+
+.pm-typography-text[data-color="default"] {
+  color: hsl(var(--pm-foreground));
+}
+
+.pm-typography-text[data-color="muted"] {
+  color: hsl(var(--pm-muted-foreground));
+}
+
+.pm-typography-text[data-color="subtle"] {
+  color: hsl(var(--pm-muted-foreground) / var(--pm-typography-subtle-alpha));
+}
+
+.pm-typography-text[data-color="primary"] {
+  color: hsl(var(--pm-primary-text));
+}
+
+.pm-typography-text[data-color="success"] {
+  color: hsl(var(--pm-success-text));
+}
+
+.pm-typography-text[data-color="warning"] {
+  color: hsl(var(--pm-warning-text));
+}
+
+.pm-typography-text[data-color="danger"] {
+  color: hsl(var(--pm-danger-text));
+}
+
+.pm-typography-text[data-color="inherit"] {
+  color: inherit;
+}
+
+/* ============================
+     Line height
+     ============================ */
+
+.pm-typography-text[data-leading="none"] {
+  line-height: var(--pm-leading-none);
+}
+
+.pm-typography-text[data-leading="tight"] {
+  line-height: var(--pm-leading-tight);
+}
+
+.pm-typography-text[data-leading="base"] {
+  line-height: var(--pm-leading-base);
+}
+
+.pm-typography-text[data-leading="relaxed"] {
+  line-height: var(--pm-leading-relaxed);
+}
+
+/* ============================
+     Behaviour
+     ============================ */
+
+.pm-typography-text[data-truncate] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-typography-text[data-nowrap] {
+  white-space: nowrap;
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@plugmatica/ui-kit": ["./src/index.ts"],
+      "@plugmatica/ui-kit/host": ["./src/host.ts"]
+    },
+    "noEmit": true
+  },
+  "include": ["src/**/*.demo.tsx", "src/**/demo/**/*.tsx"]
+}

@@ -1,0 +1,1 @@
+A free-form numeric draft with an accessible name and optional increment/decrement buttons. Type a number, press Enter or blur to commit. Intermediate strings such as `-` or `1.` are preserved while editing.

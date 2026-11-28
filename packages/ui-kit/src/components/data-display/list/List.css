@@ -1,0 +1,176 @@
+@layer components {
+  .pm-list {
+    box-sizing: border-box;
+    --_pm-list-item-padding-x: var(--pm-list-item-padding-x);
+    --_pm-list-item-padding-y: var(--pm-list-item-padding-y);
+    --_pm-list-leading-size: var(--pm-list-leading-size);
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    color: var(--pm-list-fg);
+    background: var(--pm-list-bg);
+    border: var(--pm-border-width-1) solid var(--pm-list-border);
+    border-radius: var(--pm-list-radius);
+    container-type: inline-size;
+  }
+
+  .pm-list[data-variant="outline"] {
+    background: var(--pm-list-outline-bg);
+    border-color: var(--pm-list-outline-border);
+  }
+
+  .pm-list[data-variant="subtle"] {
+    background: var(--pm-list-subtle-bg);
+    border-color: var(--pm-list-subtle-border);
+  }
+
+  .pm-list-empty {
+    list-style: none;
+  }
+
+  .pm-list-item {
+    display: flex;
+    min-width: 0;
+    align-items: stretch;
+    transition: background-color var(--pm-list-transition-duration)
+      var(--pm-ease-standard);
+  }
+
+  .pm-list[data-dividers="true"] .pm-list-item:not(:last-child) {
+    border-bottom: var(--pm-border-width-1) solid var(--pm-list-divider);
+  }
+
+  .pm-list-item[data-interactive="true"]:hover {
+    background: var(--pm-list-item-bg-hover);
+  }
+
+  .pm-list-item[data-disabled="true"] {
+    opacity: var(--pm-opacity-disabled);
+  }
+
+  .pm-list-main {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--pm-list-gap);
+    padding: var(--_pm-list-item-padding-y) var(--_pm-list-item-padding-x);
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+  }
+
+  button.pm-list-main,
+  a.pm-list-main {
+    cursor: pointer;
+  }
+
+  .pm-list-main:focus-visible {
+    box-shadow: inset 0 0 0 var(--pm-ring-width)
+      color-mix(in srgb, hsl(var(--pm-ring)) 65%, transparent);
+  }
+
+  .pm-list-leading {
+    display: flex;
+    width: var(--_pm-list-leading-size);
+    height: var(--_pm-list-leading-size);
+    flex: 0 0 var(--_pm-list-leading-size);
+    align-items: center;
+    justify-content: center;
+    color: var(--pm-list-leading-fg);
+  }
+
+  .pm-list-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--pm-list-copy-gap);
+  }
+
+  .pm-list-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--pm-list-metadata-gap);
+    flex-wrap: wrap;
+  }
+
+  .pm-list-title {
+    min-width: 0;
+    color: var(--pm-list-title-fg);
+    font-size: var(--pm-list-title-font-size);
+    font-weight: var(--pm-list-title-font-weight);
+    line-height: var(--pm-list-title-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .pm-list-description {
+    min-width: 0;
+    color: var(--pm-list-description-fg);
+    font-size: var(--pm-list-description-font-size);
+    line-height: var(--pm-list-description-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .pm-list-metadata,
+  .pm-list-trailing,
+  .pm-list-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
+  .pm-list-metadata {
+    gap: var(--pm-list-metadata-gap);
+  }
+
+  .pm-list-trailing {
+    color: var(--pm-list-trailing-fg);
+  }
+
+  .pm-list-actions {
+    gap: var(--pm-list-action-gap);
+    padding-inline-end: var(--_pm-list-item-padding-x);
+  }
+
+  .pm-list[data-density="compact"] {
+    --_pm-list-item-padding-x: var(--pm-list-item-padding-x-compact);
+    --_pm-list-item-padding-y: var(--pm-list-item-padding-y-compact);
+    --_pm-list-leading-size: var(--pm-list-leading-size-compact);
+  }
+
+  .pm-list[data-density="relaxed"] {
+    --_pm-list-item-padding-x: var(--pm-list-item-padding-x-relaxed);
+    --_pm-list-item-padding-y: var(--pm-list-item-padding-y-relaxed);
+    --_pm-list-leading-size: var(--pm-list-leading-size-relaxed);
+  }
+
+  @container (max-width: 36rem) {
+    .pm-list-empty {
+      list-style: none;
+    }
+
+    .pm-list-item {
+      flex-wrap: wrap;
+    }
+
+    .pm-list-actions {
+      width: 100%;
+      justify-content: flex-end;
+      padding: 0 var(--_pm-list-item-padding-x) var(--_pm-list-item-padding-y);
+    }
+
+    .pm-list-heading {
+      align-items: flex-start;
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Formatting and alignment changes append to a local history. Undo/Redo move through stored snapshots and disable themselves at either boundary. A text preview reflects bold, italic, underline and alignment; no backend editor is implied.

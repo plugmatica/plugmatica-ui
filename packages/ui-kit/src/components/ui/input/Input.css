@@ -1,0 +1,238 @@
+@layer components {
+  .pm-input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    height: var(--pm-input-height-md);
+    padding-inline: var(--pm-input-padding-x, var(--pm-space-3));
+    padding-block: var(--pm-input-padding-y-md, var(--pm-space-1));
+    border-radius: var(--pm-input-radius);
+    border-width: var(--pm-border-width-1);
+    border-style: solid;
+
+    background: var(--pm-input-bg);
+    color: var(--pm-input-fg);
+    border-color: var(--pm-input-border);
+
+    font-size: var(--pm-input-font-size-md);
+    line-height: var(--pm-leading-base);
+
+    outline: none;
+    box-shadow: var(--pm-input-shadow);
+    transition:
+      border-color var(--pm-input-transition-duration)
+        var(--pm-input-transition-ease),
+      box-shadow var(--pm-input-transition-duration)
+        var(--pm-input-transition-ease),
+      background-color var(--pm-input-transition-duration)
+        var(--pm-input-transition-ease),
+      color var(--pm-input-transition-duration) var(--pm-input-transition-ease);
+  }
+
+  .pm-input::placeholder {
+    color: var(--pm-input-placeholder);
+  }
+
+  .pm-input:read-only {
+    background: var(--pm-input-bg-readonly);
+    cursor: default;
+  }
+
+  .pm-input:not(:disabled):not(:read-only):hover {
+    border-color: var(--pm-input-border-hover);
+  }
+
+  .pm-input:focus-visible:not([aria-invalid="true"]) {
+    border-color: var(--pm-input-border-focus);
+    box-shadow: var(--pm-input-focus-ring);
+  }
+
+  .pm-input[aria-invalid="true"] {
+    border-color: var(--pm-input-border-danger);
+  }
+
+  .pm-input[aria-invalid="true"]:focus-visible {
+    box-shadow: var(--pm-input-focus-ring-danger);
+  }
+
+  .pm-input:disabled {
+    cursor: not-allowed;
+    background: var(--pm-input-bg-disabled);
+    color: var(--pm-input-fg-disabled);
+    border-color: var(--pm-input-border-disabled);
+  }
+
+  .pm-input[data-size="sm"] {
+    height: var(--pm-input-height-sm);
+    padding-block: var(--pm-input-padding-y-sm, var(--pm-space-1));
+    font-size: var(--pm-input-font-size-sm);
+  }
+
+  .pm-input[data-size="lg"] {
+    height: var(--pm-input-height-lg);
+    padding-block: var(--pm-input-padding-y-lg, var(--pm-space-1_5));
+    font-size: var(--pm-input-font-size-lg);
+  }
+
+  /* File input affordances */
+  .pm-input::file-selector-button {
+    height: calc(var(--pm-input-height-md) - (2 * var(--pm-space-1)));
+    border: 0;
+    background: transparent;
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+    color: var(--pm-input-fg);
+    margin-inline-end: var(--pm-space-2);
+    cursor: pointer;
+  }
+
+  .pm-input:disabled::file-selector-button {
+    cursor: not-allowed;
+  }
+
+  /* ============================
+     Wrapper / Adornments
+     ============================ */
+
+  .pm-input-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    /* Local defaults derived from shared primitives */
+    --pm-affix-inset: var(
+      --pm-input-affix-inset,
+      var(--pm-space-3)
+    ); /* roomy by default */
+    --pm-action-inset: var(
+      --pm-input-action-inset,
+      var(--pm-space-1)
+    ); /* tight */
+
+    --pm-action-size: var(--pm-input-action-size-md);
+    --pm-icon-size: var(--pm-input-icon-size-md);
+
+    /* Reserve space = action size (simple, predictable) */
+    --pm-reserve: var(--pm-action-size);
+  }
+
+  .pm-input-wrap[data-size="sm"] {
+    --pm-action-size: var(--pm-input-action-size-sm);
+    --pm-icon-size: var(--pm-input-icon-size-sm);
+  }
+
+  .pm-input-wrap[data-size="lg"] {
+    --pm-action-size: var(--pm-input-action-size-lg);
+    --pm-icon-size: var(--pm-input-icon-size-lg);
+  }
+
+  :where(.pm-input-affix, .pm-input-action) {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Decorative affixes */
+  .pm-input-affix {
+    color: var(--pm-input-affix-fg, var(--pm-input-placeholder));
+    pointer-events: none;
+  }
+
+  .pm-input-prefix {
+    inset-inline-start: var(--pm-affix-inset);
+  }
+
+  .pm-input-suffix {
+    inset-inline-end: var(--pm-affix-inset);
+  }
+
+  :where(.pm-input-affix svg, .pm-input-action svg) {
+    width: var(--pm-icon-size);
+    height: var(--pm-icon-size);
+  }
+
+  /* Interactive actions */
+  .pm-input-action {
+    width: var(--pm-action-size);
+    height: var(--pm-action-size);
+    color: var(--pm-input-action-fg, var(--pm-input-placeholder));
+    pointer-events: auto;
+  }
+
+  .pm-input-start-action {
+    inset-inline-start: var(--pm-action-inset);
+  }
+
+  .pm-input-end-action {
+    inset-inline-end: var(--pm-action-inset);
+  }
+
+  /* Default styling for raw button actions */
+  .pm-input-action > button {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+    border-radius: var(--pm-radius-sm);
+    cursor: pointer;
+  }
+
+  .pm-input-action > button:disabled {
+    cursor: not-allowed;
+    opacity: var(--pm-opacity-disabled);
+  }
+
+  .pm-input-action > button:focus-visible {
+    box-shadow: var(--pm-input-focus-ring);
+  }
+
+  /* Padding reservation */
+  .pm-input-wrap:where([data-has-prefix], [data-has-start-action]) > .pm-input {
+    padding-inline-start: calc(
+      var(--pm-input-padding-x, var(--pm-space-3)) + var(--pm-reserve)
+    );
+  }
+
+  .pm-input-wrap:where([data-has-suffix], [data-has-end-action]) > .pm-input {
+    padding-inline-end: calc(
+      var(--pm-input-padding-x, var(--pm-space-3)) + var(--pm-reserve)
+    );
+  }
+
+  /* ============================
+     Opt-in compact alignment (NumberInput etc.)
+     ============================ */
+
+  /* Only when you explicitly opt-in, pull affixes inward to make room for actions */
+  .pm-input-wrap[data-adornments="compact"][data-has-end-action]
+    .pm-input-suffix {
+    inset-inline-end: calc(var(--pm-action-inset) + var(--pm-reserve));
+  }
+
+  .pm-input-wrap[data-adornments="compact"][data-has-start-action]
+    .pm-input-prefix {
+    inset-inline-start: calc(var(--pm-action-inset) + var(--pm-reserve));
+  }
+
+  /* Two-slot reservation when both exist */
+  .pm-input-wrap[data-has-prefix][data-has-start-action] > .pm-input {
+    padding-inline-start: calc(
+      var(--pm-input-padding-x, var(--pm-space-3)) + (2 * var(--pm-reserve))
+    );
+  }
+
+  .pm-input-wrap[data-has-suffix][data-has-end-action] > .pm-input {
+    padding-inline-end: calc(
+      var(--pm-input-padding-x, var(--pm-space-3)) + (2 * var(--pm-reserve))
+    );
+  }
+}

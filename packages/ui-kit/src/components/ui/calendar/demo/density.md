@@ -1,0 +1,1 @@
+Choose an `hourHeight` value to change the slot height and time-based event geometry together; the change is simulated only in this preview and does not alter theme or desktop density defaults. Click an event to see read-only feedback.

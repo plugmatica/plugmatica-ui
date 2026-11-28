@@ -1,0 +1,66 @@
+@layer components {
+  .pm-skeleton,
+  [data-slot="skeleton"] {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--pm-skeleton-radius);
+    background-color: var(--pm-skeleton-bg);
+  }
+
+  .pm-skeleton::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: var(--pm-skeleton-shimmer-width);
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      var(--pm-skeleton-shimmer),
+      transparent
+    );
+    animation: pm-skeleton-pulse var(--pm-skeleton-duration)
+      var(--pm-skeleton-ease) infinite;
+  }
+
+  .pm-skeleton-text {
+    width: 100%;
+    height: var(--pm-skeleton-text-height);
+  }
+
+  .pm-skeleton-title {
+    width: var(--pm-skeleton-title-width);
+    height: var(--pm-skeleton-title-height);
+  }
+
+  .pm-skeleton-avatar {
+    width: var(--pm-skeleton-avatar-size);
+    height: var(--pm-skeleton-avatar-size);
+    border-radius: var(--pm-radius-full);
+  }
+
+  .pm-skeleton-button {
+    width: var(--pm-skeleton-button-width);
+    height: var(--pm-skeleton-button-height);
+    border-radius: var(--pm-control-radius);
+  }
+
+  /* Keep the placeholder shape, but do not animate for motion-sensitive users. */
+  @media (prefers-reduced-motion: reduce) {
+    .pm-skeleton::after {
+      display: none;
+      animation: none;
+    }
+  }
+
+  @keyframes pm-skeleton-pulse {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+}

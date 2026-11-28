@@ -1,0 +1,1 @@
+Set `orientation="vertical"` on the **Tabs root**. The component supplies the adjacent list/content layout automatically, including wrapping long labels and a logical underline edge in RTL. A plain `listClassName` flex utility is unnecessary. Use `tabListAriaLabel` for an accessible section name; arrow keys follow vertical orientation.

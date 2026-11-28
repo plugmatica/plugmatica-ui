@@ -1,0 +1,1 @@
+Callout has two intentionally different padding and font-size presets: `sm` for compact inline notes and `md` for standard contextual guidance. Both use the same token-driven component; choose the size for its surrounding context, not for the message's severity.

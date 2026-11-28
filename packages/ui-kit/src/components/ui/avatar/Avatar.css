@@ -1,0 +1,67 @@
+@layer components {
+  .pm-avatar {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    background: var(--pm-avatar-bg);
+    color: var(--pm-avatar-fg);
+    font-weight: var(--pm-avatar-font-weight);
+    user-select: none;
+  }
+
+  .pm-avatar[data-shape="circle"] {
+    border-radius: var(--pm-avatar-radius-circle);
+  }
+
+  .pm-avatar[data-shape="square"] {
+    border-radius: var(--pm-avatar-radius-square);
+  }
+
+  .pm-avatar[data-size="sm"] {
+    width: var(--pm-avatar-size-sm);
+    height: var(--pm-avatar-size-sm);
+    font-size: var(--pm-avatar-font-size-sm);
+  }
+
+  .pm-avatar[data-size="md"] {
+    width: var(--pm-avatar-size-md);
+    height: var(--pm-avatar-size-md);
+    font-size: var(--pm-avatar-font-size-md);
+  }
+
+  .pm-avatar[data-size="lg"] {
+    width: var(--pm-avatar-size-lg);
+    height: var(--pm-avatar-size-lg);
+    font-size: var(--pm-avatar-font-size-lg);
+  }
+
+  .pm-avatar[data-size="xl"] {
+    width: var(--pm-avatar-size-xl);
+    height: var(--pm-avatar-size-xl);
+    font-size: var(--pm-avatar-font-size-xl);
+  }
+
+  .pm-avatar-image,
+  .pm-avatar-fallback {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pm-avatar-image {
+    object-fit: cover;
+  }
+
+  .pm-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pm-avatar-fallback > svg {
+    width: 1em;
+    height: 1em;
+  }
+}

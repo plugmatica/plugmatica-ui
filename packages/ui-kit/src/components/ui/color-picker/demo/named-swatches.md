@@ -1,0 +1,1 @@
+Use `{value,label}` objects instead of bare hex strings to provide meaningful accessible names. The popover supports arrow/Home/End focus movement within the swatch grid; Enter/Space selects. A visible status reports the current named color.

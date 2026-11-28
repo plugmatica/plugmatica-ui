@@ -1,0 +1,369 @@
+/* ========= PRIMITIVES ========= */
+:root {
+  /* Spacing */
+  --pm-space-0: 0px;
+
+  /* Micro spacing (use sparingly) */
+  --pm-space-0_5: 2px; /* tiny vertical padding, hairline gaps */
+  --pm-space-1: 4px;
+  --pm-space-1_5: 6px; /* occasional compact padding */
+
+  /* Core scale */
+  --pm-space-2: 8px;
+  --pm-space-3: 12px;
+  --pm-space-4: 16px;
+  --pm-space-5: 20px;
+  --pm-space-6: 24px;
+  --pm-space-8: 32px;
+  --pm-space-10: 40px;
+  --pm-space-12: 48px;
+  --pm-space-16: 64px;
+  --pm-space-20: 80px;
+  --pm-space-24: 96px;
+
+  /* Sizes (controls) */
+  --pm-size-1: 16px;
+  --pm-size-2: 24px;
+  --pm-size-3: 32px;
+  --pm-size-4: 40px;
+  --pm-size-5: 48px;
+  --pm-size-6: 56px;
+
+  /* Indicators (checkbox, radio, switch, icons) */
+  --pm-indicator-2: 12px;
+  --pm-indicator-3: 14px;
+  --pm-indicator-4: 16px;
+  --pm-indicator-5: 18px;
+  --pm-indicator-6: 20px;
+
+  /* Radius */
+  --pm-radius-xs: 3px;
+  --pm-radius-sm: 4px;
+  --pm-radius-md: 6px;
+  --pm-radius-lg: 8px;
+  --pm-radius-2xl: 12px;
+  --pm-radius-pill: 9999px;
+  --pm-radius-full: var(--pm-radius-pill);
+
+  /* Borders */
+  --pm-border-width-1: 1px;
+  --pm-border-width-2: 2px;
+
+  /* Typography */
+  --pm-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  --pm-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+
+  --pm-font-weight-regular: 400;
+  --pm-font-weight-normal: var(--pm-font-weight-regular);
+  --pm-font-weight-medium: 500;
+  --pm-font-weight-semibold: 600;
+  --pm-font-weight-bold: 700;
+
+  /* Small metadata uses a 12px type size. */
+  --pm-text-xs: 12px;
+  --pm-text-sm: 13px;
+  --pm-text-md: 14px;
+  --pm-text-lg: 16px;
+  --pm-text-xl: 20px;
+  --pm-text-2xl: 22px;
+
+  --pm-leading-none: 1;
+  --pm-leading-tight: 1.25;
+  --pm-leading-base: 1.5;
+  --pm-leading-relaxed: 1.65;
+  --pm-tracking-wider: 0.05em;
+
+  /* Motion */
+  --pm-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pm-dur-1: 120ms;
+  --pm-dur-2: 200ms;
+  --pm-dur-3: 320ms;
+
+  /* Elevation */
+  --pm-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 1px rgba(0, 0, 0, 0.04);
+  --pm-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --pm-shadow-3: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --pm-shadow-sm: var(--pm-shadow-1);
+  --pm-shadow-md: var(--pm-shadow-2);
+
+  /* Opacity */
+  --pm-opacity-disabled: 0.5;
+  --pm-opacity-loading: 0.8;
+
+  /* Z-index (overlay stack)
+   *
+   * Modal surfaces intentionally sit below transient overlays. Components such
+   * as Select, Popover and Tooltip portal to document.body, so they must be
+   * able to render above the modal that triggered them.
+   */
+  --pm-z-base: 0;
+  --pm-z-modal-backdrop: 80;
+  --pm-z-modal: 90;
+  --pm-z-popover: 100;
+  --pm-z-tooltip: 110;
+  --pm-z-toast: 120;
+
+  /* Focus ring geometry */
+  --pm-ring-width: 2px;
+  --pm-ring-offset: 2px;
+
+  /* Runtime shell geometry */
+  --pm-topbar-height: 46px;
+
+  --pm-focus-border: color-mix(in srgb, hsl(var(--pm-ring)) 70%, transparent);
+  --pm-focus-ring: 0 0 0 var(--pm-ring-width)
+    color-mix(in srgb, hsl(var(--pm-ring)) 30%, transparent);
+
+  --pm-focus-border-danger: color-mix(
+    in srgb,
+    hsl(var(--pm-destructive)) 70%,
+    transparent
+  );
+  --pm-focus-ring-danger: 0 0 0 var(--pm-ring-width)
+    color-mix(in srgb, hsl(var(--pm-destructive)) 25%, transparent);
+}
+
+/* ========= BRAND DEFAULTS (HSL triples) ========= */
+:root {
+  /* Neutral */
+  --pm-neutral-0: 0 0% 100%;
+  --pm-neutral-50: 210 40% 98%;
+  --pm-neutral-100: 210 40% 96%;
+  --pm-neutral-200: 214 32% 91%;
+  --pm-neutral-300: 213 27% 84%;
+  --pm-neutral-400: 215 20% 65%;
+  --pm-neutral-600: 215 20% 35%;
+  --pm-neutral-800: 222 30% 16%;
+  --pm-neutral-900: 222 47% 11%;
+
+  /* Accent */
+  --pm-accent-500: 228 85% 60%;
+  --pm-accent-600: 229 75% 53%;
+  --pm-accent-700: 230 71% 46%;
+
+  /* Status */
+  --pm-info-600: 204 94% 40%;
+  --pm-success-600: 142 72% 35%;
+  --pm-warning-600: 35 92% 45%;
+  --pm-danger-600: 0 84% 50%;
+}
+
+/* ========= CORE SEMANTICS ========= */
+/* These are HSL triples so they must be wrapped in hsl() when used, e.g., hsl(var(--pm-background)) */
+
+/* Light */
+:root,
+[data-theme="light"] {
+  /* App surfaces */
+  --pm-background: var(--pm-neutral-50);
+  --pm-background-elevated: var(--pm-neutral-0);
+  --pm-card: var(--pm-neutral-0);
+  --pm-popover: var(--pm-neutral-0);
+  --pm-muted: var(--pm-neutral-100);
+  --pm-surface: var(--pm-card);
+
+  /* Shadow semantics */
+  --pm-shadow-none: none;
+  /* Bordered surfaces carry the hierarchy; elevation is opt-in. */
+  --pm-surface-elevation-shadow: var(--pm-shadow-none);
+  --pm-shell-chrome-bg: var(--pm-neutral-0);
+  --pm-shell-chrome-border: var(--pm-neutral-200);
+
+  /* Text */
+  --pm-foreground: var(--pm-neutral-900);
+  --pm-card-foreground: var(--pm-foreground);
+  --pm-popover-foreground: var(--pm-foreground);
+  --pm-muted-foreground: var(--pm-neutral-600);
+
+  /* Lines / controls */
+  --pm-border: var(--pm-neutral-200);
+  --pm-input: var(--pm-neutral-200);
+  --pm-ring: var(--pm-accent-500);
+
+  /* Brand roles */
+  --pm-primary: var(--pm-accent-600);
+  --pm-primary-foreground: var(--pm-neutral-0);
+  /* Text-on-surface role: intentionally separate from solid-fill primary. */
+  --pm-primary-text: var(--pm-accent-600);
+
+  /* Secondary (neutral emphasis) */
+  --pm-secondary: var(--pm-neutral-100);
+  --pm-secondary-foreground: var(--pm-neutral-900);
+
+  /* Accent (for highlights) */
+  --pm-accent: var(--pm-accent-600);
+  --pm-accent-foreground: var(--pm-neutral-0);
+
+  /* Destructive */
+  --pm-destructive: var(--pm-danger-600);
+  --pm-destructive-foreground: var(--pm-neutral-0);
+  --pm-destructive-text: 0 84% 45%;
+
+  /* Status: base values are fills; *-text values are readable on app surfaces. */
+  --pm-info: var(--pm-info-600);
+  --pm-info-foreground: var(--pm-neutral-0);
+  --pm-info-text: 204 94% 35%;
+  --pm-success: var(--pm-success-600);
+  --pm-success-foreground: var(--pm-neutral-900);
+  --pm-success-text: 142 72% 28%;
+  --pm-warning: var(--pm-warning-600);
+  --pm-warning-foreground: var(--pm-neutral-900);
+  --pm-warning-text: 35 92% 28%;
+  --pm-danger: var(--pm-danger-600);
+  --pm-danger-foreground: var(--pm-neutral-0);
+  --pm-danger-text: 0 84% 45%;
+
+  /* Data visualisation palette */
+  --pm-chart-1: 221 83% 53%;
+  --pm-chart-2: 160 84% 39%;
+  --pm-chart-3: 38 92% 50%;
+  --pm-chart-4: 262 83% 58%;
+  --pm-chart-5: 190 90% 40%;
+  --pm-chart-6: 346 77% 50%;
+  --pm-chart-7: 84 81% 44%;
+  --pm-chart-8: 24 95% 53%;
+  --pm-chart-positive: var(--pm-success);
+  --pm-chart-negative: var(--pm-danger);
+  --pm-chart-warning: var(--pm-warning);
+  --pm-chart-neutral: var(--pm-muted-foreground);
+
+  /* Interaction helpers */
+  --pm-surface-hover: var(--pm-neutral-50);
+  --pm-surface-active: var(--pm-neutral-100);
+  --pm-border-hover: var(--pm-neutral-300);
+
+  --pm-primary-hover: var(--pm-accent-700);
+  --pm-primary-active: var(--pm-accent-700);
+
+  --pm-disabled-bg: var(--pm-neutral-100);
+  --pm-disabled-fg: var(--pm-neutral-400);
+  --pm-disabled-border: var(--pm-neutral-200);
+
+  /* Overlay */
+  --pm-overlay: 0 0% 0% / 0.45;
+
+  /* Selection (optional) */
+  --pm-selection: var(--pm-accent-500);
+
+  --pm-surface-subtle: var(--pm-neutral-100);
+  --pm-fg: var(--pm-neutral-900);
+
+  /* ===== Sidebar semantics (light) ===== */
+  --pm-sidebar-background: var(--pm-muted);
+  --pm-sidebar-foreground: var(--pm-foreground);
+  --pm-sidebar-primary: var(--pm-primary);
+  --pm-sidebar-primary-foreground: var(--pm-primary-foreground);
+  --pm-sidebar-accent: var(--pm-surface-hover);
+  --pm-sidebar-accent-foreground: var(--pm-foreground);
+  --pm-sidebar-border: var(--pm-border);
+  --pm-sidebar-ring: var(--pm-ring);
+}
+
+/* Dark */
+[data-theme="dark"] {
+  /* App surfaces */
+  --pm-background: var(--pm-neutral-900);
+  --pm-background-elevated: 225 14% 12%;
+  --pm-card: 225 14% 12%;
+  --pm-popover: 225 14% 12%;
+  --pm-muted: 225 14% 14%;
+  --pm-surface: var(--pm-card);
+
+  /* Shadow semantics */
+  --pm-shadow-none: none;
+  --pm-surface-elevation-shadow: var(--pm-shadow-none);
+  --pm-shell-chrome-bg: var(--pm-background-elevated);
+  --pm-shell-chrome-border: var(--pm-border);
+
+  /* Text */
+  --pm-foreground: var(--pm-neutral-0);
+  --pm-card-foreground: var(--pm-foreground);
+  --pm-popover-foreground: var(--pm-foreground);
+  --pm-muted-foreground: var(--pm-neutral-400);
+
+  /* Lines / controls */
+  --pm-border: 217 16% 24%;
+  --pm-input: 217 16% 24%;
+  --pm-ring: var(--pm-accent-500);
+
+  /* Brand roles */
+  --pm-primary: var(--pm-accent-500);
+  --pm-primary-foreground: var(--pm-neutral-0);
+  /* Brighter than the fill role so normal-sized text remains legible on dark surfaces. */
+  --pm-primary-text: 228 90% 72%;
+
+  /* Secondary */
+  --pm-secondary: 217 16% 24%;
+  --pm-secondary-foreground: var(--pm-neutral-0);
+
+  /* Accent */
+  --pm-accent: var(--pm-accent-500);
+  --pm-accent-foreground: var(--pm-neutral-0);
+
+  /* Destructive */
+  --pm-destructive: var(--pm-danger-600);
+  --pm-destructive-foreground: var(--pm-neutral-0);
+  --pm-destructive-text: 0 84% 68%;
+
+  /* Status: base values are fills; *-text values are readable on app surfaces. */
+  --pm-info: var(--pm-info-600);
+  --pm-info-foreground: var(--pm-neutral-0);
+  --pm-info-text: 204 94% 65%;
+  --pm-success: var(--pm-success-600);
+  --pm-success-foreground: var(--pm-neutral-900);
+  --pm-success-text: 142 60% 60%;
+  --pm-warning: var(--pm-warning-600);
+  --pm-warning-foreground: var(--pm-neutral-900);
+  --pm-warning-text: 35 92% 60%;
+  --pm-danger: var(--pm-danger-600);
+  --pm-danger-foreground: var(--pm-neutral-0);
+  --pm-danger-text: 0 84% 68%;
+
+  /* Data visualisation palette */
+  --pm-chart-1: 217 91% 60%;
+  --pm-chart-2: 158 64% 52%;
+  --pm-chart-3: 43 96% 56%;
+  --pm-chart-4: 263 70% 65%;
+  --pm-chart-5: 188 86% 53%;
+  --pm-chart-6: 347 77% 62%;
+  --pm-chart-7: 82 70% 55%;
+  --pm-chart-8: 25 95% 60%;
+  --pm-chart-positive: var(--pm-success);
+  --pm-chart-negative: var(--pm-danger);
+  --pm-chart-warning: var(--pm-warning);
+  --pm-chart-neutral: var(--pm-muted-foreground);
+
+  /* Interaction helpers */
+  --pm-surface-hover: 225 14% 16%;
+  --pm-surface-active: 225 14% 18%;
+  --pm-border-hover: 217 16% 35%;
+
+  --pm-primary-hover: var(--pm-accent-600);
+  --pm-primary-active: var(--pm-accent-700);
+
+  --pm-disabled-bg: 225 14% 14%;
+  --pm-disabled-fg: var(--pm-neutral-400);
+  --pm-disabled-border: 217 16% 24%;
+
+  /* Overlay */
+  --pm-overlay: 0 0% 0% / 0.6;
+
+  --pm-selection: var(--pm-accent-500);
+
+  --pm-surface-subtle: 225 14% 14%;
+  --pm-fg: var(--pm-neutral-0);
+
+  /* ===== Sidebar semantics (dark) ===== */
+  --pm-sidebar-background: var(--pm-muted);
+  --pm-sidebar-foreground: var(--pm-foreground);
+  --pm-sidebar-primary: var(--pm-primary);
+  --pm-sidebar-primary-foreground: var(--pm-primary-foreground);
+  --pm-sidebar-accent: var(--pm-surface-hover);
+  --pm-sidebar-accent-foreground: var(--pm-foreground);
+  --pm-sidebar-border: var(--pm-border);
+  --pm-sidebar-ring: var(--pm-ring);
+}

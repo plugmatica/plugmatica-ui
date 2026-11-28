@@ -1,0 +1,185 @@
+@reference "../../../foundations/css/tailwind-reference.css";
+
+@layer components {
+  .pm-command {
+    @apply flex h-full w-full flex-col overflow-hidden;
+    background-color: hsl(var(--pm-command-bg));
+    color: hsl(var(--pm-command-fg));
+    border-radius: var(--pm-command-radius);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .pm-command-dialog {
+    @apply p-0;
+  }
+
+  .pm-command-input-wrapper {
+    @apply flex items-center border-b;
+    padding-inline: 0;
+    border-color: hsl(var(--pm-command-border));
+    transition:
+      border-color var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease),
+      box-shadow var(--pm-control-transition-duration)
+        var(--pm-control-transition-ease);
+  }
+
+  .pm-command-input-wrapper:focus-within {
+    border-color: var(--pm-command-input-focus-border);
+    box-shadow: inset 0 calc(-1 * var(--pm-border-width-1)) 0
+      var(--pm-command-input-focus-border);
+  }
+
+  .pm-command-input-control {
+    width: 100%;
+    --pm-affix-inset: var(--pm-command-input-padding-x);
+    --pm-icon-size: var(--pm-control-icon-size);
+    --pm-reserve: calc(var(--pm-control-icon-size) + var(--pm-space-2));
+  }
+
+  .pm-command-input-icon {
+    @apply h-4 w-4 shrink-0 opacity-50;
+    margin-inline-end: var(--pm-space-2);
+  }
+
+  .pm-command-input {
+    /* Command search belongs to the command surface, not a nested input card. */
+    @apply flex w-full outline-none;
+    height: var(--pm-command-input-height);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pm-command-input-wrapper
+    .pm-command-input:not(:disabled):not(:read-only):hover,
+  .pm-command-input-wrapper .pm-command-input:focus-visible {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .pm-command-list {
+    @apply overflow-y-auto overflow-x-hidden;
+    max-height: min(
+      var(--pm-command-list-max-height),
+      calc(100dvh - 2 * var(--pm-popover-viewport-inset))
+    );
+    min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pm-command-scrollbar-thumb)
+      var(--pm-command-scrollbar-track);
+  }
+
+  .pm-command-list[data-fill="true"] {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .pm-command-list::-webkit-scrollbar {
+    width: var(--pm-command-scrollbar-width);
+  }
+
+  .pm-command-list::-webkit-scrollbar-thumb {
+    background: var(--pm-command-scrollbar-thumb);
+    border-radius: var(--pm-radius-full);
+  }
+
+  .pm-command-list::-webkit-scrollbar-track {
+    background: var(--pm-command-scrollbar-track);
+  }
+
+  .pm-command-empty {
+    @apply text-center;
+    padding-block: var(--pm-command-empty-padding-y);
+    font-size: var(--pm-command-empty-font-size);
+    line-height: var(--pm-command-empty-line-height);
+  }
+
+  .pm-command-group {
+    @apply overflow-hidden text-foreground;
+    padding: var(--pm-command-group-padding);
+  }
+
+  .pm-command-group [cmdk-group-heading] {
+    padding: var(--pm-command-group-heading-padding);
+    font-size: var(--pm-command-group-heading-font-size);
+    font-weight: var(--pm-command-group-heading-font-weight);
+    color: hsl(var(--pm-command-group-heading-fg));
+  }
+
+  .pm-command-item {
+    @apply relative flex cursor-default select-none items-center outline-none data-[disabled=true]:pointer-events-none;
+    min-width: 0;
+    padding: 0;
+    border-radius: var(--pm-command-item-radius);
+  }
+
+  .pm-command-item[data-disabled="true"] {
+    opacity: var(--pm-command-item-disabled-opacity);
+  }
+
+  /* cmdk `asChild` puts both classes on the same ButtonPrimitive element.
+     Keep the descendant form for older composed consumers, but style the
+     real asChild DOM as well (including keyboard selection and hover). */
+  .pm-command-item.pm-command-item-btn,
+  .pm-command-item .pm-command-item-btn {
+    @apply bg-transparent;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /*
+     Selection Highlight Strategy:
+     Reflects the button's intended color when active.
+     We leverage the Button's own internal --btn-accent logic which defaults to Primary.
+  */
+
+  .pm-command-item.pm-command-item-btn:hover,
+  .pm-command-item:hover .pm-command-item-btn,
+  .pm-command[data-interaction-mode="keyboard"]
+    .pm-command-item.pm-command-item-btn[data-selected="true"],
+  .pm-command[data-interaction-mode="keyboard"]
+    .pm-command-item[data-selected="true"]
+    .pm-command-item-btn {
+    background-color: hsl(var(--btn-accent) / 0.1);
+    /* Accent is a pale surface for secondary buttons. Use their semantic
+       foreground color rather than putting pale text on a pale highlight. */
+    color: hsl(var(--btn-main));
+  }
+
+  .pm-command-item.pm-command-item-btn .pm-btn-label,
+  .pm-command-item .pm-command-item-btn .pm-btn-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pm-command-separator {
+    @apply -mx-1 h-px;
+    background-color: hsl(var(--pm-command-border));
+  }
+
+  .pm-command-shortcut {
+    @apply text-muted-foreground;
+    margin-inline-start: auto;
+    padding-inline-start: var(--pm-command-shortcut-gap);
+    flex-shrink: 0;
+    font-size: var(--pm-command-shortcut-font-size);
+    letter-spacing: var(--pm-command-shortcut-letter-spacing);
+    line-height: var(--pm-command-shortcut-line-height);
+  }
+
+  .pm-command-footer {
+    @apply mt-auto flex items-center border-t text-muted-foreground;
+    flex-wrap: wrap;
+    gap: var(--pm-command-footer-gap);
+    padding: var(--pm-command-footer-padding-y) var(--pm-command-footer-padding-x);
+    font-size: var(--pm-command-footer-font-size);
+    line-height: var(--pm-command-footer-line-height);
+    border-color: hsl(var(--pm-command-border));
+  }
+}

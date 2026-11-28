@@ -1,0 +1,1 @@
+This controlled 50-row example begins at **five rows per page**; the page-size menu must retain that active custom size alongside standard sizes. Page changes update a live status below the table. Remote queries may use `manualPagination` and `pageCount={-1}` for unknown totals; the last-page action is unavailable until the total is known.

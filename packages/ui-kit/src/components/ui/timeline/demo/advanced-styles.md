@@ -1,0 +1,1 @@
+Compare vertical alternating and standard timelines with dashed/dotted connectors, semantic status marker colours, optional custom icons, and relative/fixed timestamps. Expand the successful deployment to inspect its details.

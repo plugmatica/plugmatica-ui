@@ -1,0 +1,36 @@
+.pm-wizard {
+  min-width: 0;
+}
+
+.pm-wizard-progress {
+  margin-bottom: var(--pm-wizard-progress-margin-bottom);
+}
+
+.pm-wizard-content {
+  min-width: 0;
+}
+
+.pm-wizard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--pm-wizard-footer-gap);
+  margin-top: var(--pm-wizard-footer-margin-top);
+  padding-top: var(--pm-wizard-footer-padding-top);
+  border-top: var(--pm-wizard-footer-border-width) solid
+    var(--pm-wizard-footer-border);
+}
+
+@container (max-width: 28rem) {
+  .pm-wizard-footer > * {
+    flex: 1 1 auto;
+  }
+}
+
+/* Wizard operation errors reuse the Form validation colour and type scale. */
+.pm-wizard-error {
+  color: hsl(var(--pm-destructive-text));
+  font-size: var(--pm-form-message-font-size);
+  margin-block-end: var(--pm-space-2);
+}

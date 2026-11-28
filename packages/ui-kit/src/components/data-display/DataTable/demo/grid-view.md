@@ -1,0 +1,1 @@
+Use the table/grid toggle to switch a single DataTable between rows and cards. This example controls `viewMode`, displays the current presentation, and retains the same query/filter state when switching. Column view options apply only to table mode.

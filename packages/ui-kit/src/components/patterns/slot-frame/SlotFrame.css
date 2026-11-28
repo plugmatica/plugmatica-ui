@@ -1,0 +1,75 @@
+@layer components {
+  .pm-slot-frame {
+    position: relative;
+    border-radius: var(--pm-slot-frame-radius);
+    overflow: visible;
+  }
+
+  .pm-slot-frame[data-debug="true"] {
+    background: linear-gradient(
+      180deg,
+      var(--pm-slot-frame-debug-bg-start),
+      var(--pm-slot-frame-debug-bg-end)
+    );
+  }
+
+  .pm-slot-frame-debug-border {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--pm-slot-frame-radius);
+    border: var(--pm-slot-frame-debug-border-width) dashed
+      var(--pm-slot-frame-debug-border-color);
+    pointer-events: none;
+    box-sizing: border-box;
+  }
+
+  .pm-slot-frame-debug-label {
+    position: absolute;
+    top: 0;
+    inset-inline-start: var(--pm-slot-frame-debug-label-inset-inline);
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    padding-block: var(--pm-slot-frame-debug-label-padding-block);
+    padding-inline: var(--pm-slot-frame-debug-label-padding-inline);
+    border-radius: var(--pm-slot-frame-debug-label-radius);
+    background: var(--pm-slot-frame-debug-label-bg);
+    color: var(--pm-slot-frame-debug-label-fg);
+    font-size: var(--pm-slot-frame-debug-label-font-size);
+    font-weight: var(--pm-slot-frame-debug-label-font-weight);
+    letter-spacing: var(--pm-slot-frame-debug-label-letter-spacing);
+    line-height: var(--pm-slot-frame-debug-label-line-height);
+    white-space: nowrap;
+    max-inline-size: calc(
+      100% - var(--pm-slot-frame-debug-label-inset-inline) -
+        var(--pm-slot-frame-debug-label-inset-inline)
+    );
+    text-overflow: ellipsis;
+    overflow: hidden;
+    box-shadow: var(--pm-slot-frame-debug-label-shadow);
+  }
+
+  .pm-slot-frame-card {
+    border-radius: var(--pm-slot-frame-radius);
+    min-width: 0;
+  }
+
+  .pm-slot-frame-region-header-actions,
+  .pm-slot-frame-region-footer-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: var(--pm-slot-frame-region-gap);
+  }
+
+  .pm-slot-frame-region-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-slot-frame-footer {
+    display: grid;
+    gap: var(--pm-slot-frame-region-gap);
+    min-width: 0;
+  }
+}

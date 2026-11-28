@@ -1,0 +1,1 @@
+**Sequential local workflow.** The Stepper controls selection, while this demo owns the content and previous/next actions. Its `items[index].disabled` rule prevents skipping beyond the next stage but permits going backward. The changing summary is local demo state; nothing is submitted or saved. Test disabled buttons and the active content together.

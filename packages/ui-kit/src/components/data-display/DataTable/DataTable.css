@@ -1,0 +1,1093 @@
+@layer components {
+  .pm-datatable-container {
+    @apply relative w-full min-w-0 overflow-visible bg-card text-card-foreground;
+    --pm-datatable-density-cell-padding-x: var(--pm-datatable-row-padding-x);
+    --pm-datatable-density-cell-padding-y: var(--pm-datatable-row-padding-y);
+    --pm-datatable-density-header-padding-x: var(
+      --pm-datatable-header-padding-x
+    );
+    --pm-datatable-density-header-padding-y: var(
+      --pm-datatable-header-padding-y
+    );
+    --pm-datatable-density-filter-padding-x: var(--pm-space-2);
+    --pm-datatable-density-filter-padding-y: var(--pm-space-1);
+    box-sizing: border-box;
+  }
+
+  .pm-datatable-container[data-density="compact"] {
+    --pm-datatable-density-cell-padding-x: var(--pm-space-2);
+    --pm-datatable-density-cell-padding-y: var(--pm-space-1);
+    --pm-datatable-density-header-padding-x: var(--pm-space-2);
+    --pm-datatable-density-header-padding-y: var(--pm-space-1_5);
+    --pm-datatable-density-filter-padding-x: var(--pm-space-1_5);
+    --pm-datatable-density-filter-padding-y: var(--pm-space-0_5);
+  }
+
+  .pm-datatable-container[data-density="relaxed"] {
+    --pm-datatable-density-cell-padding-x: var(--pm-space-5);
+    --pm-datatable-density-cell-padding-y: var(--pm-space-4);
+    --pm-datatable-density-header-padding-x: var(--pm-space-4);
+    --pm-datatable-density-header-padding-y: var(--pm-space-3);
+    --pm-datatable-density-filter-padding-x: var(--pm-space-3);
+    --pm-datatable-density-filter-padding-y: var(--pm-space-2);
+  }
+
+  .pm-datatable {
+    @apply block min-w-full max-w-none text-left text-[length:var(--pm-datatable-row-font-size)];
+    /*
+     * Documentation/consumer shells often style semantic tables through
+     * selectors such as `.prose table`, `.prose th`, and `.prose td`. Those
+     * selectors are more specific than a single component class and can add a
+     * second set of borders around DataTable. Own the table reset here so the
+     * gridLines contract is the only source of internal separators.
+     */
+    border: 0 !important;
+    border-spacing: 0 !important;
+    border-collapse: separate !important;
+    text-align: start;
+  }
+
+  .pm-datatable-header {
+    @apply sticky top-0 block w-full bg-[var(--pm-datatable-header-bg)] text-[var(--pm-datatable-header-fg)];
+    z-index: var(--pm-datatable-header-z);
+    border: 0 !important;
+  }
+
+  .pm-datatable-body {
+    @apply block w-full;
+    border: 0 !important;
+  }
+
+  .pm-datatable-header-cell {
+    @apply relative min-w-0 overflow-hidden text-ellipsis whitespace-nowrap bg-[var(--pm-datatable-header-bg)] font-[var(--pm-datatable-header-font-weight)] text-[length:var(--pm-datatable-header-font-size)] select-none;
+    border: 0 !important;
+    padding: var(--pm-datatable-density-header-padding-y)
+      var(--pm-datatable-density-header-padding-x) !important;
+  }
+
+  .pm-datatable-header-cell[data-sticky-side] {
+    z-index: var(--pm-datatable-sticky-header-cell-z);
+  }
+
+  .pm-datatable-header-cell[data-dragging="true"] {
+    z-index: var(--pm-datatable-drag-z);
+  }
+
+  .pm-datatable-header-cell[data-filtered="true"] {
+    @apply bg-primary/5 text-foreground;
+    box-shadow: inset 0 -2px 0 hsl(var(--pm-primary));
+  }
+
+  .pm-datatable-header-content {
+    @apply flex items-center gap-2 h-full w-full overflow-hidden;
+  }
+
+  .pm-datatable-header-label {
+    @apply flex-1 truncate font-semibold;
+  }
+
+  .pm-datatable-sort-trigger {
+    @apply flex min-w-0 flex-1 cursor-pointer items-center gap-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  .pm-datatable-sort-trigger:hover .pm-datatable-header-label {
+    @apply text-foreground;
+  }
+
+  .pm-datatable-reorder-handle {
+    @apply inline-flex h-6 w-6 shrink-0 cursor-grab items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    opacity: var(--pm-datatable-reorder-handle-opacity);
+    transition:
+      opacity var(--pm-dur-1) var(--pm-ease-standard),
+      background-color var(--pm-dur-1) var(--pm-ease-standard),
+      color var(--pm-dur-1) var(--pm-ease-standard);
+  }
+
+  .pm-datatable-header-cell:hover .pm-datatable-reorder-handle,
+  .pm-datatable-header-cell:focus-within .pm-datatable-reorder-handle,
+  .pm-datatable-header-cell[data-dragging="true"] .pm-datatable-reorder-handle {
+    opacity: 1;
+  }
+
+  .pm-datatable-header-actions {
+    @apply flex items-center gap-1 shrink-0;
+  }
+
+  .pm-datatable-header-overlay {
+    @apply bg-background border border-primary shadow-xl flex items-center justify-between gap-[var(--pm-space-2)] px-[var(--pm-space-4)] py-[var(--pm-space-2)] rounded-[var(--pm-radius-md)] ring-2 ring-primary/20 pointer-events-none;
+    z-index: var(--pm-datatable-drag-overlay-z);
+  }
+
+  /* Faceted filters */
+  .pm-datatable-faceted-filter-trigger {
+    @apply h-8 max-w-[170px] shrink-0 whitespace-nowrap;
+  }
+
+  /*
+   * Keep the button's leading/trailing icon wrappers outside the clipping
+   * region. Button intentionally gives leading icons a tiny negative margin
+   * for optical alignment; clipping `.pm-btn-content` trims the left edge of
+   * those glyphs in compact faceted filters. Only the label is allowed to
+   * truncate.
+   */
+  .pm-datatable-faceted-filter-trigger .pm-btn-content,
+  .pm-datatable-faceted-filter-panel-trigger .pm-btn-content {
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .pm-datatable-faceted-filter-trigger .pm-btn-label,
+  .pm-datatable-faceted-filter-panel-trigger .pm-btn-label {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .pm-datatable-faceted-filter-trigger .pm-btn-icon,
+  .pm-datatable-faceted-filter-panel-trigger .pm-btn-icon {
+    flex: 0 0 auto;
+  }
+
+  .pm-datatable-faceted-filter-trigger[data-filtered="true"] {
+    @apply border-primary/40 bg-primary/10 text-foreground;
+  }
+
+  .pm-datatable-faceted-filter-trigger-content {
+    @apply flex min-w-0 items-center gap-[var(--pm-space-1)];
+  }
+
+  .pm-datatable-faceted-filter-title {
+    @apply shrink-0 text-sm font-medium;
+  }
+
+  .pm-datatable-faceted-filter-summary {
+    @apply min-w-0 truncate text-sm text-muted-foreground;
+  }
+
+  .pm-datatable-faceted-filter-trigger[data-filtered="true"]
+    .pm-datatable-faceted-filter-summary {
+    @apply text-foreground;
+  }
+
+  .pm-datatable-faceted-filter-panel-trigger {
+    @apply w-full justify-start px-[var(--pm-space-2)] text-left;
+    height: var(--pm-control-height-md);
+  }
+
+  .pm-datatable-faceted-filter-panel-trigger[data-filtered="true"] {
+    @apply bg-primary/5;
+  }
+
+  .pm-datatable-faceted-filter-panel-trigger-content {
+    @apply flex min-w-0 flex-1 items-center justify-start gap-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-faceted-filter-panel-title {
+    @apply shrink-0 text-sm font-medium text-foreground;
+  }
+
+  .pm-datatable-faceted-filter-panel-summary {
+    @apply min-w-0 truncate text-xs text-muted-foreground;
+  }
+
+  .pm-datatable-faceted-filter-panel-trigger[data-filtered="true"]
+    .pm-datatable-faceted-filter-panel-summary {
+    @apply font-medium text-primary;
+  }
+
+  .pm-datatable-faceted-filter-content {
+    @apply w-[var(--pm-datatable-faceted-filter-width)] p-0;
+  }
+
+  .pm-datatable-faceted-filter-container {
+    @apply flex flex-col p-[var(--pm-space-1)];
+  }
+
+  .pm-datatable-faceted-filter-header {
+    @apply px-[var(--pm-space-2)] py-[var(--pm-space-1_5)] text-[10px] font-semibold uppercase text-muted-foreground;
+  }
+
+  .pm-datatable-faceted-filter-search {
+    @apply px-[var(--pm-space-1)] pb-[var(--pm-space-1)];
+  }
+
+  .pm-datatable-faceted-filter-list {
+    @apply max-h-[300px] overflow-auto;
+  }
+
+  .pm-datatable-faceted-filter-empty {
+    @apply px-[var(--pm-space-2)] py-[var(--pm-space-3)] text-center text-xs text-muted-foreground;
+  }
+
+  .pm-datatable-faceted-filter-item {
+    @apply flex items-center gap-[var(--pm-space-2)] px-[var(--pm-space-2)] py-[var(--pm-space-1_5)] hover:bg-muted rounded-[var(--pm-radius-xs)] transition-colors cursor-pointer;
+  }
+
+  .pm-datatable-faceted-filter-item-icon {
+    @apply h-[var(--pm-indicator-4)] w-[var(--pm-indicator-4)] shrink-0 text-muted-foreground;
+  }
+
+  .pm-datatable-faceted-filter-item-label {
+    @apply min-w-0 flex-1 truncate text-sm font-medium;
+  }
+
+  .pm-datatable-faceted-filter-clear {
+    @apply h-8 justify-center text-xs;
+  }
+
+  /* Column filter menu */
+  .pm-datatable-filter-menu-trigger {
+    display: inline-flex;
+    width: var(--pm-datatable-header-action-size);
+    height: var(--pm-datatable-header-action-size);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: var(--pm-border-width-1) solid transparent;
+    border-radius: var(--pm-radius-sm);
+    background: transparent;
+    color: hsl(var(--pm-muted-foreground));
+    opacity: var(--pm-datatable-filter-trigger-opacity);
+    transition:
+      opacity var(--pm-dur-1) var(--pm-ease-standard),
+      background-color var(--pm-dur-1) var(--pm-ease-standard),
+      border-color var(--pm-dur-1) var(--pm-ease-standard),
+      color var(--pm-dur-1) var(--pm-ease-standard);
+  }
+
+  .pm-datatable-header-cell:hover .pm-datatable-filter-menu-trigger,
+  .pm-datatable-header-cell:focus-within .pm-datatable-filter-menu-trigger {
+    opacity: 1;
+  }
+
+  .pm-datatable-filter-menu-trigger:hover {
+    background: hsl(var(--pm-muted));
+    color: hsl(var(--pm-foreground));
+  }
+
+  .pm-datatable-filter-menu-trigger:focus-visible {
+    opacity: 1;
+    box-shadow: var(--pm-control-focus-ring);
+  }
+
+  .pm-datatable-filter-menu-trigger[data-filtered="true"] {
+    border-color: var(--pm-datatable-filter-trigger-active-border);
+    background: var(--pm-datatable-filter-trigger-active-bg);
+    color: var(--pm-datatable-filter-trigger-active-fg);
+    opacity: 1;
+  }
+
+  .pm-datatable-filter-menu-trigger-icon,
+  .pm-datatable-filter-menu-trigger svg {
+    width: var(--pm-datatable-header-action-icon-size);
+    height: var(--pm-datatable-header-action-icon-size);
+  }
+
+  .pm-datatable-filter-menu-panel-trigger {
+    @apply w-full justify-start px-[var(--pm-space-2)] text-left;
+    height: var(--pm-control-height-md);
+  }
+
+  .pm-datatable-filter-menu-panel-trigger[data-filtered="true"] {
+    @apply bg-primary/5;
+  }
+
+  .pm-datatable-filter-menu-panel-trigger-content {
+    @apply flex min-w-0 flex-1 items-center justify-start gap-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-filter-menu-panel-title {
+    @apply shrink-0 text-sm font-medium text-foreground;
+  }
+
+  .pm-datatable-filter-menu-panel-summary {
+    @apply min-w-0 truncate text-xs text-muted-foreground;
+  }
+
+  .pm-datatable-filter-menu-panel-trigger[data-filtered="true"]
+    .pm-datatable-filter-menu-panel-summary {
+    @apply font-medium text-primary;
+  }
+
+  .pm-datatable-filter-menu-content {
+    @apply w-[var(--pm-datatable-filter-menu-width)] p-[var(--pm-space-3)];
+  }
+
+  .pm-datatable-filter-menu-container {
+    @apply space-y-[var(--pm-space-3)];
+  }
+
+  .pm-datatable-filter-menu-header {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-muted-foreground;
+  }
+
+  .pm-datatable-filter-menu-section {
+    @apply space-y-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-filter-menu-item {
+    @apply space-y-[var(--pm-space-1)];
+  }
+
+  .pm-datatable-filter-menu-label {
+    @apply text-[10px] font-medium text-muted-foreground uppercase;
+  }
+
+  .pm-datatable-filter-menu-input {
+    @apply h-8 text-xs;
+  }
+
+  .pm-datatable-filter-menu-actions {
+    @apply flex items-center gap-[var(--pm-space-2)] pt-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-filter-menu-action {
+    @apply h-7 flex-1 text-xs;
+  }
+
+  /* Filter Row */
+  .pm-datatable-filter-row {
+    @apply grid w-full bg-muted/20;
+    grid-template-columns: var(--pm-datatable-columns);
+    border: 0 !important;
+  }
+
+  .pm-datatable-filter-row-cell {
+    @apply flex min-w-0 items-center;
+    border: 0 !important;
+    padding: var(--pm-datatable-density-filter-padding-y)
+      var(--pm-datatable-density-filter-padding-x) !important;
+  }
+
+  .pm-datatable-filter-row-input {
+    @apply h-7 bg-background;
+  }
+
+  /* DataTable controls */
+  .pm-datatable-controls {
+    width: 100%;
+    container-name: pm-datatable-controls;
+    container-type: inline-size;
+  }
+
+  .pm-datatable-toolbar {
+    @apply w-full min-w-0;
+  }
+
+  .pm-datatable-toolbar-row {
+    @apply flex w-full min-w-0 flex-nowrap items-center gap-[var(--pm-space-2)];
+    min-height: var(--pm-control-height-md);
+  }
+
+  .pm-datatable-toolbar-search {
+    @apply flex min-w-[180px] shrink items-center;
+    flex: 0 1 250px;
+    max-width: 280px;
+  }
+
+  .pm-datatable-toolbar-search .pm-input-wrap {
+    min-width: 0;
+  }
+
+  .pm-datatable-toolbar-search-input {
+    @apply h-8 w-full;
+  }
+
+  .pm-datatable-filter-cluster {
+    @apply flex min-w-0 flex-1 flex-nowrap items-center gap-[var(--pm-space-2)] overflow-hidden;
+  }
+
+  .pm-datatable-quick-filters {
+    @apply flex min-w-0 flex-nowrap items-center gap-[var(--pm-space-2)] overflow-hidden;
+    flex: 0 1 auto;
+  }
+
+  .pm-datatable-filter-control {
+    @apply shrink-0;
+  }
+
+  .pm-datatable-filter-panel-trigger {
+    @apply h-8 shrink-0;
+  }
+
+  .pm-datatable-filter-panel-trigger[data-filtered="true"] {
+    @apply border-primary/40 bg-primary/10 text-foreground;
+  }
+
+  .pm-datatable-filter-panel-count {
+    @apply min-w-5 justify-center rounded-[9999px] px-1.5 text-[10px];
+  }
+
+  .pm-datatable-toolbar-end {
+    @apply ml-auto flex min-w-0 shrink-0 items-center gap-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-toolbar-actions {
+    @apply flex min-w-0 shrink-0 items-center gap-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-view-mode {
+    @apply flex shrink-0 items-center;
+  }
+
+  .pm-datatable-view-mode-button {
+    @apply h-8 w-8 shrink-0 p-0;
+    border-radius: 0;
+  }
+
+  .pm-datatable-view-mode-button:first-child {
+    border-radius: var(--pm-radius-md) 0 0 var(--pm-radius-md);
+  }
+
+  .pm-datatable-view-mode-button:last-child {
+    margin-left: -1px;
+    border-radius: 0 var(--pm-radius-md) var(--pm-radius-md) 0;
+  }
+
+  .pm-datatable-view-mode-button[data-state="on"] {
+    position: relative;
+    z-index: 1;
+    border-color: hsl(var(--pm-primary) / 0.4);
+    background: hsl(var(--pm-primary) / 0.08);
+    color: hsl(var(--pm-primary));
+  }
+
+  /* Complete filtering lives in a bounded right-hand sheet. */
+  .pm-datatable-filter-panel-content {
+    width: min(var(--pm-datatable-filter-panel-width), 100vw);
+    max-width: min(var(--pm-datatable-filter-panel-width), 100vw);
+    @apply gap-0 p-0;
+  }
+
+  .pm-datatable-filter-panel-header {
+    @apply shrink-0 gap-[var(--pm-space-1)] border-b border-border p-[var(--pm-space-4)];
+  }
+
+  .pm-datatable-filter-panel-heading-row {
+    @apply flex min-h-8 items-center gap-[var(--pm-space-2)];
+  }
+
+  .pm-datatable-filter-panel-title {
+    @apply shrink-0 text-base font-semibold text-foreground;
+  }
+
+  .pm-datatable-filter-panel-clear {
+    @apply h-7 shrink-0 px-[var(--pm-space-1)] text-xs;
+  }
+
+  .pm-datatable-filter-panel-close {
+    @apply ml-auto h-8 w-8 shrink-0 p-0 text-muted-foreground;
+  }
+
+  .pm-datatable-filter-panel-description {
+    @apply text-xs leading-5 text-muted-foreground;
+  }
+
+  .pm-datatable-filter-panel-body {
+    @apply min-h-0 flex-1 overflow-y-auto p-[var(--pm-space-3)];
+    max-height: var(--pm-datatable-filter-panel-max-height);
+  }
+
+  .pm-datatable-filter-panel-rows {
+    @apply space-y-[var(--pm-space-0_5)];
+  }
+
+  /*
+   * Quick filters are progressive enhancement, not the only filter entry point.
+   * The dedicated Filters trigger is a non-shrinking sibling inside the same
+   * cluster, so it remains visible even when every quick facet is hidden.
+   */
+  @container pm-datatable-controls (max-width: 960px) {
+    .pm-datatable-quick-filters > :nth-child(n + 3) {
+      display: none;
+    }
+  }
+
+  @container pm-datatable-controls (max-width: 800px) {
+    .pm-datatable-quick-filters > :nth-child(n + 2) {
+      display: none;
+    }
+  }
+
+  @container pm-datatable-controls (max-width: 640px) {
+    .pm-datatable-quick-filters {
+      display: none;
+    }
+
+    .pm-datatable-toolbar-search {
+      min-width: 0;
+      flex: 1 1 auto;
+      max-width: none;
+    }
+
+    .pm-datatable-filter-cluster {
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+  }
+
+  /* View Options */
+  .pm-datatable-view-options-trigger {
+    @apply hidden h-8 shrink-0 lg:flex;
+    --pm-btn-icon-size: var(--pm-datatable-view-options-icon-size);
+  }
+
+  .pm-datatable-view-options-icon {
+    width: var(--pm-datatable-view-options-icon-size);
+    height: var(--pm-datatable-view-options-icon-size);
+  }
+
+  .pm-datatable-view-options-content {
+    width: var(--pm-datatable-view-options-width);
+    padding: var(--pm-space-2);
+  }
+
+  .pm-datatable-column-options-heading {
+    padding: var(--pm-space-1) var(--pm-space-2) var(--pm-space-2);
+    color: hsl(var(--pm-muted-foreground));
+    font-size: var(--pm-text-xs);
+    font-weight: var(--pm-font-weight-semibold);
+  }
+
+  .pm-datatable-column-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-space-0_5);
+  }
+
+  .pm-datatable-column-option {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--pm-space-2);
+    min-height: var(--pm-control-height-sm);
+    padding: var(--pm-space-1) var(--pm-space-1) var(--pm-space-1)
+      var(--pm-space-2);
+    border-radius: var(--pm-radius-sm);
+    background: transparent;
+    transition:
+      background-color var(--pm-dur-1) var(--pm-ease-standard),
+      box-shadow var(--pm-dur-1) var(--pm-ease-standard),
+      opacity var(--pm-dur-1) var(--pm-ease-standard);
+  }
+
+  .pm-datatable-column-option:hover {
+    background: hsl(var(--pm-surface-hover));
+  }
+
+  .pm-datatable-column-option[data-dragging="true"] {
+    opacity: 0.72;
+    background: hsl(var(--pm-muted));
+    box-shadow: var(--pm-shadow-sm);
+  }
+
+  .pm-datatable-column-option-visibility {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--pm-space-2);
+    cursor: pointer;
+  }
+
+  .pm-datatable-column-option-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--pm-text-sm);
+  }
+
+  .pm-datatable-column-option-reorder {
+    display: inline-flex;
+    width: var(--pm-control-height-sm);
+    height: var(--pm-control-height-sm);
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    margin: calc(-1 * var(--pm-space-1));
+    padding: 0;
+    border: 0;
+    border-radius: var(--pm-radius-sm);
+    background: transparent;
+    color: hsl(var(--pm-muted-foreground));
+    cursor: grab;
+    opacity: var(--pm-datatable-reorder-handle-opacity);
+    outline: none;
+  }
+
+  .pm-datatable-column-option:hover .pm-datatable-column-option-reorder,
+  .pm-datatable-column-option-reorder:focus-visible {
+    opacity: 1;
+  }
+
+  .pm-datatable-column-option-reorder:hover {
+    background: hsl(var(--pm-muted));
+    color: hsl(var(--pm-foreground));
+  }
+
+  .pm-datatable-column-option-reorder:focus-visible {
+    box-shadow: var(--pm-control-focus-ring);
+  }
+
+  .pm-datatable-column-option-reorder:active {
+    cursor: grabbing;
+  }
+
+  .pm-datatable-column-option-reorder svg {
+    width: var(--pm-datatable-column-option-reorder-icon-size);
+    height: var(--pm-datatable-column-option-reorder-icon-size);
+  }
+
+  /* Selection */
+  .pm-datatable-selection-bar {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pm-space-3);
+    padding: var(--pm-space-2) var(--pm-space-3);
+    border: var(--pm-datatable-border-width) solid
+      var(--pm-datatable-selection-bar-border);
+    border-radius: var(--pm-datatable-selection-bar-radius);
+    background: var(--pm-datatable-selection-bar-bg);
+    color: var(--pm-datatable-selection-bar-fg);
+  }
+
+  .pm-datatable-selection-summary {
+    min-width: 0;
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+  }
+
+  .pm-datatable-selection-actions {
+    display: flex;
+    min-width: 0;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--pm-space-2);
+    flex-wrap: wrap;
+  }
+
+  .pm-datatable-selection-actions:empty {
+    display: none;
+  }
+
+  .pm-datatable-selection-clear {
+    flex: 0 0 auto;
+    height: var(--pm-datatable-selection-clear-height);
+    min-height: var(--pm-datatable-selection-clear-height);
+    padding-inline: var(--pm-space-2);
+    color: inherit;
+  }
+
+  /* Pagination */
+  .pm-datatable-pagination {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--pm-space-4);
+    padding-inline: var(--pm-space-2);
+  }
+
+  .pm-datatable-pagination-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--pm-space-6);
+  }
+
+  .pm-datatable-page-size,
+  .pm-datatable-page-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--pm-space-2);
+  }
+
+  .pm-datatable-page-size-label,
+  .pm-datatable-page-status {
+    white-space: nowrap;
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-medium);
+  }
+
+  .pm-datatable-page-status {
+    min-width: 6.25rem;
+    text-align: center;
+  }
+
+  /* Directional arrows communicate page movement, not physical screen edges. */
+  :dir(rtl) .pm-datatable-page-nav-icon {
+    transform: rotate(180deg);
+  }
+
+  .pm-datatable-page-size-trigger {
+    width: auto;
+    min-width: var(--pm-datatable-page-size-trigger-width);
+    height: var(--pm-control-height-sm);
+    padding-inline: var(--pm-space-1);
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pm-datatable-page-size-trigger:hover {
+    border-color: transparent;
+    background: hsl(var(--pm-surface-hover));
+  }
+
+  .pm-datatable-page-size-trigger:focus-visible {
+    border-color: var(--pm-control-border-focus);
+    background: hsl(var(--pm-surface-hover));
+  }
+
+  .pm-datatable-page-size-content {
+    min-width: var(--pm-datatable-page-size-content-width);
+  }
+
+  .pm-datatable-page-size-content .pm-datatable-page-size-item {
+    padding-left: var(--pm-space-2);
+    padding-right: var(--pm-space-2);
+  }
+
+  .pm-datatable-page-size-content
+    .pm-datatable-page-size-item
+    .pm-select-item-indicator {
+    display: none;
+  }
+
+  @container pm-datatable-controls (max-width: 700px) {
+    .pm-datatable-selection-bar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .pm-datatable-selection-actions {
+      width: 100%;
+      justify-content: flex-start;
+    }
+
+    .pm-datatable-pagination {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .pm-datatable-pagination-controls {
+      width: 100%;
+      justify-content: space-between;
+      gap: var(--pm-space-2);
+    }
+
+    .pm-datatable-page-size-label {
+      display: none;
+    }
+
+    .pm-datatable-page-status {
+      min-width: 0;
+    }
+  }
+
+  /* Structure */
+  .pm-datatable-main-container {
+    @apply flex flex-col gap-[var(--pm-space-3)] p-[var(--pm-space-3)];
+  }
+
+  .pm-datatable-controls {
+    @apply min-w-0;
+  }
+
+  .pm-datatable-viewport {
+    box-sizing: border-box;
+    @apply relative w-full min-w-0 overflow-x-auto overflow-y-hidden rounded-[var(--pm-datatable-radius)] border border-[var(--pm-datatable-row-border)];
+    height: auto;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .pm-datatable-grid-view {
+    @apply min-w-0 w-full;
+  }
+
+  .pm-datatable-grid-loading {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--pm-space-4);
+  }
+
+  .pm-datatable-grid-loading-item {
+    min-height: 10rem;
+    border-radius: var(--pm-radius-lg);
+  }
+
+  .pm-datatable-container[data-virtualized="true"] .pm-datatable-viewport {
+    height: var(--pm-datatable-viewport-height);
+    overflow: auto;
+  }
+
+  .pm-datatable-empty-container {
+    @apply w-full flex justify-center;
+  }
+
+  .pm-datatable-empty-state {
+    @apply border-none shadow-none bg-transparent;
+  }
+
+  .pm-datatable-resizer {
+    @apply absolute top-0 h-full w-[var(--pm-datatable-resizer-width)] cursor-col-resize select-none touch-none bg-[var(--pm-primary)] opacity-0 transition-opacity;
+    z-index: calc(var(--pm-datatable-sticky-header-cell-z) + 1);
+    inset-inline-end: 0;
+  }
+
+  .pm-datatable-header-cell:hover > .pm-datatable-resizer,
+  .pm-datatable-header-cell:focus-within > .pm-datatable-resizer {
+    opacity: 0.35;
+  }
+
+  .pm-datatable-resizer.is-resizing {
+    @apply opacity-100;
+  }
+
+  .pm-datatable-row {
+    @apply grid w-full transition-colors;
+    grid-template-columns: var(--pm-datatable-columns);
+    border: 0 !important;
+    background: var(--pm-datatable-row-bg) !important;
+  }
+
+  .pm-datatable-row:hover {
+    background: var(--pm-datatable-row-hover-bg) !important;
+  }
+
+  /*
+   * Grid lines belong to cells, never rows. Using a single edge per cell keeps
+   * intersections crisp and avoids the doubled horizontal separators produced
+   * when host/prose row styling and component row borders overlap.
+   */
+  .pm-datatable-container[data-horizontal-lines="true"]
+    .pm-datatable-header
+    .pm-datatable-row
+    > .pm-datatable-header-cell,
+  .pm-datatable-container[data-horizontal-lines="true"]
+    .pm-datatable-filter-row
+    > .pm-datatable-filter-row-cell,
+  .pm-datatable-container[data-horizontal-lines="true"]
+    .pm-datatable-body
+    .pm-datatable-row:not(:last-child)
+    > .pm-datatable-cell {
+    border-bottom: var(--pm-datatable-border-width) solid
+      var(--pm-datatable-row-border) !important;
+  }
+
+  .pm-datatable-container[data-horizontal-lines="true"]
+    .pm-datatable-header
+    .pm-datatable-row
+    > .pm-datatable-header-cell {
+    border-bottom-color: var(--pm-datatable-header-border) !important;
+  }
+
+  .pm-datatable-container[data-vertical-lines="true"]
+    .pm-datatable-header-cell:not(:last-child),
+  .pm-datatable-container[data-vertical-lines="true"]
+    .pm-datatable-filter-row-cell:not(:last-child),
+  .pm-datatable-container[data-vertical-lines="true"]
+    .pm-datatable-cell:not(:last-child) {
+    border-inline-end: var(--pm-datatable-border-width) solid
+      var(--pm-datatable-row-border) !important;
+  }
+
+  .pm-datatable-row[data-state="selected"] {
+    background: var(--pm-datatable-row-selected-bg) !important;
+  }
+
+  .pm-datatable-row[data-state="selected"]:hover {
+    background: var(--pm-datatable-row-selected-bg) !important;
+  }
+
+  .pm-datatable-empty-row,
+  .pm-datatable-spacer-row {
+    @apply grid w-full;
+    grid-template-columns: var(--pm-datatable-columns);
+  }
+
+  .pm-datatable-empty-row {
+    border: none !important;
+  }
+
+  .pm-datatable-state-cell,
+  .pm-datatable-spacer-cell {
+    grid-column: 1 / -1;
+  }
+
+  .pm-datatable-cell {
+    @apply min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-[var(--pm-datatable-row-fg)];
+    border: 0 !important;
+    padding: var(--pm-datatable-density-cell-padding-y)
+      var(--pm-datatable-density-cell-padding-x) !important;
+  }
+  .pm-datatable-row-actions {
+    @apply flex w-full items-center justify-end gap-[var(--pm-space-1)];
+  }
+
+  .pm-datatable-row-actions-menu {
+    width: var(--pm-datatable-row-actions-menu-width);
+  }
+
+  .pm-datatable-row-actions-menu-items {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pm-datatable-row-actions-menu .pm-dropdown-menu-item.pm-btn {
+    width: 100%;
+    justify-content: flex-start;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pm-datatable-row-actions-menu
+    .pm-dropdown-menu-item.pm-btn[data-highlighted] {
+    background: var(--pm-dropdown-menu-item-bg-highlighted);
+    color: var(--pm-dropdown-menu-item-fg-highlighted);
+  }
+
+  .pm-datatable-row-actions-menu
+    .pm-dropdown-menu-item.pm-btn[data-destructive="true"][data-highlighted] {
+    background: var(--pm-dropdown-menu-item-bg-destructive-highlighted);
+    color: var(--pm-dropdown-menu-item-fg-destructive-highlighted);
+  }
+
+  .pm-datatable-header-cell[data-column-id="select"],
+  .pm-datatable-cell[data-column-id="select"] {
+    @apply sticky flex items-center justify-center;
+    inset-inline-start: 0;
+    padding-inline: var(--pm-space-2) !important;
+  }
+
+  .pm-datatable-header-cell[data-column-id="select"] {
+    background: var(--pm-datatable-header-bg);
+    z-index: var(--pm-datatable-sticky-header-cell-z);
+  }
+
+  .pm-datatable-header-cell[data-column-id="select"]
+    .pm-datatable-header-label {
+    @apply flex items-center justify-center overflow-visible;
+  }
+
+  .pm-datatable-cell[data-column-id="select"] {
+    @apply bg-card;
+    z-index: var(--pm-datatable-sticky-cell-z);
+  }
+
+  .pm-datatable-header-cell[data-column-id="__pm_extension_row_actions"],
+  .pm-datatable-cell[data-column-id="__pm_extension_row_actions"] {
+    @apply sticky;
+    inset-inline-end: 0;
+    text-align: end;
+  }
+
+  .pm-datatable-header-cell[data-column-id="__pm_extension_row_actions"] {
+    background: var(--pm-datatable-header-bg);
+    z-index: var(--pm-datatable-sticky-header-cell-z);
+  }
+
+  .pm-datatable-cell[data-column-id="__pm_extension_row_actions"] {
+    @apply bg-card;
+    z-index: var(--pm-datatable-sticky-cell-z);
+  }
+
+  .pm-datatable-row:hover > .pm-datatable-cell[data-column-id="select"],
+  .pm-datatable-row:hover
+    > .pm-datatable-cell[data-column-id="__pm_extension_row_actions"] {
+    background: var(--pm-datatable-row-hover-bg) !important;
+  }
+
+  .pm-datatable-row[data-state="selected"]
+    > .pm-datatable-cell[data-column-id="select"],
+  .pm-datatable-row[data-state="selected"]
+    > .pm-datatable-cell[data-column-id="__pm_extension_row_actions"] {
+    background: var(--pm-datatable-row-selected-bg) !important;
+  }
+
+  /* Virtualization Specifics */
+  .pm-datatable-virtual-viewport {
+    @apply relative overflow-auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--pm-datatable-virtual-scrollbar-thumb)
+      var(--pm-datatable-virtual-scrollbar-track);
+  }
+
+  .pm-datatable-virtual-viewport::-webkit-scrollbar {
+    width: var(--pm-datatable-virtual-scrollbar-width);
+    height: var(--pm-datatable-virtual-scrollbar-width);
+  }
+
+  .pm-datatable-virtual-viewport::-webkit-scrollbar-thumb {
+    background: var(--pm-datatable-virtual-scrollbar-thumb);
+    border-radius: var(--pm-radius-full);
+  }
+
+  .pm-datatable-virtual-viewport::-webkit-scrollbar-track {
+    background: var(--pm-datatable-virtual-scrollbar-track);
+  }
+}
+
+.pm-datatable-faceted-filter-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.pm-datatable-faceted-filter-item:focus-visible {
+  outline: 2px solid hsl(var(--pm-ring));
+  outline-offset: -2px;
+}
+
+.pm-datatable-faceted-filter-check {
+  display: inline-flex;
+  width: var(--pm-indicator-4);
+  height: var(--pm-indicator-4);
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--pm-border));
+  border-radius: var(--pm-radius-xs);
+}
+
+.pm-datatable-faceted-filter-check[data-selected="true"] {
+  background: hsl(var(--pm-primary));
+  color: hsl(var(--pm-primary-foreground));
+  border-color: hsl(var(--pm-primary));
+}
+
+/* Physical panel-chevron direction follows the document's writing direction. */
+@layer components {
+  :dir(rtl) .pm-datatable-filter-menu-panel-chevron { transform: rotate(180deg); }
+}

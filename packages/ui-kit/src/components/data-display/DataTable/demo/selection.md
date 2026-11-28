@@ -1,0 +1,1 @@
+Controlled row selection uses stable business IDs. Check a row, use **Select all**, or clear the selection to see the externally owned row IDs reflected in the status line. The built-in selection toolbar remains part of DataTable.

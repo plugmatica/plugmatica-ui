@@ -1,0 +1,100 @@
+.pm-tree {
+  width: 100%;
+  font-size: var(--pm-text-sm);
+  user-select: none;
+}
+
+.pm-tree-node {
+  display: flex;
+  align-items: center;
+  min-height: var(--pm-tree-node-height);
+  padding-inline-start: calc(
+    (var(--pm-tree-node-level, 0) * var(--pm-tree-indent)) +
+      var(--pm-tree-node-padding-x)
+  );
+  padding-inline-end: var(--pm-tree-node-padding-x);
+  border-radius: var(--pm-radius-sm);
+  color: hsl(var(--pm-foreground));
+  outline: none;
+  cursor: default;
+  transition:
+    background-color var(--pm-dur-2) var(--pm-ease-standard),
+    box-shadow var(--pm-dur-2) var(--pm-ease-standard);
+}
+
+.pm-tree-node[data-selectable="true"]:not([data-disabled="true"]),
+.pm-tree-node:has(.pm-tree-switcher[data-actionable="true"]) {
+  cursor: pointer;
+}
+
+.pm-tree-node:not([data-disabled="true"]):hover {
+  background-color: var(--pm-tree-node-bg-hover);
+}
+
+.pm-tree-node[data-selected="true"] {
+  background-color: var(--pm-tree-node-bg-selected);
+  font-weight: var(--pm-font-weight-medium);
+}
+
+.pm-tree-node[data-disabled="true"] {
+  opacity: var(--pm-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.pm-tree-node:focus-visible {
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-tree-switcher {
+  width: var(--pm-tree-node-icon-size);
+  height: var(--pm-tree-node-icon-size);
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--pm-tree-node-icon-margin);
+  color: hsl(var(--pm-muted-foreground));
+}
+
+.pm-tree-switcher svg {
+  transition: transform var(--pm-dur-2) var(--pm-ease-standard);
+}
+
+.pm-tree-switcher[data-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.pm-tree-content {
+  min-width: 0;
+  min-height: var(--pm-tree-node-height);
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+}
+
+.pm-tree-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: var(--pm-tree-node-content-margin);
+  color: hsl(var(--pm-muted-foreground));
+}
+
+.pm-tree-switcher svg,
+.pm-tree-icon svg {
+  width: var(--pm-tree-icon-glyph-size);
+  height: var(--pm-tree-icon-glyph-size);
+}
+
+.pm-tree-label {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* RTL tree controls expand toward the physical left; expanded carets still point down. */
+.pm-tree:dir(rtl) .pm-tree-switcher:not([data-expanded="true"]) svg {
+  transform: rotate(180deg);
+}

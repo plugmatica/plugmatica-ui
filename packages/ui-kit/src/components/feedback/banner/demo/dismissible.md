@@ -1,0 +1,1 @@
+`onClose` fires when the labelled close button is activated; **your component owns the visible state**. Dismiss the warning and use **Show banner again** to restore it. This example changes only local React state.

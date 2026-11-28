@@ -1,0 +1,26 @@
+@layer components {
+  /* No fixed width or desktop density change: two NumberInput wrappers must
+     shrink inside flex/grid hosts without their 100% widths overflowing. */
+  .pm-number-range {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    gap: var(--pm-number-range-gap);
+  }
+
+  .pm-number-range > .pm-input-wrap,
+  .pm-number-range > .pm-number-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+    max-width: 100%;
+  }
+
+  .pm-number-range-separator {
+    flex: 0 0 auto;
+    color: var(--pm-number-range-separator-fg);
+  }
+}

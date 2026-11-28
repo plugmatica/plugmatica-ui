@@ -1,0 +1,69 @@
+@layer components {
+  .pm-toolbar {
+    display: flex;
+    padding: var(--pm-toolbar-padding);
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    /* Reflow controls rather than overflowing narrow hosts. Keep focus unclipped. */
+    flex-wrap: wrap;
+    background-color: var(--pm-toolbar-bg);
+    border: var(--pm-toolbar-border-width) solid var(--pm-toolbar-border);
+    border-radius: var(--pm-toolbar-radius);
+    gap: var(--pm-toolbar-gap);
+    align-items: center;
+    /* Ensure focus rings are not clipped */
+    overflow: visible;
+  }
+
+  .pm-toolbar-separator {
+    width: var(--pm-toolbar-separator-width);
+    flex: 0 0 var(--pm-toolbar-separator-width);
+    background-color: var(--pm-toolbar-border);
+    margin-inline: var(--pm-toolbar-separator-margin-inline);
+    align-self: stretch;
+  }
+
+  .pm-toolbar-item {
+    border-radius: var(--pm-toolbar-item-radius);
+    height: calc(
+      var(--pm-toolbar-height) - calc(var(--pm-toolbar-padding) * 2)
+    );
+  }
+
+  .pm-toolbar-item:hover {
+    background-color: var(--pm-toolbar-item-bg-hover);
+  }
+
+  .pm-toolbar-item:focus-visible {
+    outline: var(--pm-toolbar-item-focus-width) solid var(--pm-toolbar-item-focus-color);
+    outline-offset: calc(var(--pm-toolbar-item-focus-width) * -1);
+    z-index: 1;
+  }
+
+  /* Handle Radix state for toggle items */
+  .pm-toolbar-item[data-state="on"] {
+    background-color: var(--pm-toolbar-item-bg-active);
+    color: var(--pm-toolbar-item-fg-active);
+    box-shadow: inset 0 0 0 var(--pm-border-width-1)
+      var(--pm-toolbar-item-border-active);
+  }
+
+  /* Button's higher-specificity text-variant hover must not erase pressed state. */
+  .pm-toolbar .pm-toolbar-item[data-state="on"]:not(:disabled):hover {
+    background-color: var(--pm-toolbar-item-bg-active);
+    color: var(--pm-toolbar-item-fg-active);
+  }
+
+  .pm-toolbar-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: var(--pm-toolbar-group-gap);
+  }
+
+  .pm-toolbar-toggle-group {
+    @apply flex items-center;
+  }
+}

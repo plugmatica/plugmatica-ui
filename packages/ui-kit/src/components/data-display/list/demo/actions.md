@@ -1,0 +1,1 @@
+`actions` supplies declarative, disabled-aware buttons outside the row's primary area. Choose **Open** or **Inspect** to update local status; disabled legacy connectors do not activate. The result is a local demonstration, not a plugin launch.

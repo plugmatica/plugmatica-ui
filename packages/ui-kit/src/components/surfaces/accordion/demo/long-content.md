@@ -1,0 +1,1 @@
+This example checks logical text alignment and long labels in RTL layouts. Open or close the sections at narrow widths; an unbroken identifier should wrap rather than force horizontal scrolling. Set `dir` on the Accordion root as well as the surrounding layout.

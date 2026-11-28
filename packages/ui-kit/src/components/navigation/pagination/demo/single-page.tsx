@@ -1,0 +1,26 @@
+import * as React from "react";
+import { Button, Pagination, Stack } from "@plugmatica/ui-kit";
+
+/** One page can be displayed or hidden; zero items always renders no control. */
+export default function PaginationSinglePageDemo() {
+  const [hideOnSinglePage, setHideOnSinglePage] = React.useState(false);
+  const [empty, setEmpty] = React.useState(false);
+  const total = empty ? 0 : 7;
+
+  return (
+    <Stack gap="md">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outlined" aria-pressed={hideOnSinglePage} onClick={() => setHideOnSinglePage((v) => !v)}>
+          {hideOnSinglePage ? "Show single-page controls" : "Hide single-page controls"}
+        </Button>
+        <Button size="sm" variant="outlined" aria-pressed={empty} onClick={() => setEmpty((v) => !v)}>
+          {empty ? "Restore 7 records" : "Show empty results"}
+        </Button>
+      </div>
+      <Pagination total={total} page={1} pageSize={10} hideOnSinglePage={hideOnSinglePage} />
+      <p aria-live="polite" className="text-sm text-muted-foreground">
+        {empty ? "Zero results: no pagination is rendered." : hideOnSinglePage ? "One page: the control is hidden by choice." : "One page: the current page is shown, both arrows are disabled."}
+      </p>
+    </Stack>
+  );
+}

@@ -1,0 +1,1 @@
+Scroll a bounded-height feed of 1,000 locally generated events. `virtualized` renders the visible window with overscan; reversing the source order demonstrates the difference between event ordering and timestamp sorting. This is not a server-backed audit log.

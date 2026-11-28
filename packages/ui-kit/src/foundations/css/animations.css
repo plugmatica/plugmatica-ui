@@ -1,0 +1,265 @@
+/* Base animation helpers */
+@utility animate-in {
+  animation-duration: var(--pm-dur-2);
+  animation-timing-function: var(--pm-ease-standard);
+  animation-fill-mode: both;
+}
+
+@utility animate-out {
+  animation-duration: var(--pm-dur-2);
+  animation-timing-function: var(--pm-ease-standard);
+  animation-fill-mode: both;
+}
+
+/* ----------------- Fade ----------------- */
+@keyframes pm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pm-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@utility fade-in-0 {
+  animation-name: pm-fade-in;
+}
+@utility fade-out-0 {
+  animation-name: pm-fade-out;
+}
+
+/* ----------------- Zoom ----------------- */
+@keyframes pm-zoom-in-95 {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pm-zoom-out-95 {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@utility zoom-in-95 {
+  animation-name: pm-zoom-in-95;
+}
+@utility zoom-out-95 {
+  animation-name: pm-zoom-out-95;
+}
+
+/* ----------------- Slide (2 = 0.5rem) ----------------- */
+@keyframes pm-slide-in-from-right {
+  from {
+    transform: translateX(0.5rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pm-slide-in-from-left {
+  from {
+    transform: translateX(-0.5rem);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pm-slide-in-from-top {
+  from {
+    transform: translateY(-0.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pm-slide-in-from-bottom {
+  from {
+    transform: translateY(0.5rem);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pm-slide-out-to-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(0.5rem);
+  }
+}
+
+@keyframes pm-slide-out-to-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-0.5rem);
+  }
+}
+
+@keyframes pm-slide-out-to-top {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes pm-slide-out-to-bottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(0.5rem);
+  }
+}
+
+/* Full-edge slide (drawers) */
+@keyframes pm-slide-in-from-right-full {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pm-slide-in-from-left-full {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pm-slide-in-from-top-full {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pm-slide-in-from-bottom-full {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pm-slide-out-to-right-full {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pm-slide-out-to-left-full {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes pm-slide-out-to-top-full {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes pm-slide-out-to-bottom-full {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@utility slide-in-from-right {
+  animation-name: pm-slide-in-from-right;
+}
+@utility slide-in-from-left {
+  animation-name: pm-slide-in-from-left;
+}
+@utility slide-in-from-top {
+  animation-name: pm-slide-in-from-top;
+}
+@utility slide-in-from-bottom {
+  animation-name: pm-slide-in-from-bottom;
+}
+
+@utility slide-out-to-right {
+  animation-name: pm-slide-out-to-right;
+}
+@utility slide-out-to-left {
+  animation-name: pm-slide-out-to-left;
+}
+@utility slide-out-to-top {
+  animation-name: pm-slide-out-to-top;
+}
+@utility slide-out-to-bottom {
+  animation-name: pm-slide-out-to-bottom;
+}
+
+@utility slide-in-from-right-full {
+  animation-name: pm-slide-in-from-right-full;
+}
+@utility slide-in-from-bottom-full {
+  animation-name: pm-slide-in-from-bottom-full;
+}
+@utility slide-out-to-right-full {
+  animation-name: pm-slide-out-to-right-full;
+}
+@utility slide-in-from-left-full {
+  animation-name: pm-slide-in-from-left-full;
+}
+@utility slide-in-from-top-full {
+  animation-name: pm-slide-in-from-top-full;
+}
+@utility slide-out-to-left-full {
+  animation-name: pm-slide-out-to-left-full;
+}
+@utility slide-out-to-top-full {
+  animation-name: pm-slide-out-to-top-full;
+}
+@utility slide-out-to-bottom-full {
+  animation-name: pm-slide-out-to-bottom-full;
+}

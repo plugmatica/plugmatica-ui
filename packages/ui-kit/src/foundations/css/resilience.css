@@ -1,0 +1,157 @@
+/* Cross-component production resilience. Keep this layer API-free: no layout props. */
+@layer components {
+  .pm-datatable-main-container,
+  .pm-datatable-controls,
+  .pm-datatable-toolbar,
+  .pm-dialog-content,
+  .pm-sheet-content,
+  .pm-panel,
+  .pm-panel-header,
+  .pm-panel-body,
+  .pm-panel-footer,
+  .pm-settings-section,
+  .pm-settings-section-header,
+  .pm-settings-section-footer,
+  .pm-calendar,
+  .pm-calendar-body {
+    min-width: 0;
+  }
+
+  .pm-tabs-list[data-orientation="horizontal"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .pm-pagination {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding-block: var(--pm-space-1);
+  }
+
+  .pm-pagination-content {
+    min-width: max-content;
+    margin-inline: auto;
+  }
+
+  .pm-toolbar {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+  }
+
+  .pm-panel-header,
+  .pm-settings-section-header,
+  .pm-settings-section-footer,
+  .pm-datatable-toolbar {
+    flex-wrap: wrap;
+    gap: var(--pm-space-2);
+  }
+
+  .pm-panel-title,
+  .pm-settings-section-header > *,
+  .pm-datatable-toolbar > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-panel-actions,
+  .pm-settings-section-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--pm-space-2);
+  }
+
+  .pm-dialog-content {
+    width: min(
+      var(--pm-dialog-max-width),
+      calc(100vw - (var(--pm-space-4) * 2))
+    );
+    max-height: calc(100dvh - (var(--pm-space-4) * 2));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pm-sheet-content {
+    max-width: 100vw;
+    max-height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pm-calendar-header {
+    flex-wrap: wrap;
+    gap: var(--pm-space-2);
+  }
+
+  .pm-calendar-header-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-calendar-time-grid-view,
+  .pm-calendar-month-view,
+  .pm-calendar-agenda-view {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="pm-"],
+  [class*=" pm-"] {
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(
+    .pm-btn,
+    .pm-pagination-link,
+    .pm-tabs-trigger,
+    .pm-tree-content,
+    .pm-tree-switcher,
+    .pm-stepper-button,
+    .pm-calendar-day,
+    .pm-calendar-event,
+    .pm-calendar-time-event
+  ):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :where(
+    .pm-pagination-link[aria-current="page"],
+    .pm-tabs-trigger[data-state="active"],
+    .pm-tree-content[aria-pressed="true"],
+    .pm-stepper-button[aria-current="step"],
+    .pm-calendar-day[aria-selected="true"]
+  ) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :where([aria-invalid="true"], [data-invalid="true"]) {
+    outline: 2px solid CanvasText;
+    outline-offset: 1px;
+  }
+
+  :where(button:disabled, [aria-disabled="true"], [data-disabled="true"]) {
+    color: GrayText;
+  }
+
+  .pm-datatable-container,
+  .pm-datatable-viewport,
+  .pm-dialog-content,
+  .pm-sheet-content {
+    border-color: CanvasText;
+  }
+}

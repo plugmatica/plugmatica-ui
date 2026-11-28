@@ -1,0 +1,377 @@
+@layer components {
+  .pm-nav-root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-nav-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pm-nav-container {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .pm-nav-item {
+    position: relative;
+    min-width: 0;
+  }
+
+  .pm-nav-item-main {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    gap: var(--pm-nav-item-gap);
+    box-sizing: border-box;
+    border: 0;
+    border-radius: var(--pm-nav-item-radius);
+    padding: var(--pm-nav-item-padding-y) var(--pm-nav-item-padding-x);
+    background: transparent;
+    color: var(--pm-nav-item-fg);
+    font: inherit;
+    font-size: var(--pm-nav-item-font-size);
+    line-height: var(--pm-leading-base);
+    text-align: start;
+    text-decoration: none;
+    outline: none;
+    transition:
+      background-color var(--pm-nav-transition-duration)
+        var(--pm-nav-transition-ease),
+      color var(--pm-nav-transition-duration) var(--pm-nav-transition-ease),
+      box-shadow var(--pm-nav-transition-duration) var(--pm-nav-transition-ease);
+  }
+
+  button.pm-nav-item-main,
+  a.pm-nav-item-main {
+    cursor: pointer;
+  }
+
+  .pm-nav-item-main:focus-visible {
+    box-shadow: var(--pm-nav-item-focus-ring);
+  }
+
+  .pm-nav-item-main[aria-disabled="true"],
+  .pm-nav-item-main:disabled {
+    cursor: not-allowed;
+    opacity: var(--pm-opacity-disabled);
+  }
+
+  button.pm-nav-item-main[data-variant="default"]:not(:disabled):not([data-active="true"]):hover,
+  a.pm-nav-item-main[data-variant="default"]:not([aria-disabled="true"]):not([data-active="true"]):hover,
+  button.pm-nav-item-main[data-variant="pill"]:not(:disabled):not([data-active="true"]):hover,
+  a.pm-nav-item-main[data-variant="pill"]:not([aria-disabled="true"]):not([data-active="true"]):hover {
+    background: var(--pm-nav-item-bg-hover);
+    color: var(--pm-nav-item-fg-hover);
+  }
+
+  .pm-nav-item-main[data-variant="default"][data-active="true"],
+  .pm-nav-item-main[data-variant="pill"][data-active="true"] {
+    background: var(--pm-nav-item-bg-active);
+    color: var(--pm-nav-item-fg-active);
+    font-weight: var(--pm-nav-item-font-weight-active);
+  }
+
+  .pm-nav-item-main[data-active="true"]
+    :where(.pm-nav-item-icon, .pm-nav-item-label, .pm-nav-item-arrow) {
+    color: inherit;
+  }
+
+  button.pm-nav-item-main[data-variant="soft"]:not(:disabled):not([data-active="true"]):hover,
+  a.pm-nav-item-main[data-variant="soft"]:not([aria-disabled="true"]):not([data-active="true"]):hover {
+    background: var(--pm-nav-item-bg-soft-hover);
+    color: var(--pm-nav-item-fg-hover);
+  }
+
+  .pm-nav-item-main[data-variant="soft"][data-active="true"] {
+    background: var(--pm-nav-item-bg-soft-active);
+    color: var(--pm-nav-item-fg-soft-active);
+    font-weight: var(--pm-nav-item-font-weight-active);
+  }
+
+  .pm-nav-item-main[data-variant="pill"] {
+    border-radius: var(--pm-nav-item-radius-pill);
+  }
+
+  /* Icon-only presentation is owned by NavMenu so every host gets the same
+   * geometry, accessibility and nested-item behavior. */
+  .pm-nav-container[data-display="icon"] .pm-nav-item-main {
+    width: var(
+      --_pm-nav-display-icon-item-size,
+      var(--pm-nav-display-icon-item-size)
+    );
+    min-width: var(
+      --_pm-nav-display-icon-item-size,
+      var(--pm-nav-display-icon-item-size)
+    );
+    height: var(
+      --_pm-nav-display-icon-item-size,
+      var(--pm-nav-display-icon-item-size)
+    );
+    margin-inline: auto;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .pm-nav-container[data-display="icon"] .pm-nav-item-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .pm-nav-container[data-display="icon"] .pm-nav-item-icon {
+    width: var(
+      --_pm-nav-display-icon-glyph-size,
+      var(--pm-nav-display-icon-glyph-size)
+    );
+    height: var(
+      --_pm-nav-display-icon-glyph-size,
+      var(--pm-nav-display-icon-glyph-size)
+    );
+    flex: 0 0
+      var(
+        --_pm-nav-display-icon-glyph-size,
+        var(--pm-nav-display-icon-glyph-size)
+      );
+  }
+
+  .pm-nav-container[data-display="icon"] .pm-nav-item-right,
+  .pm-nav-container[data-display="icon"] .pm-nav-subwrapper {
+    display: none;
+  }
+
+  .pm-nav-item-icon {
+    display: flex;
+    width: var(--pm-nav-icon-size);
+    height: var(--pm-nav-icon-size);
+    flex: 0 0 var(--pm-nav-icon-size);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pm-nav-item-icon[data-empty="true"] {
+    opacity: 0;
+  }
+
+  .pm-nav-item-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--pm-text-xs);
+    font-weight: var(--pm-font-weight-semibold);
+    line-height: var(--pm-leading-none);
+    letter-spacing: var(--pm-nav-initials-tracking);
+    text-transform: uppercase;
+  }
+
+  .pm-nav-item-icon > svg,
+  .pm-nav-item-arrow > svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pm-nav-item-label {
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pm-nav-item-right {
+    display: flex;
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--pm-space-1);
+  }
+
+  .pm-nav-item-badge {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pm-nav-item-arrow {
+    display: flex;
+    width: var(--pm-nav-icon-size);
+    height: var(--pm-nav-icon-size);
+    align-items: center;
+    justify-content: center;
+    color: var(--pm-nav-arrow-fg);
+    transition: transform var(--pm-nav-transition-duration)
+      var(--pm-nav-transition-ease);
+  }
+
+  .pm-nav-item-arrow > svg path {
+    stroke-width: var(--pm-nav-arrow-stroke-width);
+  }
+
+  .pm-nav-item-arrow[data-open="true"] {
+    transform: rotate(90deg);
+  }
+
+  .pm-nav-sublist {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-nav-sub-gap);
+    margin: var(--pm-nav-sub-offset) 0 0 var(--pm-nav-sub-margin);
+    padding: 0 0 0 var(--pm-nav-sub-indent);
+    border-inline-start: var(--pm-border-width-1) solid var(--pm-nav-sub-border);
+    list-style: none;
+  }
+
+  .pm-nav-subwrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(calc(var(--pm-nav-sub-offset) * -1));
+    transition:
+      grid-template-rows var(--pm-nav-transition-duration)
+        var(--pm-nav-transition-ease),
+      opacity var(--pm-nav-transition-duration) var(--pm-nav-transition-ease),
+      transform var(--pm-nav-transition-duration) var(--pm-nav-transition-ease);
+  }
+
+  .pm-nav-subwrapper[data-state="open"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .pm-nav-subwrapper[data-state="closed"] {
+    pointer-events: none;
+  }
+
+  .pm-nav-subcontent {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pm-nav-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pm-nav-gap);
+    margin: var(--pm-nav-footer-margin) 0 0;
+    padding: var(--pm-nav-footer-padding) 0 0;
+    border-top: var(--pm-border-width-1) solid var(--pm-nav-footer-border);
+    list-style: none;
+  }
+}
+
+/*
+ * Native destinations must keep NavMenu presentation even when a host (for
+ * example Docusaurus) applies unlayered global anchor/visited-link styles.
+ * Keep this isolation outside the components layer so host document-link CSS
+ * cannot turn application navigation into ordinary blue/purple links.
+ */
+.pm-nav-root a.pm-nav-item-main:link,
+.pm-nav-root a.pm-nav-item-main:visited {
+  color: var(--pm-nav-item-fg);
+  text-decoration: none;
+}
+
+.pm-nav-root
+  a.pm-nav-item-main[data-variant="default"]:not([aria-disabled="true"]):not([data-active="true"]):hover,
+.pm-nav-root
+  a.pm-nav-item-main[data-variant="pill"]:not([aria-disabled="true"]):not([data-active="true"]):hover,
+.pm-nav-root
+  a.pm-nav-item-main[data-variant="soft"]:not([aria-disabled="true"]):not([data-active="true"]):hover {
+  color: var(--pm-nav-item-fg-hover);
+  text-decoration: none;
+}
+
+.pm-nav-root a.pm-nav-item-main[data-variant="default"][data-active="true"],
+.pm-nav-root a.pm-nav-item-main[data-variant="pill"][data-active="true"] {
+  color: var(--pm-nav-item-fg-active);
+}
+
+.pm-nav-root a.pm-nav-item-main[data-variant="soft"][data-active="true"] {
+  color: var(--pm-nav-item-fg-soft-active);
+}
+
+/* Sidebar provides a contextual NavMenu skin. These rules intentionally live
+ * beside the unlayered native-link isolation above: unlayered host-isolation
+ * rules otherwise outrank Sidebar.css' layered component rules for anchors.
+ * Buttons never had this problem, which made it visible when API-first Sidebar
+ * navigation started using native href destinations. */
+.pm-sidebar-root .pm-nav-root a.pm-nav-item-main:link,
+.pm-sidebar-root .pm-nav-root a.pm-nav-item-main:visited {
+  color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-item-foreground-opacity));
+}
+
+.pm-sidebar-root
+  .pm-nav-root
+  a.pm-nav-item-main[data-variant="default"]:not([aria-disabled="true"]):not([data-active="true"]):hover {
+  color: hsl(var(--pm-sidebar-accent-foreground));
+}
+
+.pm-sidebar-root
+  .pm-nav-root
+  a.pm-nav-item-main[data-variant="default"][data-active="true"] {
+  color: hsl(var(--pm-sidebar-accent-foreground));
+}
+
+/* Icon-mode hierarchy flyout. The rail stays compact; the nested navigation
+ * is rendered as a full NavMenu inside an anchored Popover surface. */
+.pm-nav-flyout {
+  box-sizing: border-box;
+  width: min(var(--pm-nav-flyout-width), calc(100vw - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)));
+  max-height: min(var(--pm-nav-flyout-max-height), calc(100vh - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)));
+  padding: var(--pm-space-2);
+  overflow: auto;
+}
+
+.pm-nav-flyout-nav {
+  min-width: 0;
+}
+
+.pm-nav-flyout-title {
+  padding: var(--pm-space-1) var(--pm-nav-item-padding-x) var(--pm-space-2);
+  color: hsl(var(--pm-muted-foreground));
+  font-size: var(--pm-text-xs);
+  font-weight: var(--pm-font-weight-semibold);
+  line-height: var(--pm-leading-base);
+}
+
+.pm-nav-flyout-list {
+  gap: var(--pm-nav-gap);
+}
+
+/* Host document CSS (notably Docusaurus' unlayered ul/ol rules) must never
+ * change application-navigation geometry, including portal-mounted flyouts.
+ *
+ * Keep these rules outside @layer components, but mirror the component-owned
+ * geometry instead of flattening it. Resetting every list to margin/padding 0
+ * here used to override .pm-nav-sublist's own layered indentation, making
+ * nested navigation read like one flat menu. */
+.pm-nav-root {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pm-nav-sublist {
+  margin: var(--pm-nav-sub-offset) 0 0 var(--pm-nav-sub-margin);
+  padding: 0 0 0 var(--pm-nav-sub-indent);
+  list-style: none;
+}
+
+.pm-nav-footer {
+  margin: var(--pm-nav-footer-margin) 0 0;
+  padding: var(--pm-nav-footer-padding) 0 0;
+  list-style: none;
+}

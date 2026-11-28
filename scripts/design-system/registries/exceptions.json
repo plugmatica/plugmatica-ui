@@ -1,0 +1,266 @@
+[
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/select/Select.css",
+    "line": "201",
+    "property": "min-width",
+    "value": "min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)))",
+    "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/select/Select.css",
+    "line": "202",
+    "property": "max-width",
+    "value": "min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)))",
+    "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/layout/resizable/demo/vertical.tsx",
+    "line": "14",
+    "property": "className",
+    "value": "h-[240px]",
+    "reason": "Fixed 240px demo-only viewport is a deterministic bounded-height fixture for a vertical panel split. It is not a reusable component design default; downstream users choose their own resizable container height."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/navigation/nav-menu/NavMenu.css",
+    "line": "332",
+    "property": "width",
+    "value": "min(var(--pm-nav-flyout-width), calc(100vw - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)))",
+    "reason": "Viewport-derived width clamp is technical responsive geometry, with all reusable dimensions referencing component/primitive tokens. No new arbitrary density."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/navigation/nav-menu/NavMenu.css",
+    "line": "333",
+    "property": "max-height",
+    "value": "min(var(--pm-nav-flyout-max-height), calc(100vh - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)))",
+    "reason": "Viewport-derived max block size is technical responsive geometry; static design dimensions are component tokens."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/navigation/pagination/Pagination.css",
+    "line": "114",
+    "property": "@container",
+    "value": "pm-pagination (max-width: 20rem)",
+    "reason": "320px container-query threshold is a technical overlap-prevention rule: hides redundant ellipses and neighbor pages but retains the current/first/last and enabled arrows. A shared primitive spacing token is not a screen-size decision; this cannot be expressed with existing size primitives."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/dialog/Dialog.css",
+    "line": "",
+    "property": "width",
+    "value": "min( var(--pm-dialog-max-width), calc(100vw - (var(--pm-dialog-viewport-inset) * 2)) )",
+    "reason": "Dialog viewport width is a browser-dependent constraint, not a reusable static size."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/dropdown-menu/DropdownMenu.css",
+    "line": "",
+    "property": "min-width",
+    "value": "min( var(--pm-dropdown-menu-min-width), calc(100vw - var(--pm-dropdown-menu-viewport-inset)) )",
+    "reason": "Radix portal width must clamp to the available viewport rather than overflow narrow hosts."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/dropdown-menu/DropdownMenu.css",
+    "line": "",
+    "property": "max-width",
+    "value": "min( var(--pm-dropdown-menu-max-width), calc(100vw - var(--pm-dropdown-menu-viewport-inset)) )",
+    "reason": "Radix portal maximum width must clamp to viewport geometry."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/popover/Popover.css",
+    "line": "19",
+    "property": "min-width",
+    "value": "min( var(--pm-popover-min-width), var(--radix-popover-content-available-width, 100vw), calc(100vw - 2 * var(--pm-popover-viewport-inset)) )",
+    "reason": "Browser/Radix collision geometry: width limits use 100vw, available-width and safe inset; viewport units are layout measurements, not standalone appearance values; existing design min-width remains governed"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/popover/Popover.css",
+    "line": "24",
+    "property": "max-width",
+    "value": "min( var(--radix-popover-content-available-width, 100vw), calc(100vw - 2 * var(--pm-popover-viewport-inset)) )",
+    "reason": "Browser/Radix collision geometry: width limits use 100vw, available-width and safe inset; viewport units are layout measurements, not standalone appearance values; existing design min-width remains governed"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/overlay/popover/Popover.css",
+    "line": "29",
+    "property": "max-height",
+    "value": "min(var(--radix-popover-content-available-height, 100dvh), calc(100dvh - 2 * var(--pm-popover-viewport-inset)))",
+    "reason": "Viewport and Radix available-height dynamic geometry; semantic viewport inset stays in canonical component tokens"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/color-picker/ColorPicker.css",
+    "line": "",
+    "property": "width",
+    "value": "min(var(--pm-color-picker-width), calc(100vw - 2 * var(--pm-popover-viewport-inset)))",
+    "reason": "Viewport collision is runtime geometry: preserve semantic component width while clamping by two existing popover insets."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/color-picker/ColorPicker.css",
+    "line": "",
+    "property": "@media",
+    "value": "(max-width: 400px)",
+    "reason": "Intrinsic portal structural threshold: use centrally governed compact columns only in narrow viewports; 400px threshold does not set theme density."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/command/Command.css",
+    "line": "",
+    "property": "max-height",
+    "value": "min(var(--pm-command-list-max-height), calc(100dvh - 2 * var(--pm-popover-viewport-inset)))",
+    "reason": "Viewport-relative command search scroll clamp reuses 300px owned list max and existing Popover viewport inset; dynamic viewport height is layout geometry, not a fixed design size."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
+    "line": "85",
+    "property": "min-width",
+    "value": "min( var(--pm-date-picker-min-width), calc(100vw - (2 * var(--pm-popover-viewport-inset))) )",
+    "reason": "Runtime viewport-clamped intrinsic calendar width; existing named tokens control dimension and inset"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
+    "line": "89",
+    "property": "max-width",
+    "value": "calc(100vw - (2 * var(--pm-popover-viewport-inset)))",
+    "reason": "Viewport collision geometry; standard inset role, not a new raw component width"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
+    "line": "",
+    "property": "max-block-size",
+    "value": "min(var(--radix-popover-content-available-height, 100dvh), calc(100dvh - 2 * var(--pm-popover-viewport-inset)))",
+    "reason": "Bound content by Radix calculated available height with viewport fallback; technical collision math"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
+    "line": "",
+    "property": "@media",
+    "value": "(max-width: 640px)",
+    "reason": "Pre-existing viewport breakpoint stacks the two-panel range popover below narrow widths; not a density shift"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/description-list/DescriptionList.css",
+    "line": "",
+    "property": "max-inline-size",
+    "value": "50%",
+    "reason": "A relative flex-layout bound leaves at least half a horizontal metadata row for its value only when a label is unbroken/very long"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/description-list/DescriptionList.tsx",
+    "line": "",
+    "property": "style={listStyle}",
+    "value": "--pm-description-list-columns: columns",
+    "reason": "Runtime grid column count (1–4), clamped with per-item span; not a styling default"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/description-list/DescriptionList.css",
+    "line": "",
+    "property": "@container",
+    "value": "(max-width: 24rem)",
+    "reason": "Pre-existing component-container fallback for narrow cards; no visual-density change"
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/time-picker/TimePicker.css",
+    "line": "14",
+    "property": "min-width",
+    "value": "min( var(--radix-select-trigger-width), calc(100vw - (2 * var(--pm-popover-viewport-inset))) )",
+    "reason": "Technical Radix trigger-width and viewport collision clamp; uses the existing governed popover inset, not a reusable component default."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/tooltip/Tooltip.css",
+    "line": "5",
+    "property": "max-width",
+    "value": "min(var(--pm-tooltip-max-width), var(--radix-tooltip-content-available-width, 100vw))",
+    "reason": "Radix computes collision-aware available inline width at runtime; 100vw is a browser viewport fallback, while the design maximum remains governed by --pm-tooltip-max-width."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/timeline/Timeline.tsx",
+    "line": "363",
+    "property": "style.transform",
+    "value": "translateX/Y(virtualRow.start pixels)",
+    "reason": "Measured virtual row coordinates and total scroll size are supplied by @tanstack/react-virtual at runtime and are not UI density decisions."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/transfer/Transfer.css",
+    "line": "135",
+    "property": "transform",
+    "value": "rotate(180deg)",
+    "reason": "Pure directional geometry for chevron SVG in inherited RTL; not component density, size or shared motion design."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/transfer/Transfer.css",
+    "line": "165",
+    "property": "transform",
+    "value": "rotate(90deg)",
+    "reason": "Pure directional geometry for chevron SVG in stacked container query; target down, source up in both writing directions."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/tree-select/TreeSelect.css",
+    "line": "71",
+    "property": "max-height",
+    "value": "min( var(--pm-tree-select-content-max-height), 70vh, var(--radix-popover-content-available-height, 70vh) )",
+    "reason": "70vh and Radix available-height custom property are viewport/portal collision geometry; component default 320px remains token controlled, no density change."
+  },
+  {
+    "status": "approved",
+    "path": "packages/graph/src/styles.css",
+    "line": "108",
+    "property": "box-shadow",
+    "value": "0 0 0 2px color-mix(in srgb, var(--pm-color-primary, hsl(var(--pm-primary))) 22%, transparent), var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 10%))",
+    "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  },
+  {
+    "status": "approved",
+    "path": "packages/graph/src/styles.css",
+    "line": "114",
+    "property": "border-color",
+    "value": "color-mix( in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 66%, var(--pm-color-border-subtle, hsl(var(--pm-border))) )",
+    "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  },
+  {
+    "status": "approved",
+    "path": "packages/graph/src/styles.css",
+    "line": "119",
+    "property": "box-shadow",
+    "value": "0 0 0 1px color-mix(in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 12%, transparent), var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%))",
+    "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  },
+  {
+    "status": "approved",
+    "path": "packages/graph/src/styles.css",
+    "line": "356",
+    "property": "background",
+    "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 94%, transparent )",
+    "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  },
+  {
+    "status": "approved",
+    "path": "packages/graph/src/styles.css",
+    "line": "478",
+    "property": "background",
+    "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 96%, transparent )",
+    "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  }
+]

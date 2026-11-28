@@ -1,0 +1,546 @@
+.pm-graph {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+}
+
+.pm-graph .react-flow__pane {
+  cursor: grab;
+}
+.pm-graph .react-flow__pane:active {
+  cursor: grabbing;
+}
+.pm-graph .react-flow__background {
+  color: var(--pm-color-border-subtle, hsl(var(--pm-border)));
+}
+.pm-graph .react-flow__edge-path {
+  stroke: var(--pm-color-border-strong, hsl(var(--pm-border-hover)));
+  stroke-width: 1.75;
+}
+.pm-graph .react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--pm-color-primary, hsl(var(--pm-primary)));
+  stroke-width: 2.25;
+}
+.pm-graph .react-flow__minimap {
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+}
+
+.pm-graph-node {
+  box-sizing: border-box;
+  position: relative;
+  --pm-graph-node-accent: var(--pm-color-border, hsl(var(--pm-border)));
+  min-width: 220px;
+  max-width: 280px;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: var(--pm-radius-2xl);
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%));
+  color: var(--pm-color-text, hsl(var(--pm-foreground)));
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+.pm-graph-node[data-tone="accent"] {
+  --pm-graph-node-accent: var(--pm-color-primary, hsl(var(--pm-primary)));
+}
+.pm-graph-node[data-tone="success"] {
+  --pm-graph-node-accent: var(--pm-color-success, hsl(var(--pm-success)));
+}
+.pm-graph-node[data-tone="warning"] {
+  --pm-graph-node-accent: var(--pm-color-warning, hsl(var(--pm-warning)));
+}
+.pm-graph-node[data-tone="danger"] {
+  --pm-graph-node-accent: var(--pm-color-danger, hsl(var(--pm-danger)));
+}
+.pm-graph-node[data-density="compact"] {
+  min-width: 176px;
+  max-width: 220px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__header {
+  gap: var(--pm-space-2);
+  padding: 8px 10px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__icon {
+  width: 20px;
+  height: 20px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__title-wrap {
+  gap: 1px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__title {
+  font-size: 12px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__subtitle {
+  max-width: 150px;
+  font-size: 9px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__body {
+  padding: 6px 10px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__handle {
+  width: 12px;
+  height: 12px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__handle--input {
+  left: -5px;
+}
+.pm-graph-node[data-density="compact"] .pm-graph-node__handle--output {
+  right: -5px;
+}
+/* Keep multi-branch ports and their contextual + actions physically separated.
+   Conditions normally expose two branches; an opted-in error path adds a third. */
+.pm-graph-node[data-output-count="2"] {
+  min-height: 96px;
+}
+.pm-graph-node[data-output-count="3"] {
+  min-height: 132px;
+}
+.pm-graph-node[data-selected="true"] {
+  border-color: var(--pm-color-primary, hsl(var(--pm-primary)));
+  box-shadow:
+    0 0 0 2px
+      color-mix(in srgb, var(--pm-color-primary, hsl(var(--pm-primary))) 22%, transparent),
+    var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 10%));
+}
+.pm-graph-node[data-invalid="true"] {
+  border-color: color-mix(
+    in srgb,
+    var(--pm-color-danger, hsl(var(--pm-danger))) 66%,
+    var(--pm-color-border-subtle, hsl(var(--pm-border)))
+  );
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 12%, transparent),
+    var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%));
+}
+.pm-graph-node__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--pm-graph-node-accent);
+  border-radius: 11px 0 0 11px;
+}
+.pm-graph-node__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--pm-graph-node-accent);
+}
+.pm-graph-node__title-wrap {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pm-graph-node__actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  margin: -3px -5px -3px 0;
+}
+.pm-graph-node__title {
+  font-size: var(--pm-text-sm);
+  line-height: 1.25;
+  font-weight: 650;
+}
+.pm-graph-node__subtitle {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
+  font-size: 10px;
+}
+.pm-graph-node__body {
+  border-top: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  padding: 8px 14px;
+  font-size: 11px;
+  color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
+}
+.pm-graph-node__handle {
+  width: 14px;
+  height: 14px;
+  border: var(--pm-border-width-2) solid var(--pm-color-surface, hsl(var(--pm-card)));
+  background: var(--pm-color-primary, hsl(var(--pm-primary)));
+  opacity: 0;
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+.pm-graph-node__handle--input {
+  left: -6px;
+}
+.pm-graph-node__handle--output {
+  right: -6px;
+}
+.pm-graph-node__handle[data-tone="danger"] {
+  background: var(--pm-color-danger, hsl(var(--pm-danger)));
+}
+.pm-graph-node:hover .pm-graph-node__handle,
+.pm-graph-node:focus-within .pm-graph-node__handle,
+.pm-graph-node[data-selected="true"] .pm-graph-node__handle {
+  opacity: 1;
+}
+.pm-graph-node__port-label[data-tone="danger"] {
+  color: var(--pm-color-danger, hsl(var(--pm-danger)));
+}
+.pm-graph-node__port-label {
+  position: absolute;
+  z-index: 1;
+  transform: translateY(-50%);
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
+  font-size: 9px;
+  opacity: 0;
+  transition: opacity var(--pm-dur-1) ease;
+}
+.pm-graph-node:hover .pm-graph-node__port-label,
+.pm-graph-node:focus-within .pm-graph-node__port-label,
+.pm-graph-node[data-selected="true"] .pm-graph-node__port-label {
+  opacity: 1;
+}
+.pm-graph-node__quick-add {
+  position: absolute;
+  right: -36px;
+  z-index: 5;
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  transform: translateY(-50%) scale(0.92);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 12%));
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+}
+.pm-graph-node:hover .pm-graph-node__quick-add,
+.pm-graph-node:focus-within .pm-graph-node__quick-add,
+.pm-graph-node[data-selected="true"] .pm-graph-node__quick-add {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) scale(1);
+}
+.pm-graph-node__port-label--input {
+  right: calc(100% + 10px);
+  text-align: right;
+}
+.pm-graph-node__port-label--output {
+  left: calc(100% + 10px);
+}
+/* When a quick-add control is present, branch labels sit after the button instead
+   of underneath it. */
+.pm-graph-node__quick-add + .pm-graph-node__port-label--output {
+  left: calc(100% + 42px);
+}
+
+.pm-graph-edge--invalid .react-flow__edge-path {
+  stroke: var(--pm-color-danger, hsl(var(--pm-danger)));
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+
+.pm-graph-edge--danger .react-flow__edge-path {
+  stroke: var(--pm-color-danger, hsl(var(--pm-danger)));
+  stroke-width: 2.25;
+}
+.pm-graph-edge--danger .react-flow__edge-text {
+  fill: var(--pm-color-danger, hsl(var(--pm-danger)));
+}
+
+.pm-graph__empty {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 3;
+  width: min(320px, calc(100% - 48px));
+  transform: translate(-50%, -50%);
+  /* Let unused overlay space fall through to the graph while keeping the
+     rendered empty-state content (including actions) interactive. */
+  pointer-events: none;
+}
+
+.pm-graph__empty > * {
+  pointer-events: auto;
+}
+
+.pm-graph-workspace {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 70dvh;
+  min-height: 360px;
+  overflow: hidden;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: var(--pm-radius-2xl);
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+}
+.pm-graph-workspace__panels {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+}
+.pm-graph-workspace__rail {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--pm-color-surface-subtle, hsl(var(--pm-surface-subtle)));
+}
+.pm-graph-workspace__canvas-pane {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+}
+.pm-graph-workspace__header {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+}
+.pm-graph-workspace__rail-header {
+  gap: var(--pm-space-2);
+}
+.pm-graph-workspace__rail-header-content {
+  min-width: 0;
+  flex: 1;
+}
+.pm-graph-workspace__canvas-header {
+  min-height: 46px;
+}
+.pm-graph-workspace__footer {
+  flex: 0 0 auto;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-top: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+}
+.pm-graph-workspace__canvas-footer {
+  position: relative;
+  z-index: 4;
+}
+.pm-graph-workspace__collapsed-rail {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: 10px;
+  background: color-mix(
+    in srgb,
+    var(--pm-color-surface, hsl(var(--pm-card))) 94%,
+    transparent
+  );
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
+  backdrop-filter: blur(6px);
+}
+.pm-graph-workspace__collapsed-rail[data-side="left"] {
+  left: 8px;
+}
+.pm-graph-workspace__collapsed-rail[data-side="right"] {
+  right: 8px;
+}
+.pm-graph-workspace__toolbar {
+  padding: 10px 10px 6px;
+}
+.pm-graph-workspace__scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pm-graph-workspace__palette {
+  padding: 6px 10px 16px;
+}
+.pm-graph-workspace__inspector {
+  padding: 10px;
+}
+.pm-graph-workspace__canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.pm-graph .react-flow__connection-path {
+  stroke: var(--pm-color-primary, hsl(var(--pm-primary)));
+  stroke-width: 2;
+}
+.pm-graph .react-flow__node:focus-visible .pm-graph-node {
+  outline: var(--pm-border-width-2) solid var(--pm-color-primary, hsl(var(--pm-primary)));
+  outline-offset: 2px;
+}
+
+.pm-graph__viewport-controls {
+  margin: 0;
+}
+.pm-graph__viewport-controls .pm-toolbar {
+  padding: 4px;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: 10px;
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
+}
+.pm-graph__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pm-graph-workspace--compact {
+  flex-direction: column;
+  height: calc(100vh - 140px);
+  min-height: 520px;
+}
+.pm-graph-workspace__compact-toolbar {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border-bottom: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  background: var(--pm-color-surface-subtle, hsl(var(--pm-surface-subtle)));
+}
+.pm-graph-workspace__sheet-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pm-graph-workspace__sheet-header {
+  padding: 10px 10px 0;
+}
+
+.pm-graph-workspace__sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pm-graph .react-flow__edge-text {
+  fill: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
+  font-size: 10px;
+  font-weight: 600;
+}
+.pm-graph .react-flow__edge-textbg {
+  fill: var(--pm-color-surface, hsl(var(--pm-card)));
+  fill-opacity: 0.94;
+}
+
+/* Contextual controls rendered by domain edge types. Kept generic so graph
+   consumers can expose focused edge actions without permanently cluttering the canvas. */
+.pm-graph-edge-overlay {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: var(--pm-space-1_5);
+  pointer-events: auto;
+}
+
+.pm-graph-edge-overlay__branch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 7px;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: 999px;
+  background: color-mix(
+    in srgb,
+    var(--pm-color-surface, hsl(var(--pm-card))) 96%,
+    transparent
+  );
+  box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
+  color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1;
+  max-inline-size: min(240px, calc(100vw - var(--pm-space-6)));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pm-graph-edge-overlay [role="toolbar"] {
+  padding: 3px;
+  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-radius: 9px;
+  background: var(--pm-color-surface, hsl(var(--pm-card)));
+  box-shadow: var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 12%));
+}
+
+/* Runtime execution state. Consumers opt into these classes while a graph is
+   being executed; the graph package owns only the visual treatment. */
+.pm-graph-edge--execution-active .react-flow__edge-path {
+  stroke: var(--pm-color-info, hsl(var(--pm-info)));
+  stroke-width: 2.75;
+  stroke-dasharray: 9 7;
+  animation: pm-graph-edge-flow 700ms linear infinite;
+}
+
+.pm-graph-edge--execution-complete .react-flow__edge-path {
+  stroke: var(--pm-color-success, hsl(var(--pm-success)));
+  stroke-width: 2.5;
+}
+
+.pm-graph-edge--execution-failed .react-flow__edge-path {
+  stroke: var(--pm-color-danger, hsl(var(--pm-danger)));
+  stroke-width: 3;
+}
+
+.pm-graph-edge--execution-skipped .react-flow__edge-path {
+  opacity: 0.28;
+  stroke-dasharray: 4 6;
+}
+
+@keyframes pm-graph-edge-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-graph-edge--execution-active .react-flow__edge-path {
+    animation: none;
+  }
+}
+
+/* Workspace-owned informational overlay; never intercept graph gestures. */
+.pm-graph-workspace__notice {
+  position: absolute;
+  inset-block-start: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  width: min(520px, calc(100% - 24px));
+  pointer-events: none;
+}

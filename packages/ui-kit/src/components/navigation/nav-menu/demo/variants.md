@@ -1,0 +1,1 @@
+Default, soft and pill use the same `NavMenuItemData` model and governed navigation tokens. Each column has its own active destination: select Dashboard or Settings to compare the active, hover and keyboard-focus treatments without losing functionality. No router is required for this action-only visual comparison.

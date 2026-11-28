@@ -1,0 +1,1 @@
+Open the accessible command dialog by button or by Ctrl/Command+K, close with Escape or select an item. The demo implements the shortcut locally, closes on selection and displays the last choice outside the dialog.

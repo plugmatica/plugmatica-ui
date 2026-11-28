@@ -1,0 +1,1 @@
+Single-select is the minimal usage pattern: only one section can be open, and `collapsible` lets the active heading close. Focus a heading and use Enter or Space. The open section is initialized with `defaultValue`; no external state is required.

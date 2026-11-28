@@ -1,0 +1,1 @@
+Pass any React node through `separator` when the default chevron is not appropriate. The Breadcrumb owns the separator SVG size through `--pm-breadcrumb-separator-size`, so the example does not add a competing width/height utility. Separators remain decorative and are hidden from assistive technology.

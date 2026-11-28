@@ -1,0 +1,3 @@
+Use `href` for real destinations. This preview supplies `UiNavigationProvider` with a **local-only route simulator**, so ordinary same-origin clicks update the visible path without leaving the docs. The links remain native anchors: modifier clicks, new-tab actions and the `#nav-menu-links-details` fragment preserve browser semantics. Supply the real application's navigator at its boundary in production; this preview does not modify a backend.
+
+An empty `#` fragment also stays native: it scrolls the document to the top instead of calling the host router. This matters for documentation pages and in-page jump links.

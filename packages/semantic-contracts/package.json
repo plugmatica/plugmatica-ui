@@ -1,0 +1,66 @@
+{
+  "name": "@plugmatica/semantic-contracts",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "generate:protocol": "node scripts/protocol.mjs",
+    "check:protocol": "node scripts/protocol.mjs --check",
+    "build": "pnpm run generate:protocol && tsup",
+    "typecheck": "pnpm run generate:protocol && tsc --noEmit",
+    "test": "pnpm run generate:protocol && vitest run",
+    "test:protocol": "node --test scripts/protocol.test.mjs",
+    "clean": "rimraf dist src/generated",
+    "prepublishOnly": "pnpm -w run release:guard"
+  },
+  "keywords": [
+    "plugmatica",
+    "semantic",
+    "contracts"
+  ],
+  "devDependencies": {
+    "rimraf": "^6.0.1",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "tsx": "^4.20.0",
+    "vitest": "^4.0.18"
+  },
+  "description": "Framework-independent Plugmatica semantic extension contracts, identity and standard surfaces.",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "tag": "beta",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "plugmatica": {
+    "owner": "Plugmatica OSS",
+    "stability": "beta",
+    "staticPolicy": "framework-free semantic contracts; pinned protocol input; public API approval required before release"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plugmatica/plugmatica-ui.git",
+    "directory": "packages/semantic-contracts"
+  },
+  "homepage": "https://plugmatica.com",
+  "bugs": {
+    "url": "https://github.com/plugmatica/plugmatica-ui/issues"
+  },
+  "dependencies": {}
+}

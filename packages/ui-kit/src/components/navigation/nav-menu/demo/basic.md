@@ -1,0 +1,1 @@
+Click a leaf to update `isActive` and the last-selection status through `onItemSelect`. The dashboard's numeric badge remains visible; Projects is an expandable parent, not a navigation destination. The separated Help row exercises `footerItems` and `onFooterItemSelect`. These actions update only this demo's React state.

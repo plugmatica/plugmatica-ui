@@ -1,0 +1,67 @@
+.pm-form {
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.pm-form-vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.pm-form-error-summary {
+  padding: var(--pm-form-error-summary-padding);
+  border: var(--pm-form-error-summary-border-width) solid
+    var(--pm-form-error-summary-border);
+  border-radius: var(--pm-form-error-summary-radius);
+  background: var(--pm-form-error-summary-bg);
+  color: var(--pm-form-error-summary-fg);
+  font-size: var(--pm-form-message-font-size);
+}
+
+.pm-form-error-summary-title {
+  color: var(--pm-form-error-summary-title-fg);
+  font-weight: var(--pm-form-error-summary-title-weight);
+}
+
+.pm-form-error-summary-list {
+  margin-top: var(--pm-form-error-summary-list-margin-top);
+  margin-bottom: 0;
+  padding-inline-start: var(--pm-form-error-summary-list-padding-left);
+  list-style: disc;
+}
+
+.pm-form-error-summary-list > * + * {
+  margin-top: var(--pm-form-error-summary-item-gap);
+}
+
+.pm-form-error-summary-link {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: var(--pm-form-error-summary-underline-offset);
+  outline: none;
+}
+
+.pm-form-error-summary-link:hover {
+  text-decoration: none;
+}
+
+.pm-form-error-summary-link:focus-visible {
+  border-radius: var(--pm-radius-xs);
+  box-shadow: var(--pm-form-error-summary-focus-ring);
+}
+
+/* Bounded authoring surfaces keep body scrolling independent of actions. */
+.pm-form[data-fill="true"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}

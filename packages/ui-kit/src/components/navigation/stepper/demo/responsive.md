@@ -1,0 +1,1 @@
+**Container query behavior with long text.** The width controls change the containing surface, not `window.innerWidth`; a desktop host may still render vertically when constrained. On a sufficiently wide page the Available width button shows the horizontal layout. At a mobile viewport both modes may stack because neither can exceed its parent. No backend navigation occurs.

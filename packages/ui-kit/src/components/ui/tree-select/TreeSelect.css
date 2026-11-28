@@ -1,0 +1,79 @@
+.pm-tree-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.pm-tree-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--pm-control-height-md);
+  padding: var(--pm-control-padding-y-md) var(--pm-control-padding-x-md);
+  border: var(--pm-border-width-1) solid var(--pm-control-border);
+  border-radius: var(--pm-control-radius);
+  background-color: var(--pm-control-bg);
+  box-shadow: var(--pm-control-shadow);
+  color: var(--pm-control-fg);
+  cursor: pointer;
+  font-size: var(--pm-control-font-size-md);
+  text-align: start;
+  transition:
+    border-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    box-shadow var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease),
+    background-color var(--pm-control-transition-duration)
+      var(--pm-control-transition-ease);
+}
+
+.pm-tree-select-trigger:hover:not(:disabled) {
+  border-color: var(--pm-control-border-hover);
+}
+
+.pm-tree-select-trigger:focus-visible {
+  border-color: var(--pm-control-border-focus);
+  box-shadow: var(--pm-control-focus-ring);
+  outline: none;
+}
+
+.pm-tree-select-trigger:disabled {
+  border-color: var(--pm-control-border-disabled);
+  background-color: var(--pm-control-bg-disabled);
+  color: var(--pm-control-fg-disabled);
+  cursor: not-allowed;
+}
+
+.pm-tree-select-value,
+.pm-tree-select-placeholder {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pm-tree-select-placeholder {
+  color: var(--pm-control-placeholder);
+}
+
+.pm-tree-select-icon {
+  width: var(--pm-control-icon-size);
+  height: var(--pm-control-icon-size);
+  flex: 0 0 auto;
+}
+
+.pm-tree-select-content.pm-popover-surface {
+  width: min(
+    var(--pm-tree-select-content-width),
+    calc(100vw - (var(--pm-space-4) * 2))
+  );
+  max-height: min(
+    var(--pm-tree-select-content-max-height),
+    70vh,
+    var(--radix-popover-content-available-height, 70vh)
+  );
+  box-sizing: border-box;
+  padding: var(--pm-space-1);
+  overflow: auto;
+}

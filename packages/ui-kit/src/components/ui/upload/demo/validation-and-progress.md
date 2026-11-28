@@ -1,0 +1,1 @@
+The progress-step button is a **local simulation**. It advances the consumer-owned `UploadFile.progress` state and completes at 100%; no network request is made. Try cancel, remove and adding a non-PDF or over-5MB file to inspect `onReject` messages. Actual network transport/retries are outside UI Kit.

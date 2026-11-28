@@ -1,0 +1,1 @@
+The example owns a local `onRefresh` handler and calls `actions.refresh()` through the table's semantic operation surface. Click **Refresh local rows** to reverse the sample order and advance the counter. No network call is made.

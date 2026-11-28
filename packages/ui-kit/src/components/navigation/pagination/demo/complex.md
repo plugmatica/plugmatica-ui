@@ -1,0 +1,1 @@
+Shows two abbreviated ranges around a middle page. Page-size buttons update the total page count and reset to page one explicitly, avoiding stale out-of-bounds state. Ellipses indicate skipped numbers and are not clickable.

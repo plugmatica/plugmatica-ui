@@ -1,0 +1,104 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { npmEnvironment } from "./npm-environment.mjs";
+import { fileURLToPath } from "node:url";
+import { validateLicences } from "./verify-security.mjs";
+import { archiveName, integrityOf, packCandidate, readCandidate, assertPublished } from "./release-candidate.mjs";
+import { PACKAGES, validateReleaseInputs, validateRegistryLock, validateNativeReport } from "../packages/ui-kit/scripts/release/standalone-fixture/acceptance.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const fixture = path.join(root, "packages/ui-kit/scripts/release/standalone-fixture");
+const registry = "https://registry.npmjs.org/";
+const args = process.argv.slice(2);
+assert(args.length === 0 || args.length === 1 && args[0] === "--packed" || args.length === 2 && args[0] === "--published-candidate", "Usage: verify-registry-consumer.mjs [--packed | --published-candidate directory]");
+const mode = args[0] === "--packed" ? "packed" : "registry";
+const project = fs.mkdtempSync(path.join(os.tmpdir(), `plugmatica-${mode}-consumer-`));
+const env = npmEnvironment({ ...process.env, NODE_PATH: "", NODE_OPTIONS: "" });
+// Neither mode inherits a workspace, user registry, token or npm overrides.
+for (const key of Object.keys(env)) if (/^npm_config_/i.test(key) || /^(?:NODE_AUTH_TOKEN|NPM_TOKEN)$/i.test(key)) delete env[key];
+for (const name of ["user.npmrc", "global.npmrc"]) fs.writeFileSync(path.join(project, name), "");
+env.npm_config_userconfig = path.join(project, "user.npmrc");
+env.npm_config_globalconfig = path.join(project, "global.npmrc");
+const json = file => JSON.parse(fs.readFileSync(file, "utf8"));
+console.log(`${mode} consumer: ${project}`);
+try {
+  let releases;
+  let directory;
+  if (mode === "packed") {
+    directory = packCandidate(path.resolve(process.env.RELEASE_CANDIDATE_DIR ?? fs.mkdtempSync(path.join(os.tmpdir(), "plugmatica-candidate-"))));
+    releases = readCandidate(directory).releases;
+    console.log(`Candidate archives retained at: ${directory}`);
+  } else if (args[0] === "--published-candidate") {
+    releases = readCandidate(path.resolve(args[1]), process.env.GITHUB_SHA, process.env.CANDIDATE_DIGEST).releases;
+    for (const name of PACKAGES) await assertPublished(name, releases[name]);
+  } else {
+    releases = {};
+    for (const name of PACKAGES) {
+      const version = json(path.join(root, "packages", name.slice("@plugmatica/".length), "package.json")).version;
+      const integrity = JSON.parse(execFileSync("npm", ["view", `${name}@${version}`, "dist.integrity", "--json", `--registry=${registry}`, "--prefer-online"], { cwd: project, env, encoding: "utf8" }));
+      releases[name] = { version, integrity };
+    }
+  }
+  validateReleaseInputs(releases);
+  for (const entry of fs.readdirSync(fixture, { withFileTypes: true })) {
+    if (["node_modules", "dist", "evidence", "package-lock.json"].includes(entry.name)) continue;
+    assert(!entry.isSymbolicLink(), `Unexpected fixture symlink: ${entry.name}`);
+    fs.cpSync(path.join(fixture, entry.name), path.join(project, entry.name), { recursive: true });
+  }
+  const manifest = json(path.join(project, "package.json"));
+  assert(!manifest.overrides && !manifest.workspaces, "Consumer must use ordinary npm resolution");
+  if (mode === "packed") fs.mkdirSync(path.join(project, "artifacts"));
+  for (const [name, { version, integrity }] of Object.entries(releases)) {
+    if (mode === "packed") {
+      const filename = archiveName(name, version);
+      const target = path.join(project, "artifacts", filename);
+      fs.copyFileSync(path.join(directory, filename), target);
+      assert.equal(integrityOf(target), integrity);
+      manifest.dependencies[name] = `file:artifacts/${filename}`;
+    } else manifest.dependencies[name] = version;
+  }
+  fs.writeFileSync(path.join(project, "package.json"), JSON.stringify(manifest, null, 2) + "\n");
+  fs.writeFileSync(path.join(project, "acceptance-input.json"), JSON.stringify({ mode, releases }, null, 2) + "\n");
+  fs.mkdirSync(path.join(project, "evidence"));
+  const run = args => execFileSync("npm", args, { cwd: project, env, stdio: "inherit" });
+  run(["install", `--registry=${registry}`, "--prefer-online", "--strict-peer-deps", "--no-audit", "--no-fund"]);
+  validateRegistryLock(json(path.join(project, "package-lock.json")), releases, mode);
+  for (const script of ["verify:installed", "typecheck", "test"]) run(["run", script]);
+  validateNativeReport(json(path.join(project, "evidence/native-tests.json")));
+  run(["run", "build"]);
+  assert(fs.statSync(path.join(project, "dist/index.html")).isFile(), "Production HTML is missing");
+  // The external application resolves ranges and runtime peers independently of
+  // the workspace lock. Check its actual production closure, not test tooling.
+  const installedPaths = execFileSync("npm", ["ls", "--all", "--omit=dev", "--parseable"], { cwd: project, env, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }).trim().split(/\r?\n/);
+  const licences = Object.create(null);
+  const consumerRoot = fs.realpathSync(project);
+  for (const value of installedPaths) {
+    const directory = fs.realpathSync(value);
+    if (directory === consumerRoot) continue;
+    assert(directory.startsWith(path.join(consumerRoot, "node_modules") + path.sep), `External licence path: ${directory}`);
+    const installed = json(path.join(directory, "package.json"));
+    const licence = typeof installed.license === "string" ? installed.license : "UNKNOWN";
+    (licences[licence] ??= []).push({ name: installed.name, version: installed.version });
+  }
+  fs.writeFileSync(path.join(project, "evidence/production-licences.json"), JSON.stringify(licences, null, 2) + "\n");
+  validateLicences(licences, json(path.join(root, "release/dependency-licence-policy.json")));
+  run(["audit", "--omit=dev", "--audit-level=low", `--registry=${registry}`]);
+  if (mode === "registry") run(["audit", "signatures", "--omit=dev", `--registry=${registry}`]);
+  fs.writeFileSync(path.join(project, "evidence/result.json"), JSON.stringify({ status: "PASS", mode, releases, nativeCases: 10, typecheck: "PASS", build: "PASS", audit: "PASS", licencePolicy: "PASS", ...(mode === "registry" ? { signatures: "PASS" } : {}) }, null, 2) + "\n");
+  if (mode === "packed") readCandidate(directory); // ensure no bytes changed after testing
+  const evidenceDestination = mode === "packed" ? path.join(directory, "consumer-evidence") : process.env.RELEASE_CONSUMER_EVIDENCE_DIR;
+  if (evidenceDestination) {
+    const output = path.resolve(evidenceDestination);
+    const source = fs.realpathSync(root);
+    assert(output !== source && !output.startsWith(source + path.sep), "Store evidence outside the source repository");
+    assert(!fs.existsSync(output), "Evidence directory must not already exist");
+    fs.cpSync(path.join(project, "evidence"), output, { recursive: true });
+    fs.copyFileSync(path.join(project, "package-lock.json"), path.join(output, "package-lock.json"));
+  }
+  console.log(`${mode} consumer passed: five packages, ten native cases, installed checks, TypeScript, Vite build and production audit.`);
+} finally {
+  console.log(`Consumer and evidence retained outside the workspace: ${project}`);
+}

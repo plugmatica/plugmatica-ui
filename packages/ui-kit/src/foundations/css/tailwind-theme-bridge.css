@@ -1,0 +1,113 @@
+:root,
+:host {
+  /* Tailwind defaults used by compiled utilities/components */
+  --spacing: var(--pm-space-1);
+
+  --font-sans: var(--pm-font-sans);
+  --font-mono: var(--pm-font-mono);
+  --default-font-family: var(--font-sans);
+  --default-font-feature-settings: initial;
+  --default-font-variation-settings: initial;
+  --default-mono-font-family: var(--font-mono);
+  --default-mono-font-feature-settings: initial;
+  --default-mono-font-variation-settings: initial;
+  --default-transition-duration: var(--pm-dur-2);
+  --default-transition-timing-function: var(--pm-ease-standard);
+
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-6xl: 72rem;
+
+  --radius-sm: var(--pm-radius-xs);
+  --radius-md: var(--pm-radius-sm);
+  --radius-lg: var(--pm-radius-md);
+  --radius-xl: var(--pm-radius-lg);
+  --radius-card: var(--pm-card-radius);
+  --shadow-card: var(--pm-card-shadow);
+
+  --text-xs: var(--pm-text-xs);
+  --text-xs--line-height: var(--pm-leading-tight);
+  --text-sm: var(--pm-text-sm);
+  --text-sm--line-height: var(--pm-leading-base);
+  --text-base: var(--pm-text-md);
+  --text-base--line-height: var(--pm-leading-base);
+  --text-lg: var(--pm-text-lg);
+  --text-lg--line-height: var(--pm-leading-tight);
+  --text-xl: var(--pm-text-xl);
+  --text-xl--line-height: var(--pm-leading-tight);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+
+  --font-weight-normal: var(--pm-font-weight-normal);
+  --font-weight-medium: var(--pm-font-weight-medium);
+  --font-weight-semibold: var(--pm-font-weight-semibold);
+  --font-weight-bold: var(--pm-font-weight-bold);
+
+  --leading-tight: var(--pm-leading-tight);
+  --leading-relaxed: var(--pm-leading-relaxed);
+
+  --tracking-tight: -0.025em;
+  --tracking-wider: var(--pm-tracking-wider);
+  --tracking-widest: 0.1em;
+
+  --ease-out: var(--pm-ease-standard);
+  --blur-sm: 8px;
+  --animate-spin: spin 1s linear infinite;
+
+  /* Plugmatica theme aliases exposed as Tailwind-style vars */
+  --color-background: hsl(var(--pm-background));
+  --color-foreground: hsl(var(--pm-foreground));
+  --color-card: hsl(var(--pm-card));
+  --color-card-foreground: hsl(var(--pm-card-foreground));
+  --color-popover: hsl(var(--pm-popover));
+  --color-popover-foreground: hsl(var(--pm-popover-foreground));
+  --color-muted: hsl(var(--pm-muted));
+  --color-muted-foreground: hsl(var(--pm-muted-foreground));
+  --color-border: hsl(var(--pm-border));
+  --color-input: hsl(var(--pm-input));
+  --color-ring: hsl(var(--pm-ring));
+  --color-primary: hsl(var(--pm-primary));
+  --color-primary-foreground: hsl(var(--pm-primary-foreground));
+  --color-primary-text: hsl(var(--pm-primary-text));
+  --color-secondary: hsl(var(--pm-secondary));
+  --color-secondary-foreground: hsl(var(--pm-secondary-foreground));
+  --color-accent: hsl(var(--pm-accent));
+  --color-accent-foreground: hsl(var(--pm-accent-foreground));
+  --color-destructive: hsl(var(--pm-destructive));
+  --color-destructive-foreground: hsl(var(--pm-destructive-foreground));
+  --color-destructive-text: hsl(var(--pm-destructive-text));
+  --color-info: hsl(var(--pm-info));
+  --color-info-foreground: hsl(var(--pm-info-foreground));
+  --color-info-text: hsl(var(--pm-info-text));
+  --color-success: hsl(var(--pm-success));
+  --color-success-foreground: hsl(var(--pm-success-foreground));
+  --color-success-text: hsl(var(--pm-success-text));
+  --color-warning: hsl(var(--pm-warning));
+  --color-warning-foreground: hsl(var(--pm-warning-foreground));
+  --color-warning-text: hsl(var(--pm-warning-text));
+  --color-danger: hsl(var(--pm-danger));
+  --color-danger-foreground: hsl(var(--pm-danger-foreground));
+  --color-danger-text: hsl(var(--pm-danger-text));
+  --color-sidebar-background: hsl(var(--pm-sidebar-background));
+  --color-sidebar-foreground: hsl(var(--pm-sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--pm-sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--pm-sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--pm-sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--pm-sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--pm-sidebar-border));
+  --color-sidebar-ring: hsl(var(--pm-sidebar-ring));
+
+  /* Small Tailwind palette slice referenced by shipped demos/utilities */
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-blue-500: oklch(62.3% 0.214 259.815);
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --color-green-500: oklch(72.3% 0.219 149.579);
+  --color-red-500: oklch(63.7% 0.237 25.331);
+}

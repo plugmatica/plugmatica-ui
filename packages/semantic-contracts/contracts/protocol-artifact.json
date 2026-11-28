@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "revision": "e85b9a4b7a80c62c046afb47886b731a8ab25c80",
+    "revisionEvidence": "git-commit",
+    "archiveSha256": null,
+    "metadataPath": "crates/plugin-manifest/protocol-metadata.json",
+    "metadataSha256": "416999e95f4c6cece6efee02cfa9734cd261339897603276d281ea62b03e47f4"
+  },
+  "protocol": {
+    "manifestVersion": 1,
+    "protocolVersion": "1.0",
+    "descriptorVersion": 1,
+    "invocationAbiVersion": 1,
+    "hostCallAbiVersion": 1
+  },
+  "metadataText": "{\n  \"manifestVersion\": 1,\n  \"protocolVersion\": \"1.0\",\n  \"descriptorVersion\": 1,\n  \"invocationAbiVersion\": 1,\n  \"hostCallAbiVersion\": 1,\n  \"extensionSurfaces\": [\n    \"page\",\n    \"page_header\",\n    \"grid\",\n    \"nav_menu\",\n    \"form\",\n    \"field\",\n    \"card\",\n    \"tabs\",\n    \"panel\",\n    \"dialog\",\n    \"table\",\n    \"chart\",\n    \"metric\",\n    \"action\",\n    \"settings_section\",\n    \"wizard\",\n    \"slot\",\n    \"slot_frame\",\n    \"slot_container\",\n    \"custom\"\n  ],\n  \"operationExtensionPhases\": [\n    \"before\",\n    \"after\",\n    \"error\",\n    \"finally\"\n  ],\n  \"extensionKinds\": [\n    \"ui\",\n    \"operation_hook\",\n    \"event_handler\",\n    \"provider\"\n  ],\n  \"backendCapabilityTypes\": [\n    \"object_read\",\n    \"object_write\",\n    \"storage\",\n    \"event_emit\",\n    \"workflow_execute\",\n    \"network_http\",\n    \"network_sftp\",\n    \"network_smtp\",\n    \"use\"\n  ],\n  \"backendSurfaces\": [\n    \"entity\",\n    \"command\",\n    \"query\",\n    \"provider\",\n    \"route\",\n    \"job\",\n    \"custom\"\n  ],\n  \"entityFieldKinds\": [\n    \"id\",\n    \"blob_ref\",\n    \"entity_ref\",\n    \"string\",\n    \"integer\",\n    \"number\",\n    \"boolean\",\n    \"date\",\n    \"date_time\",\n    \"json\"\n  ],\n  \"standardEntityOperations\": [\n    \"create\",\n    \"update\",\n    \"delete\",\n    \"get\",\n    \"list\",\n    \"import\",\n    \"export\"\n  ],\n  \"supportedPluginHttpMethods\": [\n    \"GET\",\n    \"POST\",\n    \"PUT\",\n    \"PATCH\",\n    \"DELETE\",\n    \"HEAD\",\n    \"OPTIONS\"\n  ],\n  \"supportedOutboundHttpMethods\": [\n    \"GET\",\n    \"HEAD\",\n    \"POST\",\n    \"PUT\",\n    \"PATCH\",\n    \"DELETE\"\n  ],\n  \"supportedSftpOperations\": [\n    \"list\",\n    \"stat\",\n    \"download\",\n    \"upload\",\n    \"move\",\n    \"delete\",\n    \"create_directory\"\n  ],\n  \"accessVisibilities\": [\n    \"public\",\n    \"protected\",\n    \"internal\"\n  ],\n  \"maxBackendDescriptorBytes\": 4194304,\n  \"entityQueryDefaultLimit\": 100,\n  \"entityQueryMaxLimit\": 500,\n  \"outboundHttpMaxUrlBytes\": 8192,\n  \"outboundHttpMaxHeaderCount\": 64,\n  \"outboundHttpMaxHeaderBytes\": 32768,\n  \"outboundHttpMaxRedirects\": 10,\n  \"outboundHttpMaxTimeoutMs\": 300000,\n  \"outboundHttpMaxInlineBodyBytes\": 1048576,\n  \"sftpMaxProfileKeyBytes\": 128,\n  \"sftpMaxPathBytes\": 4096,\n  \"maxBlobStreamChunkBytes\": 8388608,\n  \"maxBlobPendingTtlSeconds\": 315360000,\n  \"maxBlobTransferGrantTtlSeconds\": 86400,\n  \"reservedManagedEntityColumns\": [\n    \"scope_kind\",\n    \"scope_key\",\n    \"pid\",\n    \"revision\",\n    \"schema_version\",\n    \"created_by\",\n    \"updated_by\"\n  ]\n}\n",
+  "projections": {
+    "semantic": {
+      "sha256": "e6f5d59e5c927e5418701273ec9ea54ee05424d3d3c0c4f463c2675bffa7c52a",
+      "content": "// GENERATED from canonical backend plugin protocol metadata. DO NOT EDIT.\n\n/**\n * Extension contribution kinds supported by the shared plugin protocol.\n * @category Extension contracts\n */\nexport const EXTENSION_KINDS = [\n  \"ui\",\n  \"operation_hook\",\n  \"event_handler\",\n  \"provider\",\n] as const;\n\n/**\n * Extension surface families supported by the shared plugin protocol.\n * @category Extension contracts\n */\nexport const EXTENSION_SURFACES = [\n  \"page\",\n  \"page_header\",\n  \"grid\",\n  \"nav_menu\",\n  \"form\",\n  \"field\",\n  \"card\",\n  \"tabs\",\n  \"panel\",\n  \"dialog\",\n  \"table\",\n  \"chart\",\n  \"metric\",\n  \"action\",\n  \"settings_section\",\n  \"wizard\",\n  \"slot\",\n  \"slot_frame\",\n  \"slot_container\",\n  \"custom\",\n] as const;\n\n/**\n * Operation-hook execution phases supported by the shared plugin protocol.\n * @category Extension contracts\n */\nexport const OPERATION_EXTENSION_PHASES = [\n  \"before\",\n  \"after\",\n  \"error\",\n  \"finally\",\n] as const;\n"
+    },
+    "core": {
+      "sha256": "6491032f8320c8cb8a36d251d32a6181185140eb8716605f7efe7b73de806697",
+      "content": "// GENERATED from canonical backend plugin protocol metadata. DO NOT EDIT.\n\n/**\n * Current plugin manifest schema version emitted and accepted by this release.\n * @category Protocol constants\n */\nexport const PLUGIN_MANIFEST_VERSION = 1 as const;\n\n/**\n * Current plugin protocol compatibility version.\n * @category Protocol constants\n */\nexport const PLUGIN_PROTOCOL_VERSION = \"1.0\" as const;\n\n// Preserve the Core SDK exports without creating a second runtime value owner.\nexport {\n  EXTENSION_KINDS,\n  EXTENSION_SURFACES,\n  OPERATION_EXTENSION_PHASES,\n} from \"@plugmatica/semantic-contracts\";\n"
+    }
+  }
+}
