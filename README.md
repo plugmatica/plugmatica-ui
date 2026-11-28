@@ -88,7 +88,7 @@ release process on every edit:
 | `pnpm verify` | Full installed package verification, including the source lane and build. |
 | `pnpm storybook:verify` | Workshop identity, static build and installed workshop checks. |
 | `pnpm security:check` | Production dependency advisory and licence policy checks. |
-| `pnpm release:check` | Full package/workshop, SDK provenance, security and packed consumer verification (no publication). |
+| `pnpm release:check` | Full package/workshop, committed protocol integrity, security and packed consumer verification (no publication). |
 | `pnpm acceptance:ui:packed` | Release-only isolated test of all five npm archives after building them. |
 | `pnpm acceptance:ui:standalone` | Post-publication installation and verification of exact npm versions. |
 
@@ -151,12 +151,14 @@ source catalogue and CSS once.
 ### Public package verification
 
 Before publication, `pnpm release:check` runs the complete package and workshop
-gates, canonical SDK Git-origin verification, production security checks, and
-`pnpm acceptance:ui:packed`. The last step uses npm to pack the already built
-five packages, verifies the publication inventory and archive integrity, and
-installs only those exact UI archives in an unrelated temporary React app. The
-SDK check requires the pinned revision to be reachable from its canonical Git
-repository. The consumer and default package archives are temporary and are
+gates, committed protocol integrity and projection checks, production security
+checks, and `pnpm acceptance:ui:packed`. The last step uses npm to pack the
+already built five packages, verifies the publication inventory and archive
+integrity, and installs only those exact UI archives in an unrelated temporary
+React app. No SDK checkout, SDK repository access or SDK npm package is needed.
+Maintainers separately review the canonical source and reproduce the artifacts
+when establishing or changing the protocol pin; local checksums alone do not
+prove SDK origin. The consumer and default package archives are temporary and are
 removed after verification, including on failure. The release workflow retains
 only explicitly requested release outputs. No archive is written to the source
 tree.
@@ -168,8 +170,8 @@ catalogue exports, ten native interaction/SSR cases, TypeScript, a Vite build,
 and the actual production dependency advisory and licence closure. Registry
 acceptance additionally verifies npm signatures/available provenance attestations.
 The controlled GitHub workflow compares published integrity to the tested
-candidate. See [RELEASING.md](RELEASING.md) for approval, secret scanning, npm
-setup and partial-publication recovery. Neither acceptance mode is a normal
+candidate. See [RELEASING.md](RELEASING.md) for the release contract and
+verification requirements. Neither acceptance mode is a normal
 build prerequisite.
 
 The test suites do not certify physical pointer behaviour, pixel rendering,

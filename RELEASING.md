@@ -30,8 +30,9 @@ pnpm release:check
 ```
 
 The release gate verifies package builds, tests, public API and Storybook,
-canonical SDK protocol provenance, production dependency security and licences,
-and installation of the packed packages in an isolated consumer. CI also scans
+committed protocol integrity and projection consistency, production dependency
+security and licences, and installation of the packed packages in an isolated
+consumer. CI also scans
 Git history for secrets. The licence policy is defined in
 [`release/dependency-licence-policy.json`](release/dependency-licence-policy.json).
 A source-only check or an unexecuted required gate does not constitute release
@@ -39,6 +40,14 @@ acceptance. Consumer installations and default acceptance archives are temporary
 and are removed after verification, including on failure. The release workflow
 explicitly retains the tested candidate and required reports outside the source
 tree for publication and approval.
+
+The release uses the committed protocol artifact and lock; it does not fetch,
+build or execute SDK source. Release mode still requires a Git-commit source
+revision record and rejects development inputs. This establishes integrity and
+consistency, not independent proof of SDK origin. Maintainers must separately
+review the canonical SDK revision and reproduce both artifact files before the
+first release of a pin or any change to that pin. See the
+[protocol contract guide](packages/semantic-contracts/contracts/README.md).
 
 Only the exact tested npm archives may be published. The release workflow
 verifies their source revision and SHA-512 integrity and publishes with npm

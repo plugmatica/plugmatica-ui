@@ -15,6 +15,16 @@ const lock = () => ({ lockfileVersion: 3, packages: {
   ...Object.fromEntries(PACKAGES.map(name => [`node_modules/${name}`, { version: releases[name].version, integrity, resolved: `https://registry.npmjs.org/${name}/-/${name.split('/')[1]}-0.1.0.tgz` }])),
 }});
 test("real workspace has exactly the approved beta packages and registry manifests", () => verifyMetadata());
+
+test("UI release guard depends only on repository-owned publication and pinned protocol checks", () => {
+  const { scripts } = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.deepEqual(scripts["release:guard"].split(" && "), [
+    "pnpm run verify:contents", "pnpm run verify:protocol --release",
+  ]);
+  assert.equal(scripts["verify:contents"], "node scripts/verify-release-contents.mjs");
+  assert.equal(scripts["verify:protocol"], "node packages/semantic-contracts/scripts/protocol.mjs --check");
+  assert(scripts["release:check"].split(" && ").includes("pnpm run release:guard"));
+});
 test("export traversal rejects unsafe paths and finds all conditions", () => {
   assert.deepEqual(collectExportTargets({ ".": { types: "./dist/index.d.ts", import: "./dist/index.js", default: "./dist/index.js" }, "./styles.css": "./dist/styles.css" }), ["dist/index.d.ts", "dist/index.js", "dist/styles.css"]);
   for (const invalid of ["../outside.js", "./../outside.js", "./dist//x.js", "./dist\\x.js", null]) assert.throws(() => collectExportTargets(invalid));

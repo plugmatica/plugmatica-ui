@@ -53,8 +53,10 @@ pnpm --filter @plugmatica/semantic-contracts build
 Build, typecheck and test each explicitly generate the verified projection;
 they do not rely on implicit package-manager pre-hooks. The generated
 projection is ignored in Git. The [protocol contract guide](https://github.com/plugmatica/plugmatica-ui/blob/main/packages/semantic-contracts/contracts/README.md)
-explains how to update the pin and verify the canonical Git origin for release.
-The release check rejects unsupported provenance and development overrides.
+explains how to update the pin and separately verify its canonical Git origin.
+The independent UI release checks the committed artifact, lock and projection;
+it rejects unsupported provenance records and development overrides without
+accessing the SDK repository.
 
 ## Licence
 
