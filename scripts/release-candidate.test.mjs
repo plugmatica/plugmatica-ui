@@ -100,3 +100,19 @@ test("licence policy fails closed on unknown, copyleft or malformed inventory", 
 test("publication command fails outside the controlled CI environment before any registry access", () => {
   assert.throws(() => execFileSync(process.execPath, [new URL("./release-candidate.mjs", import.meta.url).pathname, "publish", os.tmpdir()], { env: { ...process.env, GITHUB_ACTIONS: "false" }, stdio: "pipe" }), /GitHub Actions only/);
 });
+
+test("consumer runner removes its temporary tree when npm or git cannot start", async () => {
+  const { fileURLToPath } = await import("node:url");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ui-consumer-cleanup-test-"));
+  try {
+    const env = { ...process.env, TMPDIR: dir, TMP: dir, TEMP: dir, PATH: path.join(dir, "missing-tools"), NODE_OPTIONS: "" };
+    delete env.RELEASE_CANDIDATE_DIR;
+    delete env.RELEASE_CONSUMER_EVIDENCE_DIR;
+    const runner = fileURLToPath(new URL("./verify-registry-consumer.mjs", import.meta.url));
+    for (const args of [[], ["--packed"]]) {
+      assert.throws(() => execFileSync(process.execPath, [runner, ...args], { env, stdio: "pipe" }),
+        error => /spawnSync (npm|git) ENOENT/.test(error.stderr?.toString() ?? ""));
+      assert.deepEqual(fs.readdirSync(dir), [], "Failed acceptance left temporary files behind");
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

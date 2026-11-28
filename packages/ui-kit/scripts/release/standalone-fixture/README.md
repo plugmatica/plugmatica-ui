@@ -13,8 +13,12 @@ or a host. Both modes run the same installed and behavioural checks:
   and available attestations. The release workflow compares published bytes to
   the candidate manifest as well.
 
-The runner retains the installed dependency lock and test reports outside the
-source tree. It validates physical shared dependency identities, installed
+The isolated consumer, its installed dependencies, build, lockfile and reports
+are deleted when the check finishes, including on failure. Default packed
+archives are temporary too. Only explicitly requested release outputs are
+retained (the candidate archives and reports via `RELEASE_CANDIDATE_DIR`, or
+registry reports via `RELEASE_CONSUMER_EVIDENCE_DIR`), as used by the release
+workflow. The runner validates physical shared dependency identities, installed
 JS/declaration imports, CSS exports and the React-free i18n/core entry. It checks
 all ten named native cases, TypeScript, a Vite production build and the actual
 production dependency advisory and licence graph. No assertion is satisfied by a
