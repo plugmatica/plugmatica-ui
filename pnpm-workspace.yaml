@@ -9,3 +9,8 @@ allowBuilds:
   "@parcel/watcher": true
   core-js: true
   esbuild: true
+
+overrides:
+  # Remove vulnerable glob/minimatch dependencies from Storybook.
+  # Remove this override when Storybook adopts docgen 0.9.1 or later.
+  "@storybook/react-vite@10.6.9>@joshwooding/vite-plugin-react-docgen-typescript": "0.9.1"
