@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { npmEnvironment } from "./npm-environment.mjs";
 import { fileURLToPath } from "node:url";
 import { validateLicences } from "./verify-security.mjs";
-import { archiveName, integrityOf, packCandidate, readCandidate, assertPublished } from "./release-candidate.mjs";
+import { archiveName, integrityOf, packCandidate, readCandidate, waitForPublished } from "./release-candidate.mjs";
 import { PACKAGES, validateReleaseInputs, validateRegistryLock, validateNativeReport } from "../packages/ui-kit/scripts/release/standalone-fixture/acceptance.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -35,7 +35,7 @@ try {
     releases = readCandidate(directory).releases;
   } else if (args[0] === "--published-candidate") {
     releases = readCandidate(path.resolve(args[1]), process.env.GITHUB_SHA, process.env.CANDIDATE_DIGEST).releases;
-    for (const name of PACKAGES) await assertPublished(name, releases[name]);
+    await waitForPublished(releases);
   } else {
     releases = {};
     for (const name of PACKAGES) {

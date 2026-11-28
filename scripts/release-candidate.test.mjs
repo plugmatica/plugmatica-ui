@@ -5,7 +5,7 @@ import path from "node:path";
 import { npmEnvironment } from "./npm-environment.mjs";
 import { test } from "node:test";
 import { execFileSync } from "node:child_process";
-import { archiveName, integrityOf, digestOf, readCandidate, publicationPlan, assertPublished, registryState } from "./release-candidate.mjs";
+import { archiveName, integrityOf, digestOf, readCandidate, publicationPlan, executePublicationPlan, assertPublished, waitForPublished, registryState } from "./release-candidate.mjs";
 import { validateLicences } from "./verify-security.mjs";
 import { PACKAGES, validateRegistryLock } from "../packages/ui-kit/scripts/release/standalone-fixture/acceptance.mjs";
 
@@ -90,6 +90,96 @@ test("registry preflight fails on collisions and network failures, resumes only 
   await assert.rejects(publicationPlan(releases, true, existing), /collision/);
   await assert.rejects(registryState(PACKAGES[0], async () => ({ status: 503, ok: false })), /503/);
   await assert.rejects(registryState(PACKAGES[0], async () => { throw Error("offline"); }), /offline/);
+});
+const publishedState = name => {
+  const state = mockState(name, releases[name]);
+  state.versions[releases[name].version].dist.attestations = { provenance: { predicateType: "https://slsa.dev/provenance/v1" } };
+  return state;
+};
+const requestedName = url => decodeURIComponent(url.split("/").at(-1));
+function fakeClock() {
+  let elapsed = 0;
+  return { now: () => elapsed, wait: async ms => { elapsed += ms; } };
+}
+test("publication performs all preflight reads first and writes remaining packages in order without registry polling", async () => {
+  const calls = [];
+  const fetcher = async url => {
+    const name = requestedName(url);
+    calls.push(`read:${name}`);
+    return response(name === PACKAGES[0] || name === PACKAGES[1] ? publishedState(name) : null);
+  };
+  const plan = await publicationPlan(releases, true, fetcher);
+  executePublicationPlan(plan, releases, (name, release) => {
+    assert.equal(release, releases[name]);
+    calls.push(`write:${name}`);
+  });
+  assert.deepEqual(calls, [...PACKAGES.map(name => `read:${name}`), ...PACKAGES.slice(2).map(name => `write:${name}`)]);
+});
+test("publication never retries a failed write or advances past it", async () => {
+  const plan = await publicationPlan(releases, false, async () => response(null));
+  const writes = [];
+  assert.throws(() => executePublicationPlan(plan, releases, name => {
+    writes.push(name);
+    if (name === PACKAGES[1]) throw new Error("npm publish failed");
+  }), /npm publish failed/);
+  assert.deepEqual(writes, PACKAGES.slice(0, 2));
+});
+test("final acceptance waits for package, version, integrity, tag and provenance visibility beyond 30 seconds", async () => {
+  const clock = fakeClock();
+  const counts = new Map();
+  await waitForPublished(releases, { ...clock, fetcher: async url => {
+    const name = requestedName(url);
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+    const elapsed = clock.now();
+    const state = publishedState(name);
+    if (name === PACKAGES[1]) {
+      if (elapsed < 10_000) return response(null);
+      if (elapsed < 20_000) delete state.versions[releases[name].version];
+      else if (elapsed < 30_000) delete state.versions[releases[name].version].dist.integrity;
+      else if (elapsed < 40_000) state["dist-tags"].beta = "0.0.9";
+      else if (elapsed < 50_000) delete state.versions[releases[name].version].dist.attestations;
+    }
+    return response(state);
+  } });
+  assert.equal(clock.now(), 50_000);
+  for (const name of PACKAGES) assert.equal(counts.get(name), name === PACKAGES[1] ? 6 : 1);
+});
+test("final acceptance retries transient reads but preflight still fails closed", async () => {
+  const clock = fakeClock();
+  const fetcher = async url => {
+    const name = requestedName(url);
+    if (name === PACKAGES[0]) {
+      if (clock.now() < 10_000) throw new TypeError("fetch failed");
+      if (clock.now() < 20_000) return { status: 429, ok: false };
+      if (clock.now() < 30_000) return { status: 503, ok: false };
+      if (clock.now() < 40_000) return { status: 200, ok: true, json: async () => { throw new DOMException("body timeout", "TimeoutError"); } };
+    }
+    return response(publishedState(name));
+  };
+  await assert.rejects(publicationPlan(releases, true, fetcher), /temporarily unavailable/);
+  await waitForPublished(releases, { ...clock, fetcher });
+  assert.equal(clock.now(), 40_000);
+});
+test("final acceptance rejects a real checksum conflict, permission error or malformed metadata immediately", async () => {
+  for (const [fetcher, reason] of [
+    [async url => { const state = publishedState(requestedName(url)); state.versions["0.1.0"].dist.integrity = "conflicting"; return response(state); }, /integrity mismatch/],
+    [async () => ({ status: 403, ok: false }), /403/],
+    [async url => response({ name: requestedName(url), versions: [], "dist-tags": {} }), /Invalid registry metadata/],
+    [async () => ({ status: 200, ok: true, json: async () => { throw new SyntaxError("invalid JSON"); } }), /invalid JSON/],
+  ]) {
+    const clock = fakeClock();
+    await assert.rejects(waitForPublished(releases, { ...clock, fetcher }), reason);
+    assert.equal(clock.now(), 0);
+  }
+});
+test("final acceptance uses one bounded deadline for the entire release and reports pending packages", async () => {
+  const clock = fakeClock();
+  await assert.rejects(waitForPublished(releases, {
+    ...clock, timeoutMs: 25_000,
+    fetcher: async url => requestedName(url) === PACKAGES[0] ? response(publishedState(PACKAGES[0])) : response(null),
+  }), error => /Registry acceptance timed out; publication is not retried/.test(error.message)
+    && PACKAGES.slice(1).every(name => error.message.includes(name)) && !error.message.includes(PACKAGES[0]));
+  assert.equal(clock.now(), 25_000);
 });
 test("licence policy fails closed on unknown, copyleft or malformed inventory", () => {
   const policy = { schemaVersion: 1, allowedLicences: ["MIT", "Apache-2.0"] };
