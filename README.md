@@ -156,7 +156,10 @@ gates, canonical SDK Git-origin verification, production security checks, and
 five packages, verifies the publication inventory and archive integrity, and
 installs only those exact UI archives in an unrelated temporary React app. The
 SDK check requires the pinned revision to be reachable from its canonical Git
-repository. No archive is written to the source tree.
+repository. The consumer and default package archives are temporary and are
+removed after verification, including on failure. The release workflow retains
+only explicitly requested release outputs. No archive is written to the source
+tree.
 
 After publication, `pnpm acceptance:ui:standalone` installs exact versions from
 the public registry with no local archive or source fallback. Both consumer

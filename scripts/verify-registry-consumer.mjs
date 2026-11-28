@@ -15,22 +15,24 @@ const registry = "https://registry.npmjs.org/";
 const args = process.argv.slice(2);
 assert(args.length === 0 || args.length === 1 && args[0] === "--packed" || args.length === 2 && args[0] === "--published-candidate", "Usage: verify-registry-consumer.mjs [--packed | --published-candidate directory]");
 const mode = args[0] === "--packed" ? "packed" : "registry";
-const project = fs.mkdtempSync(path.join(os.tmpdir(), `plugmatica-${mode}-consumer-`));
-const env = npmEnvironment({ ...process.env, NODE_PATH: "", NODE_OPTIONS: "" });
-// Neither mode inherits a workspace, user registry, token or npm overrides.
-for (const key of Object.keys(env)) if (/^npm_config_/i.test(key) || /^(?:NODE_AUTH_TOKEN|NPM_TOKEN)$/i.test(key)) delete env[key];
-for (const name of ["user.npmrc", "global.npmrc"]) fs.writeFileSync(path.join(project, name), "");
-env.npm_config_userconfig = path.join(project, "user.npmrc");
-env.npm_config_globalconfig = path.join(project, "global.npmrc");
-const json = file => JSON.parse(fs.readFileSync(file, "utf8"));
-console.log(`${mode} consumer: ${project}`);
+// All disposable files belong to one temporary directory, including default packs.
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), `plugmatica-${mode}-consumer-`));
+const project = path.join(temporary, "consumer");
+const candidateOutput = process.env.RELEASE_CANDIDATE_DIR || undefined;
 try {
+  fs.mkdirSync(project);
+  const env = npmEnvironment({ ...process.env, NODE_PATH: "", NODE_OPTIONS: "" });
+  // Neither mode inherits a workspace, user registry, token or npm overrides.
+  for (const key of Object.keys(env)) if (/^npm_config_/i.test(key) || /^(?:NODE_AUTH_TOKEN|NPM_TOKEN)$/i.test(key)) delete env[key];
+  for (const name of ["user.npmrc", "global.npmrc"]) fs.writeFileSync(path.join(project, name), "");
+  env.npm_config_userconfig = path.join(project, "user.npmrc");
+  env.npm_config_globalconfig = path.join(project, "global.npmrc");
+  const json = file => JSON.parse(fs.readFileSync(file, "utf8"));
   let releases;
   let directory;
   if (mode === "packed") {
-    directory = packCandidate(path.resolve(process.env.RELEASE_CANDIDATE_DIR ?? fs.mkdtempSync(path.join(os.tmpdir(), "plugmatica-candidate-"))));
+    directory = packCandidate(path.resolve(candidateOutput ?? path.join(temporary, "candidate")));
     releases = readCandidate(directory).releases;
-    console.log(`Candidate archives retained at: ${directory}`);
   } else if (args[0] === "--published-candidate") {
     releases = readCandidate(path.resolve(args[1]), process.env.GITHUB_SHA, process.env.CANDIDATE_DIGEST).releases;
     for (const name of PACKAGES) await assertPublished(name, releases[name]);
@@ -89,7 +91,10 @@ try {
   if (mode === "registry") run(["audit", "signatures", "--omit=dev", `--registry=${registry}`]);
   fs.writeFileSync(path.join(project, "evidence/result.json"), JSON.stringify({ status: "PASS", mode, releases, nativeCases: 10, typecheck: "PASS", build: "PASS", audit: "PASS", licencePolicy: "PASS", ...(mode === "registry" ? { signatures: "PASS" } : {}) }, null, 2) + "\n");
   if (mode === "packed") readCandidate(directory); // ensure no bytes changed after testing
-  const evidenceDestination = mode === "packed" ? path.join(directory, "consumer-evidence") : process.env.RELEASE_CONSUMER_EVIDENCE_DIR;
+  // Only explicit release outputs are retained; ordinary checks leave no consumer evidence.
+  const evidenceDestination = mode === "packed"
+    ? (candidateOutput ? path.join(directory, "consumer-evidence") : undefined)
+    : process.env.RELEASE_CONSUMER_EVIDENCE_DIR;
   if (evidenceDestination) {
     const output = path.resolve(evidenceDestination);
     const source = fs.realpathSync(root);
@@ -100,5 +105,5 @@ try {
   }
   console.log(`${mode} consumer passed: five packages, ten native cases, installed checks, TypeScript, Vite build and production audit.`);
 } finally {
-  console.log(`Consumer and evidence retained outside the workspace: ${project}`);
+  fs.rmSync(temporary, { recursive: true, force: true, maxRetries: 3 });
 }
