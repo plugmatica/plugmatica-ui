@@ -1,0 +1,20 @@
+title = "Plugmatica UI secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "ScopedI18nApi is a TypeScript type, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^ScopedI18nApi$''']
+paths = [
+    '''^packages/i18n/src/react\.tsx$''',
+    '''^packages/i18n/dist/index\.d\.ts$''',
+    '''^packages/i18n/dist/index\.js\.map$''',
+    # The compatibility snapshot contains the same TypeScript annotation.
+    '''^release/public-api-baseline\.json$''',
+]
