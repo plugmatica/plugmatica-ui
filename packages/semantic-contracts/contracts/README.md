@@ -31,11 +31,20 @@ The Node-only consumer verifies the schema and checksums before materializing
    must be identical. A protocol content change needs a separate API and
    compatibility review. Copy both generated input files together into this
    directory and commit the reviewed pair.
-4. Run UI generation, checks, tests and build. From the UI workspace root,
-   `pnpm verify:protocol:origin` fetches the pinned revision from the canonical
-   SDK repository and verifies exact reproduction by the committed producer.
-   Release mode refuses archive-comment provenance and development overrides.
-   Run the appropriate SDK and downstream contract/API checks as well.
+4. Run UI generation, checks, tests and build. Independently reproduce both
+   input files using the reviewed canonical SDK revision and its producer, and
+   compare the exact bytes to the reviewed UI pair. Maintainers perform this
+   cross-repository origin check before the first release of a pin and whenever
+   either input changes. Record the reviewed source revision, artifact and lock
+   digests and verification result with release approval. Run the appropriate
+   SDK and downstream contract/API checks as well.
+
+The UI release guard validates the committed artifact, lock and generated
+projection locally (`pnpm verify:protocol --release`, after generation).
+Release mode requires a Git-commit revision record and refuses archive-comment
+provenance and development overrides. It does not fetch or execute SDK source.
+A locally verified pin is not, by itself, proof of canonical SDK origin. The
+separate maintainer review and reproduction requirement remains in force.
 
 For local development only, `node scripts/protocol.mjs --dev --contracts
 /absolute/stage` (from the semantic package directory) materializes an explicit
