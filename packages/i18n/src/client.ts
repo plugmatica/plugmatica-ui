@@ -28,7 +28,13 @@ export function createHttpI18nBundleLoader({
   fetcher = fetch,
   headers,
 }: HttpI18nBundleLoaderOptions = {}): I18nBundleLoader {
-  const endpoint = basePath.replace(/\/+$/, "");
+  // Remove trailing slashes in linear time without regex backtracking.
+  let endpointEnd = basePath.length;
+  while (endpointEnd > 0 && basePath[endpointEnd - 1] === "/") {
+    endpointEnd -= 1;
+  }
+
+  const endpoint = basePath.slice(0, endpointEnd);
 
   return async ({ locale, namespaces, signal }) => {
     const query = new URLSearchParams();
