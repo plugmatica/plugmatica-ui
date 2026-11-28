@@ -169,10 +169,11 @@ modes check physical shared dependency identities, public imports, CSS and
 catalogue exports, ten native interaction/SSR cases, TypeScript, a Vite build,
 and the actual production dependency advisory and licence closure. Registry
 acceptance additionally verifies npm signatures/available provenance attestations.
-The controlled GitHub workflow compares published integrity to the tested
-candidate. See [RELEASING.md](RELEASING.md) for the release contract and
-verification requirements. Neither acceptance mode is a normal
-build prerequisite.
+The controlled GitHub workflow publishes the tested archives in dependency
+order, then compares registry metadata and installed integrity to the candidate
+in one separate acceptance job. Only acceptance waits for registry propagation.
+See [RELEASING.md](RELEASING.md) for the release contract and verification
+requirements. Neither acceptance mode is a normal build prerequisite.
 
 The test suites do not certify physical pointer behaviour, pixel rendering,
 screen-reader behaviour or every browser/SSR hydration path. Native tests and

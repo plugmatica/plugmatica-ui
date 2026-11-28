@@ -8,9 +8,10 @@ and pull request verification do not publish packages.
 ## Release contract
 
 The initial release uses version `0.1.0` for each package and the npm `beta`
-dist-tag. The dist-tag is not a SemVer prerelease suffix. The `latest` tag and
-public peer dependency ranges are not changed by this release. Consumers should
-pin the exact approved package versions.
+dist-tag. The dist-tag is not a SemVer prerelease suffix. The workflow never
+explicitly promotes a beta to `latest`, but npm may also assign `latest` when
+a package is first created. Public peer dependency ranges are unchanged.
+Consumers should pin the exact approved package versions.
 
 Packages are published in dependency order:
 
@@ -52,12 +53,31 @@ first release of a pin or any change to that pin. See the
 Only the exact tested npm archives may be published. The release workflow
 verifies their source revision and SHA-512 integrity and publishes with npm
 provenance, without rebuilding the archives. Publication requires maintainer
-approval. Published versions cannot be overwritten.
+approval. Published versions cannot be overwritten. The publication job checks
+all version collisions before any write, then publishes the archives in dependency
+order. A successful `npm publish` proceeds directly to the next package; there
+is no registry polling between writes. Failed writes are never automatically
+retried.
 
 ## Registry acceptance
 
 After publication, a separate read-only consumer check validates the published
 versions, integrity, beta tags, provenance, signatures and consumer behaviour.
+It allows one five-minute window for the whole release's registry metadata to
+become visible. Pending metadata and transient read failures are retried;
+a conflicting checksum, invalid response or permanent registry error fails
+closed. It then installs the exact versions from npm and verifies their lockfile,
+signatures and consumer behaviour.
+
+If publication fails partway through, inspect the registry and the retained
+candidate manifest. Once already-published versions have matching SHA-512
+integrity and beta tags, rerun only the failed jobs of the **same** workflow run.
+The publication preflight skips matching versions on a rerun and refuses a
+collision. The original candidate must remain available and unchanged. A failed
+registry-acceptance job can be rerun without publishing again. Reruns use the
+original source commit; fixes merged later apply only to new workflow runs.
+Never start a new build to resume a partially published version.
+
 To repeat consumer acceptance from the matching source revision:
 
 ```sh

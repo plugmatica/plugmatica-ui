@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { root, packageNames, verifyFileList, verifyMetadata } from "./verify-release-contents.mjs";
 import { npmEnvironment } from "./npm-environment.mjs";
@@ -66,15 +67,31 @@ export function packCandidate(directory, commit = gitHead()) {
   return directory;
 }
 
-// Only an explicit 404 means absence. Transport, permission and malformed
-// responses fail closed rather than permitting an irreversible publication.
-export async function registryState(name, fetcher = fetch) {
-  const response = await fetcher(`${registry}${encodeURIComponent(name)}`, { headers: { accept: "application/json", "cache-control": "no-cache" }, signal: AbortSignal.timeout(30_000), redirect: "error" });
+// Pending metadata and transient reads are only retried by final acceptance.
+// Publication preflight remains fail-closed: only an explicit 404 means absence.
+class RegistryPending extends Error {}
+function transientRead(error) {
+  return error instanceof TypeError || ["AbortError", "TimeoutError"].includes(error?.name);
+}
+export async function registryState(name, fetcher = fetch, timeoutMs = 30_000) {
+  let response;
+  try {
+    response = await fetcher(`${registry}${encodeURIComponent(name)}`, { headers: { accept: "application/json", "cache-control": "no-cache" }, signal: AbortSignal.timeout(timeoutMs), redirect: "error" });
+  } catch (error) {
+    if (transientRead(error)) throw new RegistryPending(`Registry read temporarily unavailable: ${name}`, { cause: error });
+    throw error;
+  }
   if (response.status === 404) return null;
+  if ([408, 429, 500, 502, 503, 504].includes(response.status)) throw new RegistryPending(`Registry returned ${response.status} for ${name}`);
   assert(response.ok, `Registry returned ${response.status} for ${name}`);
-  const value = await response.json();
+  let value;
+  try { value = await response.json(); }
+  catch (error) {
+    if (transientRead(error)) throw new RegistryPending(`Registry response temporarily unavailable: ${name}`, { cause: error });
+    throw error;
+  }
   assert.equal(value.name, name, `Registry name mismatch: ${name}`);
-  assert(value.versions && typeof value.versions === "object" && value["dist-tags"] && typeof value["dist-tags"] === "object", `Invalid registry metadata: ${name}`);
+  assert(value.versions && typeof value.versions === "object" && !Array.isArray(value.versions) && value["dist-tags"] && typeof value["dist-tags"] === "object" && !Array.isArray(value["dist-tags"]), `Invalid registry metadata: ${name}`);
   return value;
 }
 export function publicationDisposition(state, name, release, resume) {
@@ -89,14 +106,65 @@ export async function publicationPlan(releases, resume, fetcher = fetch) {
   for (const name of PACKAGES) plan.push([name, publicationDisposition(await registryState(name, fetcher), name, releases[name], resume)]);
   return plan;
 }
-export async function assertPublished(name, release, fetcher = fetch) {
-  const state = await registryState(name, fetcher);
-  const dist = state?.versions[release.version]?.dist;
-  assert.equal(dist?.integrity, release.integrity, `Published integrity mismatch: ${name}`);
-  assert.equal(state["dist-tags"].beta, release.version, `Published beta tag mismatch: ${name}`);
+export async function assertPublished(name, release, fetcher = fetch, timeoutMs = 30_000) {
+  const state = await registryState(name, fetcher, timeoutMs);
+  const version = state?.versions[release.version];
+  const label = `${name}@${release.version}`;
+  if (!version) throw new RegistryPending(`Published version not visible yet: ${label}`);
+  const dist = version.dist;
+  if (dist?.integrity === undefined) throw new RegistryPending(`Published integrity not visible yet: ${label}`);
+  assert.equal(dist.integrity, release.integrity, `Published integrity mismatch: ${label}`);
+  // The beta tag can still reflect an earlier version while metadata propagates.
+  if (state["dist-tags"].beta !== release.version) throw new RegistryPending(`Published beta tag not visible yet: ${label}`);
   // npm audit signatures verifies the attestation cryptographically in the
   // independent post-publication consumer; absence must not count as a pass.
-  assert(typeof dist.attestations?.provenance?.predicateType === "string" && dist.attestations.provenance.predicateType.length > 0, `Published provenance missing: ${name}`);
+  if (!(typeof dist.attestations?.provenance?.predicateType === "string" && dist.attestations.provenance.predicateType.length > 0))
+    throw new RegistryPending(`Published provenance missing: ${label}`);
+}
+
+// One bounded waiting window for the whole release, only in registry acceptance.
+// Retry reads of pending packages, never publication writes or confirmed conflicts.
+export async function waitForPublished(releases, {
+  fetcher = fetch, now = () => performance.now(), wait = sleep, timeoutMs = 300_000,
+} = {}) {
+  validateReleaseInputs(releases);
+  assert(Number.isSafeInteger(timeoutMs) && timeoutMs > 0, "Invalid registry waiting deadline");
+  const deadline = now() + timeoutMs;
+  const pending = new Map(PACKAGES.map(name => [name, "not checked"]));
+  const timedOut = () => new Error(`Registry acceptance timed out; publication is not retried. Pending: ${[...pending].map(([name, reason]) => `${name}: ${reason}`).join("; ")}`);
+  while (pending.size) {
+    for (const name of pending.keys()) {
+      const remaining = Math.floor(deadline - now());
+      if (remaining <= 0) throw timedOut();
+      try { await assertPublished(name, releases[name], fetcher, Math.min(30_000, remaining)); }
+      catch (error) {
+        if (!(error instanceof RegistryPending)) throw error;
+        pending.set(name, error.message);
+        continue;
+      }
+      if (now() >= deadline) throw timedOut();
+      pending.delete(name);
+      console.log(`Verified published metadata: ${name}@${releases[name].version}`);
+    }
+    if (!pending.size) return;
+    const delay = Math.min(10_000, Math.floor(deadline - now()));
+    if (delay <= 0) throw timedOut();
+    console.log(`Waiting for registry acceptance (${pending.size} pending): ${[...pending.values()].join("; ")}`);
+    await wait(delay);
+  }
+}
+
+// The entire preflight must finish before this write-only phase starts.
+// A successful npm publish is sufficient to proceed to the next package.
+export function executePublicationPlan(plan, releases, publish) {
+  for (const [name, action] of plan) {
+    const release = releases[name];
+    if (action === "publish") publish(name, release);
+    else {
+      assert.equal(action, "already-published", "Unknown publication disposition");
+      console.log(`Already published identical artifact: ${name}@${release.version}`);
+    }
+  }
 }
 
 async function publishCandidate(directory) {
@@ -130,17 +198,9 @@ async function publishCandidate(directory) {
   fs.writeFileSync(env.npm_config_userconfig, `registry=${registry}\n${auth === "bootstrap" ? "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n" : ""}`, { mode: 0o600 });
   fs.writeFileSync(env.npm_config_globalconfig, "", { mode: 0o600 });
   try {
-    for (const [name, action] of plan) {
-      const release = releases[name];
-      if (action === "publish") {
-        execFileSync("npm", ["publish", path.join(directory, archiveName(name, release.version)), "--ignore-scripts", "--access=public", "--tag=beta", "--provenance", `--registry=${registry}`], { cwd: directory, env, stdio: "inherit" });
-      } else console.log(`Already published identical artifact: ${name}@${release.version}`);
-      // The registry can lag briefly after publication. Retry reads, never writes.
-      for (let attempt = 0; ; attempt++) {
-        try { await assertPublished(name, release); break; }
-        catch (error) { if (attempt === 5) throw error; await new Promise(resolve => setTimeout(resolve, 2000 * (attempt + 1))); }
-      }
-    }
+    executePublicationPlan(plan, releases, (name, release) => {
+      execFileSync("npm", ["publish", path.join(directory, archiveName(name, release.version)), "--ignore-scripts", "--access=public", "--tag=beta", "--provenance", `--registry=${registry}`], { cwd: directory, env, stdio: "inherit" });
+    });
   } finally { fs.rmSync(config, { recursive: true, force: true }); }
 }
 
