@@ -96,7 +96,7 @@ export function GraphNodeShell({
             {icon}
           </span>
         ) : null}
-        <Stack gap="xs" className="pm-graph-node__title-wrap">
+        <Stack align="stretch" gap="xs" className="pm-graph-node__title-wrap">
           <Typography.Text className="pm-graph-node__title">
             {title}
           </Typography.Text>

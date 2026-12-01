@@ -21,12 +21,12 @@ export default function NestedStackDemo() {
 
   return (
     <Card className="w-full max-w-md p-6">
-      <Stack gap="lg">
-        <Stack gap="xs">
+      <Stack align="stretch" gap="lg">
+        <Stack align="stretch" gap="xs">
           <h3 className="text-lg font-semibold">Privacy settings</h3>
           <p className="text-sm text-muted-foreground">Edit two preferences and save or discard your local draft.</p>
         </Stack>
-        <Stack gap="md" paddingBlock="sm">
+        <Stack align="stretch" gap="md" paddingBlock="sm">
           <Switch
             label="Public profile"
             description="Let other members view your profile."

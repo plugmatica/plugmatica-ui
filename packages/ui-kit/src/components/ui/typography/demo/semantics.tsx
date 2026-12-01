@@ -8,7 +8,7 @@ const App = () => {
   const labelId = React.useId();
 
   return (
-    <Stack gap="sm" className="max-w-md">
+    <Stack align="stretch" gap="sm" className="max-w-md">
       <Typography.Text as="h3" size="lg" weight="semibold">
         Semantic status and overflow
       </Typography.Text>

@@ -13,7 +13,7 @@ export default function StructuredButtonDemo() {
         trailing={<Icon name="ChevronRight" />}
         onClick={() => setSelected((value) => !value)}
       >
-        <Stack gap="xs">
+        <Stack align="stretch" gap="xs">
           <Typography.Text weight="medium">Inspect item</Typography.Text>
           <Typography.Text color="muted">A descriptive row with room for a longer label.</Typography.Text>
         </Stack>

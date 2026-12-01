@@ -3,14 +3,14 @@ import { Stack, Typography } from "@plugmatica/ui-kit";
 // A content-first example: Typography.Text controls presentation while `as`
 // preserves the document structure for screen readers and keyboard navigation.
 const App = () => (
-  <Stack gap="sm" className="max-w-md">
+  <Stack align="stretch" gap="sm" className="max-w-md">
     <Typography.Text as="h2" size="xl" weight="semibold" leading="tight">
       Workspace overview
     </Typography.Text>
     <Typography.Text as="p" size="sm" color="muted" leading="relaxed">
       Monitor plugin activity, users and system health in one place.
     </Typography.Text>
-    <Stack gap="xs">
+    <Stack align="stretch" gap="xs">
       <Typography.Text as="h3" size="md" weight="medium">
         Connection status
       </Typography.Text>

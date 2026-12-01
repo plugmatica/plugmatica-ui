@@ -15,7 +15,7 @@ export default function PageHeaderActionsDemo() {
   const visible = customers.filter((customer) => filter === "all" || customer.active);
 
   return (
-    <Stack gap="sm">
+    <Stack align="stretch" gap="sm">
       <PageHeader
         title="Customers"
         description="Try the ordered owner actions and the extra local filter control."

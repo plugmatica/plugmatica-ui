@@ -7,7 +7,7 @@ export default function PaginationBoundariesDemo() {
   const lastPage = 8;
 
   return (
-    <Stack gap="md">
+    <Stack align="stretch" gap="md">
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="outlined" onClick={() => setPage(1)} disabled={page === 1}>Jump to first</Button>
         <Button size="sm" variant="outlined" onClick={() => setPage(lastPage)} disabled={page === lastPage}>Jump to last</Button>

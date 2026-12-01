@@ -23,7 +23,7 @@ export default function BreadcrumbResponsiveDemo() {
   const [selectedPath, setSelectedPath] = React.useState<string | null>(null);
 
   return (
-    <Stack fullWidth gap="md">
+    <Stack align="stretch" fullWidth gap="md">
       <HStack wrap gap="sm">
         {containerSizes.map((size) => (
           <Button

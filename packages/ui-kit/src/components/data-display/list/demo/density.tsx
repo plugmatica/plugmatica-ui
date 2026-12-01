@@ -17,7 +17,7 @@ const items = [
 ];
 
 const App: React.FC = () => (
-  <Stack gap="lg">
+  <Stack align="stretch" gap="lg">
     <List items={items} density="compact" variant="outline" />
     <List items={items} density="default" />
     <List items={items} density="relaxed" variant="subtle" />

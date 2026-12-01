@@ -112,6 +112,12 @@ function contrastRatio(
 }
 
 describe("CSS and token contracts", () => {
+  it("includes button borders and padding in explicit full width without preflight", () => {
+    const css = read("src/components/ui/button/Button.css");
+    const rule = cssBlock(css, ".pm-btn[data-full-width] {");
+    expect(rule).toMatch(/box-sizing:\s*border-box\s*;/);
+    expect(rule).toMatch(/inline-size:\s*100%\s*;/);
+  });
   it("loads the shared Tailwind configuration and token graph from both shipping entries", () => {
     const config = read("tailwind.config.js");
     expect(config).toContain("export default");

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- UI Kit: `Stack` now defaults to `align="start"` in both directions. Ordinary
+  actions remain content-sized in vertical stacks; explicitly set
+  `align="stretch"` for columns that need to fill the cross axis. Existing
+  explicit alignment, `HStack` defaults and button content justification are
+  unchanged. Existing repository layouts that relied on stretching now opt in.
+- UI Kit: explicit `Button fullWidth` includes padding and borders when using
+  `components.css`, including buttons rendered as links via `asChild`.
+
 ## 0.1.0 — beta (planned initial release)
 
 - Framework-independent semantic identity and extension contracts.

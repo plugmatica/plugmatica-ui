@@ -8,7 +8,7 @@ export default function PaginationSinglePageDemo() {
   const total = empty ? 0 : 7;
 
   return (
-    <Stack gap="md">
+    <Stack align="stretch" gap="md">
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="outlined" aria-pressed={hideOnSinglePage} onClick={() => setHideOnSinglePage((v) => !v)}>
           {hideOnSinglePage ? "Show single-page controls" : "Hide single-page controls"}

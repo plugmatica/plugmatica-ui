@@ -7,7 +7,7 @@ export default function HorizontalStackDemo() {
   const [wrap, setWrap] = React.useState(true);
 
   return (
-    <Stack gap="sm" fullWidth className="max-w-md">
+    <Stack align="stretch" gap="sm" fullWidth className="max-w-md">
       <HStack align="center" gap="sm" justify="between" wrap>
         <strong className="text-sm">Responsive filter row</strong>
         <Button
