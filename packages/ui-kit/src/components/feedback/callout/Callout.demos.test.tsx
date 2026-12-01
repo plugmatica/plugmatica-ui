@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Basic from "./demo/basic";
 import Sizes from "./demo/sizes";
+import Alignment from "./demo/alignment";
 import Action from "./demo/with-action";
 import Responsive from "./demo/responsive";
 
@@ -18,6 +19,21 @@ describe("Callout documentation demos", () => {
     const { container } = render(<Sizes />);
     expect(container.querySelectorAll('[data-size="sm"][data-slot="callout"]')).toHaveLength(1);
     expect(container.querySelectorAll('[data-size="md"][data-slot="callout"]')).toHaveLength(1);
+  });
+
+  it("alignment example covers plain messages, explicit icon sizes and a titled message", () => {
+    const { container } = render(<Alignment />);
+    const callouts = container.querySelectorAll('[data-slot="callout"]');
+    expect(callouts).toHaveLength(3);
+    expect(callouts[0].querySelector('[data-slot="callout-icon"] svg')).toHaveAttribute("width", "16");
+    expect(callouts[0].querySelector('[data-slot="callout-title"]')).not.toBeInTheDocument();
+    expect(callouts[1].querySelector('[data-slot="callout-icon"] svg')).toHaveAttribute("width", "24");
+    expect(callouts[1].querySelector('[data-slot="callout-actions"]')).not.toBeInTheDocument();
+    expect(callouts[2].querySelector('[data-slot="callout-title"]')).toHaveTextContent("Example details");
+    fireEvent.click(screen.getByRole("button", { name: "Check example" }));
+    expect(screen.getByText("Local example checked.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Reset check" }));
+    expect(screen.getByText("Local example ready for review.")).toBeInTheDocument();
   });
 
   it("action example applies and resets a local update with visible status", () => {

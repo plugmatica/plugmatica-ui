@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- UI Kit: center Callout message, icon and action content within each row,
+  without a fixed icon offset or inline SVG baseline gap. Keep the icon and
+  message together in narrow containers and include action borders and padding
+  in the full-row width.
+
 - UI Kit: `Stack` now defaults to `align="start"` in both directions. Ordinary
   actions remain content-sized in vertical stacks; explicitly set
   `align="stretch"` for columns that need to fill the cross axis. Existing

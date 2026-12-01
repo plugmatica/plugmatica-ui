@@ -118,6 +118,18 @@ describe("CSS and token contracts", () => {
     expect(rule).toMatch(/box-sizing:\s*border-box\s*;/);
     expect(rule).toMatch(/inline-size:\s*100%\s*;/);
   });
+  it("centers Callout row content without SVG baseline spacing or icon offset", () => {
+    const css = read("src/components/feedback/callout/Callout.css");
+    expect(cssBlock(css, ".pm-callout {")).toMatch(/align-items:\s*center\s*;/);
+    const icon = cssBlock(css, ".pm-callout-icon {");
+    expect(icon).toMatch(/display:\s*flex\s*;/);
+    expect(icon).toMatch(/align-items:\s*center\s*;/);
+    expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
+    const narrow = cssBlock(css, "@container pm-callout (max-width: 34rem)");
+    expect(cssBlock(narrow, ".pm-callout-body {")).toMatch(/flex-basis:\s*0\s*;/);
+    const compact = cssBlock(css, "@container pm-callout (max-width: 24rem)");
+    expect(cssBlock(compact, ".pm-callout-actions > .pm-btn {")).toMatch(/box-sizing:\s*border-box\s*;/);
+  });
   it("loads the shared Tailwind configuration and token graph from both shipping entries", () => {
     const config = read("tailwind.config.js");
     expect(config).toContain("export default");

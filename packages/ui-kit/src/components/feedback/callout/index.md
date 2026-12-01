@@ -26,6 +26,7 @@ Use `Callout` to explain a condition **near the field, form or section it affect
 
 {{ src: "feedback/callout/demo/basic" title: "Five semantic intents" description: "Compare neutral, info, success, warning and danger with realistic static messages and decorative icons." }}
 {{ src: "feedback/callout/demo/sizes" title: "Compact and standard" description: "Compare the two token-governed size presets using the same type of contextual content." }}
+{{ src: "feedback/callout/demo/alignment" title: "Message and icon alignment" description: "Compare a compact single-line message with an action, a larger warning icon and a titled message." }}
 {{ src: "feedback/callout/demo/with-action" title: "Actions with visible local outcomes" description: "Apply or reset a sample update and expand local notes. These actions change example state only." }}
 {{ src: "feedback/callout/demo/responsive" title: "Adjustable container width" description: "Resize the parent pane to see how actions wrap based on Callout width, then inspect local example details." }}
 
@@ -37,7 +38,9 @@ Use `Callout` to explain a condition **near the field, form or section it affect
 
 Callout uses semantic background, border, text and icon colours with component tokens such as `--pm-callout-padding-x-md`, `--pm-callout-gap`, and `--pm-callout-body-min-inline-size`. Consumer token overrides can be scoped to a parent without altering the global theme. Avoid replacing them with arbitrary inline pixels.
 
-The actions area wraps at Callout's **own inline size**: a relatively narrow Card, Sheet or split pane can trigger its container-query rules even in a wide browser window. Actions move to a full row, and very narrow callouts let a direct Button child fill that row. A nested action wrapper may manage its own buttons. Where using `components.css` alone, host Tailwind utility classes are not provided automatically.
+The icon, message body and actions are vertically centered within each flex row. A multi-line message body is centered as a group; text remains start-aligned. The icon wrapper uses flex alignment, so an inline SVG does not introduce baseline spacing, and the caller controls the icon size.
+
+The actions area wraps at Callout's **own inline size**: a relatively narrow Card, Sheet or split pane can trigger its container-query rules even in a wide browser window. The icon and message remain together while actions move to a full row, and very narrow callouts let a direct Button child fill that row. A nested action wrapper may manage its own buttons. Where using `components.css` alone, host Tailwind utility classes are not provided automatically.
 
 ### Accessibility
 
