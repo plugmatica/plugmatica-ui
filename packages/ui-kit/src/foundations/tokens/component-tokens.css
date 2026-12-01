@@ -912,13 +912,13 @@ or semantic tokens.
   --pm-toast-description-font-size-lg: var(--pm-text-sm);
   --pm-toast-column-gap: var(--pm-space-3);
   --pm-toast-row-gap: var(--pm-space-1);
-  --pm-toast-icon-block-offset: var(--pm-space-0_5);
+  --pm-toast-icon-block-offset: var(--pm-space-0);
   --pm-toast-content-gap: var(--pm-space-1);
   --pm-toast-title-weight: var(--pm-font-weight-semibold);
   --pm-toast-description-fg: hsl(var(--pm-muted-foreground));
   --pm-toast-description-line-height: var(--pm-leading-relaxed);
   --pm-toast-actions-block-gap: var(--pm-space-2);
-  --pm-toast-close-inset: var(--pm-space-2);
+  --pm-toast-close-inset: var(--pm-space-0);
   --pm-toast-close-reserve: var(--pm-btn-height-sm);
   --pm-toast-accent-success: hsl(var(--pm-success));
   --pm-toast-accent-warning: hsl(var(--pm-warning));

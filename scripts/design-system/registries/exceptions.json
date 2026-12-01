@@ -2,7 +2,7 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/select/Select.css",
-    "line": "201",
+    "line": "210",
     "property": "min-width",
     "value": "min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)))",
     "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"
@@ -10,7 +10,7 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/select/Select.css",
-    "line": "202",
+    "line": "211",
     "property": "max-width",
     "value": "min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)))",
     "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"

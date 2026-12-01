@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- UI Kit: align Checkbox, Radio and Switch controls with the first line of
+  their label (or standalone description), including wrapped translations.
+  Reset native control padding without relying on Tailwind preflight.
+- UI Kit: mirror the checked Switch thumb in RTL direction scopes.
+- UI Kit: contain Select options and popup borders within the available width,
+  use logical indicator placement, and forward explicit direction to the
+  searchable Select portal.
+- UI Kit: align single-message Toast content, icon and dismissal; align
+  detailed notifications around their first message and keep dismissal near
+  the top of long content. The existing Toast icon offset and close inset
+  tokens now default to zero. Dismissal uses an in-flow grid track.
+- Verification: add a real Chromium geometry check against both built UI Kit
+  stylesheet entrypoints, covering the alignment and RTL regressions above
+  plus Stack, full-width Button, Callout and Banner.
+
 - UI Kit: center Banner message, icon and actions within each row, removing
   the fixed icon offset. Keep the icon and message together when actions wrap
   in narrow containers, and include button padding and borders in their width.

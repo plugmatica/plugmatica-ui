@@ -6,6 +6,7 @@
     height: var(--pm-switch-height);
     box-sizing: border-box;
     align-items: center;
+    padding-block: 0;
     padding-inline: var(--pm-switch-padding);
     cursor: pointer;
     border: var(--pm-border-width-1) solid var(--pm-switch-border);
@@ -48,6 +49,7 @@
 
   .pm-switch-thumb {
     display: block;
+    flex: 0 0 auto;
     width: var(--pm-switch-thumb-size);
     height: var(--pm-switch-thumb-size);
     border-radius: var(--pm-radius-pill);
@@ -62,12 +64,18 @@
     transform: translateX(var(--pm-switch-thumb-translate));
   }
 
+  /* Direction follows the track, including nested direction scopes. */
+  .pm-switch:dir(rtl)[data-state="checked"] .pm-switch-thumb {
+    transform: translateX(calc(-1 * var(--pm-switch-thumb-translate)));
+  }
+
   .pm-switch:disabled .pm-switch-thumb {
     background: var(--pm-switch-thumb-bg-disabled);
     box-shadow: none;
   }
 
   .pm-switch-field {
+    min-width: 0;
     display: flex;
     align-items: flex-start;
     gap: var(--pm-space-3);
@@ -76,22 +84,31 @@
   }
 
   .pm-switch-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
-    line-height: var(--pm-leading-none);
   }
 
   .pm-switch-label {
+    /* Match the control on the first text line, not the entire help block. */
+    line-height: max(var(--pm-switch-height), var(--pm-text-sm));
     color: hsl(var(--pm-foreground));
     font-size: var(--pm-text-sm);
     font-weight: var(--pm-font-weight-medium);
   }
 
   .pm-switch-description {
-    margin-top: var(--pm-space-1);
+    margin-block-start: var(--pm-space-1);
     color: hsl(var(--pm-muted-foreground));
     font-size: var(--pm-text-xs);
     line-height: var(--pm-leading-tight);
+  }
+
+  /* Description-only fields have no label above their first line. */
+  .pm-switch-description:first-child {
+    margin-block-start: 0;
+    line-height: max(var(--pm-switch-height), calc(var(--pm-text-xs) * var(--pm-leading-tight)));
   }
 
   .pm-switch-field[data-disabled="true"] {

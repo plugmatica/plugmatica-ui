@@ -29,6 +29,10 @@ Show brief, non-critical feedback after an action, such as a local save confirma
 
 `--pm-toast-bg`, `--pm-toast-fg`, `--pm-toast-border`, `--pm-toast-shadow`, `--pm-toast-radius`, size-specific padding and typography tokens, `--pm-toast-viewport-*`, `--pm-toast-z`, `--pm-toast-description-fg`, `--pm-toast-description-line-height`, `--pm-toast-title-weight`, `--pm-toast-column-gap`, `--pm-toast-row-gap`, `--pm-toast-content-gap`, `--pm-toast-close-inset`, `--pm-toast-close-reserve`, `--pm-toast-actions-block-gap` and `--pm-toast-accent-{success,warning,destructive,info}` control the component. The viewport uses logical inline-end positioning and clamps to the window; the start-edge semantic accent and close control mirror for RTL. A scoped override must reach the portalled viewport/toast, not only the button that fired `toast()`.
 
+### Layout and direction
+
+Single-message notifications center the icon, message and close control on a shared row. Title-plus-description notifications align the icon and dismissal with the title; longer content wraps beneath it. A close button remains near the top of long content rather than overlaying it. `--pm-toast-icon-block-offset` and `--pm-toast-close-inset` default to zero; the latter now offsets the in-flow close control rather than an absolutely positioned button. `--pm-toast-close-reserve` sets the minimum height of the primary row when dismissal is present.
+
 ### Accessibility
 
 Radix exposes the toast announcement machinery. Use short, human-readable labels and accessible, working actions. Only show non-critical information that users can still obtain elsewhere. Dismiss controls have a localized accessible name; if using `closeButton={false}`, supply another accessible way to dismiss persistent toasts. Test keyboard dismissal, screen reader announcements, focus behavior, timeouts, swipe dismissal, 200% zoom, light/dark and RTL in an installed app. Animations are disabled under `prefers-reduced-motion`.

@@ -150,6 +150,23 @@ export const Toast = React.forwardRef<
     const { t } = useUiI18n();
     const resolvedCloseButtonLabel = closeButtonLabel ?? t("actions.close");
     const hasActions = !!actions;
+    const titleNode = title ? (
+      <ToastPrimitive.Title data-slot="toast-title" className="pm-toast-title">
+        {title}
+      </ToastPrimitive.Title>
+    ) : null;
+    const descriptionNode = description ? (
+      <ToastPrimitive.Description data-slot="toast-description" className="pm-toast-description">
+        {description}
+      </ToastPrimitive.Description>
+    ) : null;
+    const actionNode = hasActions ? (
+      <div data-slot="toast-actions" className="pm-toast-actions">{actions}</div>
+    ) : null;
+    const hasMessage = Boolean(titleNode || descriptionNode);
+    const hasDetails = hasMessage && Boolean(
+      (titleNode && descriptionNode) || React.Children.toArray(children).length || hasActions,
+    );
 
     return (
       <ToastPrimitive.Root
@@ -159,6 +176,7 @@ export const Toast = React.forwardRef<
         data-size={size}
         data-has-close={closeButton}
         data-has-icon={Boolean(icon)}
+        data-has-details={hasDetails}
         className={cn("pm-toast", className)}
         duration={duration}
         {...props}
@@ -170,26 +188,15 @@ export const Toast = React.forwardRef<
         )}
 
         <div data-slot="toast-content" className="pm-toast-content">
-          {title && (
-            <ToastPrimitive.Title
-              data-slot="toast-title"
-              className="pm-toast-title"
-            >
-              {title}
-            </ToastPrimitive.Title>
-          )}
-          {description && (
-            <ToastPrimitive.Description
-              data-slot="toast-description"
-              className="pm-toast-description"
-            >
-              {description}
-            </ToastPrimitive.Description>
-          )}
-          {children}
-          {hasActions && (
-            <div data-slot="toast-actions" className="pm-toast-actions">
-              {actions}
+          <div className="pm-toast-primary">
+            {titleNode || descriptionNode}
+            {!hasMessage && <>{children}{actionNode}</>}
+          </div>
+          {hasDetails && (
+            <div className="pm-toast-details">
+              {titleNode && descriptionNode}
+              {children}
+              {actionNode}
             </div>
           )}
         </div>

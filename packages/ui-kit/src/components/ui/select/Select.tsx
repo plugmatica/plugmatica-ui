@@ -530,6 +530,7 @@ function SearchableSelect({
       </PopoverTrigger>
 
       <PopoverContent
+        dir={dir}
         align="start"
         className="pm-select-search-content"
         onOpenAutoFocus={(event) => {

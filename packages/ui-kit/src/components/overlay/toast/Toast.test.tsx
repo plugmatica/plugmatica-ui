@@ -57,6 +57,28 @@ describe("Toast Component", () => {
     expect(root).toHaveAttribute("data-has-icon", "false");
   });
 
+  it("keeps the primary message and detailed content in separate layout rows", () => {
+    render(<ToastProvider><Toast title="Saved" description="Details" icon={<span data-testid="notice-icon" />} actions={<button>Review</button>} open={true}><span>Extra context</span></Toast><ToastViewport /></ToastProvider>);
+    const title = screen.getByText("Saved");
+    const root = title.closest("[data-slot=toast]");
+    expect(root).toHaveAttribute("data-has-details", "true");
+    expect(title.closest(".pm-toast-primary")).not.toBeNull();
+    const details = screen.getByText("Details").closest(".pm-toast-details");
+    expect(details).toContainElement(screen.getByText("Extra context"));
+    expect(details).toContainElement(screen.getByRole("button", { name: "Review" }));
+    expect(root?.querySelector(".pm-toast-close")).not.toBeNull();
+  });
+
+  it("uses the description as the primary row without an empty details row", () => {
+    render(<ToastProvider><Toast description="Saved" closeButton={false} open={true} /><ToastViewport /></ToastProvider>);
+    const message = screen.getByText("Saved");
+    const root = message.closest("[data-slot=toast]");
+    expect(root).toHaveAttribute("data-has-details", "false");
+    expect(message.closest(".pm-toast-primary")).not.toBeNull();
+    expect(root?.querySelector(".pm-toast-details")).toBeNull();
+    expect(root?.querySelector(".pm-toast-close")).toBeNull();
+  });
+
   it("high-level provider creates, exposes and dismisses notifications", async () => {
     function Controls() {
       const { toast, dismiss, toasts } = useToast();

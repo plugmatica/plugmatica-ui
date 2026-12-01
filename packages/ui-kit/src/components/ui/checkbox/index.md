@@ -32,6 +32,10 @@ do not assume it is always a boolean.
 
 <!-- AUTO_PROPS -->
 
+### Layout and direction
+
+The control aligns with the first line of its label, or with the first line of a description-only field. Long labels and descriptions wrap without stretching the indicator or centering it against the entire help-text block. This also works with `components.css` alone.
+
 ### Accessibility
 
 - Field mode links the control to `label` and `description` through generated ARIA IDs, and allows the row to be clicked. The outer text is not a native input field.

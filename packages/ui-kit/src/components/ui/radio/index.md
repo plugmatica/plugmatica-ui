@@ -29,6 +29,10 @@ The `RadioGroup` component is used when users need to select exactly one option 
 
 <!-- AUTO_PROPS -->
 
+### Layout and direction
+
+Each radio indicator aligns with the first line of its label (or standalone description). Multiline and translated labels wrap while preserving the control size and grouping.
+
 ### Accessibility
 
 - Navigate between options using `Up`, `Down`, `Left`, and `Right` arrow keys.

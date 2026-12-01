@@ -1020,8 +1020,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-toast-icon-block-offset",
-    "value": "var(--pm-space-0_5)",
-    "purpose": "Keep existing Toast icon block offset design decision scoped and overrideable; no default density change"
+    "value": "var(--pm-space-0)",
+    "purpose": "Remove the fixed Toast offset by default; keep an explicit scoped override for custom layouts"
   },
   {
     "status": "implemented",
@@ -1068,8 +1068,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-toast-close-inset",
-    "value": "var(--pm-space-2)",
-    "purpose": "Keep existing Toast close inset design decision scoped and overrideable; no default density change"
+    "value": "var(--pm-space-0)",
+    "purpose": "Remove the fixed Toast offset by default; keep an explicit scoped override for custom layouts"
   },
   {
     "status": "implemented",

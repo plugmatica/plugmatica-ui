@@ -11,6 +11,7 @@
     width: var(--pm-radio-size);
     height: var(--pm-radio-size);
     box-sizing: border-box;
+    padding: 0;
     align-items: center;
     justify-content: center;
     border: var(--pm-border-width-1) solid var(--pm-radio-border);
@@ -81,20 +82,27 @@
     overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
-    line-height: var(--pm-leading-none);
   }
 
   .pm-radio-label {
+    /* Match the control on the first text line, not the entire help block. */
+    line-height: max(var(--pm-radio-size), var(--pm-text-sm));
     color: hsl(var(--pm-foreground));
     font-size: var(--pm-text-sm);
     font-weight: var(--pm-font-weight-medium);
   }
 
   .pm-radio-description {
-    margin-top: var(--pm-space-1);
+    margin-block-start: var(--pm-space-1);
     color: hsl(var(--pm-muted-foreground));
     font-size: var(--pm-text-xs);
     line-height: var(--pm-leading-tight);
+  }
+
+  /* Description-only fields have no label above their first line. */
+  .pm-radio-description:first-child {
+    margin-block-start: 0;
+    line-height: max(var(--pm-radio-size), calc(var(--pm-text-xs) * var(--pm-leading-tight)));
   }
 
   .pm-radio-field[data-disabled="true"] {
