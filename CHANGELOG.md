@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- UI Kit: center Banner message, icon and actions within each row, removing
+  the fixed icon offset. Keep the icon and message together when actions wrap
+  in narrow containers, and include button padding and borders in their width.
+
 - UI Kit: center Callout message, icon and action content within each row,
   without a fixed icon offset or inline SVG baseline gap. Keep the icon and
   message together in narrow containers and include action borders and padding

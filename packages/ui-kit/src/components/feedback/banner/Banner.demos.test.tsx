@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import AlignmentDemo from "./demo/alignment";
 import DangerDemo from "./demo/danger";
 import DismissibleDemo from "./demo/dismissible";
 import NeutralDemo from "./demo/neutral";
@@ -12,6 +13,24 @@ describe("Banner documentation demos", () => {
     const { container } = render(<NeutralDemo />);
     expect(screen.getByText("Workspace notice")).toBeInTheDocument();
     expect(container.querySelector('[data-slot="banner"]')).not.toHaveAttribute("role", "alert");
+  });
+
+  it("alignment example covers message-only, titled and icon-free banners with working controls", () => {
+    const { container } = render(<AlignmentDemo />);
+    const banners = container.querySelectorAll('[data-slot="banner"]');
+    expect(banners).toHaveLength(3);
+    expect(banners[0].querySelector('[data-slot="banner-icon"] svg')).toBeInTheDocument();
+    expect(banners[0].querySelector('[data-slot="banner-title"]')).not.toBeInTheDocument();
+    expect(banners[1].querySelector('[data-slot="banner-title"]')).toHaveTextContent("Example details");
+    expect(banners[2].querySelector('[data-slot="banner-icon"]')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Check example" }));
+    expect(screen.getByText("Local example checked.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Reset check" }));
+    expect(screen.getByText("Local example ready for review.")).toBeInTheDocument();
+    fireEvent.click(banners[1].querySelector<HTMLButtonElement>('[data-slot="banner-close"]')!);
+    expect(screen.queryByText("Example details")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Restore example" }));
+    expect(screen.getByText("Example details")).toBeInTheDocument();
   });
 
   it("danger example expands details and recovers through a local retry", () => {

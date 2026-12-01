@@ -130,6 +130,18 @@ describe("CSS and token contracts", () => {
     const compact = cssBlock(css, "@container pm-callout (max-width: 24rem)");
     expect(cssBlock(compact, ".pm-callout-actions > .pm-btn {")).toMatch(/box-sizing:\s*border-box\s*;/);
   });
+  it("centers Banner content and keeps its icon beside the message at narrow widths", () => {
+    const css = read("src/components/feedback/banner/Banner.css");
+    expect(cssBlock(css, ".pm-banner {")).toMatch(/align-items:\s*center\s*;/);
+    const icon = cssBlock(css, ".pm-banner-icon {");
+    expect(icon).toMatch(/display:\s*flex\s*;/);
+    expect(icon).toMatch(/align-items:\s*center\s*;/);
+    expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
+    const narrow = cssBlock(css, "@container pm-banner (max-width: 34rem)");
+    expect(cssBlock(narrow, ".pm-banner-body {")).toMatch(/flex-basis:\s*0\s*;/);
+    const compact = cssBlock(css, "@container pm-banner (max-width: 24rem)");
+    expect(cssBlock(compact, ".pm-banner-actions > .pm-btn:not(.pm-banner-close) {")).toMatch(/box-sizing:\s*border-box\s*;/);
+  });
   it("loads the shared Tailwind configuration and token graph from both shipping entries", () => {
     const config = read("tailwind.config.js");
     expect(config).toContain("export default");

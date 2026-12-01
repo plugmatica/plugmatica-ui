@@ -8,7 +8,7 @@
     display: flex;
     width: 100%;
     min-width: 0;
-    align-items: flex-start;
+    align-items: center;
     flex-wrap: wrap;
     container-name: pm-banner;
     container-type: inline-size;
@@ -53,7 +53,6 @@
     flex: 0 0 var(--pm-banner-icon-size);
     align-items: center;
     justify-content: center;
-    margin-top: var(--pm-space-0_5);
     color: var(--_pm-banner-icon);
   }
 
@@ -97,6 +96,11 @@
   }
 
   @container pm-banner (max-width: 34rem) {
+    /* Keep the icon and message together when actions take a new row. */
+    .pm-banner-body {
+      flex-basis: 0;
+    }
+
     .pm-banner-actions {
       width: 100%;
       margin-inline-start: 0;
@@ -106,6 +110,7 @@
 
   @container pm-banner (max-width: 24rem) {
     .pm-banner-actions > .pm-btn:not(.pm-banner-close) {
+      box-sizing: border-box;
       max-width: 100%;
       height: auto;
       min-height: var(--pm-control-height-sm);
