@@ -4,6 +4,9 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
+  font-family: var(--pm-font-sans);
+  font-size: var(--pm-text-sm);
+  line-height: var(--pm-leading-base);
   height: var(--pm-calendar-height);
   max-height: 100%;
   background-color: var(--pm-calendar-bg);
@@ -256,6 +259,7 @@
   gap: var(--pm-space-4);
   padding: var(--pm-space-2);
   border-radius: var(--pm-calendar-radius);
+  font-size: var(--pm-text-sm);
   background-color: var(--pm-calendar-agenda-item-bg);
   cursor: pointer;
   transition: background-color var(--pm-dur-1) var(--pm-ease-standard);
@@ -305,9 +309,16 @@
 button.pm-calendar-event,
 button.pm-calendar-time-event,
 button.pm-calendar-agenda-event {
-  border: 0;
-  font: inherit;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   text-align: start;
+}
+
+button.pm-calendar-event,
+button.pm-calendar-agenda-event {
+  border: 0;
 }
 
 button.pm-calendar-event:focus-visible,

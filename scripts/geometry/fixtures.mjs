@@ -1,6 +1,6 @@
 // A browser-side CSS geometry contract. These fixtures mirror the shipping
 // component classes/slots; mounted React interaction tests live in Vitest.
-export function runGeometryFixtures({ resizeTextarea, resetTextareaResize }) {
+export function runGeometryFixtures({ resizeTextarea, resetTextareaResize, readTabOverflow, scrollTabs, revealTab }) {
   const failures = [];
   let cases = 0;
   const tolerance = 1;
@@ -208,6 +208,111 @@ export function runGeometryFixtures({ resizeTextarea, resetTextareaResize }) {
               near(rect(header).bottom - parseFloat(connector.insetBlockEnd), rect(marker).top, 'connector reaches next marker');
               if (layout === 'alternate') near(rect(title).left + rect(title).width / 2, rect(header).left + rect(header).width / 2, 'centered alternate group title');
               else near(dir === 'ltr' ? rect(title).left : rect(title).right, dir === 'ltr' ? rect(eventTitle).left : rect(eventTitle).right, 'heading aligns with event text');
+            });
+          }
+        }
+        // The native-element host rules intentionally have no cascade layer.
+        // This models ordinary documentation/prose styling, not !important or
+        // arbitrary consumer overrides. Unrelated native elements must retain it.
+        const prose = document.createElement('style');
+        prose.textContent = '.geometry-prose kbd { background: rgb(1, 2, 3); color: rgb(4, 5, 6); border: 3px solid; padding: 8px; box-shadow: 0 0 2px; font-size: 20px; } .geometry-prose ul { padding-inline-start: 40px; margin-block-start: 18px; list-style: disc; }';
+        document.head.append(prose);
+        fixture.classList.add('geometry-prose');
+        for (const variant of ['default','primary','secondary','success','warning','danger','info']) {
+          for (const size of ['sm','md','lg']) {
+            run(`${key}/kbd/${variant}/${size}`, `<kbd data-slot="kbd" class="pm-kbd" data-size="${size}" data-variant="${variant}">Esc</kbd> <kbd data-slot="kbd" class="pm-kbd" data-size="${size}" data-variant="${variant}"><kbd class="pm-kbd-key">Ctrl</kbd><span class="pm-kbd-separator">+</span><kbd class="pm-kbd-key">K</kbd></kbd><kbd class="foreign-kbd">Host</kbd>`, q => {
+              const [single, group] = fixture.querySelectorAll('.pm-kbd');
+              const nested = group.querySelector('kbd');
+              const singleStyle = getComputedStyle(single), nestedStyle = getComputedStyle(nested), groupStyle = getComputedStyle(group);
+              assert(groupStyle.backgroundColor === 'rgba(0, 0, 0, 0)', 'shortcut wrapper has a second keycap');
+              near(parseFloat(groupStyle.borderTopWidth), 0, 'wrapper border');
+              assert(singleStyle.backgroundColor === nestedStyle.backgroundColor && singleStyle.color === nestedStyle.color, 'single and nested semantic variants differ');
+              const expected = document.createElement('span');
+              const badge = variant === 'primary' ? 'default' : variant === 'danger' ? 'destructive' : variant;
+              expected.style.backgroundColor = variant === 'default' ? 'var(--pm-kbd-key-bg)' : `var(--pm-badge-${badge}-bg)`;
+              fixture.append(expected);
+              assert(singleStyle.backgroundColor === getComputedStyle(expected).backgroundColor, 'variant color overridden');
+              assert(singleStyle.backgroundColor !== 'rgb(1, 2, 3)', 'host style overrode keycap');
+              assert(getComputedStyle(q('.foreign-kbd')).backgroundColor === 'rgb(1, 2, 3)', 'host kbd style must remain intact');
+              const token = size === 'sm' ? '--pm-text-xs' : size === 'lg' ? '--pm-text-md' : '--pm-text-sm';
+              near(parseFloat(singleStyle.fontSize), parseFloat(singleStyle.getPropertyValue(token)), 'token font size');
+            });
+          }
+        }
+        run(`${key}/list/host-padding`, '<ul class="pm-list" data-slot="list"><li class="pm-list-item"><div class="pm-list-main">List row</div></li></ul><ul class="host-ul"><li>Host list</li></ul>', q => {
+          const list = q('.pm-list'), style = getComputedStyle(list);
+          near(parseFloat(style.paddingInlineStart),0,'list inline padding');
+          near(parseFloat(style.paddingInlineEnd),0,'list inline end padding');
+          near(parseFloat(style.marginBlockStart),0,'list block margin');
+          assert(style.listStyleType === 'none','list marker reset');
+          near(parseFloat(getComputedStyle(q('.host-ul')).paddingInlineStart),40,'host list remains styled');
+        });
+        fixture.classList.remove('geometry-prose');
+        prose.remove();
+        for (const hostSize of ['16px','24px']) {
+          run(`${key}/calendar/font/${hostSize}`, `<div style="font-size:${hostSize}"><div class="pm-calendar"><button class="pm-calendar-event">Month</button><div style="position:relative;height:60px"><button class="pm-calendar-time-event">Week/day</button></div><button class="pm-calendar-agenda-event"><span class="pm-calendar-agenda-time">10:00</span><span class="pm-calendar-agenda-title">Agenda</span></button></div></div>`, q => {
+            for (const [selector,token] of [['.pm-calendar-event','--pm-text-xs'],['.pm-calendar-time-event','--pm-text-xs'],['.pm-calendar-agenda-title','--pm-text-sm'],['.pm-calendar-agenda-time','--pm-text-sm']]) {
+              const style=getComputedStyle(q(selector)); near(parseFloat(style.fontSize),parseFloat(style.getPropertyValue(token)),selector);
+            }
+            inside(q('.pm-calendar-time-event'), q('.pm-calendar'), 'time event including border');
+          });
+        }
+        for (const variant of ['solid','underline']) {
+          const controls = `<button class="pm-tabs-scroll-control">${svg(16)}</button>`;
+          const tabMarkup = Array.from({length:6},(_,i)=>`<button role="tab" class="pm-tabs-trigger" data-state="${i===0?'active':'inactive'}" data-orientation="horizontal">Section ${i+1} with a long name</button>`).join('');
+          run(`${key}/tabs/${variant}/overflow`, `<div class="pm-tabs" data-orientation="horizontal"><div class="pm-tabs-strip"><div class="pm-tabs-list" data-orientation="horizontal" data-variant="${variant}" role="tablist">${tabMarkup}</div></div></div>`, q => {
+            const shell=q('.pm-tabs-strip'), list=q('.pm-tabs-list');
+            assert(readTabOverflow(shell,list).visible,'overflow not detected');
+            shell.insertAdjacentHTML('afterbegin',controls); shell.insertAdjacentHTML('beforeend',controls+controls);
+            const tabs=Array.from(list.children);
+            assert(readTabOverflow(shell,list).after && !readTabOverflow(shell,list).before,'wrong logical initial position');
+            noOverflow(shell,'navigation strip');
+            for (const control of shell.querySelectorAll('.pm-tabs-scroll-control')) inside(control,shell,'scroll control');
+            scrollTabs(list,1); assert(readTabOverflow(shell,list).before,'forward did not scroll');
+            revealTab(list,tabs.at(-1));
+            const last=rect(tabs.at(-1)), view=rect(list);
+            assert(dir==='rtl'?last.right<=view.right+tolerance:last.left>=view.left-tolerance,'last active tab not revealed');
+            revealTab(list,tabs[0]);
+            assert(!readTabOverflow(shell,list).before,'reveal first did not reach logical start');
+            // Even with controls reserving space, expanding the host removes overflow UI.
+            shell.style.inlineSize='2000px';
+            assert(!readTabOverflow(shell,list).visible,'stale controls after widening');
+          });
+          run(`${key}/tabs/${variant}/fit`, `<div class="pm-tabs-strip"><div class="pm-tabs-list" data-orientation="horizontal" data-variant="${variant}"><button class="pm-tabs-trigger">A</button><button class="pm-tabs-trigger">B</button></div></div>`, q=>{
+            assert(!readTabOverflow(q('.pm-tabs-strip'),q('.pm-tabs-list')).visible,'unnecessary overflow navigation');
+            assert(getComputedStyle(q('.pm-tabs-list')).maskImage === 'none','permanent mask hides fitting tabs');
+          });
+        }
+        for (const layout of ['left','alternate']) {
+          for (const mode of ['plain','grouped','virtualized']) {
+            const event = (index, leading, isLast, position) => {
+              const content=`<div class="pm-timeline-content"><div class="pm-timeline-title">Event ${index}</div><div class="pm-timeline-description">${index===0?long: 'Short'}</div></div>`;
+              return `<div class="pm-timeline-item" data-index="${index}" data-layout="${layout}" data-orientation="horizontal" data-marker-size="${['sm','lg','md'][index%3]}" ${position===undefined?'':`style="position:absolute;top:0;inset-inline-start:${position}px;height:100%"`}><div class="pm-timeline-left">${leading?content:''}</div><div class="pm-timeline-separator"><div class="pm-timeline-dot"><div class="pm-timeline-dot-inner"></div></div>${isLast?'':'<div class="pm-timeline-connector" data-line-style="solid"></div>'}</div><div class="pm-timeline-right">${leading?'':content}</div></div>`;
+            };
+            const alt=layout==='alternate';
+            const body=mode==='grouped'?`<div class="pm-timeline-group" style="grid-column:span 2"><div class="pm-timeline-group-header"><div class="pm-timeline-group-title">First group</div></div>${event(0,alt,false)}${event(1,false,true)}</div><div class="pm-timeline-group" style="grid-column:span 1"><div class="pm-timeline-group-header"><div class="pm-timeline-group-title">Second group</div></div>${event(2,alt,true)}</div>`:mode==='virtualized'?`<div style="position:relative;width:600px;height:100%">${event(0,alt,false,0)}${event(1,false,false,200)}${event(2,alt,true,400)}</div>`:event(0,alt,false)+event(1,false,false)+event(2,alt,true);
+            run(`${key}/timeline/horizontal/${layout}/${mode}`, `<div class="pm-timeline ${mode==='virtualized'?'pm-timeline-virtualized':''}" data-orientation="horizontal" data-layout="${layout}" ${mode==='grouped'?'data-grouped="true"':''} ${mode==='virtualized'?'data-virtualized="true" style="height:300px"':''}>${body}</div>`,q=>{
+              const timeline=q('.pm-timeline');
+              const markers=Array.from(timeline.querySelectorAll('.pm-timeline-dot'));
+              const items=Array.from(timeline.querySelectorAll('.pm-timeline-item'));
+              markers.forEach(marker=>near(center(marker),center(markers[0]),'shared marker axis'));
+              const content=items.map(item=>item.querySelector('.pm-timeline-content'));
+              if (alt) {
+                for (const index of [0,2]) {
+                  const track=items[index].querySelector('.pm-timeline-left');
+                  assert(rect(track).bottom<=rect(markers[index]).top+tolerance,'upper track overlaps marker');
+                  if (mode==='virtualized' && track.scrollHeight>track.clientHeight+tolerance) {
+                    assert(getComputedStyle(track).overflowY==='auto','long event cannot scroll');
+                    track.scrollTop=track.scrollHeight;
+                    assert(track.scrollTop>0,'last event lines are unreachable');
+                  }
+                  assert(rect(content[index]).bottom<=rect(markers[index]).top+tolerance,'upper content not reachable above axis');
+                }
+              } else assert(rect(content[0]).top>=rect(markers[0]).bottom-tolerance,'standard content not below axis');
+              assert(rect(content[1]).top>=rect(markers[1]).bottom-tolerance,'second content not below axis');
+              assert(dir==='rtl'?rect(markers[0]).left>rect(markers[1]).left:rect(markers[0]).left<rect(markers[1]).left,'wrong horizontal direction');
+              for (const connector of timeline.querySelectorAll('.pm-timeline-connector')) near(center(connector),center(markers[0]),'connector axis');
+              if(width<600) assert(timeline.scrollWidth>=600-tolerance,'timeline cannot scroll through all columns');
             });
           }
         }

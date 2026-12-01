@@ -223,9 +223,8 @@
     var(--pm-timeline-connector-color);
 }
 
-.pm-timeline-item:last-child .pm-timeline-connector {
-  display: none;
-}
+/* Connectors are rendered only for non-terminal events. A virtual window
+   can end before the actual last event, so :last-child is not sufficient. */
 
 /* Content */
 .pm-timeline-left,
@@ -365,3 +364,89 @@
   outline: var(--pm-ring-width) solid hsl(var(--pm-ring));
   outline-offset: var(--pm-ring-offset);
 }
+
+/* Horizontal event columns share tracks, so unequal and expanded content
+   cannot move individual markers away from the common axis. */
+.pm-timeline[data-orientation="horizontal"]:not([data-virtualized]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--pm-timeline-horizontal-item-min-width), 1fr);
+  grid-template-rows: auto max-content auto;
+  align-content: start;
+  align-items: stretch;
+}
+.pm-timeline[data-orientation="horizontal"][data-grouped] {
+  grid-template-rows: auto auto max-content auto;
+}
+.pm-timeline[data-orientation="horizontal"] .pm-timeline-group {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
+  grid-auto-flow: column;
+  margin-block-start: 0;
+  min-inline-size: 0;
+}
+.pm-timeline[data-orientation="horizontal"] .pm-timeline-group-header {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  padding-inline-start: 0;
+}
+.pm-timeline[data-orientation="horizontal"] .pm-timeline-group-header::after { display: none; }
+.pm-timeline[data-orientation="horizontal"] .pm-timeline-group-title {
+  padding-inline: 0;
+  text-align: start;
+}
+.pm-timeline-item[data-orientation="horizontal"] {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / -1;
+  gap: 0;
+  min-inline-size: var(--pm-timeline-horizontal-item-min-width);
+}
+.pm-timeline[data-orientation="horizontal"] .pm-timeline-group .pm-timeline-item { grid-row: 2 / -1; }
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-left {
+  grid-row: 1;
+  justify-content: flex-end;
+  min-inline-size: 0;
+}
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-separator { grid-row: 2; }
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-right {
+  grid-row: 3;
+  justify-content: flex-start;
+  min-inline-size: 0;
+}
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-left .pm-timeline-content {
+  text-align: start;
+  padding-block-end: var(--pm-space-2);
+  padding-inline-end: var(--pm-space-4);
+}
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-right .pm-timeline-content {
+  padding-block-start: var(--pm-space-2);
+}
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-header {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.pm-timeline-item[data-orientation="horizontal"] .pm-timeline-connector {
+  width: auto;
+  min-inline-size: 0;
+  margin-inline-start: 0;
+}
+/* Absolute virtual columns use the bounded viewport instead of subgrid. */
+.pm-timeline[data-orientation="horizontal"][data-virtualized] .pm-timeline-item {
+  grid-template-rows: minmax(0, 1fr) calc(var(--pm-timeline-dot-size) * 1.5) minmax(0, 1fr);
+  inline-size: var(--pm-timeline-horizontal-item-min-width);
+}
+.pm-timeline[data-orientation="horizontal"][data-virtualized] .pm-timeline-item:not([data-layout="alternate"]) {
+  grid-template-rows: 0 calc(var(--pm-timeline-dot-size) * 1.5) minmax(0, 1fr);
+}
+.pm-timeline[data-orientation="horizontal"][data-virtualized] .pm-timeline-left,
+.pm-timeline[data-orientation="horizontal"][data-virtualized] .pm-timeline-right {
+  overflow: auto;
+  min-block-size: 0;
+  justify-content: safe flex-end;
+}
+.pm-timeline[data-orientation="horizontal"][data-virtualized] .pm-timeline-right { justify-content: flex-start; }
+.pm-timeline[data-orientation="horizontal"][data-virtualized] > div { flex: 0 0 auto; }

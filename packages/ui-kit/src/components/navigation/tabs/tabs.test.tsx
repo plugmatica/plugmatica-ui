@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -155,5 +155,38 @@ describe("Tabs Component", () => {
       );
     });
     expect(screen.getByText("Extension content")).toBeVisible();
+  });
+});
+
+describe("Tabs direction and overflow", () => {
+  it("inherits direction and respects explicit overrides", async () => {
+    const {rerender}=render(<div dir="rtl"><Tabs items={items}/></div>);
+    expect(screen.getByRole("tablist").closest(".pm-tabs")).toHaveAttribute("dir","rtl");
+    rerender(<div dir="ltr"><Tabs items={items}/></div>);
+    await waitFor(()=>expect(screen.getByRole("tablist").closest(".pm-tabs")).toHaveAttribute("dir","ltr"));
+    rerender(<div dir="ltr"><Tabs dir="rtl" items={items}/></div>);
+    expect(screen.getByRole("tablist").closest(".pm-tabs")).toHaveAttribute("dir","rtl");
+  });
+  it("scrolls without selection and offers direct menu selection", async () => {
+    const user=userEvent.setup(); const onValueChange=vi.fn();
+    render(<Tabs items={[...items,{label:"Disabled tab",value:"disabled",content:"Disabled",disabled:true}]} defaultValue="tab1" onValueChange={onValueChange}/>);
+    const list=screen.getByRole("tablist"), shell=list.parentElement!;
+    Object.defineProperty(shell,"clientWidth",{configurable:true,value:180});
+    Object.defineProperties(list,{clientWidth:{configurable:true,value:100},scrollWidth:{configurable:true,value:400},scrollBy:{configurable:true,value:vi.fn((options:ScrollToOptions)=>{list.scrollLeft+=options.left??0;})}});
+    fireEvent.scroll(list);
+    expect(screen.getByRole("button",{name:"Scroll to previous tabs"})).toHaveAttribute("aria-disabled","true");
+    await user.click(screen.getByRole("button",{name:"Scroll to next tabs"}));
+    expect(onValueChange).not.toHaveBeenCalled(); expect(list.scrollLeft).toBe(100);
+    await user.click(screen.getByRole("button",{name:"More tabs"}));
+    expect(screen.getByRole("menuitemradio",{name:"Disabled tab"})).toHaveAttribute("aria-disabled","true");
+    await user.click(screen.getByRole("menuitemradio",{name:"Tab 2"}));
+    await waitFor(()=>expect(screen.getByRole("tab",{name:"Tab 2"})).toHaveAttribute("aria-selected","true"));
+    Object.defineProperty(shell,"clientWidth",{configurable:true,value:600}); fireEvent.scroll(list);
+    expect(screen.queryByRole("button",{name:"More tabs"})).toBeNull();
+  });
+  it("does not add scroll controls to vertical lists",()=>{
+    render(<Tabs items={items} orientation="vertical"/>);
+    expect(screen.getByRole("tablist")).toHaveAttribute("aria-orientation","vertical");
+    expect(screen.queryByRole("button",{name:"More tabs"})).toBeNull();
   });
 });

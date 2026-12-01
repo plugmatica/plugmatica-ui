@@ -67,7 +67,8 @@ export const OtpInput: React.FC<OtpInputProps> = ({
   const refs = React.useRef<Array<HTMLInputElement | null>>([]);
 
   const emit = (next: string) => {
-    setOtp(next.slice(0, slotCount));
+    const normalized = next.slice(0, slotCount);
+    if (normalized !== current) setOtp(normalized);
   };
 
   const normalize = (raw: string) => {
@@ -82,63 +83,47 @@ export const OtpInput: React.FC<OtpInputProps> = ({
     emit(next.join(""));
   };
 
-  const firstEmptyIndex = () => {
-    const index = chars.findIndex((character) => !character);
-    return index === -1 ? slotCount - 1 : index;
-  };
-
   const focusIndex = (target: number, select = true) => {
     const index = Math.min(Math.max(target, 0), slotCount - 1);
     const element = refs.current[index];
     if (!element) return;
 
     element.focus();
-    requestAnimationFrame(() => {
-      const input = refs.current[index];
-      if (!input) return;
-      try {
-        if (select) input.select();
-        else input.setSelectionRange(input.value.length, input.value.length);
-      } catch {
-        // Some input methods do not support selection ranges.
-      }
-    });
+    // No deferred selection can target an old cell after another key press.
+    if (element.ownerDocument.activeElement !== element) return;
+    if (select) element.select();
+    else element.setSelectionRange(element.value.length, element.value.length);
   };
 
-  const handleChange = (
-    index: number,
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const raw = normalize(e.target.value);
+  const insert = (index: number, raw: string) => {
+    const start = Math.min(index, current.length);
+    emit(current.slice(0, start) + raw + current.slice(start + raw.length));
+    focusIndex(start + raw.length);
+  };
 
-    // Each box is a view of one contiguous code. When a user edits an empty
-    // slot beyond the first gap, fill the gap instead of shifting the code.
-    const editIndex = raw && !chars[index] && index > firstEmptyIndex()
-      ? firstEmptyIndex()
-      : index;
-
-    // Browser autofill can insert an entire code into a single box.
-    if (raw.length > 1) {
-      const next = chars.slice();
-      for (let j = 0; j < raw.length; j++) {
-        const pos = editIndex + j;
-        if (pos >= slotCount) break;
-        next[pos] = raw[j];
-      }
-      emit(next.join(""));
-      focusIndex(Math.min(editIndex + raw.length, slotCount - 1));
-      return;
-    }
-
-    setAt(editIndex, raw.slice(0, 1));
-    if (raw) focusIndex(Math.min(editIndex + 1, slotCount - 1));
+  const handleInput = (index: number, e: React.FormEvent<HTMLInputElement>) => {
+    if (disabled || (e.nativeEvent as InputEvent).isComposing) return;
+    const input = e.currentTarget;
+    const nativeValue = input.value;
+    const raw = normalize(nativeValue);
+    // Restore the controlled snapshot even if the parent rejects the edit.
+    input.value = chars[index];
+    if (raw) insert(index, raw);
+    else if (!nativeValue) setAt(index, "");
   };
 
   const handleKeyDown = (
     index: number,
     e: React.KeyboardEvent<HTMLInputElement>,
   ) => {
+    if (disabled) return;
     const key = e.key;
+    if (e.nativeEvent.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (key.length === 1 && normalize(key) === key) {
+      e.preventDefault();
+      insert(index, key);
+      return;
+    }
 
     if (key === "ArrowLeft" || key === "ArrowRight") {
       e.preventDefault();
@@ -175,23 +160,13 @@ export const OtpInput: React.FC<OtpInputProps> = ({
     index: number,
     e: React.ClipboardEvent<HTMLInputElement>,
   ) => {
+    if (disabled) return;
     const raw = normalize(e.clipboardData.getData("text"));
     if (!raw) return;
 
     e.preventDefault();
 
-    const next = chars.slice();
-    const start = !chars[index] && index > firstEmptyIndex()
-      ? firstEmptyIndex()
-      : index;
-    for (let j = 0; j < raw.length; j++) {
-      const pos = start + j;
-      if (pos >= slotCount) break;
-      next[pos] = raw[j];
-    }
-
-    emit(next.join(""));
-    focusIndex(Math.min(start + raw.length, slotCount - 1));
+    insert(index, raw);
   };
 
   const handleFocus = (index: number) => {
@@ -206,7 +181,7 @@ export const OtpInput: React.FC<OtpInputProps> = ({
       role="group"
       aria-label={effectiveAriaLabel}
     >
-      {name ? <input type="hidden" name={name} value={current} /> : null}
+      {name ? <input type="hidden" name={name} value={current} disabled={disabled} /> : null}
 
       {chars.map((ch, i) => (
         <Input
@@ -219,7 +194,8 @@ export const OtpInput: React.FC<OtpInputProps> = ({
           disabled={disabled}
           type="text"
           inputMode={alphanumeric ? "text" : inputMode}
-          maxLength={1}
+          // Accept full-code autofill, not just individual keystrokes.
+          maxLength={slotCount}
           pattern={alphanumeric ? "[0-9a-zA-Z]*" : "[0-9]*"}
           autoComplete={i === 0 ? autoComplete : "off"}
           aria-label={t(alphanumeric ? "otp.character" : "otp.digit", {
@@ -229,7 +205,12 @@ export const OtpInput: React.FC<OtpInputProps> = ({
           })}
           onFocus={() => handleFocus(i)}
           onClick={() => refs.current[i]?.select()}
-          onChange={(e) => handleChange(i, e)}
+          onInput={(e) => handleInput(i, e)}
+          onCompositionEnd={(e) => handleInput(i, e)}
+          onChange={(e) => {
+            // Native input events already handled above, even unchanged digits.
+            if (e.nativeEvent.type !== "input") handleInput(i, e);
+          }}
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={(e) => handlePaste(i, e)}
         />

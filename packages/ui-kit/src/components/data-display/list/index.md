@@ -31,7 +31,7 @@ The public API is data driven. Supply `items` with `title`, `description`, `lead
 
 Provide stable `id` values and use `onItemSelect(item)` to respond to row activation. A row with `href` retains native link behavior; the basic example uses local anchor targets deliberately rather than claiming a backend navigation. When a row has `actions`, handle `onAction(item, action)` and expose a visible response as in the actions example. The action buttons are not nested inside the link.
 
-`density` adjusts item padding through existing List tokens (`compact`, `default`, `relaxed`); no density defaults have changed. `variant` controls visual surface treatment separately. At small container widths, auxiliary content may wrap or stack; leave room for keyboard focus. Leading/trailing/metadata/description nodes treat numeric `0` as content, not as absent. Use logical positioning and check RTL content in your host page.
+The semantic list resets native `ul` margins, padding and markers, including within ordinary unlayered prose styles. Only row padding is intentional. `density` adjusts item padding through existing List tokens (`compact`, `default`, `relaxed`); no density defaults have changed. `variant` controls visual surface treatment separately. At small container widths, auxiliary content may wrap or stack; leave room for keyboard focus. Leading/trailing/metadata/description nodes treat numeric `0` as content, not as absent. Use logical positioning and check RTL content in your host page.
 
 ### Accessibility
 

@@ -79,6 +79,8 @@ describe("Timeline Component", () => {
     render(<Timeline orientation="horizontal" layout="alternate" events={mockEvents} />);
     expect(screen.getByText("Event 1")).toBeVisible();
     expect(screen.getByText("Event 2")).toBeVisible();
+    expect(screen.getByText("Event 1").closest(".pm-timeline-left")).not.toBeNull();
+    expect(screen.getByText("Event 2").closest(".pm-timeline-right")).not.toBeNull();
   });
 
   it("uses unique expanded-content IDs across timeline instances", () => {
@@ -107,4 +109,13 @@ describe("Timeline Component", () => {
     rerender(<Timeline events={mockEvents} virtualized />);
     expect(container.firstChild).toHaveAttribute("data-virtualized", "true");
   });
+});
+
+it("alternates grouped horizontal events and preserves expansion", async () => {
+  const user=userEvent.setup();
+  const events=[{id:"1",group:"A",title:"First",content:<button>Nested action</button>,isExpandable:true},{id:"2",group:"A",title:"Second"},{id:"3",group:"B",title:"Third"}];
+  render(<Timeline events={events} orientation="horizontal" layout="alternate" groupBy="group"/>);
+  expect(screen.getByText("Third").closest(".pm-timeline-left")).not.toBeNull();
+  await user.click(screen.getByRole("button",{name:"Expand timeline event"}));
+  expect(screen.getByRole("button",{name:"Nested action"})).toBeVisible();
 });

@@ -91,3 +91,44 @@ describe("OtpInput keyboard, gap and character contracts", () => {
     expect(onValueChange).toHaveBeenCalledWith("a7B9");
   });
 });
+
+describe("OTP native input and focus regressions", () => {
+  it("types repeated digits and advances even when replacing an unchanged digit", async () => {
+    const user = userEvent.setup();
+    render(<><OtpInput length={4} aria-label="Code"/><button>Continue</button></>);
+    const cells = Array.from({length:4}, (_, i) => screen.getByLabelText(`Code, digit ${i+1} of 4`));
+    await user.click(cells[0]);
+    await user.keyboard("1123");
+    cells.forEach((cell, i) => expect(cell).toHaveValue("1123"[i]));
+    expect(cells[3]).toHaveFocus();
+    await user.click(cells[0]);
+    await user.keyboard("1");
+    expect(cells[1]).toHaveFocus();
+    await user.tab(); await user.tab(); await user.tab();
+    expect(screen.getByRole("button", {name:"Continue"})).toHaveFocus();
+  });
+  it("accepts full-code native input and emits only once", () => {
+    const onValueChange = vi.fn();
+    render(<OtpInput length={4} aria-label="Code" onValueChange={onValueChange}/>);
+    const first = screen.getByLabelText("Code, digit 1 of 4");
+    expect(first).toHaveAttribute("maxlength", "4");
+    fireEvent.input(first, {target:{value:"1248"}});
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange).toHaveBeenLastCalledWith("1248");
+    expect(screen.getByLabelText("Code, digit 4 of 4")).toHaveFocus();
+    first.focus(); fireEvent.input(first, {target:{value:"1"}});
+    expect(screen.getByLabelText("Code, digit 2 of 4")).toHaveFocus();
+    expect(onValueChange).toHaveBeenCalledTimes(1);
+  });
+  it("restores rejected controlled edits and omits disabled form values", () => {
+    const onValueChange = vi.fn();
+    const {container,rerender}=render(<form><OtpInput length={4} value="1" name="code" aria-label="Code" onValueChange={onValueChange}/></form>);
+    const first=screen.getByLabelText("Code, digit 1 of 4");
+    fireEvent.input(first,{target:{value:"2"}});
+    expect(onValueChange).toHaveBeenCalledWith("2");
+    expect(first).toHaveValue("1");
+    expect(new FormData(container.querySelector("form")!).get("code")).toBe("1");
+    rerender(<form><OtpInput length={4} value="1" name="code" disabled aria-label="Code"/></form>);
+    expect(new FormData(container.querySelector("form")!).has("code")).toBe(false);
+  });
+});

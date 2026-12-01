@@ -119,3 +119,18 @@ describe("Radio narrow layouts", () => {
     expect(container.querySelector(".pm-radio-text")).toHaveTextContent("Long descriptive account");
   });
 });
+
+it("inherits and updates host direction and mirrors horizontal keyboard navigation", async () => {
+  const user = userEvent.setup();
+  const choices = <><Radio value="a" label="A"/><Radio value="b" label="B"/><Radio value="c" label="C"/></>;
+  const {rerender} = render(<div dir="rtl"><RadioGroup orientation="horizontal" defaultValue="a">{choices}</RadioGroup></div>);
+  expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "rtl");
+  act(() => screen.getByRole("radio", {name:"A"}).focus());
+  await user.keyboard("{ArrowLeft>}");
+  await waitFor(() => expect(screen.getByRole("radio", {name:"B"})).toHaveAttribute("data-state", "checked"));
+  await user.keyboard("{/ArrowLeft}");
+  rerender(<div dir="ltr"><RadioGroup orientation="horizontal" defaultValue="a">{choices}</RadioGroup></div>);
+  await waitFor(() => expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "ltr"));
+  rerender(<div dir="ltr"><RadioGroup dir="rtl">{choices}</RadioGroup></div>);
+  expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "rtl");
+});

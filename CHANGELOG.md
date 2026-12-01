@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- UI Kit: simplify Kbd into single keycaps and transparent shortcut groups;
+  keep semantic variants consistent for raw, parsed and manual key content.
+- UI Kit: add conditional Tabs scroll controls and an accessible More tabs
+  menu. Reveal selected/focused tabs and inherit the host writing direction.
+- UI Kit: inherit RadioGroup direction for visual and Radix keyboard layout.
+- UI Kit: retain Calendar event and Agenda typography in standalone hosts.
+- UI Kit: implement true horizontal alternating Timeline tracks, including
+  grouped and bounded virtualized layouts.
+- UI Kit: advance OTP focus synchronously, handle unchanged digits and native
+  multi-character input, and exclude disabled codes from form submission.
+- UI Kit: reset native List padding and margins within documentation prose.
+- Verification: extend browser geometry and mounted React regression coverage.
+  Remove superseded Kbd sizing/border-mix and Tabs fade tokens, and enforce
+  the intrinsic overflow contract for measured Tabs navigation.
+
 - UI Kit: resize Textarea using border-box content measurements, scroll at
   `maxRows`, remeasure when width changes and restore native sizing when
   disabled. Keep the character count below the editing area at inline-end.

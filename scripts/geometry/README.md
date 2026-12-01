@@ -23,7 +23,12 @@ Textarea fixtures execute the actual internal sizing helper (compiled with the
 workspace TypeScript dependency) to verify growth, shrinking, scroll limits,
 width changes, reset and counter placement. Dialog and Sheet fixtures check
 close-button clearance at bounded surface widths; grouped Timeline fixtures
-check logical heading containment and marker alignment.
+check logical heading containment and marker alignment. New fixtures exercise
+horizontal standard/alternate, grouped and bounded virtual timelines; Kbd
+semantic variants and List resets against ordinary unlayered prose CSS;
+Calendar and Agenda typography with large host fonts; and the actual tab
+scroll/overflow helpers in both directions. React event and mobile autofill
+behaviour remain separate mounted/manual acceptance requirements.
 The assertions allow one CSS pixel for fractional layout rounding. Each case
 fails on a measured geometry error; missing Chromium and missing builds also
 fail. The verification workflow runs this after `pnpm verify` builds the

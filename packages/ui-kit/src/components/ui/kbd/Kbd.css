@@ -1,148 +1,110 @@
-@layer components {
-  .pm-kbd {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--pm-space-1);
-    font-family: var(--pm-kbd-font-family);
-    user-select: none;
-    pointer-events: none;
-    max-width: 100%;
-  }
+/* Keep this native-element chrome narrowly scoped and unlayered: host prose
+   CSS (including documentation renderers) can otherwise override all layers. */
+.pm-kbd[data-slot="kbd"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pm-space-1);
+  box-sizing: border-box;
+  font-family: var(--pm-kbd-font-family);
+  font-size: var(--_kbd-font-size);
+  user-select: none;
+  pointer-events: none;
+  max-inline-size: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  --_kbd-font-size: var(--pm-text-sm);
+  --_kbd-padding: var(--pm-space-1_5);
+  --_kbd-min-size: var(--pm-kbd-key-min-size-md);
+  --_kbd-bottom: var(--pm-kbd-border-bottom-md);
+  --_kbd-bg: var(--pm-kbd-key-bg);
+  --_kbd-fg: var(--pm-kbd-key-fg);
+  --_kbd-border: var(--pm-kbd-key-border);
+}
+.pm-kbd[data-slot="kbd"][data-size="sm"] {
+  --_kbd-font-size: var(--pm-text-xs);
+  --_kbd-padding: var(--pm-space-1);
+  --_kbd-min-size: var(--pm-kbd-key-min-size-sm);
+  --_kbd-bottom: var(--pm-kbd-border-bottom-sm);
+}
+.pm-kbd[data-slot="kbd"][data-size="lg"] {
+  --_kbd-font-size: var(--pm-text-md);
+  --_kbd-padding: var(--pm-space-2);
+  --_kbd-min-size: var(--pm-kbd-key-min-size-lg);
+  --_kbd-bottom: var(--pm-kbd-border-bottom-lg);
+}
+/* Reuse the established semantic badge color pairs. */
+.pm-kbd[data-slot="kbd"][data-variant="primary"] {
+  --_kbd-bg: var(--pm-badge-default-bg);
+  --_kbd-fg: var(--pm-badge-default-fg);
+  --_kbd-border: var(--pm-badge-default-bg);
+}
+.pm-kbd[data-slot="kbd"][data-variant="secondary"] {
+  --_kbd-bg: var(--pm-badge-secondary-bg);
+  --_kbd-fg: var(--pm-badge-secondary-fg);
+  --_kbd-border: var(--pm-kbd-key-border);
+}
+.pm-kbd[data-slot="kbd"][data-variant="success"] {
+  --_kbd-bg: var(--pm-badge-success-bg);
+  --_kbd-fg: var(--pm-badge-success-fg);
+  --_kbd-border: var(--pm-badge-success-border);
+}
+.pm-kbd[data-slot="kbd"][data-variant="warning"] {
+  --_kbd-bg: var(--pm-badge-warning-bg);
+  --_kbd-fg: var(--pm-badge-warning-fg);
+  --_kbd-border: var(--pm-badge-warning-border);
+}
+.pm-kbd[data-slot="kbd"][data-variant="danger"] {
+  --_kbd-bg: var(--pm-badge-destructive-bg);
+  --_kbd-fg: var(--pm-badge-destructive-fg);
+  --_kbd-border: var(--pm-badge-destructive-border);
+}
+.pm-kbd[data-slot="kbd"][data-variant="info"] {
+  --_kbd-bg: var(--pm-badge-info-bg);
+  --_kbd-fg: var(--pm-badge-info-fg);
+  --_kbd-border: var(--pm-badge-info-border);
+}
 
-  .pm-kbd-separator {
-    color: var(--pm-kbd-separator-fg);
-    font-size: var(--pm-kbd-glyph-font-scale);
-    font-weight: var(--pm-font-weight-regular);
-  }
-
-  /* Sizes */
-  .pm-kbd[data-size="sm"] {
-    font-size: var(--pm-text-xs);
-  }
-  .pm-kbd[data-size="sm"] .pm-kbd-key {
-    padding: 0 var(--pm-space-1);
-    min-width: var(--pm-kbd-key-min-size-sm);
-    min-height: var(--pm-kbd-key-min-size-sm);
-    border-bottom-width: var(--pm-kbd-border-bottom-sm);
-  }
-
-  .pm-kbd[data-size="md"] {
-    font-size: var(--pm-text-sm);
-  }
-  .pm-kbd[data-size="md"] .pm-kbd-key {
-    padding: 0 var(--pm-space-1_5);
-    min-width: var(--pm-kbd-key-min-size-md);
-    min-height: var(--pm-kbd-key-min-size-md);
-    border-bottom-width: var(--pm-kbd-border-bottom-md);
-  }
-
-  .pm-kbd[data-size="lg"] {
-    font-size: var(--pm-text-md);
-  }
-  .pm-kbd[data-size="lg"] .pm-kbd-key {
-    padding: 0 var(--pm-space-2);
-    min-width: var(--pm-kbd-key-min-size-lg);
-    min-height: var(--pm-kbd-key-min-size-lg);
-    border-bottom-width: var(--pm-kbd-border-bottom-lg);
-  }
-
-  /* Variants */
-  .pm-kbd[data-variant="default"] .pm-kbd-key {
-    --_kbd-bg: var(--pm-kbd-key-bg);
-    --_kbd-fg: var(--pm-kbd-key-fg);
-    --_kbd-border: var(--pm-kbd-key-border);
-  }
-
-  .pm-kbd[data-variant="primary"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-primary));
-    --_kbd-fg: hsl(var(--pm-primary-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-primary)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  .pm-kbd[data-variant="secondary"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-secondary));
-    --_kbd-fg: hsl(var(--pm-secondary-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-secondary)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  .pm-kbd[data-variant="success"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-success));
-    --_kbd-fg: hsl(var(--pm-success-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-success)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  .pm-kbd[data-variant="warning"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-warning));
-    --_kbd-fg: hsl(var(--pm-warning-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-warning)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  .pm-kbd[data-variant="danger"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-destructive));
-    --_kbd-fg: hsl(var(--pm-destructive-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-destructive)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  .pm-kbd[data-variant="info"] .pm-kbd-key {
-    --_kbd-bg: hsl(var(--pm-info));
-    --_kbd-fg: hsl(var(--pm-info-foreground));
-    --_kbd-border: color-mix(
-      in srgb,
-      hsl(var(--pm-info)),
-      hsl(var(--pm-foreground)) var(--pm-kbd-variant-border-foreground-mix)
-    );
-  }
-
-  /* Opt-in wrapping; the default retains long, horizontally scrollable shortcuts. */
-  .pm-kbd[data-wrap="true"] {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .pm-kbd[data-wrap="true"] .pm-kbd-key {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    text-align: center;
-  }
-
-  .pm-kbd-key {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--_kbd-bg, var(--pm-kbd-key-bg));
-    color: var(--_kbd-fg, var(--pm-kbd-key-fg));
-    border: var(--pm-border-width-1) solid
-      var(--_kbd-border, var(--pm-kbd-key-border));
-    /* Default border width if not sized */
-    border-bottom-width: var(--pm-kbd-border-bottom-md);
-    border-radius: var(--pm-kbd-radius);
-    padding: 0 var(--pm-space-1);
-    min-width: var(--pm-kbd-key-min-size-default);
-    min-height: var(--pm-kbd-key-min-size-default);
-    line-height: var(--pm-kbd-key-line-height);
-    font-size: var(--pm-kbd-glyph-font-scale);
-    font-weight: var(--pm-font-weight-medium);
-    box-shadow: var(--pm-kbd-key-shadow);
-    overflow-wrap: anywhere;
-  }
+/* A single key is the root itself; a group is a transparent wrapper. */
+.pm-kbd[data-slot="kbd"]:not(:has(kbd)),
+.pm-kbd[data-slot="kbd"] kbd {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--_kbd-bg);
+  color: var(--_kbd-fg);
+  border: var(--pm-border-width-1) solid var(--_kbd-border);
+  border-bottom-width: var(--_kbd-bottom);
+  border-radius: var(--pm-kbd-radius);
+  padding: 0 var(--_kbd-padding);
+  margin: 0;
+  max-inline-size: none;
+  min-inline-size: var(--_kbd-min-size);
+  min-block-size: var(--_kbd-min-size);
+  font-family: var(--pm-kbd-font-family);
+  font-size: var(--_kbd-font-size);
+  line-height: var(--pm-kbd-key-line-height);
+  font-weight: var(--pm-font-weight-medium);
+  box-shadow: var(--pm-kbd-key-shadow);
+  white-space: nowrap;
+}
+.pm-kbd[data-slot="kbd"] .pm-kbd-separator {
+  color: var(--pm-kbd-separator-fg);
+  font-size: var(--pm-kbd-glyph-font-scale);
+  font-weight: var(--pm-font-weight-regular);
+}
+.pm-kbd[data-slot="kbd"][data-wrap="true"],
+.pm-kbd[data-slot="kbd"][data-wrap="true"] kbd {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-shrink: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
 }

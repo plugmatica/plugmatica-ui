@@ -13,6 +13,8 @@ Events require valid `Date` values with `end > start`; the end is exclusive. Mon
 
 The default height is 40rem with internal scrolling; use a bounded parent or `className` to control layout. A narrow week view keeps a minimum readable width for each of seven columns and scrolls horizontally inside the calendar; month-view cells still compress to seven columns. Calendar's header, time axis and agenda rows respond to the Calendar's own inline size rather than the browser viewport, so a schedule embedded in a narrow panel compacts correctly on a wide screen. Multiple instances may coexist, and mount or external date changes do not steal focus. Header controls are disabled when their corresponding controlled-state callback is absent.
 
+Month and week/day events use the shared extra-small text token; Agenda events and times use the small token. Calendar sets its own font family and base size rather than inheriting host button typography.
+
 ### Design Tokens
 
 The Calendar uses component-level tokens for styling:

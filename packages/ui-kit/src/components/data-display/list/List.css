@@ -1,3 +1,10 @@
+/* Ordinary host prose styles are unlayered. Reset only this semantic list. */
+ul.pm-list[data-slot="list"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 @layer components {
   .pm-list {
     box-sizing: border-box;
@@ -7,10 +14,7 @@
 
     width: 100%;
     min-width: 0;
-    margin: 0;
-    padding: 0;
     overflow: hidden;
-    list-style: none;
     color: var(--pm-list-fg);
     background: var(--pm-list-bg);
     border: var(--pm-border-width-1) solid var(--pm-list-border);

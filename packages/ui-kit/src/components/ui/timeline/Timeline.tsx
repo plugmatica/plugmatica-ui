@@ -3,6 +3,7 @@ import { format, formatDistanceToNow, isValid, parseISO } from "date-fns";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
+import { useInheritedDirection } from "../../../foundations/lib/useInheritedDirection";
 import { useUiI18n } from "../../../i18n";
 
 export type TimelineOrientation = "vertical" | "horizontal";
@@ -125,6 +126,7 @@ const TimelineItem: React.FC<{
   };
 
   const isLeft = layout === "alternate" ? index % 2 === 0 : true;
+  const leading = layout === "alternate" && (orientation === "horizontal" ? isLeft : !isLeft);
   // useId prevents collisions when different timelines reuse the same event ID.
   const contentId = React.useId();
 
@@ -213,6 +215,7 @@ const TimelineItem: React.FC<{
         isExpanded && "pm-timeline-item-expanded",
         event.className,
       )}
+      data-index={index}
       data-orientation={orientation}
       data-layout={layout}
       data-side={layout === "alternate" ? (isLeft ? "left" : "right") : "left"}
@@ -220,7 +223,7 @@ const TimelineItem: React.FC<{
       data-marker-size={event.markerSize ?? "md"}
     >
       <div className="pm-timeline-left">
-        {layout === "alternate" && orientation === "vertical" && !isLeft && (
+        {leading && (
           <div className="pm-timeline-content pm-timeline-side-content">
             {itemContent}
           </div>
@@ -237,7 +240,7 @@ const TimelineItem: React.FC<{
       </div>
 
       <div className="pm-timeline-right">
-        {(orientation === "horizontal" || isLeft || layout !== "alternate") && (
+        {!leading && (
           <div className="pm-timeline-content">{itemContent}</div>
         )}
       </div>
@@ -267,6 +270,8 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
       [events, reverse],
     );
     const parentRef = React.useRef<HTMLDivElement>(null);
+    const direction = useInheritedDirection(parentRef, undefined, true);
+    const getItemKey = React.useCallback((index: number) => sortedEvents[index].id, [sortedEvents]);
 
     const virtualizer = useVirtualizer({
       count: sortedEvents.length,
@@ -274,6 +279,9 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
       estimateSize: () => estimateItemSize,
       overscan: 5,
       horizontal: orientation === "horizontal",
+      isRtl: direction === "rtl",
+      enabled: virtualized,
+      getItemKey,
     });
 
     const combinedRef = (node: HTMLDivElement | null) => {
@@ -299,10 +307,12 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
           data-slot="timeline"
           data-orientation={orientation}
           data-layout={layout}
+          data-grouped="true"
           className={cn("pm-timeline", className)}
         >
           {Object.entries(groups).map(([groupName, groupEvents]) => (
-            <div key={groupName} className="pm-timeline-group">
+            <div key={groupName} className="pm-timeline-group"
+              style={orientation === "horizontal" ? { gridColumn: `span ${groupEvents.length}` } : undefined}>
               <div className="pm-timeline-group-header">
                 <div className="pm-timeline-group-title">{groupName}</div>
               </div>
@@ -339,7 +349,7 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
               height:
                 orientation === "vertical"
                   ? `${virtualizer.getTotalSize()}px`
-                  : "auto",
+                  : "100%",
               width:
                 orientation === "horizontal"
                   ? `${virtualizer.getTotalSize()}px`
@@ -361,13 +371,13 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
                 style={{
                   position: "absolute",
                   top: 0,
-                  left: 0,
-                  width: orientation === "vertical" ? "100%" : "auto",
+                  insetInlineStart: 0,
+                  width: orientation === "vertical" ? "100%" : undefined,
                   height: orientation === "horizontal" ? "100%" : "auto",
                   transform:
                     orientation === "vertical"
                       ? `translateY(${virtualRow.start}px)`
-                      : `translateX(${virtualRow.start}px)`,
+                      : `translateX(${direction === "rtl" ? -virtualRow.start : virtualRow.start}px)`,
                 }}
               />
             ))}

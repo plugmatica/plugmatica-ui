@@ -9,24 +9,29 @@
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
+import { useInheritedDirection } from "../../../foundations/lib/useInheritedDirection";
 
 export type RadioGroupProps = RadioGroupPrimitive.RadioGroupProps;
 
 /**
  * Root radio group container.
  *
- * Just a thin wrapper around `@radix-ui/react-radio-group` root
- * that adds a `.pm-radio-group` class.
+ * Inherits host writing direction unless explicitly overridden, keeping
+ * Radix keyboard navigation and visible control order consistent.
  */
 export const RadioGroup = React.forwardRef<
   React.ElementRef<typeof RadioGroupPrimitive.Root>,
   RadioGroupProps
->(({ className, ...props }, ref) => {
+>(({ className, dir, ...props }, ref) => {
+  const root = React.useRef<React.ElementRef<typeof RadioGroupPrimitive.Root>>(null);
+  const direction = useInheritedDirection(root, dir);
+  React.useImperativeHandle(ref, () => root.current!, []);
   return (
     <RadioGroupPrimitive.Root
-      ref={ref}
+      ref={root}
       className={cn("pm-radio-group", className)}
       {...props}
+      dir={direction}
     />
   );
 });

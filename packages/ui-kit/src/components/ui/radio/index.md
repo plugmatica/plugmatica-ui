@@ -31,6 +31,8 @@ The `RadioGroup` component is used when users need to select exactly one option 
 
 ### Layout and direction
 
+The group inherits its host writing direction, including live direction changes. An explicit `dir` overrides the host. Radix receives the same direction, so physical horizontal arrow keys follow the visible order.
+
 Each radio indicator aligns with the first line of its label (or standalone description). Multiline and translated labels wrap while preserving the control size and grouping.
 
 ### Accessibility

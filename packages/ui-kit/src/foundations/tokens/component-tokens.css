@@ -1053,7 +1053,6 @@ or semantic tokens.
   --pm-tabs-disabled-opacity: var(--pm-opacity-disabled);
   --pm-tabs-transition-duration: var(--pm-dur-2);
   --pm-tabs-transition-ease: var(--pm-ease-standard);
-  --pm-tabs-overflow-fade-size: var(--pm-space-6);
 
   /* Breadcrumb: additive aliases keep typography and root optical spacing locally overridable. */
   --pm-breadcrumb-font-size: var(--pm-text-sm);
@@ -1395,14 +1394,12 @@ or semantic tokens.
   /* Relative keycap geometry retains the current 0.85em / em-based scale.
      Values are Kbd-owned because em units intentionally follow Kbd size. */
   --pm-kbd-glyph-font-scale: 0.85em;
-  --pm-kbd-key-min-size-default: 1.5em;
   --pm-kbd-key-min-size-sm: 1.6em;
   --pm-kbd-key-min-size-md: 1.8em;
   --pm-kbd-key-min-size-lg: 2em;
   --pm-kbd-key-line-height: var(--pm-leading-none);
   --pm-kbd-key-shadow: 0 var(--pm-border-width-1) 0 hsl(var(--pm-foreground) / 0.05);
   --pm-kbd-separator-fg: hsl(var(--pm-muted-foreground));
-  --pm-kbd-variant-border-foreground-mix: 15%;
 
   /* Collapsible motion follows the existing animation contract. */
   --pm-collapsible-motion-duration: var(--pm-dur-2);
