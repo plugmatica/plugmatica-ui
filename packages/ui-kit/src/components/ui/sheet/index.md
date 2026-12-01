@@ -30,7 +30,7 @@ Use a right-hand `Sheet` consistently for create/edit flows. Do not switch betwe
 
 ### Advanced composition
 
-`SheetContent` supports `size="sm" | "md" | "lg" | "xl"`, `showOverlay={false}` when the backdrop is hidden, and `portalClassName` for styling the portal wrapper. Hiding the overlay does **not** disable modal focus trapping: pass `modal={false}` on `<Sheet>` as well for a genuinely non-modal inspector. `closeButton` adds the UI-kit-owned close affordance. `SheetBody` is the scrollable flex region for long content while `SheetHeader` and `SheetFooter` stay visible.
+`SheetContent` supports `size="sm" | "md" | "lg" | "xl"`, `showOverlay={false}` when the backdrop is hidden, and `portalClassName` for styling the portal wrapper. Hiding the overlay does **not** disable modal focus trapping: pass `modal={false}` on `<Sheet>` as well for a genuinely non-modal inspector. `closeButton` adds the UI-kit-owned close affordance. A leading, direct `SheetHeader` shares its row and reserves its size; when omitted (or nested inside a form), the sheet reserves space above its content instead. `SheetBody` is the scrollable flex region for long content while `SheetHeader` and `SheetFooter` stay visible.
 
 ### Accessibility
 

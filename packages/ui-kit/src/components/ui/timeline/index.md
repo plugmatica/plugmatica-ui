@@ -55,7 +55,7 @@ import { Timeline } from "@plugmatica/ui-kit";
 ```
 
 - Events are displayed in the order supplied; `reverse` flips that order (it does not sort by timestamp). Provide stable, unique `id` values within each timeline.
-- `groupBy="group"` groups events using their `group` field. A function may calculate a group key. The groups appear in first-seen order. `groupBy` is intentionally ignored when `virtualized` is true; choose grouping **or** virtualization for a given feed.
+- `groupBy="group"` groups events using their `group` field. A function may calculate a group key. The groups appear in first-seen order. Group headings follow the logical inline direction, wrap within the container, and align with event content in the standard vertical layout (or center over the marker in the alternating layout). `groupBy` is intentionally ignored when `virtualized` is true; choose grouping **or** virtualization for a given feed.
 - `layout="alternate"` changes vertical layout and can also be combined with horizontal orientation without dropping alternate items. `lineStyle` controls the solid/dashed/dotted connector; status and marker size control item appearance.
 - Set `isExpandable` and `content` for details that start open or closed; `defaultExpanded` is only the initial state. Provide `onClick` and a descriptive `actionLabel` for an explicit details action. Do not attach a click handler to a containing row.
 - `virtualized` requires a bounded-height container and `estimateItemSize` in CSS pixels. Rows are measured dynamically, so expanded items can grow beyond the estimate. Virtualized mode needs actual browser testing with keyboard focus and scroll anchoring.

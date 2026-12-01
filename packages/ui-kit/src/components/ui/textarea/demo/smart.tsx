@@ -38,7 +38,7 @@ const App = () => {
           placeholder="Add another line…"
         />
         <p className="text-xs text-muted-foreground">
-          Auto-resize grows up to six rows; manual vertical resizing is disabled.
+          Auto-resize grows up to six rows, then scrolls; manual vertical resizing is disabled.
         </p>
       </section>
     </div>

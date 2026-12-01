@@ -128,8 +128,16 @@
     text-align: start;
   }
 
-  .pm-sheet-content[data-has-close] .pm-sheet-header {
-    padding-inline-end: calc(var(--pm-btn-height-sm) + var(--pm-space-2));
+  /* Only a leading, direct header can safely share the close button's row.
+     Arbitrary children, including a form or screen-reader title, are supported. */
+  .pm-sheet-content[data-has-close] > .pm-sheet-header:first-child {
+    box-sizing: border-box;
+    padding-inline-end: calc(var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-space-2) - var(--pm-sheet-padding));
+    min-block-size: max(0px, calc(var(--pm-space-4) + var(--pm-btn-height-sm) - var(--pm-sheet-padding)));
+  }
+
+  .pm-sheet-content[data-has-close]:not(:has(> .pm-sheet-header:first-child)) {
+    padding-block-start: max(var(--pm-sheet-padding), calc(var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-sheet-gap)));
   }
 
   .pm-sheet-body {
@@ -163,6 +171,7 @@
 
   .pm-sheet-close {
     position: absolute;
+    box-sizing: border-box;
     inset-inline-end: var(--pm-space-4);
     inset-block-start: var(--pm-space-4);
   }

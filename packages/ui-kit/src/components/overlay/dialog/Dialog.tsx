@@ -296,6 +296,7 @@ export const Dialog = React.forwardRef<
           data-slot="dialog-content"
           data-size={size}
           data-has-close={closeButton || undefined}
+          data-has-header={hasHeader || undefined}
           className={cn("pm-dialog-content", className)}
           {...props}
           {...descriptionAriaProps}

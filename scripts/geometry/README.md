@@ -19,6 +19,11 @@ The suite checks representative component DOM structures using real CSS
 layout, not screenshots or jsdom. It tests light/dark, nested LTR/RTL,
 180/320/640px containers, long translated labels, both published stylesheet
 entrypoints (with and without Tailwind preflight), and optional toast elements.
+Textarea fixtures execute the actual internal sizing helper (compiled with the
+workspace TypeScript dependency) to verify growth, shrinking, scroll limits,
+width changes, reset and counter placement. Dialog and Sheet fixtures check
+close-button clearance at bounded surface widths; grouped Timeline fixtures
+check logical heading containment and marker alignment.
 The assertions allow one CSS pixel for fractional layout rounding. Each case
 fails on a measured geometry error; missing Chromium and missing builds also
 fail. The verification workflow runs this after `pnpm verify` builds the

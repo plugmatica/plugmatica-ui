@@ -89,7 +89,14 @@
   }
 
   .pm-dialog-content[data-has-close] .pm-dialog-header {
-    padding-inline-end: calc(var(--pm-btn-height-sm) + var(--pm-dialog-header-gap));
+    box-sizing: border-box;
+    padding-inline-end: calc(var(--pm-dialog-close-inset) + var(--pm-btn-height-sm) + var(--pm-dialog-header-gap) - var(--pm-dialog-padding-x));
+    min-block-size: max(0px, calc(var(--pm-dialog-close-inset) + var(--pm-btn-height-sm) - var(--pm-dialog-padding-y)));
+  }
+
+  /* A hidden accessible title does not reserve a visible header row. */
+  .pm-dialog-content[data-has-close]:not([data-has-header]) {
+    padding-block-start: max(var(--pm-dialog-padding-y), calc(var(--pm-dialog-close-inset) + var(--pm-btn-height-sm) + var(--pm-dialog-gap)));
   }
 
   .pm-dialog-action {
@@ -114,6 +121,7 @@
   }
 
   .pm-dialog-title {
+    overflow-wrap: anywhere;
     color: var(--pm-dialog-fg);
     font-size: var(--pm-dialog-title-font-size);
     font-weight: var(--pm-dialog-title-font-weight);
@@ -131,8 +139,9 @@
 
   .pm-dialog-close {
     position: absolute;
+    box-sizing: border-box;
     inset-inline-end: var(--pm-dialog-close-inset);
-    top: var(--pm-dialog-close-inset);
+    inset-block-start: var(--pm-dialog-close-inset);
   }
 
   @media (min-width: 640px) {

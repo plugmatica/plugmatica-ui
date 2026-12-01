@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- UI Kit: resize Textarea using border-box content measurements, scroll at
+  `maxRows`, remeasure when width changes and restore native sizing when
+  disabled. Keep the character count below the editing area at inline-end.
+- UI Kit: reserve space for Dialog and Sheet close controls even when the
+  visible header is absent or shorter than the button.
+- UI Kit: keep grouped Timeline headings and connectors inside their
+  logical layout in LTR and RTL, including long translations.
+- Verification: extend the browser geometry suite with the Textarea sizing
+  helper, Dialog, Sheet and grouped Timeline regressions.
+
 - UI Kit: align Checkbox, Radio and Switch controls with the first line of
   their label (or standalone description), including wrapped translations.
   Reset native control padding without relying on Tailwind preflight.

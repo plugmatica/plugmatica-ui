@@ -5,11 +5,18 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runGeometryFixtures } from './fixtures.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
+// Compile the actual internal DOM helper rather than duplicating its arithmetic
+// in fixtures. TypeScript is already a pinned workspace dev dependency.
+const ts = createRequire(import.meta.url)('typescript');
+const textareaHelper = ts.transpileModule(readFileSync(path.join(root, 'packages/ui-kit/src/components/ui/textarea/resizeTextarea.ts'), 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText;
 const args = process.argv.slice(2);
 assert(args.length === 0 || (args.length === 2 && args[0] === '--css-dir'), 'Usage: node scripts/geometry/verify.mjs [--css-dir DIR]');
 const cssDir = args.length ? path.resolve(args[1]) : path.join(root, 'packages/ui-kit/dist');
@@ -73,7 +80,7 @@ try {
     assert(css.includes('.pm-toast'), `${stylesheet}: missing compiled component CSS; build UI Kit first`);
     // Do not navigate to external sites or serve a network endpoint. Inject
     // the built stylesheet and run the same isolated DOM fixtures in each pass.
-    const expression = `document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('data-theme'); document.head.replaceChildren(); document.body.replaceChildren(); { const style=document.createElement('style');style.textContent=${JSON.stringify(css)};document.head.append(style); } (${runGeometryFixtures.toString()})()`;
+    const expression = `document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('data-theme'); document.head.replaceChildren(); document.body.replaceChildren(); { const style=document.createElement('style');style.textContent=${JSON.stringify(css)};document.head.append(style); } (() => { const exports = {}; ${textareaHelper} return (${runGeometryFixtures.toString()})(exports); })()`;
     const response = await send('Runtime.evaluate', { expression, returnByValue: true }, sessionId);
     assert(!response.exceptionDetails, `${stylesheet}: browser script failed: ${JSON.stringify(response.exceptionDetails)}`);
     const report = response.result.value;

@@ -41,7 +41,10 @@
 .pm-timeline-group-header {
   display: flex;
   align-items: center;
-  margin-bottom: var(--pm-space-4);
+  margin-block-end: var(--pm-space-4);
+  padding-inline-start: calc(var(--pm-space-8) + var(--pm-space-4));
+  box-sizing: border-box;
+  min-inline-size: 0;
   position: relative;
 }
 
@@ -52,40 +55,51 @@
   color: hsl(var(--pm-muted-foreground));
   letter-spacing: var(--pm-tracking-wider);
   background-color: hsl(var(--pm-background));
-  padding: 0 var(--pm-space-2);
-  margin-inline-start: calc(var(--pm-space-8) / 2);
-  transform: translateX(-50%);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   z-index: 2;
 }
 
 .pm-timeline-group:not(:first-child) {
-  margin-top: var(--pm-space-8);
+  margin-block-start: var(--pm-space-8);
 }
 
 /* Group Header Line Alignment */
 .pm-timeline-group-header::after {
   content: "";
   position: absolute;
-  inset-inline-start: calc(var(--pm-space-8) / 2);
-  top: 0;
-  bottom: -100%; /* Connect to next item's line */
-  width: var(--pm-timeline-connector-width);
+  inset-inline-start: calc((var(--pm-space-8) - var(--pm-timeline-connector-width)) / 2);
+  inset-block-start: 0;
+  inset-block-end: calc(-1 * var(--pm-space-4)); /* Bridge the actual header gap. */
+  inline-size: var(--pm-timeline-connector-width);
   background-color: var(--pm-timeline-connector-color);
   z-index: 1;
 }
 
 .pm-timeline[data-layout="alternate"] .pm-timeline-group-header {
   justify-content: center;
+  padding-inline-start: 0;
 }
 
 .pm-timeline[data-layout="alternate"] .pm-timeline-group-title {
-  margin-inline-start: 0;
-  transform: none;
+  padding-inline: var(--pm-space-2);
+  text-align: center;
 }
 
 .pm-timeline[data-layout="alternate"] .pm-timeline-group-header::after {
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  inset-inline-start: calc(50% - var(--pm-timeline-connector-width) / 2);
+}
+
+.pm-timeline[data-orientation="vertical"] .pm-timeline-group,
+.pm-timeline[data-orientation="vertical"] .pm-timeline-left,
+.pm-timeline[data-orientation="vertical"] .pm-timeline-right {
+  min-inline-size: 0;
+}
+
+.pm-timeline[data-orientation="vertical"] .pm-timeline-right {
+  flex: 1;
 }
 
 /* Vertical Layout Alignment */

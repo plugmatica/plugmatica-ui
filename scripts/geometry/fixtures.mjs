@@ -1,6 +1,6 @@
 // A browser-side CSS geometry contract. These fixtures mirror the shipping
 // component classes/slots; mounted React interaction tests live in Vitest.
-export function runGeometryFixtures() {
+export function runGeometryFixtures({ resizeTextarea, resetTextareaResize }) {
   const failures = [];
   let cases = 0;
   const tolerance = 1;
@@ -125,6 +125,91 @@ export function runGeometryFixtures() {
             if (rect(action).top < rect(body).bottom) near(center(action), center(body), 'same-row action');
             else assert(rect(action).top >= rect(body).bottom - tolerance, 'wrapped action overlaps message');
           });
+        }
+        for (const size of ['sm', 'md', 'lg']) {
+          run(`${key}/textarea/${size}`, `<div class="pm-textarea-group" data-size="${size}"><div class="pm-textarea-wrapper"><textarea class="pm-textarea" data-size="${size}" rows="8" data-auto-resize></textarea><div class="pm-textarea-count">100 / 200</div></div></div>`, q => {
+            const field = q('textarea'), count = q('.pm-textarea-count'), wrapper = q('.pm-textarea-wrapper');
+            const style = getComputedStyle(field);
+            const line = parseFloat(style.lineHeight);
+            const chrome = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((sum, k) => sum + parseFloat(style[k]), 0);
+            const lines = n => Array.from({ length: n }, (_, i) => `Line ${i + 1}`).join('\n');
+            field.value = lines(1); resizeTextarea(field, 2, 4);
+            near(rect(field).height, line * 2 + chrome, 'minimum row height independent of native rows');
+            field.value = lines(3); resizeTextarea(field, 2, 4);
+            near(rect(field).height, line * 3 + chrome, 'content height including borders');
+            assert(field.scrollHeight <= field.clientHeight + tolerance, 'three lines must not clip');
+            field.value = lines(12); resizeTextarea(field, 2, 4);
+            near(rect(field).height, line * 4 + chrome, 'maximum row height');
+            assert(getComputedStyle(field).overflowY === 'auto', 'capped field must allow vertical scrolling');
+            assert(field.scrollHeight > field.clientHeight, 'long content must scroll');
+            field.scrollTop = field.scrollHeight;
+            assert(field.scrollTop > 0, 'last lines must be reachable');
+            const scrollTop = field.scrollTop;
+            resizeTextarea(field, 2, 4);
+            near(field.scrollTop, scrollTop, 'resize should preserve scroll position');
+            assert(rect(count).top >= rect(field).bottom - tolerance, 'counter overlaps editing surface');
+            near(dir === 'ltr' ? rect(count).right : rect(count).left, dir === 'ltr' ? rect(field).right : rect(field).left, 'logical counter alignment');
+            inside(count, wrapper, 'counter');
+            field.value = lines(1); resizeTextarea(field, 2, 4);
+            near(rect(field).height, line * 2 + chrome, 'shrink on edit');
+            field.value = lines(12); resizeTextarea(field, 2);
+            assert(field.scrollHeight <= field.clientHeight + tolerance, 'uncapped field fits all content');
+            field.value = 'Word '.repeat(60); resizeTextarea(field, 1);
+            const wideHeight = rect(field).height;
+            wrapper.style.width = '60%'; resizeTextarea(field, 1);
+            assert(rect(field).height > wideHeight, 'narrower field should grow for wrapped lines');
+            field.removeAttribute('data-auto-resize'); resetTextareaResize(field);
+            assert(!field.style.getPropertyValue('--_pm-textarea-auto-height'), 'stale auto-resize height');
+            assert(getComputedStyle(field).resize === 'vertical', 'native resize restored');
+          });
+        }
+        for (const overlay of ['dialog', 'sheet']) {
+          for (const mode of ['headerless', 'short-header', 'long-header', 'no-close', 'footer-only', ...(overlay === 'sheet' ? ['nested-header', 'direct-title'] : [])]) {
+            const close = mode !== 'no-close';
+            const header = mode === 'short-header' || mode === 'long-header' || mode === 'nested-header';
+            const heading = `<div class="pm-${overlay}-header"><div class="pm-${overlay}-title">${mode === 'long-header' ? long : 'Review'}</div></div>`;
+            const field = `<div class="pm-${overlay}-body"><input class="pm-input" aria-label="Search" /></div>`;
+            const body = mode === 'footer-only' ? `<div class="pm-${overlay}-footer">${button('Done')}</div>` : mode === 'nested-header' ? `<form>${heading}${field}</form>` : `${mode === 'direct-title' ? '<div class="pm-sheet-title">Review</div>' : ''}${field}`;
+            const content = `${mode === 'headerless' ? '<span class="sr-only">Accessible title</span>' : ''}${header && mode !== 'nested-header' ? heading : ''}${body}${close ? button('', {icon:true, classes:`pm-${overlay}-close`}) : ''}`;
+            // Place the overlay surface in a bounded host to exercise its actual
+            // interior CSS at all three widths, independent of viewport placement.
+            run(`${key}/${overlay}/${mode}`, `<div class="pm-${overlay}-content" data-size="sm" data-side="right" ${close ? 'data-has-close' : ''} ${header && overlay === 'dialog' ? 'data-has-header' : ''} style="position:relative;inset:auto;transform:none;width:100%;max-width:none;max-height:none">${content}</div>`, q => {
+              const surface = q(`.pm-${overlay}-content`);
+              const target = q(mode === 'footer-only' ? `.pm-${overlay}-footer` : mode === 'direct-title' ? '.pm-sheet-title' : `.pm-${overlay}-body`);
+              inside(surface, fixture, 'overlay surface'); noOverflow(surface, 'overlay surface'); inside(target, surface, 'first content');
+              if (close) {
+                const dismiss = q(`.pm-${overlay}-close`);
+                inside(dismiss, surface, 'dismiss button');
+                assert(rect(target).top >= rect(dismiss).bottom - tolerance, 'close overlaps content');
+                if (header && mode !== 'nested-header') {
+                  const title = q(`.pm-${overlay}-title`);
+                  assert(dir === 'ltr' ? rect(title).right <= rect(dismiss).left + tolerance : rect(title).left >= rect(dismiss).right - tolerance, 'title overlaps close');
+                }
+                if (mode === 'nested-header') assert(rect(q('.pm-sheet-header')).top >= rect(dismiss).bottom - tolerance, 'nested header overlaps close');
+              } else {
+                const before = parseFloat(getComputedStyle(surface).paddingTop);
+                surface.setAttribute('data-has-close', 'true');
+                assert(parseFloat(getComputedStyle(surface).paddingTop) > before, 'only enabled close controls reserve a top row');
+                surface.removeAttribute('data-has-close');
+                near(parseFloat(getComputedStyle(surface).paddingTop), before, 'no stale close reservation');
+              }
+            });
+          }
+        }
+        for (const layout of ['left', 'alternate']) {
+          for (const label of ['December 2026', long]) {
+            run(`${key}/timeline/${layout}/${label === long ? 'long' : 'short'}`, `<div class="pm-timeline" data-orientation="vertical" data-layout="${layout}"><div class="pm-timeline-group"><div class="pm-timeline-group-header"><div class="pm-timeline-group-title">${label}</div></div><div class="pm-timeline-item" data-orientation="vertical" data-layout="${layout}" data-marker-size="md"><div class="pm-timeline-left"></div><div class="pm-timeline-separator"><div class="pm-timeline-dot"><div class="pm-timeline-dot-inner"></div></div></div><div class="pm-timeline-right"><div class="pm-timeline-content"><div class="pm-timeline-header"><div class="pm-timeline-title">${long}</div><div class="pm-timeline-header-actions"></div></div></div></div></div></div></div>`, q => {
+              const group = q('.pm-timeline-group'), title = q('.pm-timeline-group-title'), header = q('.pm-timeline-group-header'), marker = q('.pm-timeline-dot'), content = q('.pm-timeline-content'), eventTitle = q('.pm-timeline-title');
+              inside(title, header, 'group heading'); inside(eventTitle, group, 'event title'); noOverflow(group, 'timeline group');
+              const connector = getComputedStyle(header, '::after');
+              const inset = parseFloat(connector.insetInlineStart), lineWidth = parseFloat(connector.inlineSize);
+              const lineCenter = dir === 'ltr' ? rect(header).left + inset + lineWidth / 2 : rect(header).right - inset - lineWidth / 2;
+              near(lineCenter, rect(marker).left + rect(marker).width / 2, 'group connector aligns to marker');
+              near(rect(header).bottom - parseFloat(connector.insetBlockEnd), rect(marker).top, 'connector reaches next marker');
+              if (layout === 'alternate') near(rect(title).left + rect(title).width / 2, rect(header).left + rect(header).width / 2, 'centered alternate group title');
+              else near(dir === 'ltr' ? rect(title).left : rect(title).right, dir === 'ltr' ? rect(eventTitle).left : rect(eventTitle).right, 'heading aligns with event text');
+            });
+          }
         }
         fixture.remove();
       }
