@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generator": "plugmatica-source-surface-v2",
-  "surfaceDigest": "a327feaec92d7b43394ded5e994f83a13fe56e88223170a04038dd911aaa74d8",
+  "surfaceDigest": "95a3846b09906f7a1fa3fc4015968471d9b7132cf477b35cdce1e5650aafbfa8",
   "acceptedChange": null,
   "npm": {
     "@plugmatica/semantic-contracts": {
@@ -558,7 +558,7 @@
           }
         }
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "@plugmatica/i18n": {
       "entryPoints": {
@@ -1107,7 +1107,7 @@
           }
         }
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "@plugmatica/ui-kit": {
       "entryPoints": {
@@ -4229,7 +4229,7 @@
           }
         }
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "@plugmatica/data-viz": {
       "entryPoints": {
@@ -4593,7 +4593,7 @@
           }
         }
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     },
     "@plugmatica/graph": {
       "entryPoints": {
@@ -4843,7 +4843,7 @@
           }
         }
       },
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   },
   "crates": {}

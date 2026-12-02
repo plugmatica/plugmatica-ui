@@ -2,93 +2,99 @@
 
 ## Unreleased
 
-- Verification: keep Chromium geometry checks as a separate local acceptance
-  gate while the hosted browser environment is being qualified. Report CDP
-  pipe failures, browser exit status and stderr instead of an unhandled stream
-  error. All other automatic verification and publication gates are unchanged.
+## 0.1.1 — beta
 
-- UI Kit: center the Breadcrumb Home icon and labels without duplicated
-  optical offsets; keep short paths intrinsically sized in header rows
-  without applying deep-path collapse breakpoints.
+Coordinated release target for `@plugmatica/ui-kit`, `@plugmatica/i18n`,
+`@plugmatica/graph`, `@plugmatica/data-viz` and
+`@plugmatica/semantic-contracts`. The notes describe the release contents,
+not confirmation of npm publication.
 
-- UI Kit: start fixed Sidebar shells at the viewport top by default; hosts
-  with a real shared Topbar can explicitly set `--pm-sidebar-top-offset`.
-  Verify default, explicit and embedded placement in the geometry suite.
+### Migration notes
 
-- UI Kit: keep Checkbox, Radio and Switch on the first label line with
-  normal text leading, including descriptions, wrapped labels and host prose.
-- UI Kit: give Breadcrumb a definite available inline size so intentional
-  omission and responsive overflow work inside a start-aligned Stack.
-- Graph: use explicit node typography, wrap comfortable subtitles, and
-  extend the accent to the full shell while retaining multiport spacing.
-- Verification: exercise actual field wrapper types, host prose alignment,
-  Breadcrumb container widths and Graph node chrome in the geometry suite.
+- `Stack` now defaults to `align="start"` in both directions, so ordinary
+  actions remain content-sized. Existing column layouts that rely on implicit
+  stretching must explicitly use `align="stretch"`. Existing explicit
+  alignment, `HStack` defaults and button content justification are unchanged.
+- Fixed Sidebar shells start at the top of the viewport. Hosts with a shared
+  Topbar must explicitly set `--pm-sidebar-top-offset: var(--pm-topbar-height)`
+  (or their own offset). Embedded positioning is unchanged.
+- UI Kit requires `@plugmatica/i18n ^0.1.1` for the new Tabs overflow navigation
+  labels. Other public dependency ranges are unchanged.
+- Toast's icon-offset and close-inset tokens default to zero; dismissal is now
+  in flow. Removed superseded Kbd sizing/border-mix and Tabs fade tokens. Review
+  any host overrides of these internal component styles.
 
-- UI Kit: simplify Kbd into single keycaps and transparent shortcut groups;
-  keep semantic variants consistent for raw, parsed and manual key content.
-- UI Kit: add conditional Tabs scroll controls and an accessible More tabs
-  menu. Reveal selected/focused tabs and inherit the host writing direction.
-- UI Kit: inherit RadioGroup direction for visual and Radix keyboard layout.
-- UI Kit: retain Calendar event and Agenda typography in standalone hosts.
-- UI Kit: implement true horizontal alternating Timeline tracks, including
-  grouped and bounded virtualized layouts.
-- UI Kit: advance OTP focus synchronously, handle unchanged digits and native
+### UI Kit
+
+- Stack and Button: preserve content-sized actions by default; explicit
+  `Button fullWidth` includes padding and borders with `components.css`,
+  including links rendered through `asChild`.
+- Callout and Banner: center icons, messages and actions without fixed icon
+  offsets; keep icons with their messages and contain wrapped actions.
+- Checkbox, Radio and Switch: align controls to the first label line, or
+  standalone description, with normal text leading. Support wrapped labels,
+  descriptions and host prose styles without relying on Tailwind preflight.
+  Switch mirrors its checked thumb in RTL; RadioGroup inherits direction for
+  visual and Radix keyboard layout.
+- Select: contain options and popup borders within the available width, use
+  logical indicator placement and forward explicit direction to searchable
+  Select portals.
+- Toast: center single-message notifications and align detailed notifications
+  around their first message; retain accessible dismissal for longer content.
+- Textarea: resize using border-box measurements, scroll at `maxRows`, remeasure
+  when width changes and restore native sizing when auto-resize is disabled.
+  Position the character count below the editing area at inline-end.
+- Dialog and Sheet: reserve space for close controls with short or absent
+  visible headers.
+- Timeline: keep grouped headings and connectors within logical bounds in LTR
+  and RTL; implement horizontal alternating tracks, including grouped and
+  bounded virtualized layouts.
+- Kbd: simplify individual keycaps and transparent shortcut groups; maintain
+  semantic variants for raw, parsed and manual content.
+- Tabs: conditionally display scroll arrows and an accessible More tabs menu;
+  reveal selected and focused tabs and inherit writing direction.
+- Calendar: retain token-based event typography in month, week, day and Agenda
+  views independently of the host font size.
+- OTP: advance focus synchronously, handle repeated digits and native
   multi-character input, and exclude disabled codes from form submission.
-- UI Kit: reset native List padding and margins within documentation prose.
-- Verification: extend browser geometry and mounted React regression coverage.
-  Remove superseded Kbd sizing/border-mix and Tabs fade tokens, and enforce
-  the intrinsic overflow contract for measured Tabs navigation.
+- List: reset native list padding and margins within documentation prose.
+- Breadcrumb: keep explicit omission and responsive overflow usable inside
+  start-aligned Stacks; center Home icons and labels without duplicated optical
+  offsets; size short paths intrinsically without deep-path collapse rules.
+- Sidebar: remove the implicit Topbar offset for standalone fixed shells.
 
-- UI Kit: resize Textarea using border-box content measurements, scroll at
-  `maxRows`, remeasure when width changes and restore native sizing when
-  disabled. Keep the character count below the editing area at inline-end.
-- UI Kit: reserve space for Dialog and Sheet close controls even when the
-  visible header is absent or shorter than the button.
-- UI Kit: keep grouped Timeline headings and connectors inside their
-  logical layout in LTR and RTL, including long translations.
-- Verification: extend the browser geometry suite with the Textarea sizing
-  helper, Dialog, Sheet and grouped Timeline regressions.
+### i18n
 
-- UI Kit: align Checkbox, Radio and Switch controls with the first line of
-  their label (or standalone description), including wrapped translations.
-  Reset native control padding without relying on Tailwind preflight.
-- UI Kit: mirror the checked Switch thumb in RTL direction scopes.
-- UI Kit: contain Select options and popup borders within the available width,
-  use logical indicator placement, and forward explicit direction to the
-  searchable Select portal.
-- UI Kit: align single-message Toast content, icon and dismissal; align
-  detailed notifications around their first message and keep dismissal near
-  the top of long content. The existing Toast icon offset and close inset
-  tokens now default to zero. Dismissal uses an in-flow grid track.
-- Verification: add a real Chromium geometry check against both built UI Kit
-  stylesheet entrypoints, covering the alignment and RTL regressions above
-  plus Stack, full-width Button, Callout and Banner.
+- Add common `en-GB` labels for previous/next tab scrolling and the More tabs
+  menu.
 
-- UI Kit: center Banner message, icon and actions within each row, removing
-  the fixed icon offset. Keep the icon and message together when actions wrap
-  in narrow containers, and include button padding and borders in their width.
+### Graph
 
-- UI Kit: center Callout message, icon and action content within each row,
-  without a fixed icon offset or inline SVG baseline gap. Keep the icon and
-  message together in narrow containers and include action borders and padding
-  in the full-row width.
+- Use explicit NodeShell typography, wrap comfortable subtitles, and extend
+  the accent to the full shell while retaining multiport spacing. Existing
+  repository layouts that relied on Stack stretching opt in explicitly.
 
-- UI Kit: `Stack` now defaults to `align="start"` in both directions. Ordinary
-  actions remain content-sized in vertical stacks; explicitly set
-  `align="stretch"` for columns that need to fill the cross axis. Existing
-  explicit alignment, `HStack` defaults and button content justification are
-  unchanged. Existing repository layouts that relied on stretching now opt in.
-- UI Kit: explicit `Button fullWidth` includes padding and borders when using
-  `components.css`, including buttons rendered as links via `asChild`.
+### Data Viz and Semantic Contracts
 
-## 0.1.0 — beta (planned initial release)
+- Coordinated version bump only; no direct implementation changes. The
+  committed semantic protocol artifact and lock remain unchanged.
+
+### Verification
+
+- Add and extend Chromium geometry coverage for both compiled UI stylesheets,
+  including RTL, narrow layouts, field descriptions, ordinary host prose,
+  header Stacks, fixed and embedded Sidebar shells, Graph node chrome, actual
+  Textarea sizing and Tabs overflow helpers.
+- Extend mounted React regression coverage and component documentation.
+- Keep Chromium geometry verification a separate required local acceptance
+  gate until the hosted browser environment is qualified. Report CDP pipe
+  failures, browser exit status and stderr instead of an unhandled stream
+  error. Other automatic verification and publication gates are unchanged.
+
+## 0.1.0 — beta (initial release)
 
 - Framework-independent semantic identity and extension contracts.
 - Scoped internationalisation runtime, catalogues and React bindings.
 - Theme-aware React UI components, form and table primitives, and design tokens.
 - Operational data visualisation components and reusable graph/canvas primitives.
 - Source-owned component guides, demos and a generated Storybook workshop.
-
-This describes the intended first release scope, not a statement that the
-packages are already available from npm. Subsequent package versions and release
-notes will reflect changes to each independently versioned library.

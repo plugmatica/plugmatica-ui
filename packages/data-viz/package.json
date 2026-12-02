@@ -1,6 +1,6 @@
 {
   "name": "@plugmatica/data-viz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strict Plugmatica data visualisation components backed internally by Apache ECharts",
   "type": "module",
   "main": "./dist/index.js",
