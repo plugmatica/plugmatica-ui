@@ -75,6 +75,9 @@ export function GraphNodeShell({
           />
           {port.label ? (
             <Typography.Text
+              size="xs"
+              leading="tight"
+              color={port.tone === "danger" ? "danger" : "muted"}
               className="pm-graph-node__port-label pm-graph-node__port-label--input"
               data-tone={port.tone}
               style={{ top: `${((index + 1) * 100) / (inputs.length + 1)}%` }}
@@ -87,7 +90,7 @@ export function GraphNodeShell({
 
       <Stack
         direction="row"
-        align="start"
+        align="center"
         gap="sm"
         className="pm-graph-node__header"
       >
@@ -97,11 +100,22 @@ export function GraphNodeShell({
           </span>
         ) : null}
         <Stack align="stretch" gap="xs" className="pm-graph-node__title-wrap">
-          <Typography.Text className="pm-graph-node__title">
+          <Typography.Text
+            size={density === "compact" ? "xs" : "sm"}
+            weight="semibold"
+            leading="tight"
+            className="pm-graph-node__title"
+          >
             {title}
           </Typography.Text>
           {subtitle ? (
-            <Typography.Text color="muted" className="pm-graph-node__subtitle">
+            <Typography.Text
+              size="xs"
+              leading="tight"
+              color="muted"
+              truncate={density === "compact"}
+              className="pm-graph-node__subtitle"
+            >
               {subtitle}
             </Typography.Text>
           ) : null}
@@ -152,6 +166,9 @@ export function GraphNodeShell({
           ) : null}
           {port.label ? (
             <Typography.Text
+              size="xs"
+              leading="tight"
+              color={port.tone === "danger" ? "danger" : "muted"}
               className="pm-graph-node__port-label pm-graph-node__port-label--output"
               data-tone={port.tone}
               style={{ top: `${((index + 1) * 100) / (outputs.length + 1)}%` }}

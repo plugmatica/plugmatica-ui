@@ -22,6 +22,8 @@ const tabHelper = ts.transpileModule(readFileSync(path.join(root, 'packages/ui-k
 }).outputText;
 const args = process.argv.slice(2);
 assert(args.length === 0 || (args.length === 2 && args[0] === '--css-dir'), 'Usage: node scripts/geometry/verify.mjs [--css-dir DIR]');
+// Graph copies this stylesheet unchanged into its published dist.
+const graphCss = readFileSync(path.join(root, 'packages/graph/src/styles.css'), 'utf8');
 const cssDir = args.length ? path.resolve(args[1]) : path.join(root, 'packages/ui-kit/dist');
 const candidates = process.env.CHROMIUM_PATH ? [process.env.CHROMIUM_PATH] : ['chromium', 'chromium-browser', 'google-chrome', 'google-chrome-stable'];
 const browser = candidates.find(candidate => spawnSync(candidate, ['--version'], { encoding: 'utf8', timeout: 5000 }).status === 0);
@@ -38,23 +40,47 @@ let stderr = '';
 child.stderr.setEncoding('utf8');
 child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-8000); });
 let id = 0;
+let closing = false;
+let transportError;
+let exitStatus = 'unknown';
 const pending = new Map();
 function rejectPending(error) {
   for (const request of pending.values()) { clearTimeout(request.timer); request.reject(error); }
   pending.clear();
 }
+function failTransport(error) {
+  if (closing || transportError) return;
+  transportError = error;
+  rejectPending(error);
+}
+// Wait for close, not just exit, so Chromium's final stderr is captured.
 const exited = new Promise(resolve => {
-  child.once('exit', (code, signal) => { rejectPending(new Error(`Chromium exited (${code ?? signal}): ${stderr}`)); resolve(); });
-  child.once('error', error => { rejectPending(error); resolve(); });
+  child.once('close', (code, signal) => {
+    exitStatus = signal ? `signal ${signal}` : `code ${code ?? 'unknown'}`;
+    failTransport(new Error(`Chromium closed unexpectedly (${exitStatus})`));
+    resolve();
+  });
 });
+child.once('exit', (code, signal) => {
+  exitStatus = signal ? `signal ${signal}` : `code ${code ?? 'unknown'}`;
+  failTransport(new Error(`Chromium exited unexpectedly (${exitStatus})`));
+});
+child.once('error', error => failTransport(new Error(`Cannot launch Chromium: ${error.message}`, { cause: error })));
+for (const [name, stream] of [['CDP write pipe', child.stdio[3]], ['CDP read pipe', child.stdio[4]], ['stderr', child.stderr]]) {
+  stream.on('error', error => failTransport(new Error(`${name}: ${error.message}`, { cause: error })));
+}
+child.stdio[4].on('end', () => failTransport(new Error('Chromium CDP read pipe closed unexpectedly')));
 let buffer = '';
 child.stdio[4].setEncoding('utf8');
 child.stdio[4].on('data', chunk => {
   buffer += chunk;
   let boundary;
   while ((boundary = buffer.indexOf('\0')) >= 0) {
-    const message = JSON.parse(buffer.slice(0, boundary));
+    const payload = buffer.slice(0, boundary);
     buffer = buffer.slice(boundary + 1);
+    let message;
+    try { message = JSON.parse(payload); }
+    catch (error) { failTransport(new Error('Invalid Chromium CDP response', { cause: error })); return; }
     const request = pending.get(message.id);
     if (!request) continue;
     pending.delete(message.id);
@@ -63,13 +89,17 @@ child.stdio[4].on('data', chunk => {
     else request.resolve(message.result);
   }
 });
-child.stdio[3].on('error', rejectPending);
 function send(method, params = {}, sessionId) {
+  if (transportError) return Promise.reject(transportError);
   return new Promise((resolve, reject) => {
     const requestId = ++id;
-    const timer = setTimeout(() => { pending.delete(requestId); reject(new Error(`Timed out: ${method}\n${stderr}`)); }, 30000);
+    const timer = setTimeout(() => failTransport(new Error(`Timed out waiting for Chromium: ${method}`)), 30000);
     pending.set(requestId, { resolve, reject, timer });
-    child.stdio[3].write(JSON.stringify({ id: requestId, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
+    try {
+      child.stdio[3].write(JSON.stringify({ id: requestId, method, params, ...(sessionId ? { sessionId } : {}) }) + '\0');
+    } catch (error) {
+      failTransport(new Error(`Chromium CDP write failed: ${error.message}`, { cause: error }));
+    }
   });
 }
 try {
@@ -83,7 +113,7 @@ try {
     assert(css.includes('.pm-toast'), `${stylesheet}: missing compiled component CSS; build UI Kit first`);
     // Do not navigate to external sites or serve a network endpoint. Inject
     // the built stylesheet and run the same isolated DOM fixtures in each pass.
-    const expression = `document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('data-theme'); document.head.replaceChildren(); document.body.replaceChildren(); { const style=document.createElement('style');style.textContent=${JSON.stringify(css)};document.head.append(style); } (() => { const exports = {}; ${textareaHelper} ${tabHelper} return (${runGeometryFixtures.toString()})(exports); })()`;
+    const expression = `document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('data-theme'); document.head.replaceChildren(); document.body.replaceChildren(); { const style=document.createElement('style');style.textContent=${JSON.stringify(css + "\n" + graphCss)};document.head.append(style); } (() => { const exports = {}; ${textareaHelper} ${tabHelper} return (${runGeometryFixtures.toString()})(exports); })()`;
     const response = await send('Runtime.evaluate', { expression, returnByValue: true }, sessionId);
     assert(!response.exceptionDetails, `${stylesheet}: browser script failed: ${JSON.stringify(response.exceptionDetails)}`);
     const report = response.result.value;
@@ -96,11 +126,22 @@ try {
   }
   assert.equal(failed, 0, `${failed}/${total} geometry cases failed`);
   console.log(`Geometry PASS: ${total}/${total} cases`);
+} catch (error) {
+  // A disconnected browser is still a failed check, but report its final
+  // diagnostics after cleanup rather than throwing an unhandled pipe error.
+  if (error !== transportError) throw error;
+  process.exitCode = 1;
 } finally {
   // Close gracefully, then force cleanup if the browser does not exit.
+  closing = true;
   child.stdio[3].end();
   const timeout = setTimeout(() => child.kill('SIGKILL'), 3000);
   await exited;
   clearTimeout(timeout);
+  if (transportError) {
+    process.exitCode = 1;
+    console.error(`Chromium transport failure: ${transportError.message} (${exitStatus})`);
+    console.error(`Browser stderr (last 8000 characters):\n${stderr.trim() || '(no stderr captured)'}`);
+  }
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }

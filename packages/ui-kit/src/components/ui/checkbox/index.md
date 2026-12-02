@@ -34,7 +34,7 @@ do not assume it is always a boolean.
 
 ### Layout and direction
 
-The control aligns with the first line of its label, or with the first line of a description-only field. Long labels and descriptions wrap without stretching the indicator or centering it against the entire help-text block. This also works with `components.css` alone.
+The control aligns with the first line of its label, or with the first line of a description-only field. Long labels and descriptions wrap without stretching the indicator or centering it against the entire help-text block. The label keeps its normal text leading; adding help text does not move the control. This also works with `components.css` alone.
 
 ### Accessibility
 

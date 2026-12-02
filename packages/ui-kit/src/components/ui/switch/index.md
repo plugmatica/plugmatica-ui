@@ -26,7 +26,7 @@ Switch is a Radix-backed binary control for independently enabling or disabling 
 
 ### Layout and direction
 
-The track aligns with the first line of its label (or standalone description). In an RTL `dir` scope, the checked thumb moves to the inline-end, mirroring the LTR track; no direction-specific styling is required from consumers.
+The track aligns with the first line of its label (or standalone description), without changing label leading or moving when help text wraps. In an RTL `dir` scope, the checked thumb moves to the inline-end, mirroring the LTR track; no direction-specific styling is required from consumers.
 
 ### Accessibility
 

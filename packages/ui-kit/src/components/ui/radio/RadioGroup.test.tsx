@@ -29,6 +29,15 @@ describe("RadioGroup and Radio (mounted React)", () => {
     expect(document.getElementById("importance-description")).toHaveTextContent("Critical notices");
   });
 
+  it("uses the visible first line as the field alignment anchor", () => {
+    render(<RadioGroup aria-label="Channels">
+      <Radio value="email" label="Email" description="Send email updates" />
+      <Radio value="sms" aria-label="SMS" description="Send text updates" />
+    </RadioGroup>);
+    expect(screen.getByRole("radio", { name: "Email" }).closest(".pm-radio-field")).toHaveAttribute("data-align", "label");
+    expect(screen.getByRole("radio", { name: "SMS" }).closest(".pm-radio-field")).toHaveAttribute("data-align", "description");
+  });
+
   it("keeps bare item accessible labels and custom ARIA without generating field chrome", () => {
     const { container } = render(<RadioGroup aria-label="Options"><Radio aria-label="First" value="a" aria-describedby="help" /></RadioGroup>);
     expect(screen.getByRole("radio", { name: "First" })).toHaveAttribute("aria-describedby", "help");

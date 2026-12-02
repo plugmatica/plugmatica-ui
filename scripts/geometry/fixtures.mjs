@@ -16,6 +16,7 @@ export function runGeometryFixtures({ resizeTextarea, resetTextareaResize, readT
   };
   const noOverflow = (node, message) => assert(node.scrollWidth <= node.clientWidth + tolerance, `${message}: scroll overflow`);
   const svg = (size) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 16 16"><path d="M2 8l4 4 8-8" fill="none" stroke="currentColor"/></svg>`;
+  const homeIcon = '<svg aria-hidden="true" class="pm-breadcrumb-home-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6h6v6"/></svg>';
   const button = (label, { classes = '', icon = false, full = false, link = false } = {}) => {
     const tag = link ? 'a' : 'button';
     return `<${tag} ${link ? 'href="#"' : 'type="button"'} class="pm-btn ${classes}" data-variant="${link ? 'link' : 'text'}" data-size="sm" data-color="default" data-justify="center" ${icon ? 'data-icon-only aria-label="Close"' : ''} ${full ? 'data-full-width' : ''}><span class="pm-btn-content" data-justify="center">${icon ? `<span class="pm-btn-icon pm-btn-icon-only">${svg(14)}</span>` : `<span class="pm-btn-label">${label}</span>`}</span></${tag}>`;
@@ -46,18 +47,115 @@ export function runGeometryFixtures({ resizeTextarea, resetTextareaResize, readT
         const long = 'Benachrichtigungseinstellungen ' + 'Verbindungswiederherstellung'.repeat(3);
         const help = 'Additional information for the selected setting. ' + long;
         for (const component of ['checkbox', 'radio', 'switch']) {
-          for (const mode of ['label', 'described', 'description-only', 'long-label']) {
-            const control = component === 'checkbox' ? `<span class="pm-checkbox-indicator">${svg(14)}</span>` : component === 'radio' ? '<span class="pm-radio-indicator"><span class="pm-radio-dot"></span></span>' : '<span class="pm-switch-thumb"></span>';
-            const label = mode === 'description-only' ? '' : `<span class="pm-${component}-label">${mode === 'long-label' ? long : 'Enabled'}</span>`;
-            const description = mode === 'label' || mode === 'long-label' ? '' : `<span class="pm-${component}-description">${help}</span>`;
-            run(`${key}/${component}/${mode}`, `<div class="pm-${component}-field"><button class="pm-${component}" data-state="checked">${control}</button><span class="pm-${component}-text">${label}${description}</span></div>`, q => {
-              const c = q(`.pm-${component}`), text = q(`.pm-${component}-text`), first = text.firstElementChild;
-              const lineHeight = parseFloat(getComputedStyle(first).lineHeight);
-              near(center(c), rect(first).top + lineHeight / 2, 'control vs first text line');
-              inside(text, fixture, 'field text'); noOverflow(text, 'field text');
-              const indicator = c.firstElementChild;
-              inside(indicator, c, 'indicator');
-              if (component !== 'switch') near(center(indicator), center(c), 'indicator center');
+          for (const host of ['plain', 'prose']) {
+            let labelOnlyOffset;
+            for (const mode of ['label', 'described', 'description-only', 'long-label', 'long-described']) {
+              const control = component === 'checkbox' ? `<span class="pm-checkbox-indicator">${svg(14)}</span>` : component === 'radio' ? '<span class="pm-radio-indicator"><span class="pm-radio-dot"></span></span>' : '<span class="pm-switch-thumb"></span>';
+              const label = mode === 'description-only' ? '' : `<span class="pm-${component}-label">${mode.startsWith('long-') ? long : 'Enabled'}</span>`;
+              const description = mode === 'label' || mode === 'long-label' ? '' : `<span class="pm-${component}-description">${help}</span>`;
+              // Mirror the actual field wrappers, including the hidden native
+              // form input Radix renders as an absolutely positioned sibling.
+              const outer = component === 'radio' ? 'div' : 'label';
+              const inner = component === 'radio' ? 'label' : 'span';
+              const prose = host === 'prose' ? '<style>.review-prose label { display: block; align-items: center; line-height: 2; } .review-prose span { font-size: 18px; line-height: 2; }</style>' : '';
+              run(`${key}/${component}/${host}/${mode}`, `${prose}<div class="review-prose"><${outer} class="pm-${component}-field" data-align="${label ? 'label' : 'description'}"><button class="pm-${component}" data-state="checked">${control}</button><input aria-hidden="true" type="${component === 'radio' ? 'radio' : 'checkbox'}" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;margin:0"><${inner} class="pm-${component}-text">${label}${description}</${inner}></${outer}></div>`, q => {
+                const c = q(`.pm-${component}`), field = q(`.pm-${component}-field`), text = q(`.pm-${component}-text`), first = text.firstElementChild;
+                const style = getComputedStyle(first);
+                const lineHeight = parseFloat(style.lineHeight);
+                const expectedLeading = label ? '--pm-leading-base' : '--pm-leading-tight';
+                near(lineHeight, parseFloat(style.fontSize) * parseFloat(style.getPropertyValue(expectedLeading)), 'natural text leading');
+                near(center(c), rect(first).top + lineHeight / 2, 'control vs first text line');
+                const offset = center(c) - rect(field).top;
+                if (mode === 'label') labelOnlyOffset = offset;
+                if (label) near(offset, labelOnlyOffset, 'description or wrapping must not move control');
+                if (description && label) assert(rect(q(`.pm-${component}-description`)).top >= rect(first).bottom, 'description starts below complete label');
+                inside(text, fixture, 'field text'); noOverflow(text, 'field text');
+                const indicator = c.firstElementChild;
+                inside(indicator, c, 'indicator');
+                if (component !== 'switch') near(center(indicator), center(c), 'indicator center');
+              });
+            }
+          }
+        }
+        // Inline-size containment used to make the nav effectively zero-width
+        // when it was a non-stretch flex child. Test the collapsed demo's
+        // actual composition and responsive positions, not jsdom visibility.
+        for (const collapsed of [true, false]) {
+          const items = collapsed ? ['Home', '...', 'Components', 'Breadcrumb'] : ['Home', 'Workspace', 'Design system', 'Components', 'Breadcrumb'];
+          const ancestorMenu = size => `<li class="pm-breadcrumb-responsive-overflow pm-breadcrumb-responsive-overflow-${size}"><button class="pm-breadcrumb-overflow-trigger">${svg(14)}</button></li><li class="pm-breadcrumb-responsive-separator pm-breadcrumb-responsive-separator-${size}">${svg(14)}</li>`;
+          const path = items.map((item, i) => {
+            const pos = i === 0 ? 'first' : i === items.length - 1 ? 'current' : i === items.length - 2 ? 'parent' : 'middle';
+            const content = item === '...' ? `<span class="pm-breadcrumb-ellipsis">${svg(14)}</span>` : i === items.length - 1 ? `<span class="pm-breadcrumb-page"><span class="pm-breadcrumb-label">${item}</span></span>` : `<a class="pm-breadcrumb-link ${i === 0 ? 'pm-breadcrumb-root-link' : ''}" href="#">${i === 0 ? homeIcon : ''}<span class="pm-breadcrumb-label ${i === 0 ? 'pm-breadcrumb-root-label' : ''}">${item}</span></a>`;
+            return `<li class="pm-breadcrumb-item" data-breadcrumb-position="${pos}">${content}</li>${pos !== 'current' ? `<li class="pm-breadcrumb-separator" data-after-position="${pos}">${svg(14)}</li>` : ''}${i === 0 ? `${collapsed ? '' : ancestorMenu('medium')}${ancestorMenu('narrow')}` : ''}`;
+          }).join('');
+          run(`${key}/breadcrumb/start-stack/${collapsed}`, `<div class="pm-stack" data-direction="column" data-align="start"><nav class="pm-breadcrumb"><ol class="pm-breadcrumb-list">${path}</ol></nav>${button('Collapse levels')}</div>`, q => {
+            const nav = q('.pm-breadcrumb'), current = q('[data-breadcrumb-position="current"]');
+            near(rect(nav).width, width, 'breadcrumb uses available width');
+            const root = q('.pm-breadcrumb-root-link'), icon = q('.pm-breadcrumb-home-icon');
+            near(center(icon), center(current), 'deep-path Home icon center');
+            near(center(root), center(current), 'deep-path root link center');
+            near(center(q('.pm-breadcrumb-separator')), center(current), 'deep-path separator center');
+            if (width === 640) near(center(q('.pm-breadcrumb-root-label')), center(q('.pm-breadcrumb-page .pm-breadcrumb-label')), 'root and current text centers');
+            assert(rect(current).width > 0, 'current location has visible space');
+            if (width === 640) {
+              for (const item of nav.querySelectorAll('.pm-breadcrumb-item')) assert(rect(item).width > 0, 'wide path level visible');
+              assert(Boolean(nav.querySelector('.pm-breadcrumb-ellipsis')) === collapsed, 'explicit omission marker');
+              assert(!rect(q('.pm-breadcrumb-responsive-overflow-narrow')).width, 'wide path must not collapse');
+            } else {
+              assert(rect(q('.pm-breadcrumb-responsive-overflow-narrow')).width > 0, 'narrow overflow remains available');
+            }
+            assert(rect(q('.pm-btn')).width < width, 'toggle stays content-sized');
+          });
+        }
+        // Short paths must contribute intrinsic width in the MCP-style nested
+        // header, rather than collapsing to an icon at the deep-path query.
+        for (const composition of ['column', 'header', 'shrinking-header', 'growing-header']) {
+          for (const labels of ['normal', 'long']) {
+            // An unshrinkable nested flex group needs enough available space.
+            if (composition === 'header' && (width < 320 || labels === 'long')) continue;
+            const rootLabel = labels === 'normal' ? 'Developer MCP' : long;
+            const pageLabel = labels === 'normal' ? 'Overview' : 'Current ' + long;
+            const path = `<nav class="pm-breadcrumb" data-breadcrumb-short><ol class="pm-breadcrumb-list"><li class="pm-breadcrumb-item" data-breadcrumb-position="first"><a href="#" class="pm-breadcrumb-link pm-breadcrumb-root-link">${homeIcon}<span class="pm-breadcrumb-label pm-breadcrumb-root-label">${rootLabel}</span></a></li><li class="pm-breadcrumb-separator" data-after-position="first">${svg(14)}</li><li class="pm-breadcrumb-item" data-breadcrumb-position="current"><span class="pm-breadcrumb-page" aria-current="page"><span class="pm-breadcrumb-label">${pageLabel}</span></span></li></ol></nav>`;
+            const header = `<div class="pm-stack" data-direction="row" data-gap="md" data-align="center" data-justify="between" data-wrap="wrap"><div class="pm-stack" data-direction="row" data-gap="sm" data-align="center" data-wrap="${composition === 'growing-header' ? 'nowrap' : 'wrap'}" ${composition === 'growing-header' ? 'data-grow data-shrink' : composition === 'shrinking-header' ? 'data-shrink' : ''}>${button('Sidebar', {icon:true})}${path}</div><div class="pm-stack" data-direction="row" data-align="center" data-gap="sm">${button('Documentation', {link:true})}</div></div>`;
+            const html = composition === 'column' ? `<div class="pm-stack" data-direction="column" data-align="start">${path}</div>` : header;
+            run(`${key}/breadcrumb/short/${composition}/${labels}`, html, q => {
+              const nav = q('.pm-breadcrumb'), root = q('.pm-breadcrumb-root-link'), icon = q('.pm-breadcrumb-home-icon'), rootText = q('.pm-breadcrumb-root-label'), current = q('.pm-breadcrumb-page .pm-breadcrumb-label'), separator = q('.pm-breadcrumb-separator');
+              inside(nav, fixture, 'short breadcrumb');
+              inside(icon, nav, 'home icon'); inside(separator, nav, 'separator');
+              // At 180px the growing left group shares space with a fixed
+              // action and trigger. Only the icon/separator may fit; labels
+              // remain in the DOM with the same accessible link name.
+              if (!(composition === 'growing-header' && width === 180)) assert(rect(rootText).width > 0 && rect(current).width > 0, 'both short path labels have visible space');
+              near(center(icon), center(current), 'home icon vs current text center');
+              near(center(rootText), center(current), 'root vs current text center');
+              near(center(root), center(current), 'root link vs current text center');
+              near(center(separator), center(current), 'separator vs current text center');
+              noOverflow(q('.pm-breadcrumb-list'), 'short breadcrumb');
+              if (width >= 320 && labels === 'normal' && (composition !== 'growing-header' || width === 640)) {
+                noOverflow(rootText, 'fitting root label'); noOverflow(current, 'fitting current label');
+                assert(rect(nav).width < width, 'short path stays content-sized');
+              }
+              if (composition !== 'column' && width === 640 && labels === 'normal') near(center(q('.pm-btn')), center(nav), 'trigger vs breadcrumb center');
+            });
+          }
+        }
+        if (width >= 320) {
+          for (const density of ['comfortable', 'compact']) {
+            const compact = density === 'compact';
+            const subtitle = 'Quick-add, selection and read-only ports';
+            run(`${key}/graph/node-shell/${density}`, `<div class="pm-graph-node" data-density="${density}" data-tone="accent" data-output-count="2"><div class="pm-stack pm-graph-node__header" data-direction="row" data-align="center" data-gap="sm"><div class="pm-stack pm-graph-node__title-wrap" data-direction="column" data-align="stretch" data-gap="xs"><span class="pm-typography-text pm-graph-node__title" data-size="${compact ? 'xs' : 'sm'}" data-weight="semibold" data-color="default" data-leading="tight">Review</span><span class="pm-typography-text pm-graph-node__subtitle" data-size="xs" data-weight="regular" data-color="muted" data-leading="tight" ${compact ? 'data-truncate' : ''}>${subtitle}</span></div></div></div>`, q => {
+              const shell = q('.pm-graph-node'), header = q('.pm-graph-node__header'), title = q('.pm-graph-node__title'), sub = q('.pm-graph-node__subtitle'), group = q('.pm-graph-node__title-wrap');
+              const titleStyle = getComputedStyle(title), subStyle = getComputedStyle(sub);
+              near(parseFloat(titleStyle.fontSize), parseFloat(titleStyle.getPropertyValue(compact ? '--pm-text-xs' : '--pm-text-sm')), 'node title font size');
+              near(parseFloat(titleStyle.fontWeight), parseFloat(titleStyle.getPropertyValue('--pm-font-weight-semibold')), 'node title weight');
+              near(parseFloat(subStyle.fontSize), parseFloat(subStyle.getPropertyValue('--pm-text-xs')), 'node subtitle font size');
+              near(center(group), center(header), 'header content vertical center');
+              assert(rect(shell).height >= 96 - tolerance, 'multiport space preserved');
+              assert(parseFloat(getComputedStyle(shell).borderInlineStartWidth) > parseFloat(getComputedStyle(shell).borderInlineEndWidth), 'accent belongs to shell');
+              near(parseFloat(getComputedStyle(header).borderInlineStartWidth), 0, 'no nested header border');
+              assert(subStyle.whiteSpace === (compact ? 'nowrap' : 'normal'), 'subtitle density wrapping contract');
+              inside(group, header, 'node header content');
+              if (!compact) noOverflow(sub, 'comfortable subtitle');
             });
           }
         }
@@ -314,6 +412,40 @@ export function runGeometryFixtures({ resizeTextarea, resetTextareaResize, readT
               for (const connector of timeline.querySelectorAll('.pm-timeline-connector')) near(center(connector),center(markers[0]),'connector axis');
               if(width<600) assert(timeline.scrollWidth>=600-tolerance,'timeline cannot scroll through all columns');
             });
+          }
+        }
+        // Fixed Sidebar is a standalone application shell, not necessarily a
+        // child of the Platform Topbar. The viewport is 960 x 800 in the runner.
+        // Exercise explicit host offsets as well as embedded previews; the
+        // latter must never use the viewport offset to position their panel.
+        if (width === 640) {
+          for (const position of ['fixed', 'embedded']) {
+            for (const side of ['left', 'right']) {
+              for (const mode of ['offcanvas', 'icon', 'none']) {
+                for (const state of mode === 'none' ? ['expanded'] : ['expanded', 'collapsed']) {
+                  for (const offset of ['default', 'topbar', 'custom']) {
+                    const override = offset === 'default' ? '' : `;--pm-sidebar-top-offset:${offset === 'topbar' ? 'var(--pm-topbar-height)' : '72px'}`;
+                    const height = position === 'fixed' ? 'min-height:100dvh' : 'height:320px';
+                    run(`${key}/sidebar/${position}/${side}/${mode}/${state}/${offset}`, `<div class="pm-sidebar-wrapper" style="${height}${override}"><aside class="pm-sidebar-root" data-position="${position}" data-side="${side}" data-variant="sidebar" data-collapsible="${mode}" data-state="${state}"><div class="pm-sidebar-gap"></div><div class="pm-sidebar-container"><div class="pm-sidebar-inner"><div class="pm-sidebar-header" data-has-icon="true"><div class="pm-sidebar-header-row"><span class="pm-sidebar-brand-icon">${svg(24)}</span><span class="pm-sidebar-brand">Plugmatica</span></div></div><div class="pm-sidebar-content"><div class="pm-sidebar-group">Navigation</div></div><div class="pm-sidebar-footer">Footer</div></div></div></aside><main class="pm-sidebar-inset">Main content</main></div>`, q => {
+                      const wrapper = q('.pm-sidebar-wrapper'), panel = q('.pm-sidebar-container'), gap = q('.pm-sidebar-gap'), inner = q('.pm-sidebar-inner');
+                      if (position === 'fixed') {
+                        const expected = offset === 'default' ? 0 : offset === 'topbar' ? parseFloat(getComputedStyle(wrapper).getPropertyValue('--pm-topbar-height')) : 72;
+                        near(rect(panel).top, expected, 'fixed sidebar top offset');
+                        near(rect(panel).bottom, window.innerHeight, 'fixed sidebar reaches viewport bottom');
+                        near(rect(gap).height, window.innerHeight - expected, 'fixed gap reserves matching height');
+                      } else {
+                        near(rect(panel).top, rect(wrapper).top, 'embedded sidebar starts at its host');
+                        near(rect(panel).bottom, rect(wrapper).bottom, 'embedded sidebar fills bounded host');
+                        assert(getComputedStyle(gap).display === 'none', 'embedded sidebar must not reserve a viewport gap');
+                      }
+                      inside(q('.pm-sidebar-header'), inner, 'header within panel');
+                      inside(q('.pm-sidebar-footer'), inner, 'footer within panel');
+                      near(rect(q('.pm-sidebar-footer')).bottom, rect(inner).bottom, 'footer reaches panel bottom');
+                    });
+                  }
+                }
+              }
+            }
           }
         }
         fixture.remove();

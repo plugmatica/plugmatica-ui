@@ -123,6 +123,7 @@ export const Radio = React.forwardRef<
     return (
       <div
         className="pm-radio-field"
+        data-align={hasLabel ? "label" : "description"}
         data-disabled={isDisabled ? "true" : undefined}
       >
         {control}

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Verification: keep Chromium geometry checks as a separate local acceptance
+  gate while the hosted browser environment is being qualified. Report CDP
+  pipe failures, browser exit status and stderr instead of an unhandled stream
+  error. All other automatic verification and publication gates are unchanged.
+
+- UI Kit: center the Breadcrumb Home icon and labels without duplicated
+  optical offsets; keep short paths intrinsically sized in header rows
+  without applying deep-path collapse breakpoints.
+
+- UI Kit: start fixed Sidebar shells at the viewport top by default; hosts
+  with a real shared Topbar can explicitly set `--pm-sidebar-top-offset`.
+  Verify default, explicit and embedded placement in the geometry suite.
+
+- UI Kit: keep Checkbox, Radio and Switch on the first label line with
+  normal text leading, including descriptions, wrapped labels and host prose.
+- UI Kit: give Breadcrumb a definite available inline size so intentional
+  omission and responsive overflow work inside a start-aligned Stack.
+- Graph: use explicit node typography, wrap comfortable subtitles, and
+  extend the accent to the full shell while retaining multiport spacing.
+- Verification: exercise actual field wrapper types, host prose alignment,
+  Breadcrumb container widths and Graph node chrome in the geometry suite.
+
 - UI Kit: simplify Kbd into single keycaps and transparent shortcut groups;
   keep semantic variants consistent for raw, parsed and manual key content.
 - UI Kit: add conditional Tabs scroll controls and an accessible More tabs

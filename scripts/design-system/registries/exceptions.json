@@ -226,7 +226,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "108",
+    "line": "104",
     "property": "box-shadow",
     "value": "0 0 0 2px color-mix(in srgb, var(--pm-color-primary, hsl(var(--pm-primary))) 22%, transparent), var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 10%))",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -234,7 +234,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "114",
+    "line": "110",
     "property": "border-color",
     "value": "color-mix( in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 66%, var(--pm-color-border-subtle, hsl(var(--pm-border))) )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -242,7 +242,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "119",
+    "line": "115",
     "property": "box-shadow",
     "value": "0 0 0 1px color-mix(in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 12%, transparent), var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%))",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -250,7 +250,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "356",
+    "line": "342",
     "property": "background",
     "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 94%, transparent )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -258,7 +258,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "478",
+    "line": "464",
     "property": "background",
     "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 96%, transparent )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."

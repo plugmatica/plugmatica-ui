@@ -28,9 +28,15 @@ Using the pinned toolchain, from a clean Git checkout:
 ```sh
 pnpm install --frozen-lockfile
 pnpm release:check
+pnpm verify:geometry
 ```
 
-The release gate verifies package builds, tests, public API and Storybook,
+The browser geometry check must pass locally on the same release revision
+before maintainer approval. It is intentionally separate from the hosted CI
+release job until its browser environment is qualified. See
+[geometry verification](scripts/geometry/README.md).
+
+The automated release gate verifies package builds, tests, public API and Storybook,
 committed protocol integrity and projection consistency, production dependency
 security and licences, and installation of the packed packages in an isolated
 consumer. CI also scans

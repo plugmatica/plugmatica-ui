@@ -92,8 +92,6 @@
 
   .pm-checkbox-field {
     min-width: 0;
-    display: flex;
-    align-items: flex-start;
     gap: var(--pm-space-3);
     cursor: pointer;
     user-select: none;
@@ -102,29 +100,14 @@
   .pm-checkbox-text {
     min-width: 0;
     overflow-wrap: anywhere;
-    display: flex;
-    flex-direction: column;
   }
 
   .pm-checkbox-label {
-    font-size: var(--pm-text-sm);
-    font-weight: var(--pm-font-weight-medium);
-    /* Match the control on the first text line, not the entire help block. */
-    line-height: max(var(--pm-checkbox-size), var(--pm-text-sm));
     color: hsl(var(--pm-foreground));
   }
 
   .pm-checkbox-description {
-    margin-block-start: var(--pm-space-1);
-    font-size: var(--pm-text-xs);
-    line-height: var(--pm-leading-tight);
     color: hsl(var(--pm-muted-foreground));
-  }
-
-  /* Description-only fields have no label above their first line. */
-  .pm-checkbox-description:first-child {
-    margin-block-start: 0;
-    line-height: max(var(--pm-checkbox-size), calc(var(--pm-text-xs) * var(--pm-leading-tight)));
   }
 
   /* Disabled field affordance */
@@ -135,4 +118,46 @@
   .pm-checkbox-field[data-disabled="true"] .pm-checkbox-text {
     opacity: var(--pm-opacity-disabled);
   }
+}
+
+/* Field geometry is scoped outside the component layer so ordinary host
+ * label/span styles cannot replace the first-line alignment contract.
+ * Preserve natural text leading and offset only the shorter of the control
+ * and the first line. Help text never contributes to that offset. */
+.pm-checkbox-field[data-align] {
+  --_pm-checkbox-first-line: calc(var(--pm-text-sm) * var(--pm-leading-base));
+  display: flex;
+  align-items: flex-start;
+}
+
+.pm-checkbox-field[data-align="description"] {
+  --_pm-checkbox-first-line: calc(var(--pm-text-xs) * var(--pm-leading-tight));
+}
+
+.pm-checkbox-field > .pm-checkbox {
+  align-self: flex-start;
+  margin-block-start: max(var(--pm-space-0), calc((var(--_pm-checkbox-first-line) - var(--pm-checkbox-size)) / 2));
+}
+
+.pm-checkbox-field > .pm-checkbox-text {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  padding-block-start: max(var(--pm-space-0), calc((var(--pm-checkbox-size) - var(--_pm-checkbox-first-line)) / 2));
+}
+
+.pm-checkbox-field .pm-checkbox-label {
+  font-size: var(--pm-text-sm);
+  font-weight: var(--pm-font-weight-medium);
+  line-height: var(--pm-leading-base);
+}
+
+.pm-checkbox-field .pm-checkbox-description {
+  margin-block-start: var(--pm-space-1);
+  font-size: var(--pm-text-xs);
+  line-height: var(--pm-leading-tight);
+}
+
+.pm-checkbox-field[data-align="description"] .pm-checkbox-description {
+  margin-block-start: 0;
 }

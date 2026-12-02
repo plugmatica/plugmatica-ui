@@ -35,7 +35,7 @@ export default function BreadcrumbCollapsedDemo() {
       <p className="text-sm text-muted-foreground" role="status">
         {collapsed
           ? "The ellipsis is an intentionally non-interactive placeholder; use the button to reveal the path."
-          : "All levels are visible. Collapse them again to see the explicit placeholder."}
+          : "The complete path is restored. Narrow containers may still show responsive overflow. Collapse levels to restore the explicit placeholder."}
       </p>
     </Stack>
   );

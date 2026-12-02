@@ -42,6 +42,19 @@ describe("Breadcrumb Component", () => {
     expect(navigate).toHaveBeenCalledWith("/reports?year=2026");
   });
 
+  it("keeps short paths intrinsic and restores deep-path overflow when ancestors are added", () => {
+    const short = [
+      { label: "Developer MCP", href: "/" },
+      { label: "Overview", isCurrent: true },
+    ];
+    const { rerender } = render(<Breadcrumb items={short} />);
+    expect(screen.getByRole("navigation")).toHaveAttribute("data-breadcrumb-short");
+    expect(screen.getByRole("link", { name: "Developer MCP" })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    rerender(<Breadcrumb items={[short[0], { label: "Tools", href: "/tools" }, short[1]]} />);
+    expect(screen.getByRole("navigation")).not.toHaveAttribute("data-breadcrumb-short");
+  });
+
   it("renders custom separator", () => {
     const items = [
       { label: "Home", href: "/" },

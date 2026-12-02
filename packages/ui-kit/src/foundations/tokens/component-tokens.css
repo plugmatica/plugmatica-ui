@@ -974,7 +974,8 @@ or semantic tokens.
   --pm-nav-transition-ease: var(--pm-ease-standard);
 
   /* Sidebar */
-  --pm-sidebar-top-offset: var(--pm-topbar-height, 0px);
+  /* Standalone shells start at the viewport edge; shared Topbars opt in. */
+  --pm-sidebar-top-offset: 0px;
   --pm-sidebar-width: 12.5rem;
   --pm-sidebar-width-mobile: 18rem;
   --pm-sidebar-width-icon: 3rem;
@@ -1056,7 +1057,7 @@ or semantic tokens.
 
   /* Breadcrumb: additive aliases keep typography and root optical spacing locally overridable. */
   --pm-breadcrumb-font-size: var(--pm-text-sm);
-  --pm-breadcrumb-root-optical-padding-top: var(--pm-space-0_5);
+  --pm-breadcrumb-root-optical-padding-top: var(--pm-space-0);
   --pm-breadcrumb-fg: hsl(var(--pm-muted-foreground));
   --pm-breadcrumb-fg-active: hsl(var(--pm-foreground));
   --pm-breadcrumb-gap: var(--pm-space-2);
@@ -1064,7 +1065,7 @@ or semantic tokens.
   --pm-breadcrumb-root-gap: var(--pm-space-1);
   --pm-breadcrumb-item-height: var(--pm-size-2);
   --pm-breadcrumb-icon-size: var(--pm-indicator-3);
-  --pm-breadcrumb-home-icon-offset-y: 1px;
+  --pm-breadcrumb-home-icon-offset-y: var(--pm-space-0);
   --pm-breadcrumb-separator-size: var(--pm-indicator-3);
   --pm-breadcrumb-separator-fg: hsl(var(--pm-muted-foreground));
   --pm-breadcrumb-parent-max-width: 14rem;

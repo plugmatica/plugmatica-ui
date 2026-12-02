@@ -11,7 +11,7 @@ The check reads the built `packages/ui-kit/dist/components.css` and `styles.css`
 It requires a recent Chromium or Google Chrome executable on `PATH` (or set
 `CHROMIUM_PATH` to its full path). It does not download a browser, install any
 new npm dependency, start a server, or open a listening debugging socket.
-Normal local and CI runs retain the browser sandbox. The explicit
+Normal runs retain the browser sandbox. The explicit
 `UI_GEOMETRY_NO_SANDBOX=1` escape hatch is for restricted/root-only isolated
 containers only; do not use it for normal development or CI.
 
@@ -29,10 +29,19 @@ semantic variants and List resets against ordinary unlayered prose CSS;
 Calendar and Agenda typography with large host fonts; and the actual tab
 scroll/overflow helpers in both directions. React event and mobile autofill
 behaviour remain separate mounted/manual acceptance requirements.
+Field fixtures mirror the actual label wrappers and hidden form inputs, and compare the first-line alignment before and after adding wrapped help, including ordinary unlayered host prose. Breadcrumb fixtures exercise explicit omission inside a start-aligned Stack at wide and narrow widths, real Home icon geometry and two-item paths in nested header rows (including growing and content-sized Stacks). Graph fixtures include its unchanged-copy source stylesheet and verify node typography, subtitle wrapping, accent framing and multiport minimum height.
+Sidebar fixtures check viewport-top placement by default, explicit shared
+Topbar and custom offsets, matching gap heights, header/footer containment,
+and bounded embedded layouts. Both sides and desktop collapse modes are
+covered.
 The assertions allow one CSS pixel for fractional layout rounding. Each case
 fails on a measured geometry error; missing Chromium and missing builds also
-fail. The verification workflow runs this after `pnpm verify` builds the
-packages. Mounted React contracts remain in the component Vitest tests: this
+fail. Run this locally after `pnpm verify` builds the packages, before merging
+component layout changes and before approving a release. It is temporarily
+separate from the automatic GitHub verification workflow because the hosted
+browser transport has proved unreliable. Do not treat a missing browser or
+failed layout assertion as a passing local check. Browser transport errors
+report the process exit status and captured stderr for diagnosis. Mounted React contracts remain in the component Vitest tests: this
 suite does not replace event, accessibility, portal, keyboard or visual review.
 When changing component markup, update its matching geometry fixture as needed.
 

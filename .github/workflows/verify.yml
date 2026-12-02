@@ -25,7 +25,7 @@ jobs:
           test "$(pnpm --version)" = 10.33.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm verify
-      - run: pnpm verify:geometry
+      # Browser geometry is a separate local acceptance gate; see RELEASING.md.
       - run: pnpm storybook:verify
       - run: pnpm security:check
       - run: git diff --exit-code

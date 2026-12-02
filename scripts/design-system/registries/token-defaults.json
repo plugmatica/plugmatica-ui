@@ -692,8 +692,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-breadcrumb-root-optical-padding-top",
-    "value": "var(--pm-space-0_5)",
-    "purpose": "Replace two duplicated 2px root text optical offsets with one governed component alias"
+    "value": "var(--pm-space-0)",
+    "purpose": "Optional root link optical adjustment, zero by default for shared vertical centering"
   },
   {
     "status": "implemented",

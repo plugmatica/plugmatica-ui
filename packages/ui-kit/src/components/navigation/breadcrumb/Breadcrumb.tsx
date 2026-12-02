@@ -168,6 +168,7 @@ export const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(
         ref={ref}
         aria-label={t("breadcrumb.label")}
         className={cn("pm-breadcrumb", className)}
+        data-breadcrumb-short={items.length <= 2 ? "" : undefined}
         {...props}
       >
         <ol className={cn("pm-breadcrumb-list", listClassName)}>
