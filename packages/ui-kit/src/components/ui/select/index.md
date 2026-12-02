@@ -51,6 +51,10 @@ For server-backed collections, the caller supplies the current page and keeps th
 
 Opening the searchable popup focuses its input; `aria-controls` links the expanded trigger to its results list. The component does not fetch data or paginate by itself. When you use `onSearchValueChange`, **the supplied options are rendered as provided** rather than being filtered again by UI Kit. Keep the selected option in `options` when paging or changing queries so the collapsed trigger preserves its label. Only the caller can know how an ID maps to its label.
 
+### Layout and direction
+
+Trigger, dropdown and options include their borders and padding in sizing without Tailwind preflight. Options wrap within the available popup width, and the selected indicator uses inline-start placement. Supply `dir="rtl"` on `Select` to mirror an explicitly directed control and its portalled popup, including searchable mode.
+
 ### Accessibility
 
 - Provide a visible field label (with `triggerProps.id` or `aria-labelledby`), or `aria-label` when a visible label is impossible.

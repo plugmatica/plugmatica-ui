@@ -7,7 +7,7 @@ export default function PageHeaderNarrowDemo() {
   const widthId = React.useId();
 
   return (
-    <Stack gap="sm">
+    <Stack align="stretch" gap="sm">
       <label htmlFor={widthId}>Preview container width: {previewWidth} px</label>
       <input
         id={widthId}

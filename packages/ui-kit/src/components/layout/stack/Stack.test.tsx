@@ -4,15 +4,27 @@ import { describe, expect, it } from "vitest";
 import { HStack, Stack } from "./Stack";
 
 describe("Stack", () => {
-  it("stretches a column by default and starts a row by default", () => {
+  it("starts both column and row stacks by default", () => {
     const { rerender } = render(<Stack data-testid="stack">Content</Stack>);
-    expect(screen.getByTestId("stack")).toHaveAttribute("data-align", "stretch");
+    expect(screen.getByTestId("stack")).toHaveAttribute("data-direction", "column");
+    expect(screen.getByTestId("stack")).toHaveAttribute("data-align", "start");
     expect(screen.getByTestId("stack")).toHaveAttribute("data-gap", "md");
     expect(screen.getByTestId("stack")).toHaveAttribute("data-justify", "start");
     expect(screen.getByTestId("stack")).toHaveAttribute("data-wrap", "nowrap");
     rerender(<Stack direction="row" data-testid="stack">Content</Stack>);
     expect(screen.getByTestId("stack")).toHaveAttribute("data-direction", "row");
     expect(screen.getByTestId("stack")).toHaveAttribute("data-align", "start");
+  });
+
+  it.each(["column", "row"] as const)("preserves explicit cross-axis alignment for %s stacks", (direction) => {
+    const { rerender } = render(<Stack direction={direction} align="stretch" data-testid="stack">Content</Stack>);
+    const stack = screen.getByTestId("stack");
+    for (const align of ["stretch", "start", "center", "end", "baseline"] as const) {
+      rerender(<Stack direction={direction} align={align} data-testid="stack">Content</Stack>);
+      expect(stack).toHaveAttribute("data-align", align);
+    }
+    rerender(<Stack direction={direction} data-testid="stack">Content</Stack>);
+    expect(stack).toHaveAttribute("data-align", "start");
   });
 
   it("HStack always selects row direction but preserves explicit alignment", () => {

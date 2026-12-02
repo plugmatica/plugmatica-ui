@@ -35,10 +35,13 @@
 .pm-graph-node {
   box-sizing: border-box;
   position: relative;
+  display: flex;
+  flex-direction: column;
   --pm-graph-node-accent: var(--pm-color-border, hsl(var(--pm-border)));
   min-width: 220px;
   max-width: 280px;
   border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-inline-start: calc(var(--pm-border-width-1) + var(--pm-border-width-2)) solid var(--pm-graph-node-accent);
   border-radius: var(--pm-radius-2xl);
   background: var(--pm-color-surface, hsl(var(--pm-card)));
   box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%));
@@ -74,13 +77,6 @@
 }
 .pm-graph-node[data-density="compact"] .pm-graph-node__title-wrap {
   gap: 1px;
-}
-.pm-graph-node[data-density="compact"] .pm-graph-node__title {
-  font-size: 12px;
-}
-.pm-graph-node[data-density="compact"] .pm-graph-node__subtitle {
-  max-width: 150px;
-  font-size: 9px;
 }
 .pm-graph-node[data-density="compact"] .pm-graph-node__body {
   padding: 6px 10px;
@@ -123,11 +119,10 @@
 }
 .pm-graph-node__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  flex: 1 0 auto;
   gap: 10px;
   padding: 12px 14px;
-  border-left: 3px solid var(--pm-graph-node-accent);
-  border-radius: 11px 0 0 11px;
 }
 .pm-graph-node__icon {
   flex: 0 0 auto;
@@ -151,18 +146,10 @@
   align-items: center;
   margin: -3px -5px -3px 0;
 }
-.pm-graph-node__title {
-  font-size: var(--pm-text-sm);
-  line-height: 1.25;
-  font-weight: 650;
-}
+.pm-graph-node__title,
 .pm-graph-node__subtitle {
-  max-width: 190px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
-  font-size: 10px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 .pm-graph-node__body {
   border-top: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
@@ -207,7 +194,6 @@
   white-space: nowrap;
   pointer-events: none;
   color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
-  font-size: 9px;
   opacity: 0;
   transition: opacity var(--pm-dur-1) ease;
 }

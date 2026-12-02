@@ -7,7 +7,7 @@ sidebar_position: 1
 
 ### Content guidance
 
-`Button` uses tokenized fixed heights by default. For a deliberately multiline selectable row, opt into `multiline`; use `fullWidth` to fill the available row and `justify="between"` to separate leading and trailing content. These props do not change action identity or execution. Ordinary action labels should remain single-line. Structured trigger content is allowed when it is deliberately sized to fit the selected control height (for example a compact two-line identity block in application chrome); use tight line-height and avoid content that makes the button exceed its size contract.
+`Button` uses tokenized fixed heights by default. For a deliberately multiline selectable row, opt into `multiline`; use `fullWidth` to fill the available row and `justify="between"` to separate leading and trailing content. `fullWidth` includes padding and borders in the available width, also with `asChild` and the component-only stylesheet. These props do not change action identity or execution. Ordinary action labels should remain single-line. Structured trigger content is allowed when it is deliberately sized to fit the selected control height (for example a compact two-line identity block in application chrome); use tight line-height and avoid content that makes the button exceed its size contract.
 
 Buttons trigger actions. They support a variety of visual variants and semantic colors, along with sizes, icons, and a built-in loading state. A `fullWidth` single-line label truncates visually inside the available width while retaining its full accessible text; `multiline` opts into wrapping even for long unbroken content.
 

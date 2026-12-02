@@ -171,14 +171,6 @@
     "status": "implemented",
     "track": "A",
     "layer": "component",
-    "name": "--pm-kbd-key-min-size-default",
-    "value": "1.5em",
-    "purpose": "Unspecified-size Kbd keycap fallback relative geometry"
-  },
-  {
-    "status": "implemented",
-    "track": "A",
-    "layer": "component",
     "name": "--pm-kbd-key-min-size-sm",
     "value": "1.6em",
     "purpose": "Small Kbd keycap proportional minimum width and height"
@@ -222,14 +214,6 @@
     "name": "--pm-kbd-separator-fg",
     "value": "hsl(var(--pm-muted-foreground))",
     "purpose": "Shortcut separator semantic muted foreground"
-  },
-  {
-    "status": "implemented",
-    "track": "A",
-    "layer": "component",
-    "name": "--pm-kbd-variant-border-foreground-mix",
-    "value": "15%",
-    "purpose": "Semantic variant border contrast overlay proportion from existing CSS"
   },
   {
     "status": "implemented",
@@ -708,8 +692,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-breadcrumb-root-optical-padding-top",
-    "value": "var(--pm-space-0_5)",
-    "purpose": "Replace two duplicated 2px root text optical offsets with one governed component alias"
+    "value": "var(--pm-space-0)",
+    "purpose": "Optional root link optical adjustment, zero by default for shared vertical centering"
   },
   {
     "status": "implemented",
@@ -1020,8 +1004,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-toast-icon-block-offset",
-    "value": "var(--pm-space-0_5)",
-    "purpose": "Keep existing Toast icon block offset design decision scoped and overrideable; no default density change"
+    "value": "var(--pm-space-0)",
+    "purpose": "Remove the fixed Toast offset by default; keep an explicit scoped override for custom layouts"
   },
   {
     "status": "implemented",
@@ -1068,8 +1052,8 @@
     "track": "A",
     "layer": "component",
     "name": "--pm-toast-close-inset",
-    "value": "var(--pm-space-2)",
-    "purpose": "Keep existing Toast close inset design decision scoped and overrideable; no default density change"
+    "value": "var(--pm-space-0)",
+    "purpose": "Remove the fixed Toast offset by default; keep an explicit scoped override for custom layouts"
   },
   {
     "status": "implemented",

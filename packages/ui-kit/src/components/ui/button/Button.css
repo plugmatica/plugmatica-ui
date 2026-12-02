@@ -327,7 +327,8 @@
     @apply h-full w-full;
   }
 
-  .pm-btn[data-full-width] { inline-size: 100%; min-inline-size: 0; }
+  /* Include padding and borders in the width even without Tailwind preflight. */
+  .pm-btn[data-full-width] { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
   .pm-btn[data-full-width] .pm-btn-content { inline-size: 100%; min-inline-size: 0; }
   /* Keep a single-line action inside its control without clipping multiline rows. */
   .pm-btn[data-full-width]:not([data-multiline]) .pm-btn-label {

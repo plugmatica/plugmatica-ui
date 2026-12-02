@@ -89,6 +89,7 @@ export const Switch = React.forwardRef<
     return (
       <label
         className="pm-switch-field"
+        data-align={hasLabel ? "label" : "description"}
         data-disabled={disabled ? "true" : undefined}
       >
         {control}

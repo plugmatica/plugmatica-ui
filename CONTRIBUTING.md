@@ -35,9 +35,14 @@ run the following before submitting a pull request:
 
 ```bash
 pnpm verify
+pnpm verify:geometry
 pnpm storybook:verify
 pnpm security:check
 ```
+
+Run [browser geometry verification](scripts/geometry/README.md) locally with a
+working Chromium/Chrome installation. This browser-specific gate is separate
+from automatic GitHub verification; report any failure rather than bypassing it.
 
 Describe the problem, intended public API changes, tests actually run and any
 remaining coverage limits. Include visual examples for relevant changes. A

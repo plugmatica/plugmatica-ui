@@ -4,7 +4,7 @@ import { useState } from "react";
 export default function DatePickerControlledDemo() {
   const [value, setValue] = useState<Date | undefined>(new Date(2026, 8, 9));
   return (
-    <Stack gap="sm">
+    <Stack align="stretch" gap="sm">
       <label htmlFor="controlled-delivery" className="text-sm font-medium">Controlled delivery date</label>
       <DatePicker
         id="controlled-delivery"

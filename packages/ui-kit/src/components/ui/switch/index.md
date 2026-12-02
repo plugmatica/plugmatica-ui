@@ -24,6 +24,10 @@ Switch is a Radix-backed binary control for independently enabling or disabling 
 
 <!-- AUTO_PROPS -->
 
+### Layout and direction
+
+The track aligns with the first line of its label (or standalone description), without changing label leading or moving when help text wraps. In an RTL `dir` scope, the checked thumb moves to the inline-end, mirroring the LTR track; no direction-specific styling is required from consumers.
+
 ### Accessibility
 
 - Radix provides keyboard focus, Space toggling and checked/disabled semantics. Include a descriptive visible `label` or provide `aria-label` / `aria-labelledby` for bare switches.

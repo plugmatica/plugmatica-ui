@@ -912,13 +912,13 @@ or semantic tokens.
   --pm-toast-description-font-size-lg: var(--pm-text-sm);
   --pm-toast-column-gap: var(--pm-space-3);
   --pm-toast-row-gap: var(--pm-space-1);
-  --pm-toast-icon-block-offset: var(--pm-space-0_5);
+  --pm-toast-icon-block-offset: var(--pm-space-0);
   --pm-toast-content-gap: var(--pm-space-1);
   --pm-toast-title-weight: var(--pm-font-weight-semibold);
   --pm-toast-description-fg: hsl(var(--pm-muted-foreground));
   --pm-toast-description-line-height: var(--pm-leading-relaxed);
   --pm-toast-actions-block-gap: var(--pm-space-2);
-  --pm-toast-close-inset: var(--pm-space-2);
+  --pm-toast-close-inset: var(--pm-space-0);
   --pm-toast-close-reserve: var(--pm-btn-height-sm);
   --pm-toast-accent-success: hsl(var(--pm-success));
   --pm-toast-accent-warning: hsl(var(--pm-warning));
@@ -974,7 +974,8 @@ or semantic tokens.
   --pm-nav-transition-ease: var(--pm-ease-standard);
 
   /* Sidebar */
-  --pm-sidebar-top-offset: var(--pm-topbar-height, 0px);
+  /* Standalone shells start at the viewport edge; shared Topbars opt in. */
+  --pm-sidebar-top-offset: 0px;
   --pm-sidebar-width: 12.5rem;
   --pm-sidebar-width-mobile: 18rem;
   --pm-sidebar-width-icon: 3rem;
@@ -1053,11 +1054,10 @@ or semantic tokens.
   --pm-tabs-disabled-opacity: var(--pm-opacity-disabled);
   --pm-tabs-transition-duration: var(--pm-dur-2);
   --pm-tabs-transition-ease: var(--pm-ease-standard);
-  --pm-tabs-overflow-fade-size: var(--pm-space-6);
 
   /* Breadcrumb: additive aliases keep typography and root optical spacing locally overridable. */
   --pm-breadcrumb-font-size: var(--pm-text-sm);
-  --pm-breadcrumb-root-optical-padding-top: var(--pm-space-0_5);
+  --pm-breadcrumb-root-optical-padding-top: var(--pm-space-0);
   --pm-breadcrumb-fg: hsl(var(--pm-muted-foreground));
   --pm-breadcrumb-fg-active: hsl(var(--pm-foreground));
   --pm-breadcrumb-gap: var(--pm-space-2);
@@ -1065,7 +1065,7 @@ or semantic tokens.
   --pm-breadcrumb-root-gap: var(--pm-space-1);
   --pm-breadcrumb-item-height: var(--pm-size-2);
   --pm-breadcrumb-icon-size: var(--pm-indicator-3);
-  --pm-breadcrumb-home-icon-offset-y: 1px;
+  --pm-breadcrumb-home-icon-offset-y: var(--pm-space-0);
   --pm-breadcrumb-separator-size: var(--pm-indicator-3);
   --pm-breadcrumb-separator-fg: hsl(var(--pm-muted-foreground));
   --pm-breadcrumb-parent-max-width: 14rem;
@@ -1395,14 +1395,12 @@ or semantic tokens.
   /* Relative keycap geometry retains the current 0.85em / em-based scale.
      Values are Kbd-owned because em units intentionally follow Kbd size. */
   --pm-kbd-glyph-font-scale: 0.85em;
-  --pm-kbd-key-min-size-default: 1.5em;
   --pm-kbd-key-min-size-sm: 1.6em;
   --pm-kbd-key-min-size-md: 1.8em;
   --pm-kbd-key-min-size-lg: 2em;
   --pm-kbd-key-line-height: var(--pm-leading-none);
   --pm-kbd-key-shadow: 0 var(--pm-border-width-1) 0 hsl(var(--pm-foreground) / 0.05);
   --pm-kbd-separator-fg: hsl(var(--pm-muted-foreground));
-  --pm-kbd-variant-border-foreground-mix: 15%;
 
   /* Collapsible motion follows the existing animation contract. */
   --pm-collapsible-motion-duration: var(--pm-dur-2);

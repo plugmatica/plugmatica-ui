@@ -20,6 +20,7 @@ The `variant` options are `neutral` (default), `info`, `success`, `warning` and 
 
 {{ src: "feedback/banner/demo/neutral" title: "Neutral notice" description: "Minimal persistent information, with no live announcement or dismiss action." }}
 {{ src: "feedback/banner/demo/with-action" title: "Banner with an action" description: "An in-banner button changes local version state; applying the sample update does not restart an app." }}
+{{ src: "feedback/banner/demo/alignment" title: "Message and icon alignment" description: "Compare a description-only banner with an action, a title and description with a dismiss control, and an icon-free message." }}
 {{ src: "feedback/banner/demo/success" title: "Success after an action" description: "Local draft saving reveals a success banner; role=status is used only for this dynamic confirmation." }}
 {{ src: "feedback/banner/demo/dismissible" title: "Dismiss and restore" description: "Caller-owned visibility is updated by onClose and can be restored." }}
 {{ src: "feedback/banner/demo/danger" title: "Error and retry" description: "Simulated retry and expandable diagnostics demonstrate meaningful error recovery without network access." }}
@@ -34,7 +35,7 @@ The `variant` options are `neutral` (default), `info`, `success`, `warning` and 
 - **Icon:** A non-neutral variant uses its intent icon when `icon` is omitted. Pass a custom React node to replace it, or `icon={null}` to deliberately suppress it. Icons are decorative (`aria-hidden`).
 - **Content:** `title`, `description` and `children` accept React nodes. A numeric `0` is valid content. `children` can add advanced content below the description.
 - **Actions:** Supply an interactive `action` node (usually a Button with a real handler). `onClose` **does not hide** the Banner; it renders an accessible dismiss button and calls your callback so your state can remove it.
-- **Layout:** The actions wrap according to the banner's **own container width**, not the browser viewport. In the component-only CSS export, layout utilities like `flex` or width classes require the host's utility CSS; Banner's own `.pm-banner` styling is included.
+- **Layout:** The leading icon, message group and actions are vertically centered within their row. The icon and message stay together when actions wrap according to the banner's **own container width**, not the browser viewport. In the component-only CSS export, layout utilities like `flex` or width classes require the host's utility CSS; Banner's own `.pm-banner` styling is included.
 - **Styling:** Existing `--pm-banner-*` tokens control the layout and intent appearance. `className`, `style`, `data-*` and native ARIA attributes remain forwarded to the root.
 
 ### Accessibility

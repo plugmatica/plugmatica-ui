@@ -112,6 +112,36 @@ function contrastRatio(
 }
 
 describe("CSS and token contracts", () => {
+  it("includes button borders and padding in explicit full width without preflight", () => {
+    const css = read("src/components/ui/button/Button.css");
+    const rule = cssBlock(css, ".pm-btn[data-full-width] {");
+    expect(rule).toMatch(/box-sizing:\s*border-box\s*;/);
+    expect(rule).toMatch(/inline-size:\s*100%\s*;/);
+  });
+  it("centers Callout row content without SVG baseline spacing or icon offset", () => {
+    const css = read("src/components/feedback/callout/Callout.css");
+    expect(cssBlock(css, ".pm-callout {")).toMatch(/align-items:\s*center\s*;/);
+    const icon = cssBlock(css, ".pm-callout-icon {");
+    expect(icon).toMatch(/display:\s*flex\s*;/);
+    expect(icon).toMatch(/align-items:\s*center\s*;/);
+    expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
+    const narrow = cssBlock(css, "@container pm-callout (max-width: 34rem)");
+    expect(cssBlock(narrow, ".pm-callout-body {")).toMatch(/flex-basis:\s*0\s*;/);
+    const compact = cssBlock(css, "@container pm-callout (max-width: 24rem)");
+    expect(cssBlock(compact, ".pm-callout-actions > .pm-btn {")).toMatch(/box-sizing:\s*border-box\s*;/);
+  });
+  it("centers Banner content and keeps its icon beside the message at narrow widths", () => {
+    const css = read("src/components/feedback/banner/Banner.css");
+    expect(cssBlock(css, ".pm-banner {")).toMatch(/align-items:\s*center\s*;/);
+    const icon = cssBlock(css, ".pm-banner-icon {");
+    expect(icon).toMatch(/display:\s*flex\s*;/);
+    expect(icon).toMatch(/align-items:\s*center\s*;/);
+    expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
+    const narrow = cssBlock(css, "@container pm-banner (max-width: 34rem)");
+    expect(cssBlock(narrow, ".pm-banner-body {")).toMatch(/flex-basis:\s*0\s*;/);
+    const compact = cssBlock(css, "@container pm-banner (max-width: 24rem)");
+    expect(cssBlock(compact, ".pm-banner-actions > .pm-btn:not(.pm-banner-close) {")).toMatch(/box-sizing:\s*border-box\s*;/);
+  });
   it("loads the shared Tailwind configuration and token graph from both shipping entries", () => {
     const config = read("tailwind.config.js");
     expect(config).toContain("export default");
@@ -469,7 +499,6 @@ describe("CSS and token contracts", () => {
       ["src/components/navigation/breadcrumb/Breadcrumb.css", "pm-breadcrumb"],
       ["src/components/navigation/stepper/Stepper.css", "pm-stepper"],
       ["src/components/navigation/pagination/Pagination.css", "pm-pagination"],
-      ["src/components/navigation/tabs/Tabs.css", "pm-tabs"],
       ["src/components/layout/page-header/PageHeader.css", "pm-page-header"],
       ["src/components/feedback/banner/Banner.css", "pm-banner"],
       ["src/components/feedback/callout/Callout.css", "pm-callout"],
@@ -485,6 +514,27 @@ describe("CSS and token contracts", () => {
       expect(source).toContain("container-type: inline-size");
       expect(source).toContain(`@container ${name}`);
     }
+
+    // Tabs responds to actual list overflow rather than a fixed container
+    // breakpoint. Preserve the intrinsic shrink/scroll contract; the mounted
+    // Tabs tests and verify:geometry cover visibility and scroll behaviour.
+    const tabs = read("src/components/navigation/tabs/Tabs.css");
+    const strip = cssBlock(tabs, ".pm-tabs-strip {");
+    expect(strip).toMatch(/display:\s*flex\s*;/);
+    expect(strip).toMatch(/inline-size:\s*100%\s*;/);
+    expect(strip).toMatch(/min-inline-size:\s*0\s*;/);
+    expect(strip).toMatch(/box-sizing:\s*border-box\s*;/);
+    const list = cssBlock(tabs, ".pm-tabs-strip .pm-tabs-list {");
+    expect(list).toMatch(/flex:\s*1\s+1\s+0%\s*;/);
+    expect(list).toMatch(/min-inline-size:\s*0\s*;/);
+    expect(list).toMatch(/box-sizing:\s*border-box\s*;/);
+    const horizontal = cssBlock(tabs, '.pm-tabs-list[data-orientation="horizontal"] {');
+    expect(horizontal).toMatch(/overflow-x:\s*auto\s*;/);
+    expect(horizontal).toMatch(/overflow-y:\s*hidden\s*;/);
+    expect(horizontal).toMatch(/overscroll-behavior-inline:\s*contain\s*;/);
+    const control = cssBlock(tabs, ".pm-tabs-scroll-control {");
+    expect(control).toMatch(/flex:\s*0\s+0\s+auto\s*;/);
+    expect(tabs).not.toMatch(/(?:-webkit-)?mask-image\s*:/);
   });
 
   it("keeps resilience and theme contracts reachable from shipping CSS", () => {

@@ -15,7 +15,7 @@ export default function PaginationBasicDemo() {
   const visible = records.slice((page - 1) * pageSize, page * pageSize);
 
   return (
-    <Stack gap="md">
+    <Stack align="stretch" gap="md">
       <ul aria-label="Workspace settings on the selected page" className="list-disc space-y-1 pl-5 text-sm">
         {visible.map((record) => <li key={record}>{record}</li>)}
       </ul>

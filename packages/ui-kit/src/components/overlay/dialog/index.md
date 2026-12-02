@@ -58,6 +58,8 @@ The content width respects `size="sm" | "md" | "lg" | "xl"` and is capped to the
 
 Component defaults inherit foundation tokens. Override only the relevant surface; for example, `--pm-dialog-viewport-inset`, `--pm-dialog-header-action-gap`, `--pm-dialog-footer-gap`, `--pm-dialog-close-inset` and `--pm-dialog-description-gap` can be set on an ancestor or a scoped dialog class. These keep existing defaults unchanged. A nested Select uses its own portal layer above the modal; do not set custom z-index values in your demo.
 
+When `closeButton` is enabled, a visible header reserves the close control's row; a headerless dialog (with `accessibleTitle`) reserves space above its body or footer. Even a short visible heading cannot cause the close control to overlap subsequent content.
+
 ### API reference
 
 <!-- AUTO_PROPS -->

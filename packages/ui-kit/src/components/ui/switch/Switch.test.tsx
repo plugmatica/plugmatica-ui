@@ -37,6 +37,7 @@ describe("Switch (mounted Radix component)", () => {
     );
     const control = screen.getByRole("switch", { name: "Weekly digest" });
     expect(control).toHaveAttribute("aria-labelledby", "weekly-label");
+    expect(control.closest(".pm-switch-field")).toHaveAttribute("data-align", "label");
     expect(control).toHaveAttribute("aria-describedby", "extra-help weekly-description");
     expect(document.getElementById("weekly-description")).toHaveTextContent("Only relevant updates");
   });
@@ -72,6 +73,7 @@ describe("Switch (mounted Radix component)", () => {
   it("uses caller naming in description-only field mode", () => {
     render(<Switch aria-label="Background sync" description="Runs locally" />);
     const control = screen.getByRole("switch", { name: "Background sync" });
+    expect(control.closest(".pm-switch-field")).toHaveAttribute("data-align", "description");
     const descriptionId = control.getAttribute("aria-describedby");
     expect(descriptionId).toBeTruthy();
     expect(document.getElementById(descriptionId!)).toHaveTextContent("Runs locally");

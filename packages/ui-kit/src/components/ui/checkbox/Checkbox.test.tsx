@@ -27,6 +27,13 @@ describe("Checkbox", () => {
       "Send operational updates by email.",
     );
   });
+  it("anchors field geometry to the label or standalone description", () => {
+    const { rerender } = render(<Checkbox label="Channels" description="Select all available channels" />);
+    expect(screen.getByRole("checkbox", { name: "Channels" }).closest(".pm-checkbox-field")).toHaveAttribute("data-align", "label");
+    rerender(<Checkbox aria-label="Channels" description="Select all available channels" />);
+    expect(screen.getByRole("checkbox", { name: "Channels" }).closest(".pm-checkbox-field")).toHaveAttribute("data-align", "description");
+  });
+
 });
 
 // These mounted-component contracts require the UI Kit Vitest workspace;

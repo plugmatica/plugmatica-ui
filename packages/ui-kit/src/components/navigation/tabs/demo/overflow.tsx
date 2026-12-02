@@ -11,6 +11,7 @@ const items = [
 export default function TabsOverflowDemo() {
   const [narrow, setNarrow] = useState(true);
   const [value, setValue] = useState("overview");
+  const [rtl, setRtl] = useState(false);
 
   return (
     <div className="w-full space-y-3">
@@ -22,7 +23,10 @@ export default function TabsOverflowDemo() {
       >
         {narrow ? "Expand preview" : "Constrain preview"}
       </Button>
-      <div className={narrow ? "w-64 max-w-full" : "w-full"}>
+      <Button variant="outlined" size="sm" aria-pressed={rtl} onClick={() => setRtl(current => !current)}>
+        {rtl ? "Use LTR" : "Use RTL"}
+      </Button>
+      <div dir={rtl ? "rtl" : "ltr"} className={narrow ? "w-64 max-w-full" : "w-full"}>
         <Tabs
           items={items}
           value={value}
@@ -31,7 +35,7 @@ export default function TabsOverflowDemo() {
         />
       </div>
       <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        Selected: {value}. On a narrow screen, scroll the tab list horizontally to reach later sections.
+        Selected: {value}. Use scroll arrows or More tabs to reach later sections. Scrolling alone does not change the selection.
       </p>
     </div>
   );

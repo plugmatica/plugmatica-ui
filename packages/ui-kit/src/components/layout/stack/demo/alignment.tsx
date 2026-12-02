@@ -6,7 +6,7 @@ export default function StackAlignmentDemo() {
   const [justify, setJustify] = React.useState<StackJustify>("between");
 
   return (
-    <Stack gap="md" className="w-full max-w-lg">
+    <Stack align="stretch" gap="md" className="w-full max-w-lg">
       <Stack direction="row" gap="md" wrap>
         <label className="flex flex-col gap-1 text-sm" htmlFor="stack-align-demo">
           Cross axis (align)

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 ### When to use
 
-- Use a **column Stack** for groups of related fields, help text and feedback. Children stretch across the column by default; opt into `align="start"` for content-sized children.
+- Use a **column Stack** for groups of related fields, help text and feedback. Children keep their natural cross-axis size by default. Use `align="stretch"` for forms, tables or other layouts that need children to fill the available width.
 - Use a **row Stack/HStack** for toolbars, tags and inline actions. Rows default to `align="start"`; set `align="center"` when controls need their centers aligned.
 - Use `wrap` when a row should reflow onto multiple lines, rather than clipping children on narrow screens. `Stack` does **not** expose breakpoint-specific direction props. For changes between one- and two-dimensional layout, prefer `Grid` or an explicit host rule in the appropriate CSS layer; a Tailwind `md:flex-row` utility alone may not override Stack's component-layer `flex-direction`.
 - Use nested stacks to combine a form column with local action rows. Use semantic form controls and landmarks _inside_ Stack; Stack renders a plain `div`.
@@ -20,20 +20,38 @@ sidebar_position: 1
 | ------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `direction`                           | `"column"`                                | Main axis (`"row"` for horizontal). `HStack` always sets `"row"`.                                                                             |
 | `gap`                                 | `"md"`                                    | `none` / `xs` / `sm` / `md` / `lg` / `xl`. Defaults to 12px through `--pm-stack-gap-md`.                                                      |
-| `align`                               | `"stretch"` in columns; `"start"` in rows | Cross axis: `start`, `center`, `end`, `stretch`, `baseline`.                                                                                  |
+| `align`                               | `"start"` | Cross axis: `start`, `center`, `end`, `stretch`, `baseline`.                                                                                  |
 | `justify`                             | `"start"`                                 | Main axis: `start`, `center`, `end`, `between`, `around`, `evenly`.                                                                           |
 | `wrap`                                | `false`                                   | Wraps a row's items; wrap may still be needed with width constraints.                                                                         |
 | `fullWidth`                           | `false`                                   | Sets logical inline size to 100%; includes token padding in the total width in **both** stylesheet entrypoints.                               |
 | `grow` / `shrink`                     | `false`                                   | `grow` fills available flex space and implies `shrink`; `shrink` sets `min-inline-size: 0` for truncating long content.                       |
 | `padding` / `paddingBlock` / `indent` | Unset                                     | Shared token spacing; block padding overrides those sides of `padding`, and `indent` overrides the **logical inline-start** side (RTL-aware). |
 
-`gap="none"` is a zero-gap technical value; the other gap sizes map to the governed `--pm-stack-gap-{xs,sm,md,lg,xl}` component aliases, which in turn reference the foundation's `--pm-space-*` scale. This keeps existing rendering unchanged while allowing a Stack-only scoped override. Optional `padding`, `paddingBlock` and `indent` use the approved primitives directly; no new padding scale is introduced.
+`gap="none"` is a zero-gap technical value; the other gap sizes map to the governed `--pm-stack-gap-{xs,sm,md,lg,xl}` component aliases, which in turn reference the foundation's `--pm-space-*` scale. This preserves the shared spacing scale while allowing a Stack-only scoped override. Optional `padding`, `paddingBlock` and `indent` use the approved primitives directly; no new padding scale is introduced.
+
+### Sizing children
+
+Stack alignment controls the cross axis, not the size of the Stack itself. A column defaults to `align="start"`, so an ordinary button or link is not stretched to the width of its parent. A child that defines its own width still uses that width. For one full-width button, use `fullWidth`; for a whole column of full-width children, use `align="stretch"`. In a row, stretching affects height rather than width.
+
+```tsx
+<Stack gap="md">
+  <Button>Continue</Button>
+  <Button fullWidth>Save</Button>
+</Stack>
+
+<Stack gap="md" align="stretch">
+  <Input aria-label="Name" />
+  <Button>Submit</Button>
+</Stack>
+```
+
+**Migration from the original 0.1.0 default:** add `align="stretch"` to existing column stacks that depend on implicit stretching, including constrained text/truncation and nested full-width layouts. Existing explicit alignment and `HStack` defaults are unchanged. `fullWidth` on Stack sizes the Stack itself, not all of its children.
 
 ### Examples
 
 The previews below are local: their state stays on the page and **does not persist to a backend**. The rendered controls respond to pointer and keyboard input, and the source beside each preview is the example code.
 
-{{ src: "layout/stack/demo/basic" title: "Column fundamentals" description: "Compare default stretched children with the content-sized align=start alternative using shared gap and padding tokens." }}
+{{ src: "layout/stack/demo/basic" title: "Column fundamentals" description: "Compare content-sized actions by default with an explicitly full-width action and a stretched column." }}
 {{ src: "layout/stack/demo/horizontal" title: "HStack and wrapping" description: "Toggle wrapping to see a filter row reflow on narrow surfaces or become horizontally scrollable." }}
 {{ src: "layout/stack/demo/alignment" title: "Align versus justify" description: "Choose cross-axis and main-axis positioning and watch three differently sized items respond." }}
 {{ src: "layout/stack/demo/constrained" title: "Constrained content and disclosure" description: "Inspect a long identifier without losing the action: grow, shrink, fullWidth, block padding and logical indent." }}

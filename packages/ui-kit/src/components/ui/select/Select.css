@@ -2,6 +2,7 @@
   .pm-select-trigger,
   [data-slot="select-trigger"] {
     display: inline-flex;
+    box-sizing: border-box;
     width: 100%;
     min-width: 0;
     height: var(--pm-select-height-md);
@@ -63,7 +64,7 @@
   [data-slot="select-value"] {
     min-width: 0;
     overflow: hidden;
-    text-align: left;
+    text-align: start;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -91,7 +92,9 @@
   .pm-select-content,
   [data-slot="select-content"] {
     overflow: hidden;
-    min-width: var(--radix-select-trigger-width);
+    box-sizing: border-box;
+    min-inline-size: min(var(--radix-select-trigger-width, var(--pm-space-0)), var(--radix-select-content-available-width, 100vw));
+    max-inline-size: var(--radix-select-content-available-width, 100vw);
     border: var(--pm-border-width-1) solid var(--pm-select-content-border);
     border-radius: var(--pm-select-content-radius);
     background: var(--pm-select-content-bg);
@@ -102,6 +105,7 @@
 
   .pm-select-viewport,
   [data-slot="select-viewport"] {
+    box-sizing: border-box;
     padding: var(--pm-select-content-padding);
   }
 
@@ -117,15 +121,19 @@
   [data-slot="select-item"] {
     position: relative;
     display: flex;
+    box-sizing: border-box;
     width: 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
     cursor: pointer;
     user-select: none;
     align-items: center;
     border-radius: var(--pm-select-item-radius);
-    padding-top: var(--pm-select-item-padding-y);
-    padding-right: var(--pm-select-item-padding-right);
-    padding-bottom: var(--pm-select-item-padding-y);
-    padding-left: var(--pm-select-item-padding-left);
+    padding-block: var(--pm-select-item-padding-y);
+    /* Preserve the existing spacing tokens; the indicator is at inline-start. */
+    padding-inline-start: var(--pm-select-item-padding-left);
+    padding-inline-end: var(--pm-select-item-padding-right);
     color: var(--pm-select-content-fg);
     font-size: var(--pm-text-sm);
     outline: none;
@@ -146,7 +154,7 @@
   .pm-select-item-indicator,
   [data-slot="select-item-indicator"] {
     position: absolute;
-    left: var(--pm-space-2);
+    inset-inline-start: var(--pm-space-2);
     display: flex;
     width: var(--pm-indicator-3);
     height: var(--pm-indicator-3);
@@ -197,6 +205,7 @@
   }
 
   .pm-select-search-content {
+    box-sizing: border-box;
     width: var(--radix-popover-trigger-width);
     min-width: min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)));
     max-width: min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)));
@@ -281,6 +290,7 @@
 
   .pm-select-search-load-more {
     display: inline-flex;
+    box-sizing: border-box;
     width: 100%;
     min-height: var(--pm-select-height-sm);
     align-items: center;

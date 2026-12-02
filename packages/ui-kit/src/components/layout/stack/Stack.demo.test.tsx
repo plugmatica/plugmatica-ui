@@ -1,11 +1,25 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import AlignmentDemo from "./demo/alignment";
+import BasicDemo from "./demo/basic";
 import ConstrainedDemo from "./demo/constrained";
 import HorizontalDemo from "./demo/horizontal";
 import NestedDemo from "./demo/nested";
 
 describe("Stack documentation examples", () => {
+  it("keeps ordinary link actions start-aligned and supports opt-in width", () => {
+    render(<BasicDemo />);
+    const natural = screen.getByRole("link", { name: "See full-width example" });
+    const fullWidth = screen.getByRole("link", { name: "Explicit full-width action" });
+    const stretched = screen.getByRole("link", { name: "Return to content-sized example" });
+    expect(natural).toHaveAttribute("href", "#stack-stretch-example");
+    expect(natural.closest(".pm-stack")).toHaveAttribute("data-align", "start");
+    expect(natural).not.toHaveAttribute("data-full-width");
+    expect(fullWidth.closest(".pm-stack")).toHaveAttribute("data-align", "start");
+    expect(fullWidth).toHaveAttribute("data-full-width");
+    expect(stretched.closest(".pm-stack")).toHaveAttribute("data-align", "stretch");
+  });
+
   it("toggles HStack wrapping and announces the new behavior", () => {
     const { container } = render(<HorizontalDemo />);
     const filters = screen.getByText("Payments").closest(".pm-stack");

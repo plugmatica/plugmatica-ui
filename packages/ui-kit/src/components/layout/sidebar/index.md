@@ -158,6 +158,29 @@ Sidebar ring token; hover/focus should be tested in the live application.
 
 The floating/inset collapsed rail width is derived from `--pm-sidebar-width-icon` plus twice `--pm-sidebar-floating-padding`. Overriding the padding changes both the visible gutter and collapsed shell width. Theme colours continue to derive from Sidebar semantic HSL tokens.
 
+#### Fixed Sidebar and shared Topbar
+
+The default `position="fixed"` places the Sidebar at the top of the viewport
+and extends it to the bottom, without reserving space for a Topbar. The
+Sidebar does not infer whether a host application renders a Topbar from the
+presence of a global height token.
+
+If a host actually renders a full-width, fixed Topbar above the Sidebar,
+explicitly scope the offset to that shell:
+
+```css
+.shell-with-topbar {
+  --pm-sidebar-top-offset: var(--pm-topbar-height);
+}
+```
+
+Apply `shell-with-topbar` to `SidebarProvider` (or a containing element).
+The host remains responsible for positioning its Topbar and main content.
+A different header height can be supplied through the same token. Embedded
+sidebars ignore the viewport offset and remain bounded by their host.
+Applications that previously relied on the implicit Topbar offset should
+opt in explicitly.
+
 ### Demo guidance
 
 The **navigation** demo filters parent and child destinations, updates selection for both top-level and nested leaves, displays an empty-search result, and toggles the rail. These are local preview actions, not real URL navigation. The **collapse** demo compares off-canvas, icon and non-collapsible modes and only shows the trigger when there is something to toggle. The **variants** demo changes the shell presentation and demonstrates independent navigation selection without placeholder menu rows. These examples use local illustrative state, not application routing or persisted preferences.

@@ -24,6 +24,7 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
     const renderContent = () => {
       if (autoParse && typeof children === "string") {
         const parts = separator ? children.split(separator) : [children];
+        if (parts.length === 1) return parts[0].trim();
         return parts.map((part, index) => (
           <React.Fragment key={`${part}-${index}`}>
             <kbd className="pm-kbd-key">{part.trim()}</kbd>

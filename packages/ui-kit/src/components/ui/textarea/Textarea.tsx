@@ -8,6 +8,7 @@ import * as React from "react";
 import { useControllableState } from "../../../foundations/hooks/useControllableState";
 import { cn } from "../../../foundations/lib/cn";
 import { useUiI18n } from "../../../i18n";
+import { resizeTextarea, resetTextareaResize } from "./resizeTextarea";
 
 export type TextareaSize = "sm" | "md" | "lg";
 
@@ -115,6 +116,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const generatedId = React.useId();
 
     const textareaRef = React.useRef<HTMLTextAreaElement | null>(null);
+    const wrapperRef = React.useRef<HTMLDivElement | null>(null);
     React.useImperativeHandle(
       ref,
       () => textareaRef.current as HTMLTextAreaElement,
@@ -142,32 +144,30 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       shouldShowError ? errorId : undefined,
     ].filter(Boolean).join(" ") || undefined;
 
-    // Auto-resize logic
+    // Measure native content on edits and when the available inline width changes.
     React.useLayoutEffect(() => {
-      if (!autoResize || !textareaRef.current) return;
-
       const textarea = textareaRef.current;
-      textarea.style.height = "auto";
+      if (!textarea) return;
+      if (!autoResize) {
+        resetTextareaResize(textarea);
+        return;
+      }
 
-      const computedStyle = window.getComputedStyle(textarea);
-      const lineHeight = Number.parseFloat(computedStyle.lineHeight) || 24;
-      const chromeHeight =
-        (Number.parseFloat(computedStyle.paddingTop) || 0) +
-        (Number.parseFloat(computedStyle.paddingBottom) || 0) +
-        (Number.parseFloat(computedStyle.borderTopWidth) || 0) +
-        (Number.parseFloat(computedStyle.borderBottomWidth) || 0);
-
-      const minHeight = minRows * lineHeight + chromeHeight;
-      const maxHeight = maxRows
-        ? maxRows * lineHeight + chromeHeight
-        : Infinity;
-
-      const newHeight = Math.min(
-        Math.max(textarea.scrollHeight, minHeight),
-        maxHeight,
-      );
-      textarea.style.height = `${newHeight}px`;
-    }, [internalValue, autoResize, size, minRows, maxRows]);
+      const resize = () => resizeTextarea(textarea, minRows, maxRows);
+      resize();
+      const wrapper = wrapperRef.current;
+      if (!wrapper || typeof ResizeObserver === "undefined") return;
+      // Ignore height-only notifications caused by our own resize or the count.
+      let width = wrapper.getBoundingClientRect().width;
+      const observer = new ResizeObserver(() => {
+        const nextWidth = wrapper.getBoundingClientRect().width;
+        if (nextWidth === width) return;
+        width = nextWidth;
+        resize();
+      });
+      observer.observe(wrapper);
+      return () => observer.disconnect();
+    }, [internalValue, autoResize, size, minRows, maxRows, className, props.style, props.wrap]);
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       setInternalValue(e.target.value);
@@ -181,7 +181,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <div className="pm-textarea-group" data-size={size}>
-        <div className="pm-textarea-wrapper">
+        <div ref={wrapperRef} className="pm-textarea-wrapper">
           <textarea
             ref={textareaRef}
             data-size={size}

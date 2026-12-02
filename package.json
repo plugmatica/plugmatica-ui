@@ -32,6 +32,7 @@
     "release:guard": "pnpm run verify:contents && pnpm run verify:protocol --release",
     "release:check": "pnpm run verify && pnpm run storybook:verify && pnpm run release:guard && pnpm run security:check && pnpm run acceptance:ui:packed",
     "storybook:verify": "pnpm run verify:identity && pnpm run storybook:prepare && pnpm run storybook:check:installed && tsc -p tsconfig.storybook.json && pnpm run storybook:build:static",
+    "verify:geometry": "node scripts/geometry/verify.mjs",
     "verify:design": "node scripts/design-system/style-audit.mjs check && node scripts/design-system/token-contract.mjs check && node scripts/design-system/contrast-audit.mjs && node --test scripts/design-system/*.test.mjs",
     "verify:public-api": "node scripts/public-api/verify.mjs && node --test scripts/public-api/*.test.mjs",
     "api:baseline:update": "node scripts/public-api/verify.mjs --update",

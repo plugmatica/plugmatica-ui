@@ -1,6 +1,11 @@
 @layer components {
   .pm-breadcrumb {
     position: relative;
+    /* Inline-size containment removes intrinsic sizing. Fill the allotted
+     * row even inside a start-aligned Stack; still shrink in flex rows. */
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
     min-width: 0;
     container-name: pm-breadcrumb;
     container-type: inline-size;
@@ -33,7 +38,7 @@
   }
 
   /*
-   * Home/root never truncates.
+   * Deep paths keep the Home/root visible until the compact breakpoint.
    */
   .pm-breadcrumb-item[data-breadcrumb-position="first"] {
     max-width: none;
@@ -121,10 +126,8 @@
   }
 
   /*
-   * Root/Home is special only in sizing, never typography.
-   *
-   * "Home" must either be fully visible or completely hidden when the
-   * compact icon-only state is activated.
+   * Deep paths keep the root label intact until the compact icon-only
+   * state is activated. Short paths can truncate naturally.
    */
   .pm-breadcrumb-root-link {
     min-width: max-content;
@@ -140,12 +143,11 @@
 
     overflow: visible;
     text-overflow: clip;
-    padding-top: var(--pm-breadcrumb-root-optical-padding-top);
   }
 
   /*
-   * Small optical adjustment for the Lucide Home glyph only.
-   * Text is never translated.
+   * The root icon and text share the same flex center as every other
+   * crumb. The optional optical override defaults to zero.
    */
   .pm-breadcrumb-home-icon {
     display: block;
@@ -352,6 +354,37 @@
       min-width: 0;
       flex: 1 1 0;
     }
+  }
+
+  /*
+   * A root/current pair has no ancestors to put in an overflow menu.
+   * Do not apply inline-size containment or the deep-path breakpoints:
+   * the nav must contribute its natural width to a content-sized header.
+   * In a genuinely constrained row, both text labels can ellipsize while
+   * the icon and separator retain their geometry.
+   */
+  .pm-breadcrumb[data-breadcrumb-short] {
+    inline-size: auto;
+    container-name: none;
+    container-type: normal;
+  }
+
+  .pm-breadcrumb[data-breadcrumb-short] .pm-breadcrumb-item {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+
+  .pm-breadcrumb[data-breadcrumb-short] .pm-breadcrumb-root-link {
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+
+  .pm-breadcrumb[data-breadcrumb-short] .pm-breadcrumb-root-label {
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

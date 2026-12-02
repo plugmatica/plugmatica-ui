@@ -29,6 +29,15 @@ describe("RadioGroup and Radio (mounted React)", () => {
     expect(document.getElementById("importance-description")).toHaveTextContent("Critical notices");
   });
 
+  it("uses the visible first line as the field alignment anchor", () => {
+    render(<RadioGroup aria-label="Channels">
+      <Radio value="email" label="Email" description="Send email updates" />
+      <Radio value="sms" aria-label="SMS" description="Send text updates" />
+    </RadioGroup>);
+    expect(screen.getByRole("radio", { name: "Email" }).closest(".pm-radio-field")).toHaveAttribute("data-align", "label");
+    expect(screen.getByRole("radio", { name: "SMS" }).closest(".pm-radio-field")).toHaveAttribute("data-align", "description");
+  });
+
   it("keeps bare item accessible labels and custom ARIA without generating field chrome", () => {
     const { container } = render(<RadioGroup aria-label="Options"><Radio aria-label="First" value="a" aria-describedby="help" /></RadioGroup>);
     expect(screen.getByRole("radio", { name: "First" })).toHaveAttribute("aria-describedby", "help");
@@ -118,4 +127,19 @@ describe("Radio narrow layouts", () => {
     expect(describedBy.split(" ").length).toBe(2);
     expect(container.querySelector(".pm-radio-text")).toHaveTextContent("Long descriptive account");
   });
+});
+
+it("inherits and updates host direction and mirrors horizontal keyboard navigation", async () => {
+  const user = userEvent.setup();
+  const choices = <><Radio value="a" label="A"/><Radio value="b" label="B"/><Radio value="c" label="C"/></>;
+  const {rerender} = render(<div dir="rtl"><RadioGroup orientation="horizontal" defaultValue="a">{choices}</RadioGroup></div>);
+  expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "rtl");
+  act(() => screen.getByRole("radio", {name:"A"}).focus());
+  await user.keyboard("{ArrowLeft>}");
+  await waitFor(() => expect(screen.getByRole("radio", {name:"B"})).toHaveAttribute("data-state", "checked"));
+  await user.keyboard("{/ArrowLeft}");
+  rerender(<div dir="ltr"><RadioGroup orientation="horizontal" defaultValue="a">{choices}</RadioGroup></div>);
+  await waitFor(() => expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "ltr"));
+  rerender(<div dir="ltr"><RadioGroup dir="rtl">{choices}</RadioGroup></div>);
+  expect(screen.getByRole("radiogroup")).toHaveAttribute("dir", "rtl");
 });

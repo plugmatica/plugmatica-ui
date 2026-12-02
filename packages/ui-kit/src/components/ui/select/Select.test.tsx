@@ -35,6 +35,14 @@ describe("Select", () => {
     expect(screen.queryByText("Alpha")).not.toBeInTheDocument();
   });
 
+  it("forwards explicit RTL direction to the searchable popup", () => {
+    render(<Select searchable dir="rtl" options={[{ value: "alpha", label: "Alpha" }]} searchPlaceholder="Find option" />);
+    const trigger = screen.getByRole("combobox");
+    expect(trigger).toHaveAttribute("dir", "rtl");
+    fireEvent.click(trigger);
+    expect(screen.getByPlaceholderText("Find option").closest(".pm-select-search-content")).toHaveAttribute("dir", "rtl");
+  });
+
   it("hands searchable filtering to the caller when search is controlled", () => {
     const onSearchValueChange = vi.fn();
     render(

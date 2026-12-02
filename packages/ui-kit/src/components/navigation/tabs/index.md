@@ -13,7 +13,7 @@ Use tabs for a few related views within one context. Keep labels short and meani
 
 ### Orientation and layout
 
-`orientation="horizontal"` is the default. Its list stays on one line and scrolls horizontally when the available width is insufficient. In narrow containers the list uses a subtle overflow fade; keyboard users can reach off-screen tabs with arrow keys. The content panel stays outside the scrolling tab list.
+`orientation="horizontal"` is the default. Its list stays on one line and scrolls horizontally when the available width is insufficient. Previous/next scroll buttons and a **More tabs** menu appear only when tabs overflow. The arrows scroll without changing the selected panel; the menu lists all tabs with their selection and disabled state. Active or focused tabs are revealed inside the list, and native touch scrolling remains available. Tabs inherit host direction unless `dir` is explicit. The content panel stays outside the scrolling tab list.
 
 `orientation="vertical"` places the list **beside** the content without application-specific `flex` classes. The vertical list can use either `solid` or `underline` styling; the underline indicator follows the logical inline-end edge in both LTR and RTL. Long labels wrap within the list rather than pushing the panel outside its container. The component-specific `--pm-tabs-vertical-gap` defaults to the shared spacing scale and supports a scoped override.
 
@@ -28,7 +28,7 @@ Use `value` and `onValueChange` as a pair. A controlled consumer is responsible 
 {{ src: "navigation/tabs/demo/orientation" title: "Vertical orientation" description: "Automatic adjacent panel layout, RTL-compatible indicator edges and wrapping labels." }}
 {{ src: "navigation/tabs/demo/controlled" title: "Controlled tabs" description: "Selection changes from both the tabs and an external button, with a visible value readout." }}
 {{ src: "navigation/tabs/demo/private" title: "Contributed tab" description: "A locally simulated plugin contributes an ordered Audit tab through the semantic tabs surface." }}
-{{ src: "navigation/tabs/demo/overflow" title: "Narrow horizontal overflow" description: "Toggle preview width, scroll through long tab names and observe the selected value." }}
+{{ src: "navigation/tabs/demo/overflow" title: "Narrow horizontal overflow" description: "Toggle preview width and direction, scroll without selecting, or choose a tab from the overflow menu." }}
 
 ### Token customization
 

@@ -22,10 +22,10 @@ Use it for messages, descriptions, comments and other multi-line plain text. Alw
 
 - `size="sm" | "md" | "lg"` changes padding, font and min-height via governed tokens; `rows` is still native.
 - `value`/`onChange` provide controlled editing; `defaultValue` provides initial uncontrolled content. Do not pass both.
-- `showCount` renders the current length and optional `maxLength`; the counter is linked to the field with `aria-describedby`. This is **not** a live-announced countdown. Consumers needing ongoing announcements can supply a separate appropriately throttled live region.
+- `showCount` renders the current length and optional `maxLength`; the counter appears below the editing area at the logical inline end, so it cannot cover text, scrollbars or the resize handle. It is linked to the field with `aria-describedby`. This is **not** a live-announced countdown. Consumers needing ongoing announcements can supply a separate appropriately throttled live region.
 - `minLength` uses native form semantics and also displays a translated minimum-length message **after blur**, only for non-empty values below the limit. The message is linked using `aria-describedby` and announced as an alert. Empty/required validation is a separate native constraint; `invalid` applies invalid styling but does not automatically create an error message.
 - Existing caller-provided `aria-describedby` IDs are preserved alongside the generated counter and minimum-length message IDs. If providing an external error, give it its own ID and include that ID in `aria-describedby`.
-- `autoResize` calculates content height from measured line-height, padding and borders, clamped by `minRows`/`maxRows`. It disables manual resizing. The default is native manual vertical resizing.
+- `autoResize` calculates content height from measured line-height, padding and borders, clamped by `minRows`/`maxRows`. These row bounds take precedence over the normal size preset minimum. Avoid overriding the field height with inline styles when using `autoResize`. The field remeasures on content and container-width changes and scrolls vertically at the maximum. It disables manual resizing while active; turning it off restores native manual resizing without leaving behind the measured height.
 - `disabled`, `readOnly`, `required`, `name`, `placeholder`, `id`, `ref` and native ARIA attributes pass through to the textarea.
 
 ### API reference

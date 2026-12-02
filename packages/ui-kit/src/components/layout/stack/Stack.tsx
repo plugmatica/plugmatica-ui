@@ -63,10 +63,10 @@ export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
   gap?: StackGap;
 
   /**
-   * Cross-axis alignment. When omitted, column stacks stretch their children
-   * to the available inline size while row stacks keep start alignment.
+   * Cross-axis alignment. Both directions default to start, so children keep
+   * their own width or height. Use "stretch" to fill the cross axis.
    *
-   * @defaultValue Direction-aware: "stretch" for column, "start" for row
+   * @defaultValue "start"
    */
   align?: StackAlign;
 
@@ -116,7 +116,7 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
     {
       direction = "column",
       gap = "md",
-      align,
+      align = "start",
       justify = "start",
       wrap = false,
       fullWidth = false,
@@ -131,15 +131,12 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
     },
     ref,
   ) => {
-    const resolvedAlign: StackAlign =
-      align ?? (direction === "column" ? "stretch" : "start");
-
     return (
       <div
         ref={ref}
         data-direction={direction}
         data-gap={gap}
-        data-align={resolvedAlign}
+        data-align={align}
         data-justify={justify}
         data-wrap={wrap ? "wrap" : "nowrap"}
         data-full-width={fullWidth ? "" : undefined}

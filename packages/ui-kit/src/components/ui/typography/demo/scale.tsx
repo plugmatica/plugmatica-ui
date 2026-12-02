@@ -8,7 +8,7 @@ const App = () => {
   const [sample, setSample] = React.useState("Release notes for workspace administrators");
 
   return (
-    <Stack gap="sm" className="max-w-lg">
+    <Stack align="stretch" gap="sm" className="max-w-lg">
       <label htmlFor={inputId}>
         <Typography.Text size="sm" weight="medium">Preview text</Typography.Text>
       </label>
@@ -22,7 +22,7 @@ const App = () => {
       <Typography.Text id={`${inputId}-help`} as="p" size="xs" color="muted">
         Editing this field updates every size. Long values wrap naturally.
       </Typography.Text>
-      <Stack gap="sm">
+      <Stack align="stretch" gap="sm">
         {sizes.map((size) => (
           <div key={size} className="flex min-w-0 flex-col gap-1">
             <Typography.Text as="p" color="muted" size="xs" weight="medium">

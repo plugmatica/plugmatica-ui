@@ -51,6 +51,22 @@ describe("SheetContent", () => {
     );
   });
 
+  it("supports an accessible title without a visible header and a standard close button", () => {
+    render(
+      <Sheet open>
+        <SheetContent closeButton aria-describedby={undefined}>
+          <SheetTitle className="sr-only">Search settings</SheetTitle>
+          <SheetBody><input aria-label="Search" /></SheetBody>
+        </SheetContent>
+      </Sheet>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Search settings" });
+    expect(dialog.querySelector('[data-slot="sheet-header"]')).toBeNull();
+    expect(dialog).toHaveAttribute("data-has-close", "true");
+    expect(screen.getByRole("textbox", { name: "Search" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
+  });
+
   it("supports non-modal tooling panels without a backdrop and exposes the portal wrapper", () => {
     render(
       <Sheet open modal={false}>

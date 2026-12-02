@@ -6,7 +6,7 @@
 
     display: flex;
     min-width: 0;
-    align-items: flex-start;
+    align-items: center;
     flex-wrap: wrap;
     container-name: pm-callout;
     container-type: inline-size;
@@ -54,8 +54,10 @@
   }
 
   .pm-callout-icon {
+    display: flex;
     flex: 0 0 auto;
-    margin-top: var(--pm-space-0_5);
+    align-items: center;
+    justify-content: center;
     color: var(--_pm-callout-icon);
   }
 
@@ -90,6 +92,11 @@
   }
 
   @container pm-callout (max-width: 34rem) {
+    /* Keep the icon and wrapping message together when actions take a new row. */
+    .pm-callout-body {
+      flex-basis: 0;
+    }
+
     .pm-callout-actions {
       width: 100%;
       margin-inline-start: 0;
@@ -99,6 +106,7 @@
 
   @container pm-callout (max-width: 24rem) {
     .pm-callout-actions > .pm-btn {
+      box-sizing: border-box;
       width: 100%;
       max-width: 100%;
       height: auto;

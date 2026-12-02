@@ -137,3 +137,74 @@ describe("Textarea accessibility and runtime contracts", () => {
     expect(ref.current).toBe(screen.getByRole("textbox", { name: "Ref target" }));
   });
 });
+
+
+describe("Textarea auto-resize geometry lifecycle", () => {
+  const style = { lineHeight: "20px", padding: "8px", border: "1px solid" };
+  const heightProperty = "--_pm-textarea-auto-height";
+
+  it("measures padding and borders, clamps to the row bounds, and shrinks on edits", () => {
+    const { rerender } = render(<Textarea value="Short" autoResize minRows={2} maxRows={4} style={style} />);
+    const field = screen.getByRole("textbox") as HTMLTextAreaElement;
+    let scrollHeight = 76;
+    Object.defineProperty(field, "scrollHeight", { configurable: true, get: () => scrollHeight });
+    rerender(<Textarea value="Three lines" autoResize minRows={2} maxRows={4} style={style} />);
+    expect(field.style.getPropertyValue(heightProperty)).toBe("78px");
+    scrollHeight = 300;
+    rerender(<Textarea value="Many lines" autoResize minRows={2} maxRows={4} style={style} />);
+    expect(field.style.getPropertyValue(heightProperty)).toBe("98px");
+    expect(field.style.getPropertyValue("--_pm-textarea-auto-overflow")).toBe("");
+    scrollHeight = 36;
+    rerender(<Textarea value="Short again" autoResize minRows={2} maxRows={4} style={style} />);
+    expect(field.style.getPropertyValue(heightProperty)).toBe("58px");
+  });
+
+  it("remeasures on wrapper width changes and disconnects the observer", () => {
+    let callback: ResizeObserverCallback | undefined;
+    let width = 320;
+    const disconnect = vi.fn();
+    const observe = vi.fn();
+    class Observer {
+      constructor(next: ResizeObserverCallback) { callback = next; }
+      observe = observe;
+      disconnect = disconnect;
+      unobserve() {}
+    }
+    const originalRect = HTMLElement.prototype.getBoundingClientRect;
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      return this.classList.contains("pm-textarea-wrapper")
+        ? { ...originalRect.call(this), width } as DOMRect
+        : originalRect.call(this);
+    });
+    vi.stubGlobal("ResizeObserver", Observer);
+    try {
+      const { unmount } = render(<Textarea defaultValue="Wrapped notes" autoResize minRows={1} style={style} />);
+      const field = screen.getByRole("textbox") as HTMLTextAreaElement;
+      const wrapper = field.parentElement;
+      expect(observe).toHaveBeenCalledWith(wrapper);
+      Object.defineProperty(field, "scrollHeight", { configurable: true, value: 96 });
+      const before = field.style.getPropertyValue(heightProperty);
+      const notify = () => callback?.([], {} as ResizeObserver);
+      notify();
+      expect(field.style.getPropertyValue(heightProperty)).toBe(before);
+      width = 160;
+      notify();
+      expect(field.style.getPropertyValue(heightProperty)).toBe("98px");
+      unmount();
+      expect(disconnect).toHaveBeenCalledTimes(1);
+    } finally {
+      rect.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("removes only component-owned sizing when autoResize is turned off", () => {
+    const { rerender } = render(<Textarea defaultValue="Notes" autoResize style={{ ...style, height: 150 }} />);
+    const field = screen.getByRole("textbox") as HTMLTextAreaElement;
+    expect(field.style.getPropertyValue(heightProperty)).not.toBe("");
+    rerender(<Textarea defaultValue="Notes" autoResize={false} style={{ ...style, height: 150 }} />);
+    expect(field).not.toHaveAttribute("data-auto-resize");
+    expect(field.style.getPropertyValue(heightProperty)).toBe("");
+    expect(field.style.height).toBe("150px");
+  });
+});

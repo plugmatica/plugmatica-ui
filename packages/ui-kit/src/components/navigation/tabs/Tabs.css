@@ -178,25 +178,56 @@
   .pm-tabs-content:focus-visible {
     box-shadow: var(--pm-tabs-focus-ring);
   }
-  @container pm-tabs (max-width: 32rem) {
-    .pm-tabs-list[data-orientation="horizontal"] {
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(
-        to right,
-        hsl(0 0% 0%) 0,
-        hsl(0 0% 0%) calc(100% - var(--pm-tabs-overflow-fade-size)),
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to right,
-        hsl(0 0% 0%) 0,
-        hsl(0 0% 0%) calc(100% - var(--pm-tabs-overflow-fade-size)),
-        transparent 100%
-      );
-    }
-
-    .pm-tabs-list[data-orientation="horizontal"]::-webkit-scrollbar {
-      display: none;
-    }
+  /* Navigation is outside the tablist and its roving focus region. */
+  .pm-tabs-strip {
+    display: flex;
+    align-items: center;
+    gap: var(--pm-space-1);
+    min-inline-size: 0;
+    inline-size: 100%;
+    box-sizing: border-box;
+  }
+  .pm-tabs-strip .pm-tabs-list {
+    flex: 1 1 0%;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+    scroll-snap-type: none;
+  }
+  .pm-tabs-strip .pm-tabs-list::-webkit-scrollbar { display: none; }
+  .pm-tabs-scroll-control {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--pm-size-2);
+    block-size: var(--pm-size-2);
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: var(--pm-tabs-trigger-radius);
+    background: transparent;
+    color: var(--pm-tabs-fg);
+    cursor: pointer;
+  }
+  .pm-tabs-scroll-control > svg {
+    inline-size: var(--pm-space-4);
+    block-size: var(--pm-space-4);
+    flex-shrink: 0;
+  }
+  .pm-tabs-scroll-chevron:dir(rtl) { transform: scaleX(-1); }
+  .pm-tabs-scroll-control[aria-disabled="true"] {
+    opacity: var(--pm-tabs-disabled-opacity);
+    cursor: default;
+  }
+  .pm-tabs-scroll-control:hover:not([aria-disabled="true"]) {
+    background: var(--pm-tabs-bg);
+    color: var(--pm-tabs-trigger-fg-hover);
+  }
+  .pm-tabs-scroll-control:focus-visible {
+    outline: none;
+    box-shadow: var(--pm-tabs-focus-ring);
   }
 }

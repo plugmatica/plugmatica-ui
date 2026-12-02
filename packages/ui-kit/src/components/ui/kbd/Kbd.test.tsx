@@ -61,8 +61,18 @@ describe("Kbd component", () => {
 describe("Kbd long-content resilience", () => {
   it("treats an empty separator as one keycap rather than one per character", () => {
     const { container } = render(<Kbd separator="">FnKey</Kbd>);
-    expect(container.querySelectorAll(".pm-kbd-key")).toHaveLength(1);
+    expect(container.querySelectorAll(".pm-kbd-key")).toHaveLength(0);
+    expect(container.querySelectorAll("kbd")).toHaveLength(1);
     expect(container.querySelectorAll(".pm-kbd-separator")).toHaveLength(0);
     expect(screen.getByText("FnKey")).toBeInTheDocument();
   });
+});
+
+it.each(["default", "primary", "secondary", "success", "warning", "danger", "info"] as const)("renders %s without a nested single keycap", (variant) => {
+  const {container, rerender} = render(<Kbd variant={variant}>Esc</Kbd>);
+  expect(container.querySelectorAll("kbd")).toHaveLength(1);
+  expect(container.querySelector("kbd")).toHaveAttribute("data-variant", variant);
+  rerender(<Kbd variant={variant} autoParse={false}>Ctrl+S</Kbd>);
+  expect(container.querySelectorAll("kbd")).toHaveLength(1);
+  expect(container.querySelector("kbd")).toHaveAttribute("data-variant", variant);
 });

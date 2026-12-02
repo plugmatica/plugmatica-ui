@@ -12,7 +12,7 @@ export default function PaginationComplexDemo() {
   };
 
   return (
-    <Stack gap="md">
+    <Stack align="stretch" gap="md">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Example page size">
         <span className="text-sm text-muted-foreground">Rows per page:</span>
         {[10, 20, 40].map((size) => (

@@ -64,7 +64,7 @@ import {
 
 The Runtime Shell provides the shared React Flow runtime and base stylesheet. Plugin authors should not bundle a private React Flow copy into a federated remote. Plugmatica keeps React Flow's default visible attribution; hiding it is not part of the OSS platform contract.
 
-`GraphNodeShell` also exposes a domain-neutral `actions` slot for consumer-owned UI Kit actions. The graph package wraps this slot with React Flow's drag/pan isolation classes so plugin code does not need to depend on React Flow CSS conventions.
+`GraphNodeShell` also exposes a domain-neutral `actions` slot for consumer-owned UI Kit actions. The graph package wraps this slot with React Flow's drag/pan isolation classes so plugin code does not need to depend on React Flow CSS conventions. Node titles use semantic UI Kit typography; subtitles wrap in comfortable density and truncate in compact density. The accent follows the full node shell, and the header occupies the available height without changing the existing minimum space for multiple output ports. Ports and quick-add controls retain their hover/focus/selection behaviour.
 
 ## License
 

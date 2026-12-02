@@ -50,6 +50,8 @@ describe("Dialog", () => {
     const dialog = screen.getByRole("dialog", { name: "Search workflows" });
     expect(dialog.querySelector('[data-slot="dialog-title"]')).toHaveClass("sr-only");
     expect(dialog.querySelector('[data-slot="dialog-header"]')).toBeNull();
+    expect(dialog).not.toHaveAttribute("data-has-header");
+    expect(dialog).toHaveAttribute("data-has-close", "true");
     expect(dialog).not.toHaveAttribute("aria-describedby");
   });
 
@@ -61,6 +63,7 @@ describe("Dialog", () => {
     );
 
     expect(screen.getByRole("dialog")).toHaveAttribute("data-size", "lg");
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-has-header", "true");
   });
 
   it("calls onOpenChange when the close button is activated", async () => {

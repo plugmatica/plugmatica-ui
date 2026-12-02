@@ -6,6 +6,7 @@
     height: var(--pm-switch-height);
     box-sizing: border-box;
     align-items: center;
+    padding-block: 0;
     padding-inline: var(--pm-switch-padding);
     cursor: pointer;
     border: var(--pm-border-width-1) solid var(--pm-switch-border);
@@ -48,6 +49,7 @@
 
   .pm-switch-thumb {
     display: block;
+    flex: 0 0 auto;
     width: var(--pm-switch-thumb-size);
     height: var(--pm-switch-thumb-size);
     border-radius: var(--pm-radius-pill);
@@ -62,36 +64,34 @@
     transform: translateX(var(--pm-switch-thumb-translate));
   }
 
+  /* Direction follows the track, including nested direction scopes. */
+  .pm-switch:dir(rtl)[data-state="checked"] .pm-switch-thumb {
+    transform: translateX(calc(-1 * var(--pm-switch-thumb-translate)));
+  }
+
   .pm-switch:disabled .pm-switch-thumb {
     background: var(--pm-switch-thumb-bg-disabled);
     box-shadow: none;
   }
 
   .pm-switch-field {
-    display: flex;
-    align-items: flex-start;
+    min-width: 0;
     gap: var(--pm-space-3);
     cursor: pointer;
     user-select: none;
   }
 
   .pm-switch-text {
-    display: flex;
-    flex-direction: column;
-    line-height: var(--pm-leading-none);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .pm-switch-label {
     color: hsl(var(--pm-foreground));
-    font-size: var(--pm-text-sm);
-    font-weight: var(--pm-font-weight-medium);
   }
 
   .pm-switch-description {
-    margin-top: var(--pm-space-1);
     color: hsl(var(--pm-muted-foreground));
-    font-size: var(--pm-text-xs);
-    line-height: var(--pm-leading-tight);
   }
 
   .pm-switch-field[data-disabled="true"] {
@@ -101,4 +101,46 @@
   .pm-switch-field[data-disabled="true"] .pm-switch-text {
     opacity: var(--pm-switch-disabled-opacity);
   }
+}
+
+/* Field geometry is scoped outside the component layer so ordinary host
+ * label/span styles cannot replace the first-line alignment contract.
+ * Preserve natural text leading and offset only the shorter of the control
+ * and the first line. Help text never contributes to that offset. */
+.pm-switch-field[data-align] {
+  --_pm-switch-first-line: calc(var(--pm-text-sm) * var(--pm-leading-base));
+  display: flex;
+  align-items: flex-start;
+}
+
+.pm-switch-field[data-align="description"] {
+  --_pm-switch-first-line: calc(var(--pm-text-xs) * var(--pm-leading-tight));
+}
+
+.pm-switch-field > .pm-switch {
+  align-self: flex-start;
+  margin-block-start: max(var(--pm-space-0), calc((var(--_pm-switch-first-line) - var(--pm-switch-height)) / 2));
+}
+
+.pm-switch-field > .pm-switch-text {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  padding-block-start: max(var(--pm-space-0), calc((var(--pm-switch-height) - var(--_pm-switch-first-line)) / 2));
+}
+
+.pm-switch-field .pm-switch-label {
+  font-size: var(--pm-text-sm);
+  font-weight: var(--pm-font-weight-medium);
+  line-height: var(--pm-leading-base);
+}
+
+.pm-switch-field .pm-switch-description {
+  margin-block-start: var(--pm-space-1);
+  font-size: var(--pm-text-xs);
+  line-height: var(--pm-leading-tight);
+}
+
+.pm-switch-field[data-align="description"] .pm-switch-description {
+  margin-block-start: 0;
 }
