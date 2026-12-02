@@ -15,11 +15,13 @@ SDK checkout or plugin compiler is needed for standalone UI development.
 | [`@plugmatica/data-viz`](packages/data-viz/README.md) | Metrics, sparklines and semantic charts with a lazy internal ECharts renderer. |
 | [`@plugmatica/graph`](packages/graph/README.md) | Reusable graph canvas, node and edge components with React Flow as a shared peer. |
 
-All five packages currently target `0.1.0` on the npm `beta` channel. Package
-versions are independent of the Plugmatica platform version. See npm for
-published availability; the installation examples apply once the packages have
-been released. For a reproducible application, pin the selected exact versions
-and commit its dependency lockfile.
+All five packages target the coordinated `0.1.1` release on the npm `beta`
+channel. Package versions are independent of the Plugmatica platform version.
+See npm for published availability; a target version is not evidence of
+publication. For a reproducible application, pin the selected exact versions
+and commit its dependency lockfile. UI Kit `0.1.1` requires i18n `^0.1.1` for
+its new Tabs navigation labels. See [the changelog](CHANGELOG.md#011--beta) for
+Stack alignment and fixed Sidebar migration notes.
 
 ## Quick start
 
@@ -88,6 +90,7 @@ release process on every edit:
 | `pnpm verify` | Full installed package verification, including the source lane and build. |
 | `pnpm storybook:verify` | Workshop identity, static build and installed workshop checks. |
 | `pnpm security:check` | Production dependency advisory and licence policy checks. |
+| `pnpm verify:geometry` | Local Chromium geometry acceptance after building the packages. Required on the release revision. |
 | `pnpm release:check` | Full package/workshop, committed protocol integrity, security and packed consumer verification (no publication). |
 | `pnpm acceptance:ui:packed` | Release-only isolated test of all five npm archives after building them. |
 | `pnpm acceptance:ui:standalone` | Post-publication installation and verification of exact npm versions. |
@@ -150,9 +153,11 @@ source catalogue and CSS once.
 
 ### Public package verification
 
-Before publication, `pnpm release:check` runs the complete package and workshop
-gates, committed protocol integrity and projection checks, production security
-checks, and `pnpm acceptance:ui:packed`. The last step uses npm to pack the
+Before publication, run both `pnpm release:check` and `pnpm verify:geometry`
+locally on the exact release revision. Geometry remains separate from hosted
+CI until the browser environment is qualified. `pnpm release:check` runs the
+complete package and workshop gates, committed protocol integrity and
+projection checks, production security checks, and `pnpm acceptance:ui:packed`. The last step uses npm to pack the
 already built five packages, verifies the publication inventory and archive
 integrity, and installs only those exact UI archives in an unrelated temporary
 React app. No SDK checkout, SDK repository access or SDK npm package is needed.

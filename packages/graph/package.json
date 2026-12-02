@@ -1,6 +1,6 @@
 {
   "name": "@plugmatica/graph",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Theme-aware graph and node-canvas primitives for Plugmatica plugins, powered by React Flow",
   "type": "module",
   "main": "./dist/index.js",

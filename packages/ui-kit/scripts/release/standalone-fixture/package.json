@@ -10,11 +10,11 @@
     "verify:installed": "node verify-installed.mjs"
   },
   "dependencies": {
-    "@plugmatica/semantic-contracts": "0.1.0",
-    "@plugmatica/i18n": "0.1.0",
-    "@plugmatica/ui-kit": "0.1.0",
-    "@plugmatica/data-viz": "0.1.0",
-    "@plugmatica/graph": "0.1.0",
+    "@plugmatica/semantic-contracts": "0.1.1",
+    "@plugmatica/i18n": "0.1.1",
+    "@plugmatica/ui-kit": "0.1.1",
+    "@plugmatica/data-viz": "0.1.1",
+    "@plugmatica/graph": "0.1.1",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "react-hook-form": "7.77.0",

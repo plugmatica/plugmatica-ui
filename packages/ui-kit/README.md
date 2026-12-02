@@ -51,7 +51,7 @@ Peer requirements:
 
 - `react ^19.0.0`
 - `react-dom ^19.0.0`
-- `@plugmatica/i18n ^0.1.0`
+- `@plugmatica/i18n ^0.1.1` (required for the Tabs overflow navigation labels)
 - `react-hook-form ^7.71.1`
 
 `react-hook-form` is a package-level peer even when a consumer uses only

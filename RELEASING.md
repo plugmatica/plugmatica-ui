@@ -7,11 +7,16 @@ and pull request verification do not publish packages.
 
 ## Release contract
 
-The initial release uses version `0.1.0` for each package and the npm `beta`
-dist-tag. The dist-tag is not a SemVer prerelease suffix. The workflow never
-explicitly promotes a beta to `latest`, but npm may also assign `latest` when
-a package is first created. Public peer dependency ranges are unchanged.
-Consumers should pin the exact approved package versions.
+The coordinated release targets version `0.1.1` for all five public packages
+and the npm `beta` dist-tag. The private workspace remains at `0.0.0`. Data Viz
+and Semantic Contracts have no direct implementation changes in this release;
+they are included because the existing candidate and publication workflow
+qualifies all five packages together. The protocol artifact and source revision
+are unchanged. The dist-tag is not a SemVer prerelease suffix. The workflow
+never explicitly promotes a beta to `latest`, but npm may also assign `latest`
+when a package is first created. UI Kit now requires i18n `^0.1.1` for Tabs
+overflow labels; all other public dependency ranges are unchanged. Consumers
+should pin the exact approved package versions.
 
 Packages are published in dependency order:
 
