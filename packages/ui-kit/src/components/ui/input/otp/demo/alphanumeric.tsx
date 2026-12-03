@@ -1,11 +1,13 @@
-import { OtpInput } from "@plugmatica/ui-kit";
+import { OtpInput, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const App: React.FC = () => {
   const [invite, setInvite] = React.useState("");
   return (
-    <div className="grid w-full max-w-md gap-3">
-      <span className="text-sm font-medium">Eight-character invitation code</span>
+    <Stack width={448} gap="md">
+      <Typography.Text size="sm" weight="medium">
+        Eight-character invitation code
+      </Typography.Text>
       <OtpInput
         length={8}
         alphanumeric
@@ -13,11 +15,13 @@ const App: React.FC = () => {
         value={invite}
         onValueChange={setInvite}
       />
-      <p role="status" className="text-sm opacity-70">
+      <Typography.Text as="p" role="status" size="sm" color="muted">
         {invite.length}/8 characters entered; letters and digits only.
-      </p>
-      <p className="text-xs opacity-70">Try pasting “a7- B9 c2!”: punctuation and spaces are removed.</p>
-    </div>
+      </Typography.Text>
+      <Typography.Text as="p" size="xs" color="muted">
+        Try pasting “a7- B9 c2!”: punctuation and spaces are removed.
+      </Typography.Text>
+    </Stack>
   );
 };
 

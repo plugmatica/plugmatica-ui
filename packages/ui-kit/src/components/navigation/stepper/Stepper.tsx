@@ -3,7 +3,6 @@ import * as React from "react";
 import { useControllableState } from "../../../foundations/hooks/useControllableState";
 import { cn } from "../../../foundations/lib/cn";
 import { useUiI18n } from "../../../i18n";
-import "./Stepper.css";
 import type { StepperProps, StepStatus } from "./types";
 
 /** Sequential progress indicator with optional non-linear activation. */

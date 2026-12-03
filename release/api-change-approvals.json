@@ -1,4 +1,106 @@
 {
   "schemaVersion": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "id": "standalone-demo-batch-02",
+      "status": "approved",
+      "fingerprint": "8ab7612919db305962be2c1f9b4ae83c44d7ae4325ee125b3727d262c87c17b1",
+      "targetVersions": {
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional public sizing and accessibility props for Stack, Skeleton and ScrollArea; theme-aware Icon tone and intrinsic SVG sizing.",
+      "releaseNote": "Compose bounded layout, loading and scrollable regions and semantic icons without utility overrides.",
+      "migrationNotes": [
+        "No new required props. Existing explicit width, height, colour and style overrides remain supported.",
+        "Icon defaults to a 16px SVG without h-4/w-4 utility classes; set size explicitly for a different dimension.",
+        "An unsized base Skeleton now renders a full-width text-line placeholder; use width/height or a preset to customise it.",
+        "ScrollArea constrains its root to available inline width; set explicit dimensions for deliberately bounded scroll regions."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-10",
+      "status": "approved",
+      "fingerprint": "56c35f30fa123573853e377773554dcbe27e1c6327a817b7a4f18ed6b65a099f",
+      "targetVersions": {
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional SidebarProvider height and Typography.Text italic, underline and align props. Signature-level review required by the repository policy; existing consumers can omit all new props.",
+      "releaseNote": "Compose bounded embedded shells and editable text formatting previews without utility or inline-style overrides.",
+      "migrationNotes": [
+        "SidebarProvider height is optional; omit it to retain natural sizing. An explicit consumer style height still takes precedence. A bounded inset may scroll independently.",
+        "Typography italic and underline default to false; align is optional. Omitted props retain the prior visual contract. Choose the semantic element with as."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-11",
+      "status": "approved",
+      "fingerprint": "ce6ad08054463742f0fdd48e236ef7462fa0f2f83011cdf031eb558a6afbd356",
+      "targetVersions": {
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional public Stack height and Kbd keys/wrap props. Signature-level review required by repository policy; existing callers need not pass them.",
+      "releaseNote": "Compose bounded split-panel, calendar and timeline layouts and explicit keyboard shortcuts without demo styling overrides.",
+      "migrationNotes": [
+        "Stack height is optional and accepts a CSS length or number of CSS pixels. Explicit consumer style.height retains precedence. Existing width behavior and default alignment are unchanged. Stack shrink also allows block-axis shrinkage in bounded layouts.",
+        "Kbd keys is optional and takes precedence over children when supplied. The existing parsed string and manually supplied semantic content contracts remain supported. Kbd wrap is opt-in, with legacy data-wrap customization retained."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-12",
+      "status": "approved",
+      "fingerprint": "0699d6720e384ca8d0b3307b993579c3c0a104036b7da995a5dd6c6e7612eb9d",
+      "targetVersions": {
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional Accordion chevronPosition property, start or end. Signature-level review required by repository policy; existing callers need not pass it.",
+      "releaseNote": "Expanded headings receive stronger visual emphasis, and the disclosure chevron can be placed at either logical edge.",
+      "migrationNotes": [
+        "Omit chevronPosition to keep the existing end-positioned disclosure icon. Start positioning follows the writing direction and indents expanded content to the heading label. Radix interaction and disabled state are unchanged."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-13",
+      "status": "approved",
+      "fingerprint": "0cb3b163286335bae5500e0cae5d73da02b650f4c001372f30ba543e3076a6b9",
+      "targetVersions": {
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional Pagination pageCount, showWhenEmpty, variant, showFirstLast, showPageStatus, pageSizeOptions and onPageSizeChange, and Progress.valuePosition. Signature-level approval required under the repository policy; existing callers can omit all new props.",
+      "releaseNote": "One Pagination renderer serves standalone numbered and compact DataTable controls; compact linear Progress displays its percentage beside the track.",
+      "migrationNotes": [
+        "Pagination defaults remain numbered, 1-based, with no page-size selector or extra controls unless requested. pageCount overrides total; -1 is unknown, and zero is hidden unless showWhenEmpty is set. Compact mode includes the page status. onPageSizeChange reports only the requested size; the host owns resetting or retaining the page. DataTable adapts the shared 1-based contract to TanStack zero-based page indices and uses TanStack page count/state.",
+        "Progress valuePosition defaults to above. end applies only to a visible determinate linear value; circular overlays and accessible range semantics are unchanged.",
+        "DataTable footer now uses shared Pagination DOM/classes; use public props and accessible names rather than selectors for the old private footer markup. Inline action columns use a bounded initial estimate and wrap actions; choose menu mode for dense tables."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-14-1",
+      "status": "approved",
+      "fingerprint": "ca9a21b87ae69a55069dca316bb8889eba8340f8095116eec400fb12c8a039c7",
+      "targetVersions": {
+        "npm:@plugmatica/data-viz": "0.1.1",
+        "npm:@plugmatica/ui-kit": "0.1.1"
+      },
+      "summary": "Optional DataTable.maxInlineActions, Stat.sparkline and Stat.action (StatSparkline and StatAction configuration types).",
+      "releaseNote": "Inline DataTable actions default to a maximum of three, followed by an overflow menu. Stat supports embedded ordered history and named native drill-down actions.",
+      "migrationNotes": [
+        "Existing inline tables with more than three actions will automatically use the overflow menu. Set maxInlineActions explicitly to choose a different count. Custom direct action elements and transparent fragments are counted; arbitrary nested components are not inspected.",
+        "Existing Stat consumers need no changes. New sparkline/action configuration is optional; status and trend placement remain unchanged. Value-size tokens have revised defaults."
+      ]
+    },
+    {
+      "id": "standalone-demo-batch-14-2",
+      "status": "approved",
+      "fingerprint": "ea3383346a43d562fcceb1203a4906c2ef184bf5c22a44f2434f0b4537fee57a",
+      "targetVersions": {
+        "npm:@plugmatica/data-viz": "0.1.1"
+      },
+      "summary": "Optional Sparkline.connectMissing and size, plus StatSparkline.connectMissing, placement and size. New SparklineSize type.",
+      "releaseNote": "Bridge missing readings without inventing data; embed a compact sparkline alongside a KPI value.",
+      "migrationNotes": [
+        "Existing Sparkline and Stat history consumers need no changes. connectMissing defaults to false. Standard size remains 32px with the existing 24px minimum.",
+        "Stat placement defaults to below; inline defaults to sm and reserves a bounded 80px-wide indicator. The sm preset defaults to 20px with a 16px minimum. Explicit height still overrides the default. Existing status and trend placement policies remain."
+      ]
+    }
+  ]
 }

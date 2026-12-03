@@ -1,5 +1,11 @@
 import * as React from "react";
-import { Button, RadioGroup, Radio } from "@plugmatica/ui-kit";
+import {
+  Button,
+  RadioGroup,
+  Radio,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 
 /** Visible help, external help and a narrow RTL layout. */
 export default function App() {
@@ -8,25 +14,53 @@ export default function App() {
   const hintId = React.useId();
 
   return (
-    <div className="grid max-w-xs gap-3">
-      <Button type="button" variant="outlined" onClick={() => setRtl((v) => !v)}>
-        {rtl ? "Switch to LTR" : "Preview RTL descriptions"}
-      </Button>
-      <div dir={rtl ? "rtl" : "ltr"}>
-        <RadioGroup aria-label="Notification level" value={choice} onValueChange={setChoice}>
-          <Radio value="all" label="Everything" description="Receive every notification." />
-          <Radio value="important" label="Only important"
+    <Stack width={320} gap="md">
+      <Stack direction="row">
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => setRtl((v) => !v)}
+        >
+          {rtl ? "Switch to LTR" : "Preview RTL descriptions"}
+        </Button>
+      </Stack>
+      <Stack gap="sm" dir={rtl ? "rtl" : "ltr"}>
+        <RadioGroup
+          aria-label="Notification level"
+          value={choice}
+          onValueChange={setChoice}
+        >
+          <Radio
+            value="all"
+            label="Everything"
+            description="Receive every notification."
+          />
+          <Radio
+            value="important"
+            label="Only important"
             description="Receive high-priority and security updates, including unusually long notification subjects and account identifiers."
-            aria-describedby={hintId} />
-          <Radio value="none" label="None" description="Do not send notifications." />
+            aria-describedby={hintId}
+          />
+          <Radio
+            value="none"
+            label="None"
+            description="Do not send notifications."
+          />
         </RadioGroup>
-        <p id={hintId} className="mt-2 text-sm text-muted-foreground">
+        <Typography.Text id={hintId} as="p" size="sm" color="muted">
           Important notices can still arrive during quiet hours.
-        </p>
-      </div>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        Selected level: {choice} (local preview only). Direction: {rtl ? "RTL" : "LTR"}.
-      </p>
-    </div>
+        </Typography.Text>
+      </Stack>
+      <Typography.Text
+        role="status"
+        aria-live="polite"
+        as="p"
+        size="sm"
+        color="muted"
+      >
+        Selected level: {choice} (local preview only). Direction:{" "}
+        {rtl ? "RTL" : "LTR"}.
+      </Typography.Text>
+    </Stack>
   );
 }

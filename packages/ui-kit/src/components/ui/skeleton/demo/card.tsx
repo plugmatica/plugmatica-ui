@@ -1,57 +1,87 @@
 "use client";
 
 import * as React from "react";
-import { Button, Skeleton } from "@plugmatica/ui-kit";
+import {
+  Avatar,
+  Button,
+  Card,
+  Container,
+  SkeletonAvatar,
+  SkeletonText,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 
 /** Replace a composed loading skeleton with local example content on demand. */
 export default function App() {
   const [loading, setLoading] = React.useState(true);
-
   return (
-    <div className="max-w-md space-y-3">
-      <Button size="sm" variant="outlined" onClick={() => setLoading((current) => !current)}>
-        {loading ? "Show loaded profile" : "Reload preview"}
-      </Button>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        {loading ? "Profile preview is loading." : "Profile preview is ready."}
-      </p>
-      <section
-        aria-label="Profile card preview"
-        aria-busy={loading}
-        className="space-y-4 rounded-lg border border-border p-4"
-      >
-        {loading ? (
-          <>
-            <div className="flex items-center gap-3">
-              <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
-              <div className="min-w-0 flex-1 space-y-2">
-                <Skeleton className="h-4 w-32" />
-                <Skeleton className="h-3 w-24" />
-              </div>
-            </div>
-            <div className="space-y-2">
-              <Skeleton className="h-3 w-full" />
-              <Skeleton className="h-3 w-5/6" />
-              <Skeleton className="h-3 w-2/3" />
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="flex items-center gap-3">
-              <div aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
-                AC
-              </div>
-              <div className="min-w-0">
-                <h4 className="font-semibold">Alex Chen</h4>
-                <p className="text-sm text-muted-foreground">Product design</p>
-              </div>
-            </div>
-            <p className="text-sm">
-              Alex works with the team on reusable interface patterns and accessible loading states.
-            </p>
-          </>
-        )}
-      </section>
-    </div>
+    <Container size="sm" padding="none">
+      <Stack gap="md">
+        <Stack direction="row">
+          <Button
+            size="sm"
+            variant="outlined"
+            onClick={() => setLoading((current) => !current)}
+          >
+            {loading ? "Show loaded profile" : "Reload preview"}
+          </Button>
+        </Stack>
+        <Typography.Text
+          as="p"
+          role="status"
+          aria-live="polite"
+          size="sm"
+          color="muted"
+        >
+          {loading
+            ? "Profile preview is loading."
+            : "Profile preview is ready."}
+        </Typography.Text>
+        <Card
+          role="region"
+          aria-label="Profile card preview"
+          aria-busy={loading}
+          variant="outline"
+        >
+          <Stack gap="md">
+            {loading ? (
+              <>
+                <Stack direction="row" align="center" gap="md">
+                  <SkeletonAvatar />
+                  <Stack grow gap="sm" align="start">
+                    <SkeletonText height={16} width={128} />
+                    <SkeletonText width={96} />
+                  </Stack>
+                </Stack>
+                <Stack gap="sm">
+                  <SkeletonText />
+                  <SkeletonText width="83%" />
+                  <SkeletonText width="67%" />
+                </Stack>
+              </>
+            ) : (
+              <>
+                <Stack direction="row" align="center" gap="md">
+                  <Avatar alt="" fallback="AC" size="lg" />
+                  <Stack gap="xs" shrink>
+                    <Typography.Text as="h4" weight="semibold">
+                      Alex Chen
+                    </Typography.Text>
+                    <Typography.Text size="sm" color="muted">
+                      Product design
+                    </Typography.Text>
+                  </Stack>
+                </Stack>
+                <Typography.Text as="p" size="sm">
+                  Alex works with the team on reusable interface patterns and
+                  accessible loading states.
+                </Typography.Text>
+              </>
+            )}
+          </Stack>
+        </Card>
+      </Stack>
+    </Container>
   );
 }

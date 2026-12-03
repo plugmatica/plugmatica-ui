@@ -21,7 +21,7 @@ The `Upload` component owns file selection, drag/drop, validation presentation, 
 - **Validation**: `maxCount`, `maxSize`, and `validateFile` reject invalid selections through `onReject`.
 - **Controlled State**: Use `value` / `defaultValue` / `onValueChange` for the selected file list.
 - **Transport Boundary**: Plugins update `UploadFile.status` / `progress` and handle `onCancel`; the UI-kit never sends the file.
-- **Custom Trigger**: Any React element can replace the default trigger; non-interactive native elements receive keyboard button semantics.
+- **Custom Trigger**: Any React element can replace the default trigger; non-interactive native elements receive keyboard button semantics. For a custom non-native surface such as Card, explicitly supply `role="button"`, `tabIndex={0}` and an accessible name; Upload handles Enter/Space activation and disabled tab order. Use a real Button for ordinary actions.
 - **Status Presentation**: `ready`, `uploading`, `done`, and `error` have shared UI-kit status labels/styles. Error details remain consumer content through `UploadFile.error`.
 
 ### Examples

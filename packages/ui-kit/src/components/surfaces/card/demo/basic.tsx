@@ -1,16 +1,15 @@
-import { Card } from "@plugmatica/ui-kit";
-import type * as React from "react";
+import { Card, Typography } from "@plugmatica/ui-kit";
 
-const App: React.FC = () => (
-  <Card
-    title="Basic card"
-    description="A simple card with a title, description and body content."
-  >
-    <p className="text-sm text-muted-foreground">
-      Use cards to group related content and actions. They are ideal for small
-      dashboards, settings panels, and feature highlights.
-    </p>
-  </Card>
-);
-
-export default App;
+export default function BasicCardDemo() {
+  return (
+    <Card
+      title="Basic card"
+      description="A simple card with a title, description and body content."
+    >
+      <Typography.Text as="p" size="sm" color="muted">
+        Use cards to group related content and actions. They are ideal for small
+        dashboards, settings panels, and feature highlights.
+      </Typography.Text>
+    </Card>
+  );
+}

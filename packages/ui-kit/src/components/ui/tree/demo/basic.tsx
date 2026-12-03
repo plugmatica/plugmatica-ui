@@ -1,4 +1,4 @@
-import { Tree } from "@plugmatica/ui-kit";
+import { Stack, Typography, Tree } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const treeData = [
@@ -21,13 +21,17 @@ const treeData = [
 
 export default function BasicTreeDemo() {
   const [selected, setSelected] = React.useState<string[]>([]);
-  const [expanded, setExpanded] = React.useState<string[]>(["project", "frontend"]);
+  const [expanded, setExpanded] = React.useState<string[]>([
+    "project",
+    "frontend",
+  ]);
 
   return (
-    <div className="max-w-md space-y-3">
-      <p className="text-sm text-muted-foreground">
-        Click a file or use the arrow keys to navigate; Enter or Space selects it.
-      </p>
+    <Stack gap="md" width={448}>
+      <Typography.Text as="p" size="sm" color="muted">
+        Click a file or use the arrow keys to navigate; Enter or Space selects
+        it.
+      </Typography.Text>
       <Tree
         aria-label="Project files"
         treeData={treeData}
@@ -36,9 +40,10 @@ export default function BasicTreeDemo() {
         expandedKeys={expanded}
         onExpandedKeysChange={setExpanded}
       />
-      <p role="status" className="text-sm">
-        File: {selected[0] ?? "none"}; open folders: {expanded.join(", ") || "none"}
-      </p>
-    </div>
+      <Typography.Text as="p" size="sm" role="status">
+        File: {selected[0] ?? "none"}; open folders:{" "}
+        {expanded.join(", ") || "none"}
+      </Typography.Text>
+    </Stack>
   );
 }

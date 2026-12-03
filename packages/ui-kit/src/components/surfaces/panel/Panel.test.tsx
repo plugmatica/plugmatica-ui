@@ -27,12 +27,22 @@ describe("Panel", () => {
   });
 
   it("keeps the same spatial order with Panel-specific DOM classes", () => {
-    const { container } = render(<Panel title="Header" actions="Manage" footer="Footer">Body</Panel>);
-    expect([...container.querySelectorAll("[data-pm-extension-point]")].map(
-      (element) => element.getAttribute("data-pm-extension-point"),
-    )).toEqual(["top.center", "top.right", "middle.center", "bottom.center"]);
-    expect(container.querySelector(".pm-panel-zone-title")).toHaveTextContent("Header");
-    expect(container.querySelector(".pm-panel-footer")).toHaveTextContent("Footer");
+    const { container } = render(
+      <Panel title="Header" actions="Manage" footer="Footer">
+        Body
+      </Panel>,
+    );
+    expect(
+      [...container.querySelectorAll("[data-pm-extension-point]")].map(
+        (element) => element.getAttribute("data-pm-extension-point"),
+      ),
+    ).toEqual(["top.center", "top.right", "middle.center", "bottom.center"]);
+    expect(container.querySelector(".pm-panel-zone-title")).toHaveTextContent(
+      "Header",
+    );
+    expect(container.querySelector(".pm-panel-footer")).toHaveTextContent(
+      "Footer",
+    );
   });
 
   it("keeps rich owner body content while empty neighboring points disappear", () => {
@@ -71,7 +81,6 @@ describe("component interaction regressions", () => {
   });
 });
 
-
 describe("Panel W3 behavior", () => {
   it("preserves a numeric title in the semantic top region", () => {
     const { container } = render(<Panel title={0}>Details</Panel>);
@@ -82,15 +91,26 @@ describe("Panel W3 behavior", () => {
     const user = userEvent.setup();
     function Example() {
       const [open, setOpen] = React.useState(true);
-      return <Panel title="Activity" open={open} onOpenChange={setOpen}><p>Activity body</p></Panel>;
+      return (
+        <Panel title="Activity" open={open} onOpenChange={setOpen}>
+          <p>Activity body</p>
+        </Panel>
+      );
     }
     render(<Example />);
     const toggle = screen.getByRole("button", { name: /close/i });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     await user.click(toggle);
-    await waitFor(() => expect(screen.getByRole("button", { name: /open/i })).toHaveAttribute("aria-expanded", "false"));
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /open/i })).toHaveAttribute(
+        "aria-expanded",
+        "false",
+      ),
+    );
     expect(screen.queryByText("Activity body")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /open/i }));
-    await waitFor(() => expect(screen.getByText("Activity body")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Activity body")).toBeInTheDocument(),
+    );
   });
 });

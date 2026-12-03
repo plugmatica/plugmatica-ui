@@ -30,8 +30,15 @@ export default function SelectInDialogDemo() {
         onOpenChange={setOpen}
         title="Reject sample request?"
         description="Choose the reason to record with this simulated decision."
-        trigger={<Button variant="outlined" color="destructive">Reject request</Button>}
-        actions={[{ key: "cancel" }, { key: "reject", label: "Reject", color: "destructive" }]}
+        trigger={
+          <Button variant="outlined" color="destructive">
+            Reject request
+          </Button>
+        }
+        actions={[
+          { key: "cancel" },
+          { key: "reject", label: "Reject", color: "destructive" },
+        ]}
         onAction={({ key }) => {
           if (key === "reject") {
             setOutcome(`Request rejected locally: ${reasons[reason]}`);
@@ -40,7 +47,9 @@ export default function SelectInDialogDemo() {
         }}
       >
         <Stack gap="xs" align="stretch">
-          <Typography.Text size="sm" weight="semibold">Reason</Typography.Text>
+          <Typography.Text size="sm" weight="semibold">
+            Reason
+          </Typography.Text>
           <Select value={reason} onValueChange={setReason}>
             <SelectTrigger aria-label="Reason" placeholder="Select reason" />
             <SelectContent>
@@ -48,13 +57,17 @@ export default function SelectInDialogDemo() {
                 <SelectLabel>Reason</SelectLabel>
                 <SelectItem value="policy">Policy mismatch</SelectItem>
                 <SelectItem value="duplicate">Duplicate request</SelectItem>
-                <SelectItem value="incomplete">Incomplete information</SelectItem>
+                <SelectItem value="incomplete">
+                  Incomplete information
+                </SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
         </Stack>
       </Dialog>
-      <Typography.Text role="status" color="muted">{outcome}</Typography.Text>
+      <Typography.Text role="status" color="muted">
+        {outcome}
+      </Typography.Text>
     </Stack>
   );
 }

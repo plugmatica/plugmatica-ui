@@ -15,9 +15,8 @@ export const PopoverTrigger = PopoverPrimitive.Trigger;
 /** Anchor an externally-controlled popover without delegating click handling to a trigger. */
 export const PopoverAnchor = PopoverPrimitive.Anchor;
 
-export interface PopoverContentProps extends React.ComponentPropsWithoutRef<
-  typeof PopoverPrimitive.Content
-> {}
+export interface PopoverContentProps
+  extends React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> {}
 
 /**
  * Popover content surface.

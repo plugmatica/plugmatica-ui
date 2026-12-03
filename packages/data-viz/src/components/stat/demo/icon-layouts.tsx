@@ -1,70 +1,63 @@
+import { Grid, Icon, Stack, Typography } from "@plugmatica/ui-kit";
 import { Stat } from "@plugmatica/data-viz";
-
-function DeliveryIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-    >
-      <path d="M3 7h11v10H3z" />
-      <path d="M14 10h4l3 3v4h-7z" />
-      <circle cx="7" cy="18" r="2" />
-      <circle cx="18" cy="18" r="2" />
-    </svg>
-  );
-}
 
 const sharedProps = {
   value: 96.8,
   format: { type: "percent" as const },
   supportingText: "Delivered within SLA",
   meta: "Target 97%",
-  icon: <DeliveryIcon />,
+  icon: <Icon name="Truck" />,
   variant: "panel" as const,
 };
 
 export default function StatIconLayoutsDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-        gap: 16,
-        alignItems: "stretch",
-      }}
-    >
-      <div style={{ display: "grid", gap: 8 }}>
-        <strong>Inline (default)</strong>
+    <Grid layout="auto-fit" minItemWidth={250} gap="lg" align="stretch">
+      <Stack gap="sm">
+        <Typography.Text weight="semibold">Inline (default)</Typography.Text>
         <Stat
-          {...sharedProps}
+          value={sharedProps.value}
+          format={sharedProps.format}
+          supportingText={sharedProps.supportingText}
+          meta={sharedProps.meta}
+          icon={sharedProps.icon}
+          variant={sharedProps.variant}
           label="On-time delivery"
           footer="Icon stays in the label row"
         />
-      </div>
+      </Stack>
 
-      <div style={{ display: "grid", gap: 8 }}>
-        <strong>Leading · top</strong>
+      <Stack gap="sm">
+        <Typography.Text weight="semibold">Leading · top</Typography.Text>
         <Stat
-          {...sharedProps}
+          value={sharedProps.value}
+          format={sharedProps.format}
+          supportingText={sharedProps.supportingText}
+          meta={sharedProps.meta}
+          icon={sharedProps.icon}
+          variant={sharedProps.variant}
           label="On-time delivery"
           iconLayout="leading"
           iconAlign="top"
           footer="Icon aligns with the start of the metric body"
         />
-      </div>
+      </Stack>
 
-      <div style={{ display: "grid", gap: 8 }}>
-        <strong>Leading · center</strong>
+      <Stack gap="sm">
+        <Typography.Text weight="semibold">Leading · center</Typography.Text>
         <Stat
-          {...sharedProps}
+          value={sharedProps.value}
+          format={sharedProps.format}
+          supportingText={sharedProps.supportingText}
+          meta={sharedProps.meta}
+          icon={sharedProps.icon}
+          variant={sharedProps.variant}
           label="On-time delivery"
           iconLayout="leading"
           iconAlign="center"
           footer="Icon centres beside the complete metric body"
         />
-      </div>
-    </div>
+      </Stack>
+    </Grid>
   );
 }

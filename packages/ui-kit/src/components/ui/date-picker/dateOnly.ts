@@ -6,7 +6,8 @@ export function dateOnlyFromDate(value: Date): string {
 
 /** Reject malformed/overflow dates rather than silently changing the day. */
 export function dateOnlyToDate(value: unknown): Date | undefined {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return undefined;
   const date = new Date(`${value}T00:00:00`);
   return dateOnlyFromDate(date) === value ? date : undefined;
 }

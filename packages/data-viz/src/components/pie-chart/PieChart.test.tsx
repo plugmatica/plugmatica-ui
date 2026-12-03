@@ -4,7 +4,9 @@ import { describe, expect, it, vi } from "vitest";
 import { PieChart } from "./PieChart";
 
 vi.mock("../../internal/EChart", () => ({
-  EChart: ({ label }: { label: string }) => <div data-testid="chart">{label}</div>,
+  EChart: ({ label }: { label: string }) => (
+    <div data-testid="chart">{label}</div>
+  ),
 }));
 
 const data = [
@@ -16,7 +18,7 @@ const data = [
 
 describe("PieChart", () => {
   it("shows one external legend item per positive aggregated category", () => {
-    const { getAllByRole, queryByText } = render(
+    const { container, getAllByRole, queryByText } = render(
       <PieChart
         label="Order mix"
         description="Order mix distribution"
@@ -26,6 +28,15 @@ describe("PieChart", () => {
         legend={{ position: "right", values: "value" }}
       />,
     );
+    const viewport = container.querySelector(
+      ".pm-data-viz-composition-viewport",
+    );
+    expect(
+      viewport?.querySelector(".pm-data-viz-composition-chart"),
+    ).not.toBeNull();
+    expect(
+      viewport?.querySelector(".pm-data-viz-composition-legend"),
+    ).not.toBeNull();
     expect(getAllByRole("listitem")).toHaveLength(2);
     expect(queryByText("Missing")).toBeNull();
   });
@@ -35,7 +46,10 @@ describe("PieChart", () => {
       <PieChart
         label="Order mix"
         description="Order mix distribution"
-        data={[{ group: "Unknown", value: 0 }, { group: "Reversed", value: -4 }]}
+        data={[
+          { group: "Unknown", value: 0 },
+          { group: "Reversed", value: -4 },
+        ]}
         categoryField="group"
         valueField="value"
         emptyMessage="No positive observations."

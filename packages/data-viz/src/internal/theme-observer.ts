@@ -11,7 +11,11 @@ export function observeChartTheme(
   if (typeof MutationObserver === "undefined") return () => {};
 
   const observer = new MutationObserver(onThemeChange);
-  for (let ancestor: Element | null = element; ancestor; ancestor = ancestor.parentElement) {
+  for (
+    let ancestor: Element | null = element;
+    ancestor;
+    ancestor = ancestor.parentElement
+  ) {
     observer.observe(ancestor, {
       attributes: true,
       attributeFilter: ["class", "data-theme", "style"],

@@ -18,28 +18,41 @@ describe("public API generator lexer", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "pm-api-parser-"));
     fixtures.push(root);
     fs.mkdirSync(path.join(root, "src"));
-    fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({
-      name: "@test/api-lexer",
-      exports: {},
-    }));
-    fs.writeFileSync(path.join(root, "src/index.ts"), 'export * from "./widget";\n');
-    fs.writeFileSync(path.join(root, "src/widget.ts"), [
-      'export interface WidgetProps extends Omit<Record<string, unknown>, "title"> {',
-      "  /** An owner's 🌍 display text; this semicolon does not end the interface. */",
-      '  title?: string;',
-      '  /** The example { key: "retry" } is descriptive, not an object body. */',
-      '  onAction?: (key: string) => void;',
-      '  /** Escape hatch. */',
-      '  actionContent?: unknown;',
-      '}',
-      'export type AnotherProps = { density?: "compact" | "default" };',
-    ].join("\n"));
+    fs.writeFileSync(
+      path.join(root, "package.json"),
+      JSON.stringify({
+        name: "@test/api-lexer",
+        exports: {},
+      }),
+    );
+    fs.writeFileSync(
+      path.join(root, "src/index.ts"),
+      'export * from "./widget";\n',
+    );
+    fs.writeFileSync(
+      path.join(root, "src/widget.ts"),
+      [
+        'export interface WidgetProps extends Omit<Record<string, unknown>, "title"> {',
+        "  /** An owner's 🌍 display text; this semicolon does not end the interface. */",
+        "  title?: string;",
+        '  /** The example { key: "retry" } is descriptive, not an object body. */',
+        "  onAction?: (key: string) => void;",
+        "  /** Escape hatch. */",
+        "  actionContent?: unknown;",
+        "}",
+        'export type AnotherProps = { density?: "compact" | "default" };',
+      ].join("\n"),
+    );
 
     const snapshot = createPublicApiSnapshot(root);
-    const widget = snapshot.props.find((entry: { name: string }) => entry.name === "WidgetProps");
+    const widget = snapshot.props.find(
+      (entry: { name: string }) => entry.name === "WidgetProps",
+    );
     expect(widget?.props).toEqual(["actionContent", "onAction", "title"]);
     expect(widget?.callbacks).toEqual(["onAction"]);
-    const another = snapshot.props.find((entry: { name: string }) => entry.name === "AnotherProps");
+    const another = snapshot.props.find(
+      (entry: { name: string }) => entry.name === "AnotherProps",
+    );
     expect(another?.props).toEqual(["density"]);
   });
 });

@@ -184,7 +184,9 @@ function resolveTsModule(fromFile, specifier, canonicalReexports) {
     const canonical = canonicalReexports.get(specifier);
     if (!canonical) return null;
     if (!fs.existsSync(canonical) || !fs.statSync(canonical).isFile())
-      throw new Error(`canonical TypeScript API source does not exist: ${specifier}`);
+      throw new Error(
+        `canonical TypeScript API source does not exist: ${specifier}`,
+      );
     return canonical;
   }
   const base = path.resolve(path.dirname(fromFile), specifier);
@@ -428,13 +430,20 @@ function mapToSortedObject(logicalSource, map) {
 export function buildPublicApiSurface(root) {
   const policy = readJson(path.join(root, "release/ui-package-policy.json"));
   const ts = loadTypeScript();
-  const resolveSource = logicalPath => {
-    if (typeof logicalPath !== "string" || path.isAbsolute(logicalPath) || logicalPath.split(/[\\/]/).includes(".."))
+  const resolveSource = (logicalPath) => {
+    if (
+      typeof logicalPath !== "string" ||
+      path.isAbsolute(logicalPath) ||
+      logicalPath.split(/[\\/]/).includes("..")
+    )
       throw new Error(`Public API source escapes its package: ${logicalPath}`);
     return path.join(root, logicalPath);
   };
-  const logicalSource = absolutePath => normalizePath(path.relative(root, absolutePath));
-  const publicEntries = Object.entries(policy.packages).map(([name, entry]) => ({name, ...entry}));
+  const logicalSource = (absolutePath) =>
+    normalizePath(path.relative(root, absolutePath));
+  const publicEntries = Object.entries(policy.packages).map(
+    ([name, entry]) => ({ name, ...entry }),
+  );
   const output = {
     schemaVersion: 2,
     generator: "plugmatica-source-surface-v2",
@@ -444,19 +453,39 @@ export function buildPublicApiSurface(root) {
   {
     const canonicalReexports = new Map();
     const canonicalPackages = policy.canonicalTypeScriptReexports ?? [];
-    if (!Array.isArray(canonicalPackages) || new Set(canonicalPackages).size !== canonicalPackages.length)
-      throw new Error("canonicalTypeScriptReexports must be a unique array of public package names");
+    if (
+      !Array.isArray(canonicalPackages) ||
+      new Set(canonicalPackages).size !== canonicalPackages.length
+    )
+      throw new Error(
+        "canonicalTypeScriptReexports must be a unique array of public package names",
+      );
     for (const name of canonicalPackages) {
-      const entry = publicEntries.find(item => item.name === name);
+      const entry = publicEntries.find((item) => item.name === name);
       if (!entry || !Object.keys(entry.apiEntryPoints ?? {}).length)
-        throw new Error(`canonical TypeScript re-export owner is not a public library: ${name}`);
-      for (const [publicPath, sourcePath] of Object.entries(entry.apiEntryPoints)) {
+        throw new Error(
+          `canonical TypeScript re-export owner is not a public library: ${name}`,
+        );
+      for (const [publicPath, sourcePath] of Object.entries(
+        entry.apiEntryPoints,
+      )) {
         if (publicPath !== "." && !publicPath.startsWith("./"))
-          throw new Error(`invalid canonical public entrypoint: ${name}/${publicPath}`);
-        if (sourcePath.split(/[\\/]/).includes("..") || path.isAbsolute(sourcePath))
-          throw new Error(`canonical public source escapes its package: ${name}`);
-        const specifier = name + (publicPath === "." ? "" : publicPath.slice(1));
-        canonicalReexports.set(specifier, resolveSource(`${entry.path}/${sourcePath}`));
+          throw new Error(
+            `invalid canonical public entrypoint: ${name}/${publicPath}`,
+          );
+        if (
+          sourcePath.split(/[\\/]/).includes("..") ||
+          path.isAbsolute(sourcePath)
+        )
+          throw new Error(
+            `canonical public source escapes its package: ${name}`,
+          );
+        const specifier =
+          name + (publicPath === "." ? "" : publicPath.slice(1));
+        canonicalReexports.set(
+          specifier,
+          resolveSource(`${entry.path}/${sourcePath}`),
+        );
       }
     }
     const tsCache = new Map();
@@ -481,7 +510,12 @@ export function buildPublicApiSurface(root) {
           throw new Error(
             `${entry.name}: public API source does not exist: ${sourcePath}`,
           );
-        const module = extractTypeScriptModule(source, ts, tsCache, canonicalReexports);
+        const module = extractTypeScriptModule(
+          source,
+          ts,
+          tsCache,
+          canonicalReexports,
+        );
         entryPoints[publicPath] = {
           source: normalizePath(sourcePath),
           symbols: mapToSortedObject(logicalSource, module.exports),

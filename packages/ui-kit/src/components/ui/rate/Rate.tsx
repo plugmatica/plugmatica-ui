@@ -4,10 +4,8 @@ import { useControllableState } from "../../../foundations/hooks/useControllable
 import { cn } from "../../../foundations/lib/cn";
 import { useUiI18n } from "../../../i18n";
 
-export interface RateProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "onChange"
-> {
+export interface RateProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Number of rating items rendered by the control. */
   count?: number;
   /** Controlled rating. */
@@ -130,9 +128,11 @@ export const Rate = React.forwardRef<HTMLDivElement, RateProps>(
                 // Horizontal arrows follow visual direction; vertical arrows
                 // retain numeric order. Read the computed direction so CSS and
                 // inherited <html dir> both work (including portalled hosts).
-                const directionOwner = event.currentTarget.closest<HTMLElement>("[dir]");
+                const directionOwner =
+                  event.currentTarget.closest<HTMLElement>("[dir]");
                 const explicitDirection = directionOwner?.getAttribute("dir");
-                const rtl = explicitDirection === "rtl" ||
+                const rtl =
+                  explicitDirection === "rtl" ||
                   (explicitDirection !== "ltr" &&
                     getComputedStyle(event.currentTarget).direction === "rtl");
                 switch (event.key) {

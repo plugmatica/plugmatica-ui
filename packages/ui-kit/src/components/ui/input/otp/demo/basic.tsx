@@ -1,4 +1,4 @@
-import { OtpInput } from "@plugmatica/ui-kit";
+import { OtpInput, Stack, Typography, Button } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const App: React.FC = () => {
@@ -6,8 +6,10 @@ const App: React.FC = () => {
   const [generation, reset] = React.useState(0);
 
   return (
-    <div className="grid w-full max-w-sm gap-3">
-      <span className="text-sm font-medium">Six-digit verification code</span>
+    <Stack width={384} gap="md">
+      <Typography.Text size="sm" weight="medium">
+        Six-digit verification code
+      </Typography.Text>
       <OtpInput
         key={generation}
         length={6}
@@ -15,15 +17,29 @@ const App: React.FC = () => {
         aria-label="Six-digit verification code"
         onValueChange={setEntered}
       />
-      <p role="status" className="text-sm opacity-70">
-        {entered.length === 6 ? "Six digits entered — ready for local validation." : `${entered.length} of 6 digits entered.`}
-      </p>
-      <button type="button" className="underline text-sm justify-self-start" onClick={() => {
-        setEntered("");
-        reset((previous) => previous + 1);
-      }}>Reset code</button>
-      <p className="text-xs opacity-70">You can type one digit per box or paste a full code. No code is sent anywhere.</p>
-    </div>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        {entered.length === 6
+          ? "Six digits entered — ready for local validation."
+          : `${entered.length} of 6 digits entered.`}
+      </Typography.Text>
+      <Stack direction="row">
+        <Button
+          type="button"
+          variant="link"
+          size="sm"
+          onClick={() => {
+            setEntered("");
+            reset((previous) => previous + 1);
+          }}
+        >
+          Reset code
+        </Button>
+      </Stack>
+      <Typography.Text as="p" size="xs" color="muted">
+        You can type one digit per box or paste a full code. No code is sent
+        anywhere.
+      </Typography.Text>
+    </Stack>
   );
 };
 

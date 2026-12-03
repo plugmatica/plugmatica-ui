@@ -2,13 +2,17 @@
   .pm-tooltip-content,
   [data-slot="tooltip-content"] {
     box-sizing: border-box;
-    max-width: min(var(--pm-tooltip-max-width), var(--radix-tooltip-content-available-width, 100vw));
+    max-width: min(
+      var(--pm-tooltip-max-width),
+      var(--radix-tooltip-content-available-width, 100vw)
+    );
     overflow-wrap: anywhere;
     border: var(--pm-border-width-1) solid var(--pm-tooltip-border);
     border-radius: var(--pm-tooltip-radius);
     background: var(--pm-tooltip-bg);
     color: var(--pm-tooltip-fg);
     padding: var(--pm-tooltip-padding);
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-tooltip-font-size);
     line-height: var(--pm-leading-tight);
     box-shadow: var(--pm-tooltip-shadow);

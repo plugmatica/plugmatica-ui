@@ -105,7 +105,7 @@ Component documentation is authored beside components in `src/components/**/inde
 
 Normal application and plugin code imports components from the package root. New host/runtime bridge APIs must live behind the explicit `/host` or `/semantic` entry points rather than expanding the plugin-author surface. A small set of older supporting root exports is retained during Beta for compatibility; those exports are audited as supporting contracts/API-design debt and are not promoted into standalone developer documentation.
 
-The canonical theme values live in the package CSS sources and token bridge. The Tailwind v4 build explicitly loads the small compatibility configuration in `tailwind.config.js`; it is not a second token source.
+The canonical theme values live in the package CSS sources and token bridge. The Tailwind v4 build explicitly loads the small compatibility configuration in `tailwind.config.js`; it is not a second token source. Both CSS exports use the same component/utility cascade and generate internal utilities only from UI Kit implementation sources. Demos, tests, documentation and consumer code do not participate in the build. Neither a consumer Tailwind installation nor consumer utility classes are required. Arbitrary generated Tailwind utilities are not a supported public styling API; use component properties, public tokens and your own application CSS for intentional customisation.
 
 ## License
 

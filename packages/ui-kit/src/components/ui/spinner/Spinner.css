@@ -1,6 +1,8 @@
 @layer components {
   .pm-spinner {
     display: block;
+    box-sizing: border-box;
+    flex: none;
     width: var(--pm-spinner-size-md);
     height: var(--pm-spinner-size-md);
     border: var(--pm-spinner-border-width) solid currentColor;

@@ -1,8 +1,8 @@
-import { NumberInput } from "@plugmatica/ui-kit";
+import { NumberInput, Stack } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const App: React.FC = () => (
-  <div className="flex flex-col gap-3 max-w-sm">
+  <Stack width={384} gap="md">
     <NumberInput
       aria-label="Price"
       placeholder="Price (precision=2, step=0.1)"
@@ -23,7 +23,7 @@ const App: React.FC = () => (
       step={0.1}
       defaultValue={0.2}
     />
-  </div>
+  </Stack>
 );
 
 export default App;

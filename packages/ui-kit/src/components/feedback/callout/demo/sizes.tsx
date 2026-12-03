@@ -1,9 +1,9 @@
-import { Callout, Icons } from "@plugmatica/ui-kit";
+import { Callout, Icons, Stack } from "@plugmatica/ui-kit";
 
 /** Compare the same content at both published Callout sizes. */
 export default function CalloutSizesDemo() {
   return (
-    <div style={{ display: "grid", gap: "var(--pm-space-3)" }}>
+    <Stack gap="md">
       <Callout
         variant="info"
         size="sm"
@@ -18,6 +18,6 @@ export default function CalloutSizesDemo() {
         title="Standard callout (md)"
         description="A longer explanation in a settings page or detail view."
       />
-    </div>
+    </Stack>
   );
 }

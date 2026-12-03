@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Textarea } from "@plugmatica/ui-kit";
+import { Textarea, Stack, Typography } from "@plugmatica/ui-kit";
 
 const App = () => {
   const countId = React.useId();
@@ -7,11 +7,11 @@ const App = () => {
   const [summary, setSummary] = React.useState("");
 
   return (
-    <div className="flex max-w-md flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <label htmlFor={countId} className="text-sm font-medium text-foreground">
+    <Stack width={448} gap="xl">
+      <Stack gap="sm">
+        <Typography.Text htmlFor={countId} as="label" size="sm" weight="medium">
           Summary with an 80-character limit
-        </label>
+        </Typography.Text>
         <Textarea
           id={countId}
           value={summary}
@@ -21,14 +21,19 @@ const App = () => {
           maxLength={80}
           rows={3}
         />
-        <p className="text-xs text-muted-foreground">
+        <Typography.Text as="p" size="xs" color="muted">
           {80 - summary.length} characters remaining.
-        </p>
-      </section>
-      <section className="flex flex-col gap-2">
-        <label htmlFor={resizeId} className="text-sm font-medium text-foreground">
+        </Typography.Text>
+      </Stack>
+      <Stack gap="sm">
+        <Typography.Text
+          htmlFor={resizeId}
+          as="label"
+          size="sm"
+          weight="medium"
+        >
           Notes that grow with each new line
-        </label>
+        </Typography.Text>
         <Textarea
           id={resizeId}
           defaultValue="Try adding several new lines."
@@ -37,11 +42,12 @@ const App = () => {
           maxRows={6}
           placeholder="Add another line…"
         />
-        <p className="text-xs text-muted-foreground">
-          Auto-resize grows up to six rows, then scrolls; manual vertical resizing is disabled.
-        </p>
-      </section>
-    </div>
+        <Typography.Text as="p" size="xs" color="muted">
+          Auto-resize grows up to six rows, then scrolls; manual vertical
+          resizing is disabled.
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 };
 

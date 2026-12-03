@@ -3,49 +3,73 @@
 import * as React from "react";
 import {
   Button,
+  Card,
+  Grid,
   SkeletonAvatar,
   SkeletonButton,
   SkeletonText,
   SkeletonTitle,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
 
-/** Compare the four semantic presets with consumer className sizing overrides. */
+/** Compare token presets with their public width and height props. */
 export default function App() {
   const [larger, setLarger] = React.useState(false);
-
   return (
-    <div className="max-w-lg space-y-3">
-      <Button
-        size="sm"
-        variant="outlined"
-        aria-pressed={larger}
-        onClick={() => setLarger((value) => !value)}
-      >
-        {larger ? "Restore preset sizes" : "Show larger overrides"}
-      </Button>
-      <div className="grid grid-cols-2 gap-4 rounded-lg border border-border p-4">
-        <section className="space-y-2" aria-label="Avatar placeholder">
-          <p className="text-sm font-medium">Avatar</p>
-          <SkeletonAvatar className={larger ? "h-12 w-12" : undefined} />
-        </section>
-        <section className="space-y-2" aria-label="Title placeholder">
-          <p className="text-sm font-medium">Title</p>
-          <SkeletonTitle className={larger ? "h-8 w-full" : undefined} />
-        </section>
-        <section className="space-y-2" aria-label="Text placeholder">
-          <p className="text-sm font-medium">Text</p>
-          <SkeletonText className={larger ? "h-4" : undefined} />
-        </section>
-        <section className="space-y-2" aria-label="Button placeholder">
-          <p className="text-sm font-medium">Button</p>
-          <SkeletonButton className={larger ? "h-10 w-full" : undefined} />
-        </section>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
+    <Stack gap="md">
+      <Stack direction="row">
+        <Button
+          size="sm"
+          variant="outlined"
+          aria-pressed={larger}
+          onClick={() => setLarger((value) => !value)}
+        >
+          {larger ? "Restore preset sizes" : "Show larger overrides"}
+        </Button>
+      </Stack>
+      <Card variant="outline">
+        <Grid cols={2} gap="md">
+          <Stack gap="sm" aria-label="Avatar placeholder">
+            <Typography.Text size="sm" weight="medium">
+              Avatar
+            </Typography.Text>
+            <SkeletonAvatar
+              width={larger ? 48 : undefined}
+              height={larger ? 48 : undefined}
+            />
+          </Stack>
+          <Stack gap="sm" aria-label="Title placeholder">
+            <Typography.Text size="sm" weight="medium">
+              Title
+            </Typography.Text>
+            <SkeletonTitle
+              width={larger ? "100%" : undefined}
+              height={larger ? 32 : undefined}
+            />
+          </Stack>
+          <Stack gap="sm" aria-label="Text placeholder">
+            <Typography.Text size="sm" weight="medium">
+              Text
+            </Typography.Text>
+            <SkeletonText height={larger ? 16 : undefined} />
+          </Stack>
+          <Stack gap="sm" aria-label="Button placeholder">
+            <Typography.Text size="sm" weight="medium">
+              Button
+            </Typography.Text>
+            <SkeletonButton
+              width={larger ? "100%" : undefined}
+              height={larger ? 40 : undefined}
+            />
+          </Stack>
+        </Grid>
+      </Card>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
         {larger
-          ? "ClassName overrides enlarge the placeholders without changing shared token defaults."
+          ? "Public width and height props enlarge the placeholders without changing shared token defaults."
           : "Each placeholder uses its default component tokens."}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

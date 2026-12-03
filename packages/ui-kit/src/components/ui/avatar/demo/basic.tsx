@@ -1,4 +1,4 @@
-import { Avatar } from "@plugmatica/ui-kit";
+import { Avatar, Stack } from "@plugmatica/ui-kit";
 
 // Embedded sample artwork keeps the docs usable without a network request.
 const portrait = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
@@ -7,10 +7,10 @@ const portrait = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
 
 export default function AvatarBasicDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <Stack direction="row" wrap align="center" gap="lg">
       <Avatar src={portrait} alt="Alex Morgan" fallback="AM" />
       <Avatar alt="Jordan Lee" fallback="JL" />
       <Avatar alt="" />
-    </div>
+    </Stack>
   );
 }

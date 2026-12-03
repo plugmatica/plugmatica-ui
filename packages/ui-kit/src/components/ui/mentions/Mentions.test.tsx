@@ -137,10 +137,20 @@ describe("Mentions", () => {
 describe("Mentions caret and live-option semantics", () => {
   it("replaces the mention before the caret and keeps text after it", () => {
     const onValueChange = vi.fn();
-    render(<Mentions aria-label="Comment" onValueChange={onValueChange}
-      options={[{ value: "alice", label: "Alice" }, { value: "bob", label: "Bob" }]} />);
+    render(
+      <Mentions
+        aria-label="Comment"
+        onValueChange={onValueChange}
+        options={[
+          { value: "alice", label: "Alice" },
+          { value: "bob", label: "Bob" },
+        ]}
+      />,
+    );
     const input = screen.getByRole("combobox") as HTMLTextAreaElement;
-    fireEvent.change(input, { target: { value: "Ping @al before @bo", selectionStart: 8 } });
+    fireEvent.change(input, {
+      target: { value: "Ping @al before @bo", selectionStart: 8 },
+    });
     input.setSelectionRange(8, 8);
     fireEvent.select(input);
     fireEvent.mouseDown(screen.getByRole("option", { name: "Alice" }));
@@ -152,12 +162,22 @@ describe("Mentions caret and live-option semantics", () => {
   it("switches the active query when the editing caret moves between mentions", () => {
     const onKeyUp = vi.fn();
     const onMouseUp = vi.fn();
-    render(<Mentions aria-label="Comment" options={[
-      { value: "alice", label: "Alice" }, { value: "bob", label: "Bob" },
-    ]} onKeyUp={onKeyUp} onMouseUp={onMouseUp} />);
+    render(
+      <Mentions
+        aria-label="Comment"
+        options={[
+          { value: "alice", label: "Alice" },
+          { value: "bob", label: "Bob" },
+        ]}
+        onKeyUp={onKeyUp}
+        onMouseUp={onMouseUp}
+      />,
+    );
     const input = screen.getByRole("combobox") as HTMLTextAreaElement;
     input.focus(); // React onSelect only fires for a focused editable control.
-    fireEvent.change(input, { target: { value: "@al then @bo", selectionStart: 3 } });
+    fireEvent.change(input, {
+      target: { value: "@al then @bo", selectionStart: 3 },
+    });
     input.setSelectionRange(3, 3);
     fireEvent.select(input);
     expect(screen.getByRole("option", { name: "Alice" })).toBeInTheDocument();
@@ -169,7 +189,9 @@ describe("Mentions caret and live-option semantics", () => {
     const keyUpCallsBeforeNavigation = onKeyUp.mock.calls.length;
     fireEvent.keyUp(input, { key: "ArrowRight" });
     expect(screen.getByRole("option", { name: "Bob" })).toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: "Alice" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: "Alice" }),
+    ).not.toBeInTheDocument();
     expect(onKeyUp).toHaveBeenCalledTimes(keyUpCallsBeforeNavigation + 1);
     expect(onKeyUp).toHaveBeenLastCalledWith(
       expect.objectContaining({ key: "ArrowRight" }),
@@ -181,13 +203,20 @@ describe("Mentions caret and live-option semantics", () => {
     const mouseUpCallsBeforeNavigation = onMouseUp.mock.calls.length;
     fireEvent.mouseUp(input);
     expect(screen.getByRole("option", { name: "Alice" })).toBeInTheDocument();
-    expect(screen.queryByRole("option", { name: "Bob" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: "Bob" }),
+    ).not.toBeInTheDocument();
     expect(onMouseUp).toHaveBeenCalledTimes(mouseUpCallsBeforeNavigation + 1);
   });
 
   it("does not reference an option that is unmounted while loading", () => {
-    render(<Mentions aria-label="Comment" searchPending
-      options={[{ value: "alice", label: "Alice" }]} />);
+    render(
+      <Mentions
+        aria-label="Comment"
+        searchPending
+        options={[{ value: "alice", label: "Alice" }]}
+      />,
+    );
     const input = screen.getByRole("combobox") as HTMLTextAreaElement;
     fireEvent.change(input, { target: { value: "@al" } });
     expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "true");
@@ -203,25 +232,32 @@ describe("Mentions caret and live-option semantics", () => {
   });
 });
 
-
 describe("RTL and asynchronous suggestions", () => {
   it("carries explicit textarea direction into the sibling suggestion popup", () => {
-    render(<Mentions dir="rtl" options={[{value:"alex",label:"Alex"}]} />);
-    const input=screen.getByRole("combobox");
-    fireEvent.change(input,{target:{value:"@a"}});
-    expect(screen.getByRole("listbox")).toHaveAttribute("dir","rtl");
+    render(<Mentions dir="rtl" options={[{ value: "alex", label: "Alex" }]} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "@a" } });
+    expect(screen.getByRole("listbox")).toHaveAttribute("dir", "rtl");
   });
 
   it("excludes disabled suggestions from keyboard acceptance", () => {
-    const onValueChange=vi.fn();
-    render(<Mentions onValueChange={onValueChange} options={[
-      {value:"blocked",label:"Unavailable",disabled:true},
-      {value:"allowed",label:"Allowed"},
-    ]} />);
-    const input=screen.getByRole("combobox");
-    fireEvent.change(input,{target:{value:"@"}});
-    expect(screen.getByRole("option",{name:"Unavailable"})).toHaveAttribute("aria-disabled","true");
-    fireEvent.keyDown(input,{key:"Enter"});
+    const onValueChange = vi.fn();
+    render(
+      <Mentions
+        onValueChange={onValueChange}
+        options={[
+          { value: "blocked", label: "Unavailable", disabled: true },
+          { value: "allowed", label: "Allowed" },
+        ]}
+      />,
+    );
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "@" } });
+    expect(screen.getByRole("option", { name: "Unavailable" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    fireEvent.keyDown(input, { key: "Enter" });
     expect(onValueChange).toHaveBeenLastCalledWith("@allowed ");
   });
 });

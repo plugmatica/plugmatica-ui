@@ -2,9 +2,8 @@ import * as React from "react";
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
 import { cn } from "../../../foundations/lib/cn";
 
-export interface CollapsibleProps extends React.ComponentPropsWithoutRef<
-  typeof CollapsiblePrimitive.Root
-> {
+export interface CollapsibleProps
+  extends React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Root> {
   /**
    * The element that triggers the collapse.
    */
@@ -25,9 +24,9 @@ export interface CollapsibleProps extends React.ComponentPropsWithoutRef<
  * @example
  * ```tsx
  * <Collapsible trigger={<Button>Toggle</Button>}>
- *   <div className="p-4 border rounded-md">
+ *   <Card variant="outline">
  *     This content can be expanded or collapsed.
- *   </div>
+ *   </Card>
  * </Collapsible>
  * ```
  */

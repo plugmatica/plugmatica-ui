@@ -5,7 +5,10 @@ export const DATA_TABLE_ROW_ACTIONS_COLUMN_ID = "__pm_extension_row_actions";
 
 /** Where DataTable may expose the advanced operator filter UI for a column. @public */
 export type DataTableAdvancedFilterPlacement =
-  "both" | "header" | "panel" | "none";
+  | "both"
+  | "header"
+  | "panel"
+  | "none";
 
 /** DataTable-specific optional metadata supported on TanStack column definitions. @public */
 export interface DataTableColumnMeta {

@@ -1,19 +1,39 @@
 import * as React from "react";
-import { Button, NumberRange } from "@plugmatica/ui-kit";
+import { Button, NumberRange, Stack, Typography } from "@plugmatica/ui-kit";
 
 /** defaultValue controls initial state; a key remount deliberately resets it. */
 export default function App() {
   const [version, reset] = React.useReducer((n: number) => n + 1, 0);
-  const [committed, setCommitted] = React.useState<[number | null, number | null]>([25, 75]);
-  const handleReset = () => { setCommitted([25, 75]); reset(); };
+  const [committed, setCommitted] = React.useState<
+    [number | null, number | null]
+  >([25, 75]);
+  const handleReset = () => {
+    setCommitted([25, 75]);
+    reset();
+  };
   return (
-    <div className="grid max-w-sm gap-3">
-      <NumberRange key={version} aria-label="Quantity" defaultValue={[25, 75]}
-        onValueChange={setCommitted} min={0} max={100} />
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        Last committed range: {committed[0] ?? "empty"} to {committed[1] ?? "empty"}
-      </p>
-      <Button type="button" variant="outlined" onClick={handleReset}>Reset uncontrolled example</Button>
-    </div>
+    <Stack width={384} gap="md">
+      <NumberRange
+        key={version}
+        aria-label="Quantity"
+        defaultValue={[25, 75]}
+        onValueChange={setCommitted}
+        min={0}
+        max={100}
+      />
+      <Typography.Text
+        as="p"
+        size="sm"
+        color="muted"
+        role="status"
+        aria-live="polite"
+      >
+        Last committed range: {committed[0] ?? "empty"} to{" "}
+        {committed[1] ?? "empty"}
+      </Typography.Text>
+      <Button type="button" variant="outlined" onClick={handleReset}>
+        Reset uncontrolled example
+      </Button>
+    </Stack>
   );
 }

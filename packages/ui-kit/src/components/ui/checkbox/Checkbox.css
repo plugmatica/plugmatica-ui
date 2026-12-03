@@ -136,14 +136,20 @@
 
 .pm-checkbox-field > .pm-checkbox {
   align-self: flex-start;
-  margin-block-start: max(var(--pm-space-0), calc((var(--_pm-checkbox-first-line) - var(--pm-checkbox-size)) / 2));
+  margin-block-start: max(
+    var(--pm-space-0),
+    calc((var(--_pm-checkbox-first-line) - var(--pm-checkbox-size)) / 2)
+  );
 }
 
 .pm-checkbox-field > .pm-checkbox-text {
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  padding-block-start: max(var(--pm-space-0), calc((var(--pm-checkbox-size) - var(--_pm-checkbox-first-line)) / 2));
+  padding-block-start: max(
+    var(--pm-space-0),
+    calc((var(--pm-checkbox-size) - var(--_pm-checkbox-first-line)) / 2)
+  );
 }
 
 .pm-checkbox-field .pm-checkbox-label {

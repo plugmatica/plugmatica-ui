@@ -39,6 +39,15 @@ export interface IconProps extends Omit<LucideProps, "name" | "ref"> {
   renderFallback?: () => ReactNode;
   /** Marks the icon as decorative so assistive technologies ignore it. */
   decorative?: boolean;
+  /** Theme-aware stroke colour. By default the glyph inherits currentColor. */
+  tone?:
+    | "default"
+    | "muted"
+    | "primary"
+    | "success"
+    | "warning"
+    | "danger"
+    | "info";
 }
 
 export function Icon({
@@ -47,7 +56,8 @@ export function Icon({
   renderFallback,
   decorative = true,
   className,
-  size,
+  size = 16,
+  tone,
   ...props
 }: IconProps) {
   // A decorative icon stays hidden from assistive technology even when a
@@ -61,7 +71,10 @@ export function Icon({
 
   // Explicit null opts out of the default glyph entirely. Do not silently
   // render Circle when the caller requested no fallback.
-  const FallbackIcon = fallbackIcon === null ? null : resolveIcon(fallbackIcon) ?? LucideIcons.Circle;
+  const FallbackIcon =
+    fallbackIcon === null
+      ? null
+      : (resolveIcon(fallbackIcon) ?? LucideIcons.Circle);
   const ResolvedIcon = IconComponent ?? FallbackIcon;
 
   if (!ResolvedIcon) {
@@ -70,10 +83,8 @@ export function Icon({
 
   return (
     <ResolvedIcon
-      // The default 16px utility classes map through the Tailwind token bridge.
-      // When `size` is explicit, let Lucide's SVG attributes control dimensions.
-      // A consumer className may still override either path intentionally.
-      className={cn(size == null ? "h-4 w-4" : undefined, className)}
+      className={cn("pm-icon", className)}
+      data-tone={props.color == null ? tone : undefined}
       size={size}
       {...svgProps}
       aria-hidden={decorative ? "true" : requestedAriaHidden}
@@ -106,7 +117,10 @@ export function hasIcon(name?: IconName | null): boolean {
 
 /** Reject module helpers/maps and the generic Icon renderer (requires iconNode). */
 function getNamedLucideIcon(name: string): LucideIcon | null {
-  if (name === "Icon" || !Object.prototype.hasOwnProperty.call(lucideIconMap, name)) {
+  if (
+    name === "Icon" ||
+    !Object.prototype.hasOwnProperty.call(lucideIconMap, name)
+  ) {
     return null;
   }
 

@@ -1,5 +1,13 @@
 import * as React from "react";
-import { Button, Card, Page, PageHeader } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  Select,
+  Button,
+  Card,
+  Page,
+  PageHeader,
+} from "@plugmatica/ui-kit";
 
 const sections = {
   inbound: {
@@ -19,7 +27,8 @@ export default function PageSectionsDemo() {
   const [first, setFirst] = React.useState<SectionKey>("inbound");
   const [showExceptions, setShowExceptions] = React.useState(true);
   const firstId = React.useId();
-  const order: SectionKey[] = first === "inbound" ? ["inbound", "outbound"] : ["outbound", "inbound"];
+  const order: SectionKey[] =
+    first === "inbound" ? ["inbound", "outbound"] : ["outbound", "inbound"];
 
   return (
     <Page role="region" aria-label="Warehouse operations example">
@@ -27,21 +36,29 @@ export default function PageSectionsDemo() {
         title="Warehouse operations"
         description="Reorder owner sections or hide exceptions without adding layout wrappers."
       />
-      <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor={firstId}>First section</label>
-        <select
-          id={firstId}
-          value={first}
-          onChange={(event) => setFirst(event.currentTarget.value as SectionKey)}
-          className="rounded border bg-background px-2 py-1 text-sm"
+      <Stack direction="row" align="center" gap="md" wrap>
+        <Typography.Text as="label" htmlFor={firstId} size="sm">
+          First section
+        </Typography.Text>
+        <Stack width={224}>
+          <Select
+            value={first}
+            onValueChange={(value) => setFirst(value as SectionKey)}
+            triggerProps={{ id: firstId }}
+            options={[
+              { value: "inbound", label: "Inbound" },
+              { value: "outbound", label: "Outbound" },
+            ]}
+          />
+        </Stack>
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => setShowExceptions((value) => !value)}
         >
-          <option value="inbound">Inbound</option>
-          <option value="outbound">Outbound</option>
-        </select>
-        <Button type="button" variant="outlined" onClick={() => setShowExceptions((value) => !value)}>
           {showExceptions ? "Hide exceptions" : "Show exceptions"}
         </Button>
-      </div>
+      </Stack>
 
       {order.map((key) => (
         <Card key={key} title={sections[key].title}>
@@ -53,9 +70,10 @@ export default function PageSectionsDemo() {
           Three sample items need review. This section is a direct Page child.
         </Card>
       ) : null}
-      <p role="status" className="text-sm text-muted-foreground">
-        Visible owner sections: {showExceptions ? 3 : 2}. First: {sections[first].title}.
-      </p>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        Visible owner sections: {showExceptions ? 3 : 2}. First:{" "}
+        {sections[first].title}.
+      </Typography.Text>
     </Page>
   );
 }

@@ -9,6 +9,12 @@ import { formatDataVizValue } from "../../format";
 import type { DataVizTone, DataVizValueFormat } from "../../types";
 import { DataVizSemanticFrame } from "../../internal/SemanticFrame";
 import { useDataVizSemanticSurface } from "../../internal/semantic";
+import { normalizedSparklineHeight } from "../../internal/layout";
+import {
+  Sparkline,
+  type SparklineSize,
+  type SparklineVariant,
+} from "../sparkline/Sparkline";
 
 /** Supported visual density for a Stat metric. */
 export type StatSize = "sm" | "md" | "lg";
@@ -65,10 +71,38 @@ export interface StatProgress {
   showValue?: boolean;
 }
 
+/** A compact, ordered series embedded in a Stat. */
+export interface StatSparkline {
+  /** Ordered observations; null/non-finite values create gaps in the series. */
+  values: readonly (number | null)[];
+  /** Translated accessible name of the trend chart. */
+  label: string;
+  description?: string;
+  variant?: SparklineVariant;
+  /** Bridge missing observations without treating them as zero. Defaults to false. */
+  connectMissing?: boolean;
+  /** Below the metric details (default), or beside the primary value. */
+  placement?: "below" | "inline";
+  /** Defaults to sm for inline placement and md for below. */
+  size?: SparklineSize;
+  tone?: DataVizTone;
+  baseline?: number;
+  showEndPoint?: boolean;
+  /** Height in CSS pixels, using Sparkline's normalized bounds. */
+  height?: number;
+}
+
+/** A named drill-down action for a KPI card. */
+export interface StatAction {
+  /** Visible, translated action label; also the native button's accessible name. */
+  label: string;
+  onSelect: () => void;
+  disabled?: boolean;
+}
+
 /** Public props for a Plugmatica KPI/metric summary. */
 export interface StatProps
-  extends
-    SemanticExtensionProps,
+  extends SemanticExtensionProps,
     Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** Optional visual anchor. Prefer a small semantic icon rather than decoration. */
   icon?: React.ReactNode;
@@ -107,8 +141,12 @@ export interface StatProps
   meta?: React.ReactNode;
   /** Optional bounded progress/target indicator. */
   progress?: StatProgress;
+  /** Optional compact history, rendered using the public Sparkline implementation. */
+  sparkline?: StatSparkline;
   /** Optional content separated from the metric body. */
   footer?: React.ReactNode;
+  /** Makes the card surface and a visible native action button activate the same drill-down. */
+  action?: StatAction;
   /** Semantic accent. It must describe meaning, not arbitrary presentation colour. */
   tone?: DataVizTone;
   /** Visual density of the metric. Defaults to `md`. */
@@ -283,14 +321,18 @@ function resolvedProgress(progress: StatProgress): {
 }
 
 /** Render bounded progress without rounding nonzero work to 0% or incomplete work to 100%. */
-function progressPercentageLabel(percent: number, locale: string | undefined): string {
+function progressPercentageLabel(
+  percent: number,
+  locale: string | undefined,
+): string {
   const rounded = Math.round(percent);
   if (percent > 0 && rounded === 0) {
     if (percent < 0.1) return `<${new Intl.NumberFormat(locale).format(0.1)}%`;
     return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(percent)}%`;
   }
   if (percent < 100 && rounded === 100) {
-    if (percent > 99.9) return `>${new Intl.NumberFormat(locale).format(99.9)}%`;
+    if (percent > 99.9)
+      return `>${new Intl.NumberFormat(locale).format(99.9)}%`;
     return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(percent)}%`;
   }
   return `${new Intl.NumberFormat(locale).format(rounded)}%`;
@@ -336,7 +378,9 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
       status,
       meta,
       progress,
+      sparkline,
       footer,
+      action,
       tone = "primary",
       size = "md",
       variant = "plain",
@@ -363,6 +407,129 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
     );
     const valueIsCompacted = formattedValue !== fullFormattedValue;
     const hasDetails = supportingText != null || meta != null;
+    const sparklineData = React.useMemo(
+      () => sparkline?.values.map((value, index) => ({ index, value })) ?? [],
+      [sparkline?.values],
+    );
+    const sparklinePlacement = sparkline?.placement ?? "below";
+    const sparklineSize =
+      sparkline?.size ?? (sparklinePlacement === "inline" ? "sm" : "md");
+    const valueContent = loading ? (
+      <StatSkeleton className="pm-data-viz-stat-skeleton-value" />
+    ) : (
+      <div className="pm-data-viz-stat-value" title={fullFormattedValue}>
+        {valueIsCompacted ? (
+          <>
+            <span className="pm-data-viz-stat-value-display" aria-hidden="true">
+              {formattedValue}
+            </span>
+            <span className="pm-data-viz-stat-value-accessible">
+              {fullFormattedValue}
+            </span>
+          </>
+        ) : (
+          formattedValue
+        )}
+      </div>
+    );
+    const trendContent =
+      loading && trend ? (
+        <StatSkeleton className="pm-data-viz-stat-skeleton-trend" />
+      ) : !loading && trend ? (
+        <div
+          className="pm-data-viz-stat-trend"
+          data-tone={trend.tone ?? "neutral"}
+          data-direction={trend.direction ?? "flat"}
+        >
+          {glyph ? (
+            <span className="pm-data-viz-stat-trend-glyph" aria-hidden="true">
+              {glyph}
+            </span>
+          ) : null}
+          <span className="pm-data-viz-stat-trend-value">
+            {formatDataVizValue(trend.value, trend.format, locale)}
+          </span>
+          {trend.label ? (
+            <span className="pm-data-viz-stat-trend-label">{trend.label}</span>
+          ) : null}
+        </div>
+      ) : null;
+    // Embedded compact indicators use a slightly taller plot than standalone sm.
+    const sparklineHeight =
+      sparkline?.height ??
+      (sparklinePlacement === "inline" && sparklineSize === "sm"
+        ? 28
+        : undefined);
+    const sparklineContent = sparkline ? (
+      <div
+        className="pm-data-viz-stat-sparkline"
+        data-placement={sparklinePlacement}
+      >
+        {loading ? (
+          <div
+            style={{
+              height: normalizedSparklineHeight(sparklineHeight, sparklineSize),
+            }}
+            aria-hidden="true"
+          >
+            <StatSkeleton className="pm-data-viz-stat-skeleton-sparkline" />
+          </div>
+        ) : (
+          <Sparkline
+            data={sparklineData}
+            xField="index"
+            yField="value"
+            label={sparkline.label}
+            description={sparkline.description}
+            variant={sparkline.variant}
+            size={sparklineSize}
+            connectMissing={sparkline.connectMissing}
+            tone={sparkline.tone ?? tone}
+            baseline={sparkline.baseline}
+            height={sparklineHeight}
+            showEndPoint={
+              sparkline.showEndPoint ?? sparklinePlacement !== "inline"
+            }
+          />
+        )}
+      </div>
+    ) : null;
+    const canActivate = Boolean(action && !action.disabled && !loading);
+    const handleCardClick = (event: React.MouseEvent<HTMLDivElement>) => {
+      htmlProps.onClick?.(event);
+      if (
+        !canActivate ||
+        event.defaultPrevented ||
+        !(event.target instanceof Element)
+      )
+        return;
+      // The card is not a button wrapping other interactive content. Keep
+      // footer/meta links, controls and selection independent of the drill-down.
+      const interactive = event.target.closest(
+        "a,button,input,select,textarea,label,summary,audio[controls],video[controls]," +
+          "[contenteditable]:not([contenteditable='false']),[tabindex]," +
+          "[role='button'],[role='link'],[role='menuitem'],[role='checkbox'],[role='switch']," +
+          "[role='radio'],[role='tab'],[role='combobox'],[role='option'],[role='slider']",
+      );
+      if (event.target.closest('[data-slot="stat"]') !== event.currentTarget)
+        return;
+      if (
+        interactive &&
+        interactive !== event.currentTarget &&
+        event.currentTarget.contains(interactive)
+      )
+        return;
+      if (!event.currentTarget.contains(event.target)) return;
+      const selection = event.currentTarget.ownerDocument.getSelection();
+      if (
+        selection &&
+        !selection.isCollapsed &&
+        selection.anchorNode &&
+        event.currentTarget.contains(selection.anchorNode)
+      )
+        return;
+      action?.onSelect();
+    };
     const progressState = progress ? resolvedProgress(progress) : null;
     const scope = useDataVizSemanticSurface(resolved, "metric", "Stat");
     const payload = React.useMemo(
@@ -392,6 +559,8 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
           data-icon-align={iconLayout === "leading" ? iconAlign : undefined}
           className={cn("pm-data-viz-stat", className)}
           {...htmlProps}
+          data-actionable={canActivate ? "true" : undefined}
+          onClick={action ? handleCardClick : htmlProps.onClick}
           aria-busy={loading ? true : htmlProps["aria-busy"]}
         >
           <div className="pm-data-viz-stat-content">
@@ -416,7 +585,9 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
                   </span>
                 </div>
 
-                {!loading && status ? (
+                {loading && status ? (
+                  <StatSkeleton className="pm-data-viz-stat-skeleton-status" />
+                ) : !loading && status ? (
                   <span
                     className="pm-data-viz-stat-status"
                     data-tone={status.tone ?? "neutral"}
@@ -433,62 +604,27 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
               </div>
 
               <div className="pm-data-viz-stat-value-row">
-                {loading ? (
-                  <StatSkeleton className="pm-data-viz-stat-skeleton-value" />
+                {sparkline && sparklinePlacement === "inline" ? (
+                  <div className="pm-data-viz-stat-value-with-sparkline">
+                    <div className="pm-data-viz-stat-inline-metric">
+                      {valueContent}
+                      {trendContent}
+                    </div>
+                    {sparklineContent}
+                  </div>
                 ) : (
-                  <div
-                    className="pm-data-viz-stat-value"
-                    title={fullFormattedValue}
-                  >
-                    {valueIsCompacted ? (
-                      <>
-                        <span
-                          className="pm-data-viz-stat-value-display"
-                          aria-hidden="true"
-                        >
-                          {formattedValue}
-                        </span>
-                        <span className="pm-data-viz-stat-value-accessible">
-                          {fullFormattedValue}
-                        </span>
-                      </>
-                    ) : (
-                      formattedValue
-                    )}
-                  </div>
+                  <>
+                    {valueContent}
+                    {trendContent}
+                  </>
                 )}
-
-                {!loading && trend ? (
-                  <div
-                    className="pm-data-viz-stat-trend"
-                    data-tone={trend.tone ?? "neutral"}
-                    data-direction={trend.direction ?? "flat"}
-                  >
-                    {glyph ? (
-                      <span
-                        className="pm-data-viz-stat-trend-glyph"
-                        aria-hidden="true"
-                      >
-                        {glyph}
-                      </span>
-                    ) : null}
-                    <span className="pm-data-viz-stat-trend-value">
-                      {formatDataVizValue(trend.value, trend.format, locale)}
-                    </span>
-                    {trend.label ? (
-                      <span className="pm-data-viz-stat-trend-label">
-                        {trend.label}
-                      </span>
-                    ) : null}
-                  </div>
-                ) : null}
               </div>
 
-              {loading ? (
+              {loading && hasDetails ? (
                 <div className="pm-data-viz-stat-details" aria-hidden="true">
                   <StatSkeleton className="pm-data-viz-stat-skeleton-detail" />
                 </div>
-              ) : hasDetails ? (
+              ) : !loading && hasDetails ? (
                 <div className="pm-data-viz-stat-details">
                   {supportingText ? (
                     <span className="pm-data-viz-stat-supporting">
@@ -529,7 +665,12 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
                             <span />
                           )}
                           {progress.showValue === false ? null : (
-                            <span>{progressPercentageLabel(progressState!.percent, locale)}</span>
+                            <span>
+                              {progressPercentageLabel(
+                                progressState!.percent,
+                                locale,
+                              )}
+                            </span>
                           )}
                         </div>
                       ) : null}
@@ -550,11 +691,42 @@ export const Stat = React.forwardRef<HTMLDivElement, StatProps>(
                   )}
                 </div>
               ) : null}
+
+              {sparklinePlacement === "below" ? sparklineContent : null}
             </div>
           </div>
 
-          {!loading && footer ? (
-            <div className="pm-data-viz-stat-footer">{footer}</div>
+          {footer != null || action ? (
+            <div className="pm-data-viz-stat-footer">
+              {loading ? (
+                <>
+                  {footer != null ? (
+                    <StatSkeleton className="pm-data-viz-stat-skeleton-footer" />
+                  ) : null}
+                  {action ? (
+                    <StatSkeleton className="pm-data-viz-stat-skeleton-action" />
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  {footer != null ? (
+                    <div className="pm-data-viz-stat-footer-content">
+                      {footer}
+                    </div>
+                  ) : null}
+                  {action ? (
+                    <button
+                      type="button"
+                      className="pm-data-viz-stat-action"
+                      disabled={action.disabled}
+                      onClick={action.onSelect}
+                    >
+                      {action.label}
+                    </button>
+                  ) : null}
+                </>
+              )}
+            </div>
           ) : null}
         </div>
       </DataVizSemanticFrame>

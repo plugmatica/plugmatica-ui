@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Select } from "@plugmatica/ui-kit";
+import { Select, Stack, Typography } from "@plugmatica/ui-kit";
 
 const sizes = ["sm", "md", "lg"] as const;
 const options = [
@@ -10,25 +10,33 @@ const options = [
 
 export default function App() {
   const [selections, setSelections] = React.useState<Record<string, string>>({
-    sm: "standard", md: "standard", lg: "standard",
+    sm: "standard",
+    md: "standard",
+    lg: "standard",
   });
   const baseId = React.useId();
 
   return (
-    <div className="grid max-w-sm gap-4">
+    <Stack width={384} gap="lg">
       {sizes.map((size) => (
-        <div key={size} className="grid gap-2">
-          <span id={`${baseId}-${size}`} className="text-sm font-medium">{size.toUpperCase()} trigger</span>
+        <Stack key={size} gap="sm">
+          <Typography.Text id={`${baseId}-${size}`} size="sm" weight="medium">
+            {size.toUpperCase()} trigger
+          </Typography.Text>
           <Select
             size={size}
             value={selections[size]}
-            onValueChange={(next) => setSelections((current) => ({ ...current, [size]: next }))}
+            onValueChange={(next) =>
+              setSelections((current) => ({ ...current, [size]: next }))
+            }
             options={options}
             aria-labelledby={`${baseId}-${size}`}
           />
-          <p role="status" className="text-xs text-muted-foreground">{size.toUpperCase()}: {selections[size]}</p>
-        </div>
+          <Typography.Text role="status" as="p" size="xs" color="muted">
+            {size.toUpperCase()}: {selections[size]}
+          </Typography.Text>
+        </Stack>
       ))}
-    </div>
+    </Stack>
   );
 }

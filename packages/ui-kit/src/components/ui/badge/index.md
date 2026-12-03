@@ -18,8 +18,8 @@ Badges are compact rounded labels used for statuses, counts, or metadata.
 {{ src: "ui/badge/demo/basic" title: "Basic variants" description: "Compare every semantic variant, all three sizes and one-digit versus multi-digit counter geometry. This is the static reference for visual choices and numeric badges." }}
 {{ src: "ui/badge/demo/status-indicators" title: "Status indicators" description: "Compare persisted dot and icon statuses with a locally simulated stream that can be started or stopped. The pulse only appears while the simulated stream is active; the label and live feedback explain the state without relying on colour or motion." }}
 {{ src: "ui/badge/demo/with-button" title: "With buttons" description: "Mark local notifications as read, resolve individual issues and reset the counters. The trailing Badge demonstrates one-digit circles, multi-digit labels, disabled actions and visible, announced feedback; no backend data is changed." }}
-{{ src: "ui/badge/demo/scoped-indicators" title: "Scoped indicator tokens" description: "Compare default and ancestor-scoped dot size and gap without changing Badge props or the global theme." }}
-{{ src: "ui/badge/demo/in-text" title: "Inline in text" description: "Use badges inline with text to surface key metadata. Inline badges work well for plans, environments, billing cycles, or other short pieces of metadata that need subtle emphasis inside body copy." }}
+{{ src: "ui/badge/demo/scoped-indicators" title: "Indicator size presets" description: "Compare the built-in small, medium and large status indicators without styling overrides." }}
+{{ src: "ui/badge/demo/in-text" title: "Inline in text" description: "Compose badges directly inside Typography.Text to surface key metadata. Inline badges work well for plans, environments, billing cycles, or other short pieces of metadata that need subtle emphasis inside body copy." }}
 
 ### Variants
 
@@ -35,7 +35,16 @@ Single-character primitive content (for example the count `3`) is rendered as a 
 
 #### Styling and customization
 
-`Badge` uses component tokens for size, typography, variants and indicators. In addition to the established `--pm-badge-*` colour/size variables, the indicator tokens `--pm-badge-indicator-dot-size-{sm,md,lg}`, `--pm-badge-indicator-icon-size-{sm,md,lg}`, `--pm-badge-indicator-dot-ring-shadow`, and `--pm-badge-indicator-pulse-*` control dot sizes, icons, the status halo and motion. For example, scope `--pm-badge-indicator-dot-size-md: var(--pm-space-2)` on a containing region to make only medium status dots 8px in that region. Defaults have not changed; this is an opt-in consumer override, not a global compact-density mode. Motion still respects `prefers-reduced-motion`.
+`Badge` uses component tokens for size, typography, variants and indicators. In addition to the established `--pm-badge-*` colour/size variables, the indicator tokens `--pm-badge-indicator-dot-size-{sm,md,lg}`, `--pm-badge-indicator-icon-size-{sm,md,lg}`, `--pm-badge-indicator-dot-ring-shadow`, and `--pm-badge-indicator-pulse-*` control dot sizes, icons, the status halo and motion. For example, scope `--pm-badge-indicator-dot-size-md: var(--pm-space-2)` on a containing region to make only medium status dots 8px in that region. For advanced theming (not required for the demos), a consumer may apply a scoped stylesheet rule:
+
+```css
+.connection-summary {
+  --pm-badge-indicator-dot-size-md: var(--pm-space-2);
+  --pm-badge-indicator-gap: var(--pm-space-2);
+}
+```
+
+This is an opt-in consumer override, not a global compact-density mode. Motion still respects `prefers-reduced-motion`.
 
 When a badge is part of a `Button`, pass it through the button's `trailing` slot instead of nesting it directly in the label. The button then owns the spacing and alignment between its label and trailing content. `Badge` deliberately does not add contextual margins because the same component is also used in text, tables, cards, and other layouts.
 

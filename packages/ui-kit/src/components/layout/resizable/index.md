@@ -59,7 +59,7 @@ grip is decorative, while the underlying separator retains keyboard semantics.
 
 ### Size units
 
-The v4 resize library interprets **numbers as pixels**. Use explicit strings such as `defaultSize="30%"`, `minSize="20%"` and `maxSize="40%"` for proportions. Each nested group owns its own axis and percentage reference. Give vertical groups a bounded height.
+The v4 resize library interprets **numbers as pixels**. Use explicit strings such as `defaultSize="30%"`, `minSize="20%"` and `maxSize="40%"` for proportions. Each nested group owns its own axis and percentage reference. Give vertical groups a bounded height with `Stack height={240}` (CSS pixels) or a CSS length. Set `shrink` on nested flexible layouts so the panels can shrink within the bounded workspace. The panel group, panel and separator own their layout independently of utility generation.
 
 ### Examples
 

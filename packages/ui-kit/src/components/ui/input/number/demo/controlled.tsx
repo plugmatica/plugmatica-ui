@@ -1,12 +1,12 @@
-import { NumberInput } from "@plugmatica/ui-kit";
+import { NumberInput, Stack, Typography } from "@plugmatica/ui-kit";
 import React from "react";
 
 const App: React.FC = () => {
   const [value, setValue] = React.useState<number | null>(3);
 
   return (
-    <div className="flex items-center gap-3">
-      <div className="w-80">
+    <Stack direction="row" align="center" gap="md" wrap>
+      <Stack width={320}>
         <NumberInput
           aria-label="Controlled quantity"
           value={value}
@@ -15,12 +15,12 @@ const App: React.FC = () => {
           max={10}
           step={1}
         />
-      </div>
+      </Stack>
 
-      <div className="text-sm opacity-70">
+      <Typography.Text size="sm" color="muted" role="status">
         Value: {value === null ? "null" : value}
-      </div>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 };
 

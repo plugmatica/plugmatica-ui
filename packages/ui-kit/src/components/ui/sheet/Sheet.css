@@ -36,6 +36,7 @@
     border: var(--pm-border-width-1) solid var(--pm-sheet-border);
     background: var(--pm-sheet-bg);
     color: var(--pm-sheet-fg);
+    font-family: var(--pm-font-sans);
     box-shadow: var(--pm-sheet-shadow);
     z-index: var(--pm-modal-z);
   }
@@ -132,12 +133,23 @@
      Arbitrary children, including a form or screen-reader title, are supported. */
   .pm-sheet-content[data-has-close] > .pm-sheet-header:first-child {
     box-sizing: border-box;
-    padding-inline-end: calc(var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-space-2) - var(--pm-sheet-padding));
-    min-block-size: max(0px, calc(var(--pm-space-4) + var(--pm-btn-height-sm) - var(--pm-sheet-padding)));
+    padding-inline-end: calc(
+      var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-space-2) -
+        var(--pm-sheet-padding)
+    );
+    min-block-size: max(
+      0px,
+      calc(
+        var(--pm-space-4) + var(--pm-btn-height-sm) - var(--pm-sheet-padding)
+      )
+    );
   }
 
   .pm-sheet-content[data-has-close]:not(:has(> .pm-sheet-header:first-child)) {
-    padding-block-start: max(var(--pm-sheet-padding), calc(var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-sheet-gap)));
+    padding-block-start: max(
+      var(--pm-sheet-padding),
+      calc(var(--pm-space-4) + var(--pm-btn-height-sm) + var(--pm-sheet-gap))
+    );
   }
 
   .pm-sheet-body {
@@ -145,16 +157,60 @@
     min-height: 0;
     flex: 1;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .pm-sheet-footer {
+    min-inline-size: 0;
     flex-shrink: 0;
     display: flex;
     flex-direction: column-reverse;
     gap: var(--pm-sheet-footer-gap);
   }
 
+  /* Footer actions must fit the overlay, not the browser's viewport width.
+     Long translated labels wrap without changing ordinary button heights. */
+  .pm-sheet-footer > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .pm-sheet-footer > .pm-btn:not([data-icon-only]) {
+    height: auto;
+    min-height: var(--pm-btn-height-md);
+    padding-block: var(--pm-space-1);
+    white-space: normal;
+  }
+  .pm-sheet-footer > .pm-btn:not([data-icon-only])[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  .pm-sheet-footer > .pm-btn:not([data-icon-only])[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  .pm-sheet-footer
+    > .pm-btn:not([data-icon-only])[data-size="sm"][data-density="compact"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  .pm-sheet-footer
+    > .pm-btn:not([data-icon-only])[data-size="md"][data-density="compact"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  .pm-sheet-footer
+    > .pm-btn:not([data-icon-only])[data-size="lg"][data-density="compact"] {
+    min-height: var(--pm-btn-height-compact-lg);
+  }
+  .pm-sheet-footer > .pm-btn .pm-btn-content,
+  .pm-sheet-footer > .pm-btn .pm-btn-label {
+    min-inline-size: 0;
+  }
+  .pm-sheet-footer > .pm-btn .pm-btn-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: var(--pm-leading-base);
+  }
+
   .pm-sheet-title {
+    margin: 0;
     overflow-wrap: anywhere;
     color: var(--pm-sheet-fg);
     font-size: var(--pm-sheet-title-font-size);
@@ -163,6 +219,7 @@
   }
 
   .pm-sheet-description {
+    margin: 0;
     overflow-wrap: anywhere;
     color: var(--pm-sheet-description-fg);
     font-size: var(--pm-sheet-description-font-size);
@@ -179,6 +236,7 @@
   @media (min-width: 640px) {
     .pm-sheet-footer {
       flex-direction: row;
+      flex-wrap: wrap;
       justify-content: flex-end;
     }
   }

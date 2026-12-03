@@ -1,4 +1,9 @@
-import { ColorPicker, type ColorPreset } from "@plugmatica/ui-kit";
+import {
+  ColorPicker,
+  type ColorPreset,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const namedPresets: ColorPreset[] = [
@@ -9,12 +14,23 @@ const namedPresets: ColorPreset[] = [
 
 export default function ColorPickerNamedSwatchesDemo() {
   const [color, setColor] = React.useState(namedPresets[0].value);
-  const name = namedPresets.find((preset) => preset.value === color)?.label ?? "Custom color";
+  const name =
+    namedPresets.find((preset) => preset.value === color)?.label ??
+    "Custom color";
   return (
-    <div className="grid max-w-sm gap-3">
-      <ColorPicker presets={namedPresets} value={color} onValueChange={setColor} />
-      <p role="status" aria-live="polite">Selection: {name} ({color}).</p>
-      <p className="text-xs text-muted-foreground">Open the picker and navigate swatches with arrow keys, Home or End. Their accessible names are color descriptions, not hex-only labels.</p>
-    </div>
+    <Stack width={384} gap="md">
+      <ColorPicker
+        presets={namedPresets}
+        value={color}
+        onValueChange={setColor}
+      />
+      <Typography.Text as="p" role="status" aria-live="polite">
+        Selection: {name} ({color}).
+      </Typography.Text>
+      <Typography.Text as="p" size="xs" color="muted">
+        Open the picker and navigate swatches with arrow keys, Home or End.
+        Their accessible names are color descriptions, not hex-only labels.
+      </Typography.Text>
+    </Stack>
   );
 }

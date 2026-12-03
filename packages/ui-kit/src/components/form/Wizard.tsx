@@ -49,9 +49,8 @@ export type WizardStepContribution = {
   render(): React.ReactNode;
 };
 
-export interface WizardProps<
-  TFieldValues extends FieldValues = FieldValues,
-> extends SemanticExtensionProps {
+export interface WizardProps<TFieldValues extends FieldValues = FieldValues>
+  extends SemanticExtensionProps {
   /** Content rendered inside the wizard. */
   children: React.ReactNode;
   /** Called with the final wizard values after the last step completes. */
@@ -111,40 +110,42 @@ export const Wizard = <TFieldValues extends FieldValues = FieldValues>(
     extensionContext: runtime.extensionContext,
   });
 
-  const ownerSteps = React.useMemo(
-    () => {
-      const usedKeys = new Set<string>();
-      return React.Children.toArray(children).map((child, index) => {
-        if (!React.isValidElement<WizardStepProps>(child) || child.type !== WizardStep) {
-          throw new Error(
-            "Form.Wizard children must be Form.Step elements with a stable stepKey.",
-          );
-        }
+  const ownerSteps = React.useMemo(() => {
+    const usedKeys = new Set<string>();
+    return React.Children.toArray(children).map((child, index) => {
+      if (
+        !React.isValidElement<WizardStepProps>(child) ||
+        child.type !== WizardStep
+      ) {
+        throw new Error(
+          "Form.Wizard children must be Form.Step elements with a stable stepKey.",
+        );
+      }
 
-        const key = child.props.stepKey?.trim();
-        if (!key) {
-          throw new Error(
-            "Form.Step requires a non-empty stepKey. Position-based wizard identities are not supported.",
-          );
-        }
-        if (usedKeys.has(key)) {
-          throw new Error(`Form.Wizard requires unique stepKey values; duplicate: ${key}`);
-        }
-        usedKeys.add(key);
+      const key = child.props.stepKey?.trim();
+      if (!key) {
+        throw new Error(
+          "Form.Step requires a non-empty stepKey. Position-based wizard identities are not supported.",
+        );
+      }
+      if (usedKeys.has(key)) {
+        throw new Error(
+          `Form.Wizard requires unique stepKey values; duplicate: ${key}`,
+        );
+      }
+      usedKeys.add(key);
 
-        return {
-          key,
-          order: child.props.order ?? (index + 1) * 1000,
-          value: {
-            title: child.props.title,
-            validationFields: child.props.validationFields,
-            node: child,
-          },
-        };
-      });
-    },
-    [children],
-  );
+      return {
+        key,
+        order: child.props.order ?? (index + 1) * 1000,
+        value: {
+          title: child.props.title,
+          validationFields: child.props.validationFields,
+          node: child,
+        },
+      };
+    });
+  }, [children]);
 
   const requestedCurrentStep =
     controlledCurrentStep ??
@@ -322,7 +323,9 @@ export const Wizard = <TFieldValues extends FieldValues = FieldValues>(
         {loading ? <ExtensionLoadingState /> : null}
         {error ? <ExtensionErrorState error={error} /> : null}
         {navigationError ? (
-          <div className="pm-wizard-error" role="alert">{navigationError.message}</div>
+          <div className="pm-wizard-error" role="alert">
+            {navigationError.message}
+          </div>
         ) : null}
         <ExtensionRegion
           scope={scope}
@@ -344,7 +347,11 @@ export const Wizard = <TFieldValues extends FieldValues = FieldValues>(
           point="content.before"
           payload={payload}
         />
-        <div className="pm-wizard-content" role="group" aria-label={activeStep?.value.title}>
+        <div
+          className="pm-wizard-content"
+          role="group"
+          aria-label={activeStep?.value.title}
+        >
           {activeStep?.value.node ?? null}
         </div>
         <ExtensionRegion

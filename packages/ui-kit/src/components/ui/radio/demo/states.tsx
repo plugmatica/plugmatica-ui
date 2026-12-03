@@ -1,5 +1,11 @@
 import * as React from "react";
-import { Button, Radio, RadioGroup } from "@plugmatica/ui-kit";
+import {
+  Button,
+  Radio,
+  RadioGroup,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 
 /** Controlled choice, an unavailable option, and a disabled group. */
 export default function App() {
@@ -7,7 +13,7 @@ export default function App() {
   const [disabled, setDisabled] = React.useState(false);
 
   return (
-    <div className="space-y-3">
+    <Stack gap="md">
       <RadioGroup
         aria-label="Report delivery frequency"
         value={choice}
@@ -23,12 +29,24 @@ export default function App() {
           disabled
         />
       </RadioGroup>
-      <Button type="button" variant="outlined" onClick={() => setDisabled((value) => !value)}>
-        {disabled ? "Enable group" : "Disable group"}
-      </Button>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+      <Stack direction="row">
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => setDisabled((value) => !value)}
+        >
+          {disabled ? "Enable group" : "Disable group"}
+        </Button>
+      </Stack>
+      <Typography.Text
+        role="status"
+        aria-live="polite"
+        as="p"
+        size="sm"
+        color="muted"
+      >
         Current choice: {choice}. Group {disabled ? "disabled" : "enabled"}.
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

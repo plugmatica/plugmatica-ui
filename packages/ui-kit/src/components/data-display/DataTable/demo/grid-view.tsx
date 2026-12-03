@@ -1,4 +1,6 @@
 import {
+  Stack,
+  Typography,
   Card,
   DataTable,
   Grid,
@@ -45,29 +47,37 @@ const facetedFilters: DataTableFacetedFilterDefinition[] = [
 export default function GridViewDataTableDemo() {
   const [mode, setMode] = React.useState<DataTableViewMode>("table");
   return (
-    <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">Switch between table and cards with the view controls. Search and facets use the same collection state in both views.</p>
+    <Stack gap="sm">
+      <Typography.Text as="p" size="sm" color="muted">
+        Switch between table and cards with the view controls. Search and facets
+        use the same collection state in both views.
+      </Typography.Text>
       <DataTable
-      columns={columns}
-      data={data}
-      viewMode={mode}
-      onViewModeChange={setMode}
-      getRowId={(row) => row.id}
-      searchPlaceholder="Search customers..."
-      facetedFilters={facetedFilters}
-      renderGridView={({ rows }) => (
-        <Grid layout="auto-fit" minItemWidth={220} gap="md">
-          {rows.map((row) => (
-            <Card key={row.id}>
-              <strong>{row.name}</strong>
-              <div>{row.status}</div>
-              <div>{row.region}</div>
-            </Card>
-          ))}
-        </Grid>
-      )}
+        columns={columns}
+        data={data}
+        viewMode={mode}
+        onViewModeChange={setMode}
+        getRowId={(row) => row.id}
+        searchPlaceholder="Search customers..."
+        facetedFilters={facetedFilters}
+        renderGridView={({ rows }) => (
+          <Grid layout="auto-fit" minItemWidth={220} gap="md">
+            {rows.map((row) => (
+              <Card key={row.id} title={row.name}>
+                <Stack gap="xs">
+                  <Typography.Text>{row.status}</Typography.Text>
+                  <Typography.Text color="muted" size="sm">
+                    {row.region}
+                  </Typography.Text>
+                </Stack>
+              </Card>
+            ))}
+          </Grid>
+        )}
       />
-      <p role="status" className="text-sm text-muted-foreground">Current presentation: {mode === "grid" ? "Cards" : "Table"}.</p>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Current presentation: {mode === "grid" ? "Cards" : "Table"}.
+      </Typography.Text>
+    </Stack>
   );
 }

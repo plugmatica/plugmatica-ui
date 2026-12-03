@@ -21,10 +21,8 @@ import type {
 export type EmptyStateVariant = "neutral" | "info";
 export type EmptyStateSize = "sm" | "md" | "lg";
 
-export interface EmptyStateProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "title"
-> {
+export interface EmptyStateProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Intent styling for the icon/surface. @defaultValue "neutral" */
   variant?: EmptyStateVariant;
   /** Overall spacing size. @defaultValue "md" */
@@ -93,22 +91,34 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
     },
     ref,
   ) => {
-    if (actions !== undefined && (primaryAction !== undefined || secondaryAction !== undefined)) {
-      throw new Error("EmptyState: actions cannot be combined with primaryAction or secondaryAction.");
+    if (
+      actions !== undefined &&
+      (primaryAction !== undefined || secondaryAction !== undefined)
+    ) {
+      throw new Error(
+        "EmptyState: actions cannot be combined with primaryAction or secondaryAction.",
+      );
     }
 
     // One rendering path; legacy public props are only an input adapter.
     const resolvedActions: readonly ActionDefinition[] = actions ?? [
       ...(primaryAction ? [primaryAction] : []),
-      ...(secondaryAction ? [{ ...secondaryAction, variant: "outlined" as const }] : []),
+      ...(secondaryAction
+        ? [{ ...secondaryAction, variant: "outlined" as const }]
+        : []),
     ];
-    assertUniqueStableKeys(resolvedActions.map((action) => action.key), "EmptyState");
+    assertUniqueStableKeys(
+      resolvedActions.map((action) => action.key),
+      "EmptyState",
+    );
     for (const action of resolvedActions) {
       if (action.label === undefined) {
         throw new Error(`EmptyState: action '${action.key}' requires a label.`);
       }
     }
-    const hasActions = resolvedActions.some((action) => !action.hidden) || hasRenderableContent(actionContent);
+    const hasActions =
+      resolvedActions.some((action) => !action.hidden) ||
+      hasRenderableContent(actionContent);
 
     return (
       <div
@@ -146,9 +156,16 @@ export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
           )}
 
           {hasActions && (
-            <div data-slot="empty-state-actions" className="pm-empty-state-actions">
+            <div
+              data-slot="empty-state-actions"
+              className="pm-empty-state-actions"
+            >
               {resolvedActions.map((action) => (
-                <ActionButton key={action.key} definition={action} onAction={onAction} />
+                <ActionButton
+                  key={action.key}
+                  definition={action}
+                  onAction={onAction}
+                />
               ))}
               {actionContent}
             </div>

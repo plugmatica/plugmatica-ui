@@ -1,4 +1,4 @@
-import { TreeSelect } from "@plugmatica/ui-kit";
+import { TreeSelect, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const treeData = [
@@ -16,10 +16,15 @@ const treeData = [
 export default function BasicTreeSelectDemo() {
   const [value, setValue] = React.useState<string>();
   return (
-    <div className="max-w-xs space-y-3">
-      <label className="block text-sm font-medium" id="team-select-label">
+    <Stack width={320} gap="md">
+      <Typography.Text
+        as="label"
+        size="sm"
+        weight="medium"
+        id="team-select-label"
+      >
         Team responsible
-      </label>
+      </Typography.Text>
       <TreeSelect
         treeData={treeData}
         value={value}
@@ -27,9 +32,9 @@ export default function BasicTreeSelectDemo() {
         aria-labelledby="team-select-label"
         placeholder="Choose a team"
       />
-      <p role="status" className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         Controlled key: {value ?? "none"}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

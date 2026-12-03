@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { LineChart } from "@plugmatica/data-viz";
 
@@ -13,20 +14,17 @@ const data: Row[] = [
 export default function ConnectMissingLineChartDemo() {
   const [connectMissing, setConnectMissing] = React.useState(true);
   return (
-    <section aria-label="Line gap connection policy">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={connectMissing}
-          onChange={(event) => setConnectMissing(event.currentTarget.checked)}
-        />
-        Connect across missing observations
-      </label>
-      <p role="status">
+    <Stack gap="md" role="region" aria-label="Line gap connection policy">
+      <Checkbox
+        label="Connect across missing observations"
+        checked={connectMissing}
+        onCheckedChange={(checked) => setConnectMissing(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         {connectMissing
           ? "Tuesday and Thursday are connected; Wednesday is still unobserved."
           : "The line breaks at Wednesday’s unobserved reading."}
-      </p>
+      </Typography.Text>
       <LineChart
         label="Estimated continuity"
         description="The missing Wednesday reading is never treated as an observed zero; choose whether to join neighbouring points."
@@ -36,6 +34,6 @@ export default function ConnectMissingLineChartDemo() {
         connectMissing={connectMissing}
         series={[{ field: "measured", label: "Measured" }]}
       />
-    </section>
+    </Stack>
   );
 }

@@ -1,4 +1,4 @@
-import { Banner, Button } from "@plugmatica/ui-kit";
+import { Banner, Button, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** Feedback after a local state transition, not an external save. */
@@ -6,7 +6,7 @@ export default function BannerSuccessDemo() {
   const [saved, setSaved] = React.useState(false);
 
   return (
-    <div>
+    <Stack gap="md" align="start">
       <Button size="sm" onClick={() => setSaved(true)} disabled={saved}>
         Save draft locally
       </Button>
@@ -23,8 +23,10 @@ export default function BannerSuccessDemo() {
           </Button>
         </>
       ) : (
-        <p role="status">Draft has unsaved changes.</p>
+        <Typography.Text as="p" role="status">
+          Draft has unsaved changes.
+        </Typography.Text>
       )}
-    </div>
+    </Stack>
   );
 }

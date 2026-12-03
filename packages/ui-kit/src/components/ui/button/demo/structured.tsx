@@ -4,9 +4,10 @@ import { useState } from "react";
 export default function StructuredButtonDemo() {
   const [selected, setSelected] = useState(false);
   return (
-    <div className="flex flex-col gap-2">
+    <Stack gap="sm">
       <Button
         extension="button.demo.structured"
+        variant="outlined"
         fullWidth
         multiline
         justify="between"
@@ -14,11 +15,17 @@ export default function StructuredButtonDemo() {
         onClick={() => setSelected((value) => !value)}
       >
         <Stack align="stretch" gap="xs">
-          <Typography.Text weight="medium">Inspect item</Typography.Text>
-          <Typography.Text color="muted">A descriptive row with room for a longer label.</Typography.Text>
+          <Typography.Text weight="medium" color="inherit">
+            Inspect item
+          </Typography.Text>
+          <Typography.Text color="muted">
+            A descriptive row with room for a longer label.
+          </Typography.Text>
         </Stack>
       </Button>
-      <p role="status" aria-live="polite">{selected ? "Sample item selected." : "Sample item not selected."}</p>
-    </div>
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
+        {selected ? "Sample item selected." : "Sample item not selected."}
+      </Typography.Text>
+    </Stack>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Form } from "@plugmatica/ui-kit";
+import { Button, Form, Stack, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -9,12 +9,12 @@ export default function FormErrorSummaryDemo() {
   const form = useForm<Values>({ defaultValues: { name: "", email: "" } });
 
   return (
-    <div className="max-w-xl space-y-3">
-      <p className="text-sm text-muted-foreground">
+    <Stack width={576} shrink gap="md">
+      <Typography.Text as="p" size="sm" color="muted">
         Submit the empty form to create multiple validation errors. The summary
         links back to the invalid fields; fix them and submit again to see the
         successful result.
-      </p>
+      </Typography.Text>
       <Form form={form} onSubmit={(values) => setSubmitted(values)}>
         <Form.ErrorSummary<Values> />
         <Form.Fields>
@@ -37,11 +37,11 @@ export default function FormErrorSummaryDemo() {
           <Button type="submit">Validate and save</Button>
         </Form.Actions>
       </Form>
-      <p role="status" className="text-sm">
+      <Typography.Text as="p" size="sm" role="status">
         {submitted
           ? `Saved ${submitted.name} (${submitted.email}).`
           : "Nothing saved yet."}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

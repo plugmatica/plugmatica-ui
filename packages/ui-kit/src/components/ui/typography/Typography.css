@@ -1,5 +1,7 @@
 .pm-typography-text {
   margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-family: var(--pm-font-sans);
   color: hsl(var(--pm-foreground));
 }
@@ -121,4 +123,26 @@
 
 .pm-typography-text[data-nowrap] {
   white-space: nowrap;
+}
+
+.pm-typography-text[data-italic] {
+  font-style: italic;
+}
+.pm-typography-text[data-underline] {
+  text-decoration: underline;
+}
+.pm-typography-text[data-text-align="start"] {
+  text-align: start;
+}
+.pm-typography-text[data-text-align="center"] {
+  text-align: center;
+}
+.pm-typography-text[data-text-align="end"] {
+  text-align: end;
+}
+.pm-typography-text[data-text-align="left"] {
+  text-align: left;
+}
+.pm-typography-text[data-text-align="right"] {
+  text-align: right;
 }

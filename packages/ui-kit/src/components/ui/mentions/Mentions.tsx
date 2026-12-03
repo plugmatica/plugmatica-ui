@@ -89,13 +89,19 @@ export const Mentions = React.forwardRef<HTMLTextAreaElement, MentionsProps>(
       caretRef.current = position;
       setCaretPosition(position);
     }, []);
-    const pendingCaretRef = React.useRef<{ value: string; position: number } | null>(null);
+    const pendingCaretRef = React.useRef<{
+      value: string;
+      position: number;
+    } | null>(null);
 
-    const assignInputRef = React.useCallback((node: HTMLTextAreaElement | null) => {
-      inputRef.current = node;
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    }, [ref]);
+    const assignInputRef = React.useCallback(
+      (node: HTMLTextAreaElement | null) => {
+        inputRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
 
     // Restore insertion point after controlled/uncontrolled value has rendered.
     React.useLayoutEffect(() => {

@@ -1,4 +1,4 @@
-import { Button, Form } from "@plugmatica/ui-kit";
+import { Button, Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 type Values = { name: string; team: string };
@@ -12,13 +12,13 @@ export default function ControlledWizardDemo() {
   } | null>(null);
   const [result, setResult] = React.useState("");
   return (
-    <div className="space-y-4">
-      <p>
+    <Stack shrink gap="md">
+      <Typography.Text as="p">
         Save a draft on either step, start over, then restore it. The owner
         restores both field values and the stable step key; it does not bypass
         Next validation.
-      </p>
-      <div className="flex flex-wrap gap-2">
+      </Typography.Text>
+      <Stack direction="row" wrap align="center" gap="sm">
         <Button
           onClick={() => {
             setDraft({ values: form.getValues(), step });
@@ -50,7 +50,7 @@ export default function ControlledWizardDemo() {
         >
           Restore draft
         </Button>
-      </div>
+      </Stack>
       <Form
         form={form}
         onSubmit={(values) =>
@@ -70,7 +70,9 @@ export default function ControlledWizardDemo() {
           </Form.Step>
         </Form.Wizard>
       </Form>
-      <p role="status">{result}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {result}
+      </Typography.Text>
+    </Stack>
   );
 }

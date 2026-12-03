@@ -34,10 +34,7 @@ export const ResizablePanelGroup = React.forwardRef<
       {...props}
       groupRef={ref}
       orientation={direction}
-      className={cn(
-        "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
-        className,
-      )}
+      className={cn("pm-resizable-group", className)}
       data-panel-group-direction={direction}
     >
       {children}
@@ -66,7 +63,7 @@ export const ResizablePanel = React.forwardRef<
   <ResizablePrimitive.Panel
     {...props}
     panelRef={ref}
-    className={cn("flex flex-col min-h-0 min-w-0", className)}
+    className={cn("pm-resizable-panel", className)}
   >
     {children}
   </ResizablePrimitive.Panel>
@@ -99,14 +96,11 @@ export const ResizableHandle = React.forwardRef<
       {...props}
       elementRef={ref}
       aria-label={props["aria-label"] ?? "Resize panels"}
-      className={cn(
-        "pm-resizable-handle",
-        className,
-      )}
+      className={cn("pm-resizable-handle", className)}
       data-direction={direction}
     >
       {withHandle && (
-        <div aria-hidden="true" className="pm-resizable-grip z-10 flex items-center justify-center">
+        <div aria-hidden="true" className="pm-resizable-grip">
           <svg
             aria-hidden="true"
             focusable="false"

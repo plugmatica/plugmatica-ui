@@ -17,14 +17,19 @@ import { ButtonPrimitive } from "../../ui/button/Button";
 import { Icons } from "../../ui/icons";
 
 export type ToastVariant =
-  "default" | "success" | "warning" | "destructive" | "info";
+  | "default"
+  | "success"
+  | "warning"
+  | "destructive"
+  | "info";
 
 export type ToastSize = "sm" | "md" | "lg";
 
-export interface ToastProps extends Omit<
-  React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>,
-  "title"
-> {
+export interface ToastProps
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof ToastPrimitive.Root>,
+    "title"
+  > {
   /**
    * Visual style and semantic meaning of the toast.
    *
@@ -108,10 +113,10 @@ export interface ToastProps extends Omit<
  *   description="Failed to save changes. Please try again."
  *   variant="destructive"
  *   actions={
- *     <div className="flex gap-2">
+ *     <Stack direction="row" gap="sm" wrap>
  *       <Button size="sm" variant="outlined">Retry</Button>
  *       <Button size="sm" color="destructive">Dismiss</Button>
- *     </div>
+ *     </Stack>
  *   }
  * />
  * ```
@@ -122,7 +127,7 @@ export interface ToastProps extends Omit<
  * <Toast
  *   description="File uploaded successfully"
  *   variant="success"
- *   icon={<Icons.Check className="h-4 w-4" />}
+ *   icon={<Icon name="Check" />}
  * />
  * ```
  */
@@ -156,17 +161,26 @@ export const Toast = React.forwardRef<
       </ToastPrimitive.Title>
     ) : null;
     const descriptionNode = description ? (
-      <ToastPrimitive.Description data-slot="toast-description" className="pm-toast-description">
+      <ToastPrimitive.Description
+        data-slot="toast-description"
+        className="pm-toast-description"
+      >
         {description}
       </ToastPrimitive.Description>
     ) : null;
     const actionNode = hasActions ? (
-      <div data-slot="toast-actions" className="pm-toast-actions">{actions}</div>
+      <div data-slot="toast-actions" className="pm-toast-actions">
+        {actions}
+      </div>
     ) : null;
     const hasMessage = Boolean(titleNode || descriptionNode);
-    const hasDetails = hasMessage && Boolean(
-      (titleNode && descriptionNode) || React.Children.toArray(children).length || hasActions,
-    );
+    const hasDetails =
+      hasMessage &&
+      Boolean(
+        (titleNode && descriptionNode) ||
+          React.Children.toArray(children).length ||
+          hasActions,
+      );
 
     return (
       <ToastPrimitive.Root
@@ -190,7 +204,12 @@ export const Toast = React.forwardRef<
         <div data-slot="toast-content" className="pm-toast-content">
           <div className="pm-toast-primary">
             {titleNode || descriptionNode}
-            {!hasMessage && <>{children}{actionNode}</>}
+            {!hasMessage && (
+              <>
+                {children}
+                {actionNode}
+              </>
+            )}
           </div>
           {hasDetails && (
             <div className="pm-toast-details">

@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { ScatterChart } from "@plugmatica/data-viz";
 
@@ -15,23 +16,43 @@ const rows: Row[] = [
 
 export default function IncompleteScatterChartDemo() {
   const [showIncomplete, setShowIncomplete] = React.useState(true);
-  const data = showIncomplete ? rows : rows.filter((row) => row.elapsed !== null && row.throughput !== null);
+  const data = showIncomplete
+    ? rows
+    : rows.filter((row) => row.elapsed !== null && row.throughput !== null);
   return (
-    <section aria-label="Scatter plot with incomplete observations">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input type="checkbox" checked={showIncomplete} onChange={(event) => setShowIncomplete(event.currentTarget.checked)} />
-        Keep incomplete source rows
-      </label>
-      <p role="status">{data.length} source rows; four finite coordinate pairs are plotted, including the real zero reading. Missing values never become phantom dots.</p>
+    <Stack
+      gap="md"
+      role="region"
+      aria-label="Scatter plot with incomplete observations"
+    >
+      <Checkbox
+        label="Keep incomplete source rows"
+        checked={showIncomplete}
+        onCheckedChange={(checked) => setShowIncomplete(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {data.length} source rows; four finite coordinate pairs are plotted,
+        including the real zero reading. Missing values never become phantom
+        dots.
+      </Typography.Text>
       <ScatterChart
         label="Throughput by elapsed minute"
         description="Only complete finite X/Y pairs become points; one observed zero remains plotted."
         data={data}
-        x={{ field: "elapsed", scale: "number", label: "Elapsed minutes", min: 0 }}
-        y={{ label: "Throughput", includeZero: true, format: { type: "integer" } }}
+        x={{
+          field: "elapsed",
+          scale: "number",
+          label: "Elapsed minutes",
+          min: 0,
+        }}
+        y={{
+          label: "Throughput",
+          includeZero: true,
+          format: { type: "integer" },
+        }}
         series={[{ field: "throughput", label: "Throughput" }]}
         height={250}
       />
-    </section>
+    </Stack>
   );
 }

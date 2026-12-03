@@ -1,16 +1,28 @@
-import { Button, Tabs } from "@plugmatica/ui-kit";
+import { Stack, Typography, Button, Tabs } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 const items = [
-  { value: "overview", label: "Overview", content: <p>Local customer summary.</p> },
-  { value: "activity", label: "Activity", content: <p>Recent activity for this demo customer.</p> },
+  {
+    value: "overview",
+    label: "Overview",
+    content: <Typography.Text as="p">Local customer summary.</Typography.Text>,
+  },
+  {
+    value: "activity",
+    label: "Activity",
+    content: (
+      <Typography.Text as="p">
+        Recent activity for this demo customer.
+      </Typography.Text>
+    ),
+  },
 ];
 
 export default function TabsControlledDemo() {
   const [value, setValue] = useState("overview");
 
   return (
-    <div className="w-full max-w-lg space-y-3">
+    <Stack width={512} gap="md">
       <Tabs
         extension="customer.detail.related"
         items={items}
@@ -18,18 +30,26 @@ export default function TabsControlledDemo() {
         onValueChange={setValue}
         tabListAriaLabel="Customer detail sections"
       />
-      <div className="flex flex-wrap items-center gap-3">
+      <Stack direction="row" align="center" wrap gap="md">
         <Button
           variant="outlined"
           size="sm"
-          onClick={() => setValue(value === "overview" ? "activity" : "overview")}
+          onClick={() =>
+            setValue(value === "overview" ? "activity" : "overview")
+          }
         >
           Switch section externally
         </Button>
-        <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+        <Typography.Text
+          as="p"
+          role="status"
+          aria-live="polite"
+          size="sm"
+          color="muted"
+        >
           Controlled value: {value}
-        </p>
-      </div>
-    </div>
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 }

@@ -1,19 +1,11 @@
 import {
-  Button,
+  Stack,
+  Typography,
   DataTable,
+  Icons,
   type DataTableFacetedFilterDefinition,
 } from "@plugmatica/ui-kit";
 import type { ColumnDef } from "@tanstack/react-table";
-import {
-  Building2,
-  CircleCheck,
-  CircleX,
-  Factory,
-  MapPin,
-  Store,
-  UserRound,
-  UsersRound,
-} from "lucide-react";
 import * as React from "react";
 
 type ExampleRow = {
@@ -125,47 +117,47 @@ const facetedFilters: DataTableFacetedFilterDefinition[] = [
   {
     columnId: "status",
     title: "Status",
-    icon: CircleCheck,
+    icon: Icons.CircleCheck,
     quick: true,
     selectionMode: "single",
     options: [
-      { label: "Active", value: "Active", icon: CircleCheck },
-      { label: "Inactive", value: "Inactive", icon: CircleX },
+      { label: "Active", value: "Active", icon: Icons.CircleCheck },
+      { label: "Inactive", value: "Inactive", icon: Icons.CircleX },
     ],
   },
   {
     columnId: "type",
     title: "Customer type",
-    icon: UsersRound,
+    icon: Icons.UsersRound,
     quick: true,
     selectionMode: "single",
     options: [
-      { label: "Corporate", value: "Corporate", icon: Building2 },
-      { label: "Mid-market", value: "Mid-market", icon: Factory },
-      { label: "Small business", value: "Small business", icon: Store },
+      { label: "Corporate", value: "Corporate", icon: Icons.Building2 },
+      { label: "Mid-market", value: "Mid-market", icon: Icons.Factory },
+      { label: "Small business", value: "Small business", icon: Icons.Store },
     ],
   },
   {
     columnId: "region",
     title: "Region",
-    icon: MapPin,
+    icon: Icons.MapPin,
     quick: true,
     selectionMode: "single",
     options: [
-      { label: "North", value: "North", icon: MapPin },
-      { label: "South", value: "South", icon: MapPin },
-      { label: "East", value: "East", icon: MapPin },
-      { label: "West", value: "West", icon: MapPin },
+      { label: "North", value: "North", icon: Icons.MapPin },
+      { label: "South", value: "South", icon: Icons.MapPin },
+      { label: "East", value: "East", icon: Icons.MapPin },
+      { label: "West", value: "West", icon: Icons.MapPin },
     ],
   },
   {
     columnId: "owner",
     title: "Owner",
-    icon: UserRound,
+    icon: Icons.UserRound,
     options: [
-      { label: "Alex", value: "Alex", icon: UserRound },
-      { label: "Sam", value: "Sam", icon: UserRound },
-      { label: "Jordan", value: "Jordan", icon: UserRound },
+      { label: "Alex", value: "Alex", icon: Icons.UserRound },
+      { label: "Sam", value: "Sam", icon: Icons.UserRound },
+      { label: "Jordan", value: "Jordan", icon: Icons.UserRound },
     ],
   },
   {
@@ -178,68 +170,82 @@ const facetedFilters: DataTableFacetedFilterDefinition[] = [
 const App: React.FC = () => {
   const [lastAction, setLastAction] = React.useState("");
   return (
-  <div className="w-full space-y-8">
-    <div>
-      <p className="mb-4 text-sm font-semibold">1. Persistent Filter Row</p>
-      <p className="mb-2 text-xs text-muted-foreground italic">
-        Use this only when spreadsheet-style always-visible inputs are the main
-        interaction.
-      </p>
-      <DataTable
-        columns={columns}
-        data={data}
-        enableFilterRow
-        enableColumnReordering
-        enableColumnResizing
-      />
-    </div>
+    <Stack gap="xl" fullWidth>
+      <Stack gap="sm">
+        <Typography.Text as="p" size="sm" weight="semibold">
+          1. Persistent Filter Row
+        </Typography.Text>
+        <Typography.Text as="p" size="xs" color="muted" italic>
+          Use this only when spreadsheet-style always-visible inputs are the
+          main interaction.
+        </Typography.Text>
+        <DataTable
+          columns={columns}
+          data={data}
+          enableFilterRow
+          enableColumnReordering
+          enableColumnResizing
+        />
+      </Stack>
 
-    <div>
-      <p className="mb-4 text-sm font-semibold">2. Advanced Column Filtering</p>
-      <p className="mb-2 text-xs text-muted-foreground italic">
-        A filtered column is marked in its header and summarized in the Filters
-        sheet; the table never gains an extra active-filter row.
-      </p>
-      <DataTable
-        columns={columns}
-        data={data}
-        enableAdvancedFiltering
-        enableColumnResizing
-      />
-    </div>
+      <Stack gap="sm">
+        <Typography.Text as="p" size="sm" weight="semibold">
+          2. Advanced Column Filtering
+        </Typography.Text>
+        <Typography.Text as="p" size="xs" color="muted" italic>
+          A filtered column is marked in its header and summarized in the
+          Filters sheet; the table never gains an extra active-filter row.
+        </Typography.Text>
+        <DataTable
+          columns={columns}
+          data={data}
+          enableAdvancedFiltering
+          enableColumnResizing
+        />
+      </Stack>
 
-    <div>
-      <p className="mb-4 text-sm font-semibold">
-        3. Scalable Faceted Filtering
-      </p>
-      <p className="mb-2 text-xs text-muted-foreground italic">
-        Only frequent filters are promoted into the control row. All five stay
-        available in the Filters sheet, so adding facets never creates a toolbar
-        scrollbar or pushes the table down. Wide columns scroll inside the table
-        viewport instead of being crushed into unreadable headers.
-      </p>
-      <DataTable
-        columns={columns}
-        data={data}
-        facetedFilters={facetedFilters}
-        enableColumnResizing
-        rowActionsMode="menu"
-        renderRowActions={(row) => (
-          <>
-            <Button variant="text" size="sm" onClick={() => setLastAction(`Viewed ${row.name} (local preview)`)}>
-              View {row.name}
-            </Button>
-            <Button variant="text" size="sm" onClick={() => setLastAction(`Opened ${row.name} for local editing`)}>
-              Edit {row.name}
-            </Button>
-          </>
-        )}
-      />
-    </div>
-    <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-      {lastAction || "Try a row action to see the local result."}
-    </p>
-  </div>
+      <Stack gap="sm">
+        <Typography.Text as="p" size="sm" weight="semibold">
+          3. Scalable Faceted Filtering
+        </Typography.Text>
+        <Typography.Text as="p" size="xs" color="muted" italic>
+          Only frequent filters are promoted into the control row. All five stay
+          available in the Filters sheet, so adding facets never creates a
+          toolbar scrollbar or pushes the table down. Wide columns scroll inside
+          the table viewport instead of being crushed into unreadable headers.
+        </Typography.Text>
+        <DataTable
+          columns={columns}
+          data={data}
+          facetedFilters={facetedFilters}
+          enableColumnResizing
+          rowActionsMode="menu"
+          rowActions={[
+            {
+              key: "view",
+              label: (row) => `View ${row.name}`,
+              onSelect: (row) =>
+                setLastAction(`Viewed ${row.name} (local preview)`),
+            },
+            {
+              key: "edit",
+              label: (row) => `Edit ${row.name}`,
+              onSelect: (row) =>
+                setLastAction(`Opened ${row.name} for local editing`),
+            },
+          ]}
+        />
+      </Stack>
+      <Typography.Text
+        as="p"
+        size="sm"
+        color="muted"
+        role="status"
+        aria-live="polite"
+      >
+        {lastAction || "Try a row action to see the local result."}
+      </Typography.Text>
+    </Stack>
   );
 };
 

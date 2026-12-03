@@ -1,4 +1,10 @@
-import { Button, Checkbox, DataTable } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  Button,
+  Checkbox,
+  DataTable,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 import type { SortingState, PaginationState } from "@tanstack/react-table";
 type Row = { id: string; name: string; status: string };
@@ -60,12 +66,12 @@ export default function ServerQueryDemo() {
     return () => clearTimeout(timer);
   }, [sorting, pagination, query, fail, revision]);
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack gap="md">
+      <Typography.Text as="p">
         A deterministic local query simulates a server. Sorting changes record
         order; filtering changes the total; page size changes the returned
         slice. Superseded queries are cancelled.
-      </p>
+      </Typography.Text>
       <Checkbox
         checked={fail}
         onCheckedChange={(checked) => setFail(checked === true)}
@@ -101,11 +107,11 @@ export default function ServerQueryDemo() {
         enableColumnReordering
         showSelection
       />
-      <p role="status">
+      <Typography.Text as="p" role="status">
         {loading
           ? "Loading query…"
           : `${data.length} rows returned; ${total} matches.`}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

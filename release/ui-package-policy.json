@@ -69,7 +69,5 @@
       }
     }
   },
-  "canonicalTypeScriptReexports": [
-    "@plugmatica/semantic-contracts"
-  ]
+  "canonicalTypeScriptReexports": ["@plugmatica/semantic-contracts"]
 }

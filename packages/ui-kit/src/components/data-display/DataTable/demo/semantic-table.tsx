@@ -1,4 +1,4 @@
-import { Button, DataTable } from "@plugmatica/ui-kit";
+import { Stack, Typography, Button, DataTable } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const originalRows = [
@@ -14,12 +14,12 @@ const columns = [
 export default function DataTableSemanticDemo() {
   const [refreshCount, setRefreshCount] = React.useState(0);
   const rows = React.useMemo(
-    () => refreshCount % 2 === 0 ? originalRows : [...originalRows].reverse(),
+    () => (refreshCount % 2 === 0 ? originalRows : [...originalRows].reverse()),
     [refreshCount],
   );
 
   return (
-    <div className="space-y-2">
+    <Stack gap="sm">
       <DataTable
         extension="customer.list.table"
         data={rows}
@@ -27,14 +27,18 @@ export default function DataTableSemanticDemo() {
         getRowId={(row) => row.id}
         onRefresh={() => setRefreshCount((count) => count + 1)}
         renderCustomToolbar={(_, actions) => (
-          <Button size="sm" variant="outlined" onClick={() => void actions.refresh()}>
+          <Button
+            size="sm"
+            variant="outlined"
+            onClick={() => void actions.refresh()}
+          >
             Refresh local rows
           </Button>
         )}
       />
-      <p role="status" className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         Local refreshes: {refreshCount}; latest order: {rows[0]?.name}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

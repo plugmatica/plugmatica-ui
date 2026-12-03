@@ -19,7 +19,9 @@
     padding: var(--pm-banner-padding-y) var(--pm-banner-padding-x);
     background: var(--_pm-banner-bg);
     color: var(--_pm-banner-fg);
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-banner-font-size);
+    line-height: var(--pm-leading-base);
   }
 
   .pm-banner[data-variant="info"] {
@@ -108,13 +110,60 @@
     }
   }
 
-  @container pm-banner (max-width: 24rem) {
-    .pm-banner-actions > .pm-btn:not(.pm-banner-close) {
-      box-sizing: border-box;
-      max-width: 100%;
-      height: auto;
-      min-height: var(--pm-control-height-sm);
-      white-space: normal;
-    }
+  .pm-banner-actions > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  :is(
+    .pm-banner-actions > .pm-btn,
+    .pm-banner-actions > .pm-stack > .pm-btn
+  ):not([data-icon-only]) {
+    height: auto;
+    min-height: var(--pm-btn-height-md);
+    padding-block: var(--pm-space-1);
+    white-space: normal;
+  }
+  :is(
+      .pm-banner-actions > .pm-btn,
+      .pm-banner-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  :is(
+      .pm-banner-actions > .pm-btn,
+      .pm-banner-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  :is(
+      .pm-banner-actions > .pm-btn,
+      .pm-banner-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="sm"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  :is(
+      .pm-banner-actions > .pm-btn,
+      .pm-banner-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="md"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  :is(
+      .pm-banner-actions > .pm-btn,
+      .pm-banner-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="lg"] {
+    min-height: var(--pm-btn-height-compact-lg);
+  }
+  :is(.pm-banner-actions > .pm-btn, .pm-banner-actions > .pm-stack > .pm-btn)
+    .pm-btn-content,
+  :is(.pm-banner-actions > .pm-btn, .pm-banner-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
+    min-inline-size: 0;
+  }
+  :is(.pm-banner-actions > .pm-btn, .pm-banner-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: var(--pm-leading-base);
   }
 }

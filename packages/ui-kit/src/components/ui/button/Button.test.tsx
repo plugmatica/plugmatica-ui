@@ -115,7 +115,17 @@ describe("Button", () => {
 
 it("supports structured full-width actions without changing the click owner", async () => {
   const onClick = vi.fn();
-  render(<Button extension="button.test.structured" fullWidth multiline justify="between" onClick={onClick}>Inspect item</Button>);
+  render(
+    <Button
+      extension="button.test.structured"
+      fullWidth
+      multiline
+      justify="between"
+      onClick={onClick}
+    >
+      Inspect item
+    </Button>,
+  );
   const button = screen.getByRole("button", { name: "Inspect item" });
   expect(button).toHaveAttribute("data-full-width");
   expect(button).toHaveAttribute("data-multiline");
@@ -125,7 +135,11 @@ it("supports structured full-width actions without changing the click owner", as
 });
 
 it("forwards structured sizing through asChild and leaves default actions unchanged", () => {
-  const { rerender } = render(<Button asChild fullWidth multiline justify="between"><a href="/items">Items</a></Button>);
+  const { rerender } = render(
+    <Button asChild fullWidth multiline justify="between">
+      <a href="/items">Items</a>
+    </Button>,
+  );
   const link = screen.getByRole("link", { name: "Items" });
   expect(link).toHaveAttribute("data-full-width");
   expect(link).toHaveAttribute("data-multiline");
@@ -165,7 +179,11 @@ describe("component interaction regressions", () => {
 describe("Button owner-action feedback", () => {
   it("deduplicates the same action and onClick callback", async () => {
     const shared = vi.fn();
-    render(<Button action={shared} onClick={shared}>Run shared handler</Button>);
+    render(
+      <Button action={shared} onClick={shared}>
+        Run shared handler
+      </Button>,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Run shared handler" }));
     await waitFor(() => expect(shared).toHaveBeenCalledTimes(1));
   });
@@ -175,25 +193,43 @@ describe("Button owner-action feedback", () => {
     const onActionError = vi.fn();
     render(
       <>
-        <Button action={() => Promise.resolve("sample saved")} onActionResult={onActionResult}>Save sample</Button>
-        <Button action={async () => { throw new Error("sample failure"); }} onActionError={onActionError}>Fail sample</Button>
+        <Button
+          action={() => Promise.resolve("sample saved")}
+          onActionResult={onActionResult}
+        >
+          Save sample
+        </Button>
+        <Button
+          action={async () => {
+            throw new Error("sample failure");
+          }}
+          onActionError={onActionError}
+        >
+          Fail sample
+        </Button>
       </>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Save sample" }));
-    await waitFor(() => expect(onActionResult).toHaveBeenCalledWith("sample saved"));
+    await waitFor(() =>
+      expect(onActionResult).toHaveBeenCalledWith("sample saved"),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Fail sample" }));
     await waitFor(() => expect(onActionError).toHaveBeenCalledTimes(1));
     expect(onActionError.mock.calls[0][0].message).toBe("sample failure");
   });
 });
 
-
 describe("Button logical layout regressions", () => {
   it("preserves native click semantics and accessible label in a narrow RTL action", async () => {
     const onClick = vi.fn();
     render(
       <div dir="rtl">
-        <Button fullWidth justify="start" leading={<span aria-hidden="true">*</span>} onClick={onClick}>
+        <Button
+          fullWidth
+          justify="start"
+          leading={<span aria-hidden="true">*</span>}
+          onClick={onClick}
+        >
           ALongUnbrokenNameThatMustBeEllipsizedWithoutLosingItsAccessibleText
         </Button>
       </div>,

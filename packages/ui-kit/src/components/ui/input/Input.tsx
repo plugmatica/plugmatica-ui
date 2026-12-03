@@ -53,7 +53,11 @@ export interface InputProps extends NativeInputProps {
 
 // React renders 0; a truthy test would hide a visible numeric adornment.
 const hasAdornContent = (node: React.ReactNode) =>
-  node !== null && node !== undefined && node !== false && node !== true && node !== "";
+  node !== null &&
+  node !== undefined &&
+  node !== false &&
+  node !== true &&
+  node !== "";
 
 /**
  * A token-driven, semantic input.

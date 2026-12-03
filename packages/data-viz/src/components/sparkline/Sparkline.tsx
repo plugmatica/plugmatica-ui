@@ -13,16 +13,18 @@ import type {
 } from "../../types";
 import { normalizedSparklineHeight } from "../../internal/layout";
 import { chartTimeValue } from "../../internal/time";
+import { sparklineSegments, type SparkPoint } from "./segments";
 import { DataVizSemanticFrame } from "../../internal/SemanticFrame";
 import { useDataVizSemanticSurface } from "../../internal/semantic";
 
 /** Compact sparkline rendering style. */
 export type SparklineVariant = "line" | "area";
+/** Visual density of the trend indicator. */
+export type SparklineSize = "sm" | "md";
 
 /** Public props for a compact axis-free trend visualization. */
 export interface SparklineProps<T extends ChartRow>
-  extends
-    SemanticExtensionProps,
+  extends SemanticExtensionProps,
     Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** Ordered source observations rendered by the sparkline. */
   data: readonly T[];
@@ -36,6 +38,10 @@ export interface SparklineProps<T extends ChartRow>
   yField: NumericFieldOf<T>;
   /** Draw a line only or a restrained filled area beneath it. */
   variant?: SparklineVariant;
+  /** Bridge missing Y observations without substituting values. Defaults to false. */
+  connectMissing?: boolean;
+  /** Compact 20px or standard 32px default height, with matching marker weight. */
+  size?: SparklineSize;
   /** Semantic meaning only; arbitrary presentation colours are intentionally unsupported. */
   tone?: DataVizTone;
   /** Optional meaningful baseline/target drawn behind the series. */
@@ -45,8 +51,6 @@ export interface SparklineProps<T extends ChartRow>
   /** Sparkline height in CSS pixels; unsafe extremes are normalized by the component. */
   height?: number;
 }
-
-type SparkPoint = { x: number; y: number | null };
 
 const VIEW_WIDTH = 120;
 const VIEW_HEIGHT = 40;
@@ -135,21 +139,6 @@ function pointsFor<T extends ChartRow>(
   };
 }
 
-function segments(points: SparkPoint[]): SparkPoint[][] {
-  const result: SparkPoint[][] = [];
-  let current: SparkPoint[] = [];
-  for (const point of points) {
-    if (point.y === null) {
-      if (current.length) result.push(current);
-      current = [];
-      continue;
-    }
-    current.push(point);
-  }
-  if (current.length) result.push(current);
-  return result;
-}
-
 function linePath(segment: SparkPoint[]): string {
   return segment
     .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
@@ -178,10 +167,12 @@ export function Sparkline<T extends ChartRow>(
     xField,
     yField,
     variant = "line",
+    connectMissing = false,
+    size = "md",
     tone = "primary",
     baseline,
     showEndPoint = true,
-    height = 32,
+    height,
     className,
     style,
     ...htmlProps
@@ -190,7 +181,10 @@ export function Sparkline<T extends ChartRow>(
     () => pointsFor(data, xField, yField, baseline),
     [data, xField, yField, baseline],
   );
-  const lineSegments = React.useMemo(() => segments(points), [points]);
+  const lineSegments = React.useMemo(
+    () => sparklineSegments(points, connectMissing),
+    [points, connectMissing],
+  );
   const lastPoint = [...points].reverse().find((point) => point.y !== null);
   const areaFloor = baselineY ?? VIEW_HEIGHT - PAD_Y;
   const accessibleLabel = description ? `${label}. ${description}` : label;
@@ -212,9 +206,10 @@ export function Sparkline<T extends ChartRow>(
         data-slot="data-viz-sparkline"
         data-tone={tone}
         data-variant={variant}
+        data-size={size}
         data-empty={empty ? "true" : "false"}
         className={cn("pm-data-viz-sparkline", className)}
-        style={{ height: normalizedSparklineHeight(height), ...style }}
+        style={{ height: normalizedSparklineHeight(height, size), ...style }}
         {...htmlProps}
       >
         <svg

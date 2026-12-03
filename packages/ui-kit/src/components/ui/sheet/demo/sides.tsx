@@ -10,13 +10,15 @@ import {
   SheetBody,
   SheetTrigger,
   Button,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
 
 /**
  * Sheets from different sides.
  */
 const App = () => (
-  <div className="flex flex-wrap gap-3">
+  <Stack direction="row" wrap gap="md">
     <Sheet>
       <SheetTrigger asChild>
         <Button size="sm" variant="outlined">
@@ -26,9 +28,15 @@ const App = () => (
       <SheetContent side="left" closeButton>
         <SheetHeader>
           <SheetTitle>Left sheet</SheetTitle>
-          <SheetDescription>Left-aligned reference panel with an accessible close affordance.</SheetDescription>
+          <SheetDescription>
+            Left-aligned reference panel with an accessible close affordance.
+          </SheetDescription>
         </SheetHeader>
-        <SheetBody><p className="text-sm">Keep supporting information within reach.</p></SheetBody>
+        <SheetBody>
+          <Typography.Text as="p" size="sm">
+            Keep supporting information within reach.
+          </Typography.Text>
+        </SheetBody>
       </SheetContent>
     </Sheet>
 
@@ -41,9 +49,15 @@ const App = () => (
       <SheetContent side="top" closeButton>
         <SheetHeader>
           <SheetTitle>Top sheet</SheetTitle>
-          <SheetDescription>Top panel for contextual information.</SheetDescription>
+          <SheetDescription>
+            Top panel for contextual information.
+          </SheetDescription>
         </SheetHeader>
-        <SheetBody><p className="text-sm">Press Escape or the close control to dismiss this overlay.</p></SheetBody>
+        <SheetBody>
+          <Typography.Text as="p" size="sm">
+            Press Escape or the close control to dismiss this overlay.
+          </Typography.Text>
+        </SheetBody>
       </SheetContent>
     </Sheet>
 
@@ -60,10 +74,14 @@ const App = () => (
             A bottom presentation for supplemental content.
           </SheetDescription>
         </SheetHeader>
-        <SheetBody><p className="text-sm">The modal background cannot be edited until this sheet closes.</p></SheetBody>
+        <SheetBody>
+          <Typography.Text as="p" size="sm">
+            The modal background cannot be edited until this sheet closes.
+          </Typography.Text>
+        </SheetBody>
       </SheetContent>
     </Sheet>
-  </div>
+  </Stack>
 );
 
 export default App;

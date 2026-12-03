@@ -1,7 +1,7 @@
 ---
 title: Pagination
 category: Navigation
-description: Controlled, 1-based navigation through pages of data with responsive page ranges.
+description: Controlled, 1-based navigation through pages of data with responsive page ranges and compact navigation.
 sidebar_position: 1
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 1
 
 ### When to use
 
-- Paginated result lists or tables with a known total number of records.
+- Paginated result lists or tables with a known total, or remote pages with an unknown count.
 - Search results where the current page is loaded separately by the host.
 - Long result sets whose visible page range should remain bounded with an ellipsis.
 
@@ -24,7 +24,18 @@ sidebar_position: 1
 
 - `total` is the number of **items**, not pages. `pageSize` is items per page. Both are normalized to nonnegative totals and a positive integral page size.
 - `page` and callbacks are **1-based**; out-of-range and non-finite values are clamped for rendering. Keep your own state in sync with data changes.
-- `hideOnSinglePage` suppresses a one-page nav; `total={0}` always suppresses it, regardless of that flag.
+- `hideOnSinglePage` suppresses a one-page nav; empty data remains hidden by default. Set `showWhenEmpty` to show disabled controls and the page-size selector for an empty result set.
+- `pageCount` explicitly overrides the count derived from `total`; `pageCount={-1}` represents an unknown remote total. In this case, numbered links are omitted, the status displays `?`, and the last-page jump is disabled. Next requests the next page without guessing the remote total.
+- `variant="compact"` uses arrow controls and a localized page status; numbered mode remains the default. `showFirstLast` adds boundary jumps and `showPageStatus` includes a status in numbered mode.
+- Supply `onPageSizeChange` to enable the page-size selector, optionally with `pageSizeOptions`. The valid current size is included even if it is not in the list. The host decides whether to reset or retain the current page; DataTable delegates to TanStack's existing pagination state policy.
+
+```tsx
+<Pagination total={240} page={page} pageSize={pageSize}
+  onPageChange={setPage}
+  onPageSizeChange={(size) => { setPageSize(size); setPage(1); }}
+  pageSizeOptions={[10, 20, 40]} showFirstLast showPageStatus />
+```
+
 - Previous and Next are native disabled buttons at the edges; the active page has `aria-current="page"`. Ellipses signify omitted page numbers and are not page-jump buttons.
 - Only nearby pages plus the first/last are rendered, even if the data set contains millions of pages.
 - Narrow **container** widths hide text labels and secondary neighbours while retaining the current, first, last and arrow controls. Extremely constrained hosts can scroll horizontally rather than overlap targets; the parent container decides width. This is not a global viewport media query.
@@ -43,6 +54,8 @@ To change only Pagination without resizing global primitives, scope component to
   --pm-pagination-ellipsis-fg: hsl(var(--pm-muted-foreground));
 }
 ```
+
+The existing `--pm-datatable-page-size-trigger-width` and `--pm-datatable-page-size-content-width` tokens remain supported by the shared page-size selector as minimum widths. The popup minimum also respects the trigger width and available viewport space. For popup token overrides, use the theme root (the Select content is rendered in a portal).
 
 The narrow layout uses container thresholds at 30rem and 20rem; these are technical responsive compaction boundaries, recorded in the ticket's exception register. Test the actual host width and zoom level before approving a new density default.
 

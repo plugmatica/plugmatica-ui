@@ -31,3 +31,5 @@ Collapsible is a Radix-backed disclosure for toggling one content section. The `
 
 - Follows the [WAI-ARIA Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
 - The trigger button has `aria-expanded` and `aria-controls` attributes managed by Radix UI.
+
+Compose content with Stack, List or Card. Long Button trigger labels wrap within the disclosure width; size and density presets still determine the minimum trigger height.

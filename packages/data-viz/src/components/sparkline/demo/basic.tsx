@@ -1,3 +1,4 @@
+import { Stack, Typography } from "@plugmatica/ui-kit";
 import { Sparkline } from "@plugmatica/data-viz";
 
 const data = [
@@ -12,7 +13,10 @@ const data = [
 
 export default function BasicSparklineDemo() {
   return (
-    <div style={{ width: 220 }}>
+    <Stack width={220} gap="md">
+      <Typography.Text size="sm" color="muted">
+        Standard
+      </Typography.Text>
       <Sparkline
         data={data}
         label="Orders trend"
@@ -20,6 +24,18 @@ export default function BasicSparklineDemo() {
         xField="day"
         yField="orders"
       />
-    </div>
+      <Typography.Text size="sm" color="muted">
+        Compact
+      </Typography.Text>
+      <Stack width={80}>
+        <Sparkline
+          data={data}
+          label="Compact orders trend"
+          xField="day"
+          yField="orders"
+          size="sm"
+        />
+      </Stack>
+    </Stack>
   );
 }

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import * as React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Upload } from "./Upload";
+import { Card } from "../../surfaces/card/Card";
 
 describe("Upload", () => {
   it("renders the documented drag/drop surface by default", () => {
@@ -163,6 +164,41 @@ describe("Upload", () => {
     expect(onValueChange).not.toHaveBeenCalled();
   });
 });
+describe("Public custom upload surfaces", () => {
+  it("activates an explicit Card button with click, Enter and Space, and removes it from tab order when disabled", async () => {
+    const user = userEvent.setup();
+    function Example({ disabled = false }: { disabled?: boolean }) {
+      return (
+        <Upload disabled={disabled}>
+          <Card role="button" tabIndex={0} aria-label="Choose documents">
+            Choose documents
+          </Card>
+        </Upload>
+      );
+    }
+    const { container, rerender } = render(<Example />);
+    const input =
+      container.querySelector<HTMLInputElement>('input[type="file"]')!;
+    const click = vi.spyOn(input, "click").mockImplementation(() => undefined);
+    const trigger = screen.getByRole("button", { name: "Choose documents" });
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
+    await user.click(trigger);
+    expect(click).toHaveBeenCalledTimes(3);
+    rerender(<Example disabled />);
+    const disabledTrigger = screen.getByRole("button", {
+      name: "Choose documents",
+    });
+    expect(disabledTrigger).toHaveAttribute("aria-disabled", "true");
+    expect(disabledTrigger).toHaveAttribute("tabindex", "-1");
+    await user.click(disabledTrigger);
+    fireEvent.keyDown(disabledTrigger, { key: "Enter" });
+    expect(click).toHaveBeenCalledTimes(3);
+    click.mockRestore();
+  });
+});
+
 describe("component interaction regressions", () => {
   it("replaces a single uploaded file at maxCount one", () => {
     const { container } = render(<Upload maxCount={1} />);
@@ -180,29 +216,38 @@ describe("component interaction regressions", () => {
     const onReject = vi.fn();
     const onValueChange = vi.fn();
     const { container } = render(
-      <Upload accept=".pdf" onReject={onReject} onValueChange={onValueChange} />,
+      <Upload
+        accept=".pdf"
+        onReject={onReject}
+        onValueChange={onValueChange}
+      />,
     );
     fireEvent.drop(container.querySelector(".pm-upload")!, {
-      dataTransfer: { types: ["Files"], files: [
-        new File(["x"], "invalid.txt", { type: "text/plain" }),
-        new File(["good"], "good.pdf", { type: "application/pdf" }),
-        new File(["extra"], "extra.pdf", { type: "application/pdf" }),
-      ] },
+      dataTransfer: {
+        types: ["Files"],
+        files: [
+          new File(["x"], "invalid.txt", { type: "text/plain" }),
+          new File(["good"], "good.pdf", { type: "application/pdf" }),
+          new File(["extra"], "extra.pdf", { type: "application/pdf" }),
+        ],
+      },
     });
     expect(onValueChange).toHaveBeenCalledTimes(1);
     expect(onValueChange.mock.calls[0][0]).toHaveLength(1);
     expect(onValueChange.mock.calls[0][0][0].name).toBe("good.pdf");
-    expect(onReject.mock.calls[0][0].map((r: { reason: string }) => r.reason))
-      .toEqual(["accept", "count"]);
+    expect(
+      onReject.mock.calls[0][0].map((r: { reason: string }) => r.reason),
+    ).toEqual(["accept", "count"]);
   });
 
   it("can replace a single file even when maxCount is already reached", () => {
-    const { container } = render(<Upload maxCount={1} defaultValue={[{ uid: "old", name: "old.pdf" }]} />);
+    const { container } = render(
+      <Upload maxCount={1} defaultValue={[{ uid: "old", name: "old.pdf" }]} />,
+    );
     fireEvent.change(container.querySelector('input[type="file"]')!, {
       target: { files: [new File(["new"], "new.pdf")] },
     });
     expect(screen.getByText("new.pdf")).toBeInTheDocument();
     expect(screen.queryByText("old.pdf")).not.toBeInTheDocument();
   });
-
 });

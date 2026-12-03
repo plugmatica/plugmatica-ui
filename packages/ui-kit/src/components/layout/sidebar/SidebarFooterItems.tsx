@@ -8,10 +8,11 @@ import { Tooltip } from "../../ui/tooltip/index";
 import { useSidebarPresentation } from "./SidebarPresentationContext";
 
 /** Props for a Sidebar-aware footer action. @public */
-export interface SidebarActionProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "children" | "color"
-> {
+export interface SidebarActionProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "children" | "color"
+  > {
   /** Full action label. Also supplies the accessible name in rail mode. */
   label: string;
   /** Optional action icon. Rail mode prefers this over generated initials. */

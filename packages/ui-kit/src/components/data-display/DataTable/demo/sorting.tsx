@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, Typography, DataTable } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const columns = [
@@ -15,11 +15,11 @@ const data = [
 ];
 
 const App: React.FC = () => (
-  <div className="w-full">
-    <p className="mb-2 text-sm text-muted-foreground">
+  <Stack gap="sm" fullWidth>
+    <Typography.Text as="p" size="sm" color="muted">
       Click on headers to sort. Drag the handle to reorder columns. Use the
       inputs below headers to filter.
-    </p>
+    </Typography.Text>
     <DataTable
       columns={columns}
       data={data}
@@ -27,7 +27,7 @@ const App: React.FC = () => (
       enableColumnResizing
       enableFilterRow
     />
-  </div>
+  </Stack>
 );
 
 export default App;

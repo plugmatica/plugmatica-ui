@@ -1,4 +1,4 @@
-import { Mentions } from "@plugmatica/ui-kit";
+import { Mentions, Stack, Typography } from "@plugmatica/ui-kit";
 
 const people = [
   { label: "Alex Taylor", value: "alex" },
@@ -9,14 +9,25 @@ const people = [
 
 export default function MentionsBasicDemo() {
   return (
-    <div className="grid max-w-md gap-2">
-      <label htmlFor="mentions-basic" className="text-sm font-medium">Comment</label>
-      <Mentions id="mentions-basic" options={people} rows={4}
-        placeholder="Try mentioning someone with @…" />
-      <p className="text-xs text-muted-foreground">
-        Type @ and a name, then use the arrow keys and Enter. Suggestions sit below
-        the field and the chosen mention is inserted at the editing caret.
-      </p>
-    </div>
+    <Stack width={448} gap="sm">
+      <Typography.Text
+        as="label"
+        size="sm"
+        weight="medium"
+        htmlFor="mentions-basic"
+      >
+        Comment
+      </Typography.Text>
+      <Mentions
+        id="mentions-basic"
+        options={people}
+        rows={4}
+        placeholder="Try mentioning someone with @…"
+      />
+      <Typography.Text as="p" size="xs" color="muted">
+        Type @ and a name, then use the arrow keys and Enter. Suggestions sit
+        below the field and the chosen mention is inserted at the editing caret.
+      </Typography.Text>
+    </Stack>
   );
 }

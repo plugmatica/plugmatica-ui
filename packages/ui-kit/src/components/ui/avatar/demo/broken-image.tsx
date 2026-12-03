@@ -1,4 +1,4 @@
-import { Avatar, Button } from "@plugmatica/ui-kit";
+import { Avatar, Button, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 // Invalid image bytes always exercise onError, even when documentation is offline.
@@ -13,9 +13,13 @@ export default function AvatarBrokenImageDemo() {
   const [message, setMessage] = React.useState("Checking image…");
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <Stack direction="row" wrap align="center" gap="md">
       <Avatar
-        src={retry ? workingImage : `${brokenImage}${failureCount.toString(36).padStart(2, "0")}`}
+        src={
+          retry
+            ? workingImage
+            : `${brokenImage}${failureCount.toString(36).padStart(2, "0")}`
+        }
         alt="Alex Morgan"
         fallback="AM"
         imgProps={{
@@ -46,9 +50,9 @@ export default function AvatarBrokenImageDemo() {
       >
         Demonstrate fallback again
       </Button>
-      <span role="status" className="text-sm text-muted-foreground">
+      <Typography.Text role="status" size="sm" color="muted">
         {message}
-      </span>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

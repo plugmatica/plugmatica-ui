@@ -1,4 +1,9 @@
-import { Calendar, type CalendarView } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  Calendar,
+  type CalendarView,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 const anchor = new Date(2026, 8, 1);
 export default function IndependentCalendarsDemo() {
@@ -10,14 +15,16 @@ export default function IndependentCalendarsDemo() {
     "Focus remains in the calendar you interact with.",
   );
   return (
-    <div className="space-y-4">
-      <p>
+    <Stack gap="lg">
+      <Typography.Text as="p">
         Compare two independent resource calendars. Navigate, switch views, or
         use arrow keys in one; the other preserves its date and focus. Neither
         takes focus on mount.
-      </p>
-      <section aria-label="Support calendar">
-        <h3>Support</h3>
+      </Typography.Text>
+      <Stack gap="sm" role="region" aria-label="Support calendar">
+        <Typography.Text as="h3" size="sm" weight="bold">
+          Support
+        </Typography.Text>
         <Calendar
           date={firstDate}
           view={firstView}
@@ -26,9 +33,11 @@ export default function IndependentCalendarsDemo() {
           onViewChange={setFirstView}
           onDateSelect={(date) => setStatus(`Support: ${date.toDateString()}`)}
         />
-      </section>
-      <section aria-label="Operations calendar">
-        <h3>Operations</h3>
+      </Stack>
+      <Stack gap="sm" role="region" aria-label="Operations calendar">
+        <Typography.Text as="h3" size="sm" weight="bold">
+          Operations
+        </Typography.Text>
         <Calendar
           date={secondDate}
           view={secondView}
@@ -39,8 +48,10 @@ export default function IndependentCalendarsDemo() {
             setStatus(`Operations: ${date.toDateString()}`)
           }
         />
-      </section>
-      <p role="status">{status}</p>
-    </div>
+      </Stack>
+      <Typography.Text as="p" role="status">
+        {status}
+      </Typography.Text>
+    </Stack>
   );
 }

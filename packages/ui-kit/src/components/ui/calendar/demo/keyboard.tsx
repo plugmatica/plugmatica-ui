@@ -1,4 +1,10 @@
-import { Button, Calendar, type CalendarEvent } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  Button,
+  Calendar,
+  type CalendarEvent,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const events: CalendarEvent[] = [
@@ -18,27 +24,36 @@ export default function CalendarKeyboardDemo() {
   );
 
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">
+    <Stack gap="md">
+      <Typography.Text as="p" size="sm" color="muted">
         Arrow keys move date focus. Home/End move within the week. Page Up/Down
-        changes month. Enter selects a date; Space runs the day action. In RTL, the horizontal arrow directions follow the visual calendar.
-      </p>
-      <Button size="sm" variant="outlined" onClick={() => setRtl((value) => !value)}>{rtl ? "Use LTR keyboard layout" : "Use RTL keyboard layout"}</Button>
-      <div dir={rtl ? "rtl" : "ltr"}>
-      <Calendar
-        events={events}
-        date={date}
-        view="month"
-        onDateChange={setDate}
-        onDateSelect={(next) => setStatus(`Selected ${next.toDateString()}`)}
-        onSlotActivate={(next) =>
-          setStatus(`Day action: ${next.toDateString()}`)
-        }
-      />
-      </div>
-      <p role="status" className="text-sm">
+        changes month. Enter selects a date; Space runs the day action. In RTL,
+        the horizontal arrow directions follow the visual calendar.
+      </Typography.Text>
+      <Stack direction="row" wrap>
+        <Button
+          size="sm"
+          variant="outlined"
+          onClick={() => setRtl((value) => !value)}
+        >
+          {rtl ? "Use LTR keyboard layout" : "Use RTL keyboard layout"}
+        </Button>
+      </Stack>
+      <Stack gap="sm" dir={rtl ? "rtl" : "ltr"}>
+        <Calendar
+          events={events}
+          date={date}
+          view="month"
+          onDateChange={setDate}
+          onDateSelect={(next) => setStatus(`Selected ${next.toDateString()}`)}
+          onSlotActivate={(next) =>
+            setStatus(`Day action: ${next.toDateString()}`)
+          }
+        />
+      </Stack>
+      <Typography.Text as="p" size="sm" role="status">
         {status}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

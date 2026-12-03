@@ -34,6 +34,8 @@ Rate allows users to provide feedback or choose a value from a small star-based 
 
 - The component follows the WAI-ARIA radio-group interaction model using `radiogroup` and `radio` semantics.
 - Only one rating option participates in the tab sequence at a time. If `count` decreases, the focusable option is clamped to a valid star.
-- In LTR, `Right`/`Down` increases and `Left`/`Up` decreases the rating. In RTL, horizontal arrows reverse to follow the visual direction; `Up`/`Down` remain numeric.
+- In LTR, `Right`/`Up` increases and `Left`/`Down` decreases the rating. In RTL, horizontal arrows reverse to follow the visual direction; `Up`/`Down` remain numeric.
 - `Home` and `End` move directly to the first and last values.
 - Each value receives a localized accessible name such as `4 of 5 stars`.
+
+Unselected stars use the theme’s muted foreground colour for a clearly visible outline; selected stars retain their filled warning colour. Both are component tokens, not demo styles.

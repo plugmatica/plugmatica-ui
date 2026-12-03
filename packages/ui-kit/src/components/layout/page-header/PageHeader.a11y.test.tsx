@@ -6,9 +6,15 @@ import { PageHeader } from "./PageHeader";
 describe("PageHeader accessibility contract", () => {
   it("renders a numeric zero description without inserting an empty action region", () => {
     const { container } = render(<PageHeader title="Quota" description={0} />);
-    expect(screen.getByRole("heading", { name: "Quota", level: 1 })).toBeInTheDocument();
-    expect(container.querySelector(".pm-page-header-description")).toHaveTextContent("0");
-    expect(container.querySelector('[data-pm-extension-point="actions"]')).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Quota", level: 1 }),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector(".pm-page-header-description"),
+    ).toHaveTextContent("0");
+    expect(
+      container.querySelector('[data-pm-extension-point="actions"]'),
+    ).toBeNull();
   });
 
   it("does not create a paragraph for an explicitly empty description", () => {
@@ -28,7 +34,9 @@ describe("PageHeader accessibility contract", () => {
     );
     expect(screen.getByRole("button", { name: "Export" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Hidden" })).toBeNull();
-    expect(container.querySelectorAll('[data-pm-extension-point="actions"]')).toHaveLength(1);
+    expect(
+      container.querySelectorAll('[data-pm-extension-point="actions"]'),
+    ).toHaveLength(1);
   });
 
   it("keeps custom owner action controls keyboard accessible", async () => {
@@ -55,7 +63,12 @@ describe("PageHeader accessibility contract", () => {
       expect.objectContaining({ key: "reset" }),
       expect.any(Object),
     );
-    await user.selectOptions(screen.getByRole("combobox", { name: "Scope" }), "local");
-    expect(screen.getByRole("combobox", { name: "Scope" })).toHaveValue("local");
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Scope" }),
+      "local",
+    );
+    expect(screen.getByRole("combobox", { name: "Scope" })).toHaveValue(
+      "local",
+    );
   });
 });

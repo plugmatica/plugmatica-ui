@@ -6,7 +6,9 @@ import { SlotFrame } from "./SlotFrame";
 
 describe("SlotFrame", () => {
   it("does not allocate empty card body, actions, or footer chrome", () => {
-    const { container } = render(<SlotFrame extension="demo.frame" title="Frame title" />);
+    const { container } = render(
+      <SlotFrame extension="demo.frame" title="Frame title" />,
+    );
     expect(screen.getByText("Frame title")).toBeInTheDocument();
     expect(container.querySelector('[data-slot="card-content"]')).toBeNull();
     expect(container.querySelector('[data-slot="card-action"]')).toBeNull();
@@ -14,15 +16,20 @@ describe("SlotFrame", () => {
   });
 
   it("keeps owner body content while empty neighboring regions stay absent", () => {
-    const { container } = render(<SlotFrame extension="demo.frame">Body content</SlotFrame>);
+    const { container } = render(
+      <SlotFrame extension="demo.frame">Body content</SlotFrame>,
+    );
     expect(screen.getByText("Body content")).toBeInTheDocument();
-    expect(container.querySelector('[data-pm-extension-point="content"]')).not.toBeNull();
+    expect(
+      container.querySelector('[data-pm-extension-point="content"]'),
+    ).not.toBeNull();
     expect(container.querySelector('[data-slot="card-footer"]')).toBeNull();
   });
 
   it("supports real header and footer actions without blank regions", async () => {
     const user = userEvent.setup();
-    const onHeader = vi.fn(), onFooter = vi.fn();
+    const onHeader = vi.fn(),
+      onFooter = vi.fn();
     const { container } = render(
       <SlotFrame
         extension="demo.actions"
@@ -47,11 +54,22 @@ describe("SlotFrame", () => {
 
   it("keeps diagnostic labels decorative and supports caller classes", () => {
     const { container } = render(
-      <SlotFrame extension="demo.debug" title="Diagnostics" debug debugLabel="Host slot A" frameClassName="local-frame" cardClassName="local-card" />,
+      <SlotFrame
+        extension="demo.debug"
+        title="Diagnostics"
+        debug
+        debugLabel="Host slot A"
+        frameClassName="local-frame"
+        cardClassName="local-card"
+      />,
     );
-    expect(container.querySelector('.local-frame')).not.toBeNull();
-    expect(container.querySelector('.local-card')).not.toBeNull();
-    expect(container.querySelector('[data-slot="slot-frame-debug-label"]')).toHaveAttribute("aria-hidden", "true");
-    expect(container.querySelector('[data-slot="slot-frame-debug-border"]')).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector(".local-frame")).not.toBeNull();
+    expect(container.querySelector(".local-card")).not.toBeNull();
+    expect(
+      container.querySelector('[data-slot="slot-frame-debug-label"]'),
+    ).toHaveAttribute("aria-hidden", "true");
+    expect(
+      container.querySelector('[data-slot="slot-frame-debug-border"]'),
+    ).toHaveAttribute("aria-hidden", "true");
   });
 });

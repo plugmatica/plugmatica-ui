@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 /** Publish only documented CSS entry points, without tsup's duplicate CSS sidecar. */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,8 +29,13 @@ if (existsSync(extracted)) {
   const sidecarImport = /["']\.\/index\.css["']/;
   for (const entry of ["index.js", "host.js", "semantic.js"]) {
     const javascript = resolve(packageRoot, "dist", entry);
-    if (existsSync(javascript) && sidecarImport.test(readFileSync(javascript, "utf8"))) {
-      throw new Error(`${entry} imports index.css; cannot safely drop the extracted stylesheet`);
+    if (
+      existsSync(javascript) &&
+      sidecarImport.test(readFileSync(javascript, "utf8"))
+    ) {
+      throw new Error(
+        `${entry} imports index.css; cannot safely drop the extracted stylesheet`,
+      );
     }
   }
   rmSync(extracted);

@@ -13,7 +13,10 @@ export default function BasicDialogDemo() {
         title="Publish workflow?"
         description="Publishing creates a new workflow version after validation."
         trigger={<Button variant="outlined">Publish workflow</Button>}
-        actions={[{ key: "cancel" }, { key: "publish", label: "Publish", color: "primary" }]}
+        actions={[
+          { key: "cancel" },
+          { key: "publish", label: "Publish", color: "primary" },
+        ]}
         onAction={({ key }) => {
           if (key === "publish") {
             setOutcome("Workflow published locally (demo only)");
@@ -21,7 +24,9 @@ export default function BasicDialogDemo() {
           }
         }}
       />
-      <Typography.Text color="muted" role="status">{outcome}</Typography.Text>
+      <Typography.Text color="muted" role="status">
+        {outcome}
+      </Typography.Text>
     </Stack>
   );
 }

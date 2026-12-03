@@ -11,6 +11,8 @@ sidebar_position: 1
 
 Use it for messages, descriptions, comments and other multi-line plain text. Always provide a visible, associated native `<label>`; `Textarea` does **not** have a `label` prop.
 
+Use `Typography.Text as="label"`, `Stack` and `Form` for labelled editors and local form submission without presentation overrides. The editing font uses the same font family token as Input.
+
 ### Examples
 
 {{ src: "ui/textarea/demo/basic" title: "Controlled Message and Local Preview" description: "A labelled, required textarea with controlled value and a working local preview on submit; no server submission occurs." }}

@@ -1,25 +1,25 @@
-import { Checkbox } from "@plugmatica/ui-kit";
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const App: React.FC = () => {
   const [selected, setSelected] = React.useState(false);
 
   return (
-    <div className="grid gap-2">
-      <div className="flex items-center gap-3">
+    <Stack gap="sm">
+      <Stack direction="row" align="center" gap="md">
         <Checkbox
           aria-label="Select the sample item"
           checked={selected}
           onCheckedChange={(checked) => setSelected(checked === true)}
         />
-        <span className="text-[length:var(--pm-text-sm)] text-muted-foreground">
+        <Typography.Text size="sm" color="muted">
           Standalone control (no field label)
-        </span>
-      </div>
-      <p role="status" aria-live="polite">
+        </Typography.Text>
+      </Stack>
+      <Typography.Text as="p" role="status" aria-live="polite">
         Sample item: {selected ? "selected" : "not selected"}.
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 };
 

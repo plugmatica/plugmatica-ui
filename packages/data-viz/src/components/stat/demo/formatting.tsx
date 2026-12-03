@@ -1,14 +1,9 @@
+import { Grid } from "@plugmatica/ui-kit";
 import { Stat } from "@plugmatica/data-viz";
 
 export default function StatFormattingDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid layout="auto-fit" minItemWidth={220} gap="lg">
       <Stat
         label="Revenue"
         value={4608000}
@@ -58,6 +53,6 @@ export default function StatFormattingDemo() {
         supportingText="Full-value override for precision-first metrics"
         variant="panel"
       />
-    </div>
+    </Grid>
   );
 }

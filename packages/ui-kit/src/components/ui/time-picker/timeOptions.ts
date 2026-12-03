@@ -20,7 +20,10 @@ export function validateMinuteStep(minuteStep: number): number {
 const isCanonicalTime = (time: string): boolean =>
   /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time);
 
-export const generateTimeOptions = (minuteStep: number, selectedTime?: string) => {
+export const generateTimeOptions = (
+  minuteStep: number,
+  selectedTime?: string,
+) => {
   const step = validateMinuteStep(minuteStep);
   const options: string[] = [];
   for (let hour = 0; hour < 24; hour += 1) {
@@ -32,7 +35,11 @@ export const generateTimeOptions = (minuteStep: number, selectedTime?: string) =
   }
   // The chosen value may come from a persisted record or a previously finer
   // minute step. Radix Select cannot display a value missing from its items.
-  if (selectedTime && isCanonicalTime(selectedTime) && !options.includes(selectedTime)) {
+  if (
+    selectedTime &&
+    isCanonicalTime(selectedTime) &&
+    !options.includes(selectedTime)
+  ) {
     options.push(selectedTime);
     options.sort(); // canonical HH:mm strings sort chronologically
   }

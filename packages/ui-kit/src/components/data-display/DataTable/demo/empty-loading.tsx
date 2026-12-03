@@ -1,4 +1,4 @@
-import { DataTable, ErrorState, Stack } from "@plugmatica/ui-kit";
+import { Typography, DataTable, ErrorState, Stack } from "@plugmatica/ui-kit";
 const columns = [{ accessorKey: "name", header: "Customer" }];
 type CustomerRow = { name: string };
 export default function DataTableEmptyLoadingDemo() {
@@ -10,7 +10,7 @@ export default function DataTableEmptyLoadingDemo() {
         data={rows}
         columns={columns}
         loading
-        loadingState={<span>Loading customers…</span>}
+        loadingState={<Typography.Text>Loading customers…</Typography.Text>}
       />
       <DataTable
         data={rows}

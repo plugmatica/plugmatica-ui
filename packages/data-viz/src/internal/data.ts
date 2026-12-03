@@ -83,9 +83,8 @@ export function compositionSlices<T extends ChartRow>(
     if (!finiteNumber(value) || value <= 0) continue;
     const name = String(rawValue(row, categoryField) ?? "");
     const rawTone = toneField ? rawValue(row, toneField) : undefined;
-    const tone = typeof rawTone === "string" && rawTone.length > 0
-      ? rawTone
-      : undefined;
+    const tone =
+      typeof rawTone === "string" && rawTone.length > 0 ? rawTone : undefined;
     const previous = positions.get(name);
     if (previous !== undefined) {
       const slice = slices[previous]!;

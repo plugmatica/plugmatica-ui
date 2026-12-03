@@ -35,6 +35,9 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   showValue?: boolean;
 
+  /** Position of the visible percentage for linear progress. Circular overlays are unchanged. @defaultValue "above" */
+  valuePosition?: "above" | "end";
+
   /**
    * Custom label rendered alongside the progress.
    */

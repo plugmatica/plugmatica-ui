@@ -32,3 +32,5 @@ Import `Spinner` from `@plugmatica/ui-kit` and load either the full `styles.css`
 - When the spinner itself needs an accessible name, provide `aria-label` or `aria-labelledby`; Spinner then exposes `role="status"` automatically, unless you supply another role. An `aria-labelledby` ID must refer to real, descriptive visible text.
 - Avoid announcing both a labelled Spinner and a separate live-region loading message for the same operation. A static spinner does not automatically announce progress changes.
 - `prefers-reduced-motion: reduce` stops rotation and keeps the ring visible. This is not a replacement for the actual completion message.
+
+The ring diameter includes its border and does not shrink beside a longer status label. No browser reset is required.

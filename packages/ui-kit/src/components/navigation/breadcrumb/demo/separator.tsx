@@ -1,5 +1,4 @@
-import { Slash } from "lucide-react";
-import { Breadcrumb } from "@plugmatica/ui-kit";
+import { Breadcrumb, Icon } from "@plugmatica/ui-kit";
 
 export default function BreadcrumbSeparatorDemo() {
   return (
@@ -9,7 +8,7 @@ export default function BreadcrumbSeparatorDemo() {
         { label: "Components", href: "/components" },
         { label: "Breadcrumb", isCurrent: true },
       ]}
-      separator={<Slash aria-hidden="true" />}
+      separator={<Icon name="Slash" />}
     />
   );
 }

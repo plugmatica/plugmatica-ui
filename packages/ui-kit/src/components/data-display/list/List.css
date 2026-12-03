@@ -15,6 +15,7 @@ ul.pm-list[data-slot="list"] {
     width: 100%;
     min-width: 0;
     overflow: hidden;
+    font-family: var(--pm-font-sans);
     color: var(--pm-list-fg);
     background: var(--pm-list-bg);
     border: var(--pm-border-width-1) solid var(--pm-list-border);
@@ -142,6 +143,7 @@ ul.pm-list[data-slot="list"] {
   }
 
   .pm-list-actions {
+    box-sizing: border-box;
     gap: var(--pm-list-action-gap);
     padding-inline-end: var(--_pm-list-item-padding-x);
   }

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-test('verify bundle isolation contract', async () => {
+test("verify bundle isolation contract", async () => {
   const packageRoot = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     "../..",
@@ -20,14 +20,18 @@ test('verify bundle isolation contract', async () => {
   if (!fs.existsSync(entry))
     throw new Error("Data Viz dist/index.js is missing.");
   const entrySource = fs.readFileSync(entry, "utf8");
-  const entryBudget = Number(process.env.DATA_VIZ_ENTRY_BUDGET_BYTES || 100_000);
+  const entryBudget = Number(
+    process.env.DATA_VIZ_ENTRY_BUDGET_BYTES || 100_000,
+  );
   const entryBytes = fs.statSync(entry).size;
   if (entryBytes > entryBudget) {
     throw new Error(
       `Data Viz entry is ${entryBytes} bytes, above the ${entryBudget}-byte lazy-entry budget. ECharts may have leaked into the eager package entry.`,
     );
   }
-  if (/Apache ECharts|zrender|echarts\/core|echarts\/charts/.test(entrySource)) {
+  if (
+    /Apache ECharts|zrender|echarts\/core|echarts\/charts/.test(entrySource)
+  ) {
     throw new Error(
       "Data Viz eager dist/index.js contains ECharts engine markers; Stat-only consumers would pay the engine cost.",
     );
@@ -85,5 +89,4 @@ test('verify bundle isolation contract', async () => {
     }
     return result;
   }
-
 });

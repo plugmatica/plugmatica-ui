@@ -11,7 +11,11 @@ export type GraphNodePort = {
 };
 
 export type GraphNodeTone =
-  "neutral" | "accent" | "success" | "warning" | "danger";
+  | "neutral"
+  | "accent"
+  | "success"
+  | "warning"
+  | "danger";
 export type GraphNodeDensity = "comfortable" | "compact";
 
 export type GraphNodeShellProps = {
@@ -68,7 +72,12 @@ export function GraphNodeShell({
             type="target"
             position={Position.Left}
             isConnectable={!readOnly}
-            aria-label={port.ariaLabel || port.label || port.id || `Input port ${index + 1}`}
+            aria-label={
+              port.ariaLabel ||
+              port.label ||
+              port.id ||
+              `Input port ${index + 1}`
+            }
             className="pm-graph-node__handle pm-graph-node__handle--input"
             data-tone={port.tone}
             style={{ top: `${((index + 1) * 100) / (inputs.length + 1)}%` }}
@@ -132,51 +141,61 @@ export function GraphNodeShell({
       {children ? <div className="pm-graph-node__body">{children}</div> : null}
 
       {outputs.map((port, index) => {
-        const actionName = !readOnly && onOutputAction
-          ? graphOutputActionName(port, outputActionLabel)
-          : undefined;
+        const actionName =
+          !readOnly && onOutputAction
+            ? graphOutputActionName(port, outputActionLabel)
+            : undefined;
         return (
-        <React.Fragment key={port.id || `output-${index}`}>
-          <Handle
-            id={port.id || undefined}
-            type="source"
-            position={Position.Right}
-            isConnectable={!readOnly}
-            aria-label={port.ariaLabel || port.label || port.id || `Output port ${index + 1}`}
-            className="pm-graph-node__handle pm-graph-node__handle--output"
-            data-tone={port.tone}
-            style={{ top: `${((index + 1) * 100) / (outputs.length + 1)}%` }}
-          />
-          {!readOnly && onOutputAction ? (
-            <Button
-              variant="outlined"
-              size="sm"
-              density="compact"
-              leading={<Icon name="Plus" size={12} />}
-              className="pm-graph-node__quick-add nodrag nopan"
-              style={{ top: `${((index + 1) * 100) / (outputs.length + 1)}%` }}
-              aria-label={actionName}
-              title={actionName}
-              onMouseDown={(event) => event.stopPropagation()}
-              onClick={(event) => {
-                event.stopPropagation();
-                onOutputAction(port);
-              }}
-            />
-          ) : null}
-          {port.label ? (
-            <Typography.Text
-              size="xs"
-              leading="tight"
-              color={port.tone === "danger" ? "danger" : "muted"}
-              className="pm-graph-node__port-label pm-graph-node__port-label--output"
+          <React.Fragment key={port.id || `output-${index}`}>
+            <Handle
+              id={port.id || undefined}
+              type="source"
+              position={Position.Right}
+              isConnectable={!readOnly}
+              aria-label={
+                port.ariaLabel ||
+                port.label ||
+                port.id ||
+                `Output port ${index + 1}`
+              }
+              className="pm-graph-node__handle pm-graph-node__handle--output"
               data-tone={port.tone}
               style={{ top: `${((index + 1) * 100) / (outputs.length + 1)}%` }}
-            >
-              {port.label}
-            </Typography.Text>
-          ) : null}
-        </React.Fragment>
+            />
+            {!readOnly && onOutputAction ? (
+              <Button
+                variant="outlined"
+                size="sm"
+                density="compact"
+                leading={<Icon name="Plus" size={12} />}
+                className="pm-graph-node__quick-add nodrag nopan"
+                style={{
+                  top: `${((index + 1) * 100) / (outputs.length + 1)}%`,
+                }}
+                aria-label={actionName}
+                title={actionName}
+                onMouseDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onOutputAction(port);
+                }}
+              />
+            ) : null}
+            {port.label ? (
+              <Typography.Text
+                size="xs"
+                leading="tight"
+                color={port.tone === "danger" ? "danger" : "muted"}
+                className="pm-graph-node__port-label pm-graph-node__port-label--output"
+                data-tone={port.tone}
+                style={{
+                  top: `${((index + 1) * 100) / (outputs.length + 1)}%`,
+                }}
+              >
+                {port.label}
+              </Typography.Text>
+            ) : null}
+          </React.Fragment>
         );
       })}
     </div>

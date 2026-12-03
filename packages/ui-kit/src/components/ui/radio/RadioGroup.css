@@ -113,14 +113,20 @@
 
 .pm-radio-field > .pm-radio {
   align-self: flex-start;
-  margin-block-start: max(var(--pm-space-0), calc((var(--_pm-radio-first-line) - var(--pm-radio-size)) / 2));
+  margin-block-start: max(
+    var(--pm-space-0),
+    calc((var(--_pm-radio-first-line) - var(--pm-radio-size)) / 2)
+  );
 }
 
 .pm-radio-field > .pm-radio-text {
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  padding-block-start: max(var(--pm-space-0), calc((var(--pm-radio-size) - var(--_pm-radio-first-line)) / 2));
+  padding-block-start: max(
+    var(--pm-space-0),
+    calc((var(--pm-radio-size) - var(--_pm-radio-first-line)) / 2)
+  );
 }
 
 .pm-radio-field .pm-radio-label {

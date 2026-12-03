@@ -1,5 +1,6 @@
 .pm-form-item {
-  margin-bottom: var(--pm-form-item-margin-bottom);
+  min-inline-size: 0;
+  margin-block-end: var(--pm-form-item-margin-bottom);
 }
 
 .pm-form-label {
@@ -7,7 +8,8 @@
   font-size: var(--pm-form-label-font-size);
   font-weight: var(--pm-form-label-font-weight);
   color: var(--pm-form-label-color);
-  margin-bottom: var(--pm-form-vertical-label-margin-bottom);
+  margin-block: 0 var(--pm-form-vertical-label-margin-bottom);
+  overflow-wrap: anywhere;
 }
 
 .pm-form-label-required::after {
@@ -22,13 +24,15 @@
 .pm-form-description {
   font-size: var(--pm-text-xs);
   color: hsl(var(--pm-muted-foreground));
-  margin-top: var(--pm-space-1);
+  margin-block: var(--pm-space-1) 0;
+  overflow-wrap: anywhere;
 }
 
 .pm-form-message {
   font-size: var(--pm-form-message-font-size);
   color: hsl(var(--pm-destructive-text));
-  margin-top: var(--pm-form-message-margin-top);
+  margin-block: var(--pm-form-message-margin-top) 0;
+  overflow-wrap: anywhere;
   min-height: var(--pm-space-5); /* Existing foundation space scale: 1.25rem */
 }
 
@@ -44,6 +48,43 @@
   flex-shrink: 0;
 }
 
+/* Managed fields keep help, errors and control contributions in one column.
+   Keep the existing low-level FormItem flex contract for custom compositions. */
+.pm-form-field-label-group:empty {
+  display: none;
+}
+
+.pm-form-field-body,
+.pm-form-field-label-group {
+  min-inline-size: 0;
+}
+
+.pm-form-horizontal .pm-form-field-wrapped {
+  display: grid;
+  grid-template-columns: minmax(
+      0,
+      var(--pm-form-horizontal-label-width)
+    ) minmax(0, 1fr);
+  column-gap: var(--pm-form-horizontal-label-margin-right);
+  align-items: start;
+}
+
+.pm-form-horizontal .pm-form-field-wrapped > .pm-form-field-label-group {
+  grid-column: 1;
+}
+
+.pm-form-horizontal .pm-form-field-wrapped > .pm-form-field-body {
+  grid-column: 2;
+}
+
+.pm-form-horizontal
+  .pm-form-field-wrapped
+  > .pm-form-field-label-group
+  > .pm-form-label {
+  width: auto;
+  margin-inline-end: 0;
+}
+
 @container (max-width: 28rem) {
   .pm-form-horizontal .pm-form-item {
     flex-direction: column;
@@ -54,5 +95,13 @@
     width: auto;
     margin-inline-end: 0;
     margin-bottom: var(--pm-form-vertical-label-margin-bottom);
+  }
+
+  .pm-form-horizontal .pm-form-field-wrapped {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pm-form-horizontal .pm-form-field-wrapped > .pm-form-field-body {
+    grid-column: 1;
   }
 }

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Button, Select } from "@plugmatica/ui-kit";
+import { Button, Select, Stack, Typography } from "@plugmatica/ui-kit";
 
 const fruitOptions = [
   { value: "apple", label: "Apple" },
@@ -15,11 +15,16 @@ export default function App() {
   const showError = validated && !fruit;
 
   return (
-    <div className="grid max-w-sm gap-3">
-      <span id={labelId} className="text-sm font-medium">Preferred fruit (required)</span>
+    <Stack width={384} gap="md">
+      <Typography.Text id={labelId} size="sm" weight="medium">
+        Preferred fruit (required)
+      </Typography.Text>
       <Select
         value={fruit}
-        onValueChange={(next) => { setFruit(next); setValidated(false); }}
+        onValueChange={(next) => {
+          setFruit(next);
+          setValidated(false);
+        }}
         placeholder="Choose a fruit"
         options={fruitOptions}
         required
@@ -27,14 +32,40 @@ export default function App() {
         aria-describedby={showError ? errorId : undefined}
         triggerProps={{ "aria-invalid": showError || undefined }}
       />
-      {showError ? <p id={errorId} role="alert" className="text-sm text-destructive">Choose a fruit before continuing.</p> : null}
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" onClick={() => setValidated(true)}>Validate selection</Button>
-        <Button type="button" variant="outlined" color="default" onClick={() => { setFruit(""); setValidated(false); }}>Reset to placeholder</Button>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
-        {fruit && validated ? `Ready: ${fruit}` : fruit ? `Selected: ${fruit}` : "No selection yet"}
-      </p>
-    </div>
+      {showError ? (
+        <Typography.Text
+          id={errorId}
+          role="alert"
+          as="p"
+          size="sm"
+          color="danger"
+        >
+          Choose a fruit before continuing.
+        </Typography.Text>
+      ) : null}
+      <Stack direction="row" wrap gap="sm">
+        <Button type="button" onClick={() => setValidated(true)}>
+          Validate selection
+        </Button>
+        <Button
+          type="button"
+          variant="outlined"
+          color="default"
+          onClick={() => {
+            setFruit("");
+            setValidated(false);
+          }}
+        >
+          Reset to placeholder
+        </Button>
+      </Stack>
+      <Typography.Text role="status" as="p" size="sm" color="muted">
+        {fruit && validated
+          ? `Ready: ${fruit}`
+          : fruit
+            ? `Selected: ${fruit}`
+            : "No selection yet"}
+      </Typography.Text>
+    </Stack>
   );
 }

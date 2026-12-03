@@ -139,7 +139,8 @@ function temporalLabelRotation<T extends ChartRow>(
 function tooltipNumber(value: unknown): number {
   // ECharts may pass null/empty values for gaps. Number(null) and Number("")
   // both produce zero, which would incorrectly report a missing observation.
-  if (value == null || (typeof value === "string" && value.trim() === "")) return NaN;
+  if (value == null || (typeof value === "string" && value.trim() === ""))
+    return NaN;
   if (Array.isArray(value)) return tooltipNumber(value[value.length - 1]);
   if (value && typeof value === "object" && "value" in value) {
     return tooltipNumber((value as { value: unknown }).value);

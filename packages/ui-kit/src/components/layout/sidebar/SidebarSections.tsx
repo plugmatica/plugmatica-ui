@@ -12,7 +12,8 @@ import { cn } from "../../../foundations/lib/cn";
 import { Input, type InputProps } from "../../ui/input/index";
 import { Separator, type SeparatorProps } from "../../ui/separator/index";
 
-export interface SidebarHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SidebarHeaderProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   icon?: React.ReactNode;
   label?: React.ReactNode;
 }
@@ -160,7 +161,8 @@ export function SidebarGroupLabel({
   );
 }
 
-export interface SidebarGroupActionProps extends React.ComponentProps<"button"> {}
+export interface SidebarGroupActionProps
+  extends React.ComponentProps<"button"> {}
 
 /**
  * Optional action button in the top-right of a group header

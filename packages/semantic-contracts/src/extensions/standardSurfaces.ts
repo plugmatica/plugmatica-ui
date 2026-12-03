@@ -127,15 +127,60 @@ const orderedItemContribution = {
 /** The same nine canonical regions are published by Card and Panel. */
 function spatialPoints(surface: "card" | "panel") {
   return [
-    point("top.left", "Top left", `Adds content to the ${surface}'s top-left zone.`, "Spatial"),
-    point("top.center", "Top center", `Adds content to the ${surface}'s top-center/title zone.`, "Spatial"),
-    point("top.right", "Top right", `Adds content to the ${surface}'s top-right/action zone.`, "Spatial"),
-    point("middle.left", "Middle left", `Adds content to the ${surface}'s middle-left zone.`, "Spatial"),
-    point("middle.center", "Middle center", `Adds content to the ${surface}'s main content zone.`, "Spatial"),
-    point("middle.right", "Middle right", `Adds content to the ${surface}'s middle-right zone.`, "Spatial"),
-    point("bottom.left", "Bottom left", `Adds content to the ${surface}'s bottom-left zone.`, "Spatial"),
-    point("bottom.center", "Bottom center", `Adds content to the ${surface}'s footer zone.`, "Spatial"),
-    point("bottom.right", "Bottom right", `Adds content to the ${surface}'s bottom-right zone.`, "Spatial"),
+    point(
+      "top.left",
+      "Top left",
+      `Adds content to the ${surface}'s top-left zone.`,
+      "Spatial",
+    ),
+    point(
+      "top.center",
+      "Top center",
+      `Adds content to the ${surface}'s top-center/title zone.`,
+      "Spatial",
+    ),
+    point(
+      "top.right",
+      "Top right",
+      `Adds content to the ${surface}'s top-right/action zone.`,
+      "Spatial",
+    ),
+    point(
+      "middle.left",
+      "Middle left",
+      `Adds content to the ${surface}'s middle-left zone.`,
+      "Spatial",
+    ),
+    point(
+      "middle.center",
+      "Middle center",
+      `Adds content to the ${surface}'s main content zone.`,
+      "Spatial",
+    ),
+    point(
+      "middle.right",
+      "Middle right",
+      `Adds content to the ${surface}'s middle-right zone.`,
+      "Spatial",
+    ),
+    point(
+      "bottom.left",
+      "Bottom left",
+      `Adds content to the ${surface}'s bottom-left zone.`,
+      "Spatial",
+    ),
+    point(
+      "bottom.center",
+      "Bottom center",
+      `Adds content to the ${surface}'s footer zone.`,
+      "Spatial",
+    ),
+    point(
+      "bottom.right",
+      "Bottom right",
+      `Adds content to the ${surface}'s bottom-right zone.`,
+      "Spatial",
+    ),
   ] as const;
 }
 

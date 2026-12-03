@@ -36,6 +36,8 @@
     background: var(--pm-popover-bg);
     color: var(--pm-popover-fg);
     padding: var(--pm-popover-padding-y) var(--pm-popover-padding-x);
+    font-family: var(--pm-font-sans);
+    overflow-wrap: anywhere;
     font-size: var(--pm-popover-font-size);
     line-height: var(--pm-popover-line-height);
     box-shadow: var(--pm-popover-shadow);

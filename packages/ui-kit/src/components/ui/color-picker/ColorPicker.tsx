@@ -11,10 +11,11 @@ export interface ColorPreset {
   label: string;
 }
 
-export interface ColorPickerProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "defaultValue" | "onChange"
-> {
+export interface ColorPickerProps
+  extends Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "defaultValue" | "onChange"
+  > {
   /** Controlled selected color. */
   value?: string;
   /** Initial selected color used when the color picker is uncontrolled. */
@@ -141,13 +142,24 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     // PopoverContent is portalled to the body: preserve the trigger's actual
     // direction for keyboard navigation and label/input ordering in RTL hosts.
-    const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">("ltr");
+    const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">(
+      "ltr",
+    );
     React.useEffect(() => {
       if (disabled) setOpen(false);
     }, [disabled]);
 
-    const handlePresetKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-      const keys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+    const handlePresetKeyDown = (
+      event: React.KeyboardEvent<HTMLDivElement>,
+    ) => {
+      const keys = [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End",
+      ];
       if (!keys.includes(event.key)) return;
       const swatches = Array.from(
         event.currentTarget.querySelectorAll<HTMLButtonElement>(
@@ -158,16 +170,25 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       if (focused < 0) return;
       const columns = Math.max(
         1,
-        window.getComputedStyle(event.currentTarget).gridTemplateColumns.split(" ").length,
+        window
+          .getComputedStyle(event.currentTarget)
+          .gridTemplateColumns.split(" ").length,
       );
       const horizontal = popupDirection === "rtl" ? -1 : 1;
       const delta =
-        event.key === "ArrowRight" ? horizontal :
-        event.key === "ArrowLeft" ? -horizontal :
-        event.key === "ArrowDown" ? columns : -columns;
-      const next = event.key === "Home" ? 0 :
-        event.key === "End" ? swatches.length - 1 :
-        Math.max(0, Math.min(swatches.length - 1, focused + delta));
+        event.key === "ArrowRight"
+          ? horizontal
+          : event.key === "ArrowLeft"
+            ? -horizontal
+            : event.key === "ArrowDown"
+              ? columns
+              : -columns;
+      const next =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? swatches.length - 1
+            : Math.max(0, Math.min(swatches.length - 1, focused + delta));
       event.preventDefault();
       swatches[next]?.focus();
     };
@@ -211,7 +232,10 @@ export const ColorPicker = React.forwardRef<HTMLDivElement, ColorPickerProps>(
               <span className="pm-color-picker-value">{color}</span>
             </button>
           </PopoverTrigger>
-          <PopoverContent className="pm-color-picker-content" dir={popupDirection}>
+          <PopoverContent
+            className="pm-color-picker-content"
+            dir={popupDirection}
+          >
             <div
               className="pm-color-picker-grid"
               role="group"

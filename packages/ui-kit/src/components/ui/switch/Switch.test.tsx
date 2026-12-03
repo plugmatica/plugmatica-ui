@@ -37,14 +37,26 @@ describe("Switch (mounted Radix component)", () => {
     );
     const control = screen.getByRole("switch", { name: "Weekly digest" });
     expect(control).toHaveAttribute("aria-labelledby", "weekly-label");
-    expect(control.closest(".pm-switch-field")).toHaveAttribute("data-align", "label");
-    expect(control).toHaveAttribute("aria-describedby", "extra-help weekly-description");
-    expect(document.getElementById("weekly-description")).toHaveTextContent("Only relevant updates");
+    expect(control.closest(".pm-switch-field")).toHaveAttribute(
+      "data-align",
+      "label",
+    );
+    expect(control).toHaveAttribute(
+      "aria-describedby",
+      "extra-help weekly-description",
+    );
+    expect(document.getElementById("weekly-description")).toHaveTextContent(
+      "Only relevant updates",
+    );
   });
 
   it("respects explicit accessible names even with a visible label", () => {
     render(
-      <Switch label="Display heading" description="Visible help" aria-label="Override name" />,
+      <Switch
+        label="Display heading"
+        description="Visible help"
+        aria-label="Override name"
+      />,
     );
     const control = screen.getByRole("switch", { name: "Override name" });
     expect(control).not.toHaveAttribute("aria-labelledby");
@@ -55,7 +67,11 @@ describe("Switch (mounted Radix component)", () => {
     render(
       <div>
         <span id="external-label">External naming</span>
-        <Switch aria-labelledby="external-label" label="Display label" description="Help text" />
+        <Switch
+          aria-labelledby="external-label"
+          label="Display label"
+          description="Help text"
+        />
       </div>,
     );
     const control = screen.getByRole("switch", { name: "External naming" });
@@ -66,17 +82,27 @@ describe("Switch (mounted Radix component)", () => {
   it("renders numeric zero as meaningful label and description", () => {
     render(<Switch id="zero-switch" label={0} description={0} />);
     const control = screen.getByRole("switch", { name: "0" });
-    expect(control).toHaveAttribute("aria-describedby", "zero-switch-description");
-    expect(document.getElementById("zero-switch-description")).toHaveTextContent("0");
+    expect(control).toHaveAttribute(
+      "aria-describedby",
+      "zero-switch-description",
+    );
+    expect(
+      document.getElementById("zero-switch-description"),
+    ).toHaveTextContent("0");
   });
 
   it("uses caller naming in description-only field mode", () => {
     render(<Switch aria-label="Background sync" description="Runs locally" />);
     const control = screen.getByRole("switch", { name: "Background sync" });
-    expect(control.closest(".pm-switch-field")).toHaveAttribute("data-align", "description");
+    expect(control.closest(".pm-switch-field")).toHaveAttribute(
+      "data-align",
+      "description",
+    );
     const descriptionId = control.getAttribute("aria-describedby");
     expect(descriptionId).toBeTruthy();
-    expect(document.getElementById(descriptionId!)).toHaveTextContent("Runs locally");
+    expect(document.getElementById(descriptionId!)).toHaveTextContent(
+      "Runs locally",
+    );
   });
 
   it("toggles checked owner state with a pointer action on field text", async () => {
@@ -85,16 +111,22 @@ describe("Switch (mounted Radix component)", () => {
     function Settings() {
       const [checked, setChecked] = React.useState(false);
       return (
-        <Switch label="Activity summaries" checked={checked} onCheckedChange={(value) => {
-          setChecked(value);
-          onCheckedChange(value);
-        }} />
+        <Switch
+          label="Activity summaries"
+          checked={checked}
+          onCheckedChange={(value) => {
+            setChecked(value);
+            onCheckedChange(value);
+          }}
+        />
       );
     }
     render(<Settings />);
     await user.click(screen.getByText("Activity summaries"));
     expect(onCheckedChange).toHaveBeenCalledWith(true);
-    expect(screen.getByRole("switch", { name: "Activity summaries" })).toHaveAttribute("aria-checked", "true");
+    expect(
+      screen.getByRole("switch", { name: "Activity summaries" }),
+    ).toHaveAttribute("aria-checked", "true");
   });
 
   it("responds to Space and keeps disabled switches inert", async () => {
@@ -102,7 +134,11 @@ describe("Switch (mounted Radix component)", () => {
     const onCheckedChange = vi.fn();
     render(
       <>
-        <Switch label="Editable" defaultChecked={false} onCheckedChange={onCheckedChange} />
+        <Switch
+          label="Editable"
+          defaultChecked={false}
+          onCheckedChange={onCheckedChange}
+        />
         <Switch label="Locked" disabled defaultChecked />
       </>,
     );

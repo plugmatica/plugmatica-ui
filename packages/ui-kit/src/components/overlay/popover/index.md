@@ -17,7 +17,7 @@ Choose a Popover for short, non-modal contextual information or an editable sett
 - `PopoverTrigger asChild` gives a semantic `Button` trigger behavior and expanded-state ARIA attributes.
 - `PopoverAnchor asChild` positions externally controlled content; the application must handle opening, labelling and anchor focus explicitly. Do **not** put an `onClick` on `PopoverAnchor` and expect automatic trigger behavior.
 - `PopoverContent` accepts `side`, `align`, `sideOffset`, `onOpenAutoFocus`, `onCloseAutoFocus`, `onEscapeKeyDown` and the underlying Radix collision props. Content is portalled to the document body and may flip to remain visible. Its surface uses `--pm-popover-*` tokens.
-- By default, the surface has a token-driven minimum width; on small viewports its width and height are clamped to the available Radix collision space and the viewport safe inset, and tall content scrolls inside the panel. Consumers can use `className`/`style` to set their own width, but should not disable safe overflow behavior without a reason.
+- By default, the surface has a token-driven minimum width; on small viewports its width and height are clamped to the available Radix collision space and the viewport safe inset, and tall content scrolls inside the panel. Long unbroken text wraps and the default surface uses the shared sans-serif font even when the host uses another font. Consumers can use `className`/`style` to set their own width, but should not disable safe overflow behavior without a reason.
 - `PopoverContent asChild` delegates rendering of the content element to your child and intentionally omits the built-in `pm-popover-surface` styling; the child must provide an accessible, responsive surface.
 
 ### Examples
@@ -32,7 +32,7 @@ Choose a Popover for short, non-modal contextual information or an editable sett
 
 ### Accessibility
 
-Radix moves focus into content and restores it when dismissed for a normal trigger. `Escape` and outside interaction dismiss by default; consumers can customize those callbacks. Name any form controls, ensure content fits at mobile width and 200% zoom, and avoid nesting focus traps by default. For Select in a modal Dialog, verify the full combined portal interaction in the host. Respect `prefers-reduced-motion`, which disables enter/exit animations.
+Radix moves focus into content and restores it when dismissed for a normal trigger. `Escape` and outside interaction dismiss by default; consumers can customize those callbacks. Use public Form and registered fields for submission; consume the validated values in `onSubmit`. Name any form controls, ensure content fits at mobile width and 200% zoom, and avoid nesting focus traps by default. For Select in a modal Dialog, verify the full combined portal interaction in the host. Respect `prefers-reduced-motion`, which disables enter/exit animations.
 
 ### API reference
 

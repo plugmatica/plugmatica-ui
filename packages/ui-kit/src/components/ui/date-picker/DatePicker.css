@@ -21,7 +21,7 @@
   color: var(--pm-control-fg);
   box-shadow: var(--pm-control-shadow);
   cursor: pointer;
-  font: inherit;
+  font-family: var(--pm-font-sans);
   font-size: var(--pm-control-font-size-md);
   line-height: var(--pm-leading-base);
   text-align: start;
@@ -82,11 +82,16 @@
     calc(100dvh - (2 * var(--pm-popover-viewport-inset)))
   );
   padding: var(--pm-date-picker-content-padding);
-  min-width: min(
-    var(--pm-date-picker-min-width),
+  --_pm-date-picker-available-width: min(
+    var(--radix-popover-content-available-width, 100vw),
     calc(100vw - (2 * var(--pm-popover-viewport-inset)))
   );
-  max-width: calc(100vw - (2 * var(--pm-popover-viewport-inset)));
+  min-width: min(
+    var(--pm-date-picker-min-width),
+    var(--_pm-date-picker-available-width)
+  );
+  max-width: var(--_pm-date-picker-available-width);
+  font-family: var(--pm-font-sans);
   background: var(--pm-popover-bg);
   color: var(--pm-popover-fg);
   border: var(--pm-border-width-1) solid var(--pm-popover-border);
@@ -96,14 +101,30 @@
 }
 
 .pm-range-picker-content {
-  width: auto;
+  width: min(
+    calc(2 * var(--pm-date-picker-min-width) + var(--pm-date-picker-panel-gap)),
+    var(--_pm-date-picker-available-width)
+  );
 }
 
 .pm-range-picker-panels {
   min-width: 0;
   display: flex;
   gap: var(--pm-date-picker-panel-gap);
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+}
+
+/* Stack panels when the actual popup, not the browser viewport, cannot
+   fit two seven-column calendars at their natural cell size. */
+.pm-range-picker-panels > .pm-date-calendar {
+  flex: 1 1
+    min(
+      100%,
+      calc(
+        7 * var(--pm-date-picker-cell-size) + 6 * var(--pm-date-picker-grid-gap)
+      )
+    );
+  min-width: 0;
 }
 
 .pm-date-picker-actions {
@@ -119,6 +140,7 @@
 }
 
 .pm-date-calendar {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--pm-space-2);
@@ -141,6 +163,7 @@
   min-width: 0;
   flex: 1 1 auto;
   text-align: center;
+  overflow-wrap: anywhere;
   font-size: var(--pm-text-sm);
   font-weight: var(--pm-font-weight-medium);
 }
@@ -163,6 +186,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
   color: hsl(var(--pm-muted-foreground));
   font-size: var(--pm-text-xs);
   font-weight: var(--pm-font-weight-medium);
@@ -211,8 +237,9 @@
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font: inherit;
+  font-family: var(--pm-font-sans);
   font-size: var(--pm-text-sm);
+  line-height: var(--pm-leading-base);
   outline: none;
   transition:
     background-color var(--pm-dur-2) var(--pm-ease-standard),
@@ -244,13 +271,6 @@
 
 .pm-date-calendar-day[data-selected="true"][data-today="true"] {
   border-color: var(--pm-date-picker-today-selected-border);
-}
-
-/* RangePicker content is portalled and viewport-clamped, so this breakpoint intentionally follows the overlay viewport. */
-@media (max-width: 640px) {
-  .pm-range-picker-panels {
-    flex-direction: column;
-  }
 }
 
 .pm-date-picker[data-clearable] {

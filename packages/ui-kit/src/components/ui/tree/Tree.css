@@ -1,5 +1,7 @@
 .pm-tree {
   width: 100%;
+  min-inline-size: 0;
+  font-family: var(--pm-font-sans);
   font-size: var(--pm-text-sm);
   user-select: none;
 }

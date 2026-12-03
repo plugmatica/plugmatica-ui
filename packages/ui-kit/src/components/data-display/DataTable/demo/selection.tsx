@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, Typography, DataTable } from "@plugmatica/ui-kit";
 import { useState } from "react";
 import type { RowSelectionState } from "@tanstack/react-table";
 const rows = [
@@ -13,9 +13,11 @@ const columns = [
 
 export default function DataTableSelectionDemo() {
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const selectedNames = rows.filter((row) => rowSelection[row.id]).map((row) => row.name);
+  const selectedNames = rows
+    .filter((row) => rowSelection[row.id])
+    .map((row) => row.name);
   return (
-    <div className="space-y-2">
+    <Stack gap="sm">
       <DataTable
         data={rows}
         columns={columns}
@@ -24,9 +26,10 @@ export default function DataTableSelectionDemo() {
         state={{ rowSelection }}
         onRowSelectionChange={setRowSelection}
       />
-      <p role="status" className="text-sm text-muted-foreground">
-        Controlled selection: {selectedNames.length ? selectedNames.join(", ") : "none"}
-      </p>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Controlled selection:{" "}
+        {selectedNames.length ? selectedNames.join(", ") : "none"}
+      </Typography.Text>
+    </Stack>
   );
 }

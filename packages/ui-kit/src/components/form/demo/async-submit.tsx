@@ -1,4 +1,4 @@
-import { Button, Checkbox, Form } from "@plugmatica/ui-kit";
+import { Button, Checkbox, Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 type Values = { name: string };
@@ -7,11 +7,11 @@ export default function AsyncSubmitDemo() {
   const [fail, setFail] = React.useState(true);
   const [saved, setSaved] = React.useState<Values | null>(null);
   return (
-    <div className="space-y-4">
-      <p>
+    <Stack shrink gap="md">
+      <Typography.Text as="p">
         Save has a visible pending state. Simulate a failure, then retry; a
         successful save establishes the new reset baseline.
-      </p>
+      </Typography.Text>
       <Checkbox
         checked={fail}
         onCheckedChange={(checked) => setFail(checked === true)}
@@ -41,9 +41,9 @@ export default function AsyncSubmitDemo() {
           </Button>
         </Form.Actions>
       </Form>
-      <p role="status">
+      <Typography.Text as="p" role="status">
         {saved ? `Saved ${saved.name}.` : "No customer saved yet."}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

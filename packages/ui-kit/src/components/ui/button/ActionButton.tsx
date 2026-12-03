@@ -93,7 +93,11 @@ export const ActionButton = React.forwardRef<
     <Button
       {...buttonProps}
       ref={ref}
-      {...{ __pmExtension: (definition as ActionDefinition & CompiledExtensionCarrier).__pmExtension }}
+      {...{
+        __pmExtension: (
+          definition as ActionDefinition & CompiledExtensionCarrier
+        ).__pmExtension,
+      }}
       extension={definition.extension ?? key}
       extensionOrder={definition.order}
       actionData={definition.data}

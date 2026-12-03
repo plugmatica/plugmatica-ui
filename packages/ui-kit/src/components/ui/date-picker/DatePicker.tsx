@@ -239,19 +239,19 @@ const CalendarPicker = ({
               const normalizedDay = startOfDay(day);
               const isRangeStart = Boolean(
                 normalizedRange &&
-                isSameDay(normalizedDay, normalizedRange.start),
+                  isSameDay(normalizedDay, normalizedRange.start),
               );
               const isRangeEnd = Boolean(
                 normalizedRange &&
-                isSameDay(normalizedDay, normalizedRange.end),
+                  isSameDay(normalizedDay, normalizedRange.end),
               );
               const isInRange = Boolean(
                 normalizedRange &&
-                isWithinInterval(normalizedDay, normalizedRange),
+                  isWithinInterval(normalizedDay, normalizedRange),
               );
               const isSelected = Boolean(
                 (value && isSameDay(day, value)) ||
-                selectedDates?.some((selected) => isSameDay(day, selected)),
+                  selectedDates?.some((selected) => isSameDay(day, selected)),
               );
               const isOutside = !isSameMonth(day, viewDate);
               const dayKey = normalizedDay.getTime();
@@ -303,13 +303,18 @@ const CalendarPicker = ({
 };
 
 /** Calendar content lives in a portal, so capture direction from its trigger. */
-function usePickerTriggerDirection(forwardedRef: React.ForwardedRef<HTMLButtonElement>) {
+function usePickerTriggerDirection(
+  forwardedRef: React.ForwardedRef<HTMLButtonElement>,
+) {
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   React.useImperativeHandle(forwardedRef, () => triggerRef.current!);
-  const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">("ltr");
+  const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">(
+    "ltr",
+  );
   const captureDirection = React.useCallback(() => {
     setPopupDirection(
-      triggerRef.current && resolveElementDirection(triggerRef.current) === "rtl"
+      triggerRef.current &&
+        resolveElementDirection(triggerRef.current) === "rtl"
         ? "rtl"
         : "ltr",
     );
@@ -317,10 +322,11 @@ function usePickerTriggerDirection(forwardedRef: React.ForwardedRef<HTMLButtonEl
   return { triggerRef, popupDirection, captureDirection };
 }
 
-export interface DatePickerProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "defaultValue" | "onChange" | "value"
-> {
+export interface DatePickerProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "defaultValue" | "onChange" | "value"
+  > {
   /** Additional CSS class names applied to the date picker root. */
   className?: string;
   /** Disables interaction with the date picker when true. */
@@ -344,7 +350,8 @@ export interface DatePickerProps extends Omit<
 export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
   (forwardedProps, ref) => {
     const { t, formatDate } = useUiI18n();
-    const { triggerRef, popupDirection, captureDirection } = usePickerTriggerDirection(ref);
+    const { triggerRef, popupDirection, captureDirection } =
+      usePickerTriggerDirection(ref);
     const {
       className,
       value: valueProp,
@@ -370,7 +377,10 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
     }, [disabled]);
 
     return (
-      <div className={cn("pm-date-picker", className)} data-clearable={onClear ? "" : undefined}>
+      <div
+        className={cn("pm-date-picker", className)}
+        data-clearable={onClear ? "" : undefined}
+      >
         <Popover
           open={isOpen}
           onOpenChange={(open) => {
@@ -441,10 +451,11 @@ export const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
 
 DatePicker.displayName = "DatePicker";
 
-export interface RangePickerProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "defaultValue" | "onChange" | "value"
-> {
+export interface RangePickerProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "defaultValue" | "onChange" | "value"
+  > {
   /** Additional CSS class names applied to the date-range picker root. */
   className?: string;
   /** Disables interaction with the date-range picker when true. */
@@ -466,7 +477,8 @@ export const RangePicker = React.forwardRef<
   RangePickerProps
 >((forwardedProps, ref) => {
   const { t, formatDate } = useUiI18n();
-  const { triggerRef, popupDirection, captureDirection } = usePickerTriggerDirection(ref);
+  const { triggerRef, popupDirection, captureDirection } =
+    usePickerTriggerDirection(ref);
   const {
     className,
     value: valueProp,
@@ -604,7 +616,8 @@ export const RangePicker = React.forwardRef<
   );
 });
 
-export interface DateTimePickerProps extends Omit<DatePickerProps, "onClear" | "clearLabel"> {
+export interface DateTimePickerProps
+  extends Omit<DatePickerProps, "onClear" | "clearLabel"> {
   /** Minute increment offered by the time selector. */
   minuteStep?: number;
 }
@@ -614,7 +627,8 @@ export const DateTimePicker = React.forwardRef<
   DateTimePickerProps
 >((forwardedProps, ref) => {
   const { t, formatDate } = useUiI18n();
-  const { triggerRef, popupDirection, captureDirection } = usePickerTriggerDirection(ref);
+  const { triggerRef, popupDirection, captureDirection } =
+    usePickerTriggerDirection(ref);
   const {
     className,
     value: valueProp,

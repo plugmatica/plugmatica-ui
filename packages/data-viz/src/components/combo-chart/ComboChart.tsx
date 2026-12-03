@@ -28,9 +28,8 @@ import { DataVizSemanticFrame } from "../../internal/SemanticFrame";
 import { useDataVizSemanticSurface } from "../../internal/semantic";
 
 /** Public props for a combined line/column chart with optional dual value axes. */
-export interface ComboChartProps<
-  T extends ChartRow,
-> extends SemanticExtensionProps {
+export interface ComboChartProps<T extends ChartRow>
+  extends SemanticExtensionProps {
   /** Source rows shared by every combo series. */
   data: readonly T[];
   /** Required accessible chart name. */
@@ -101,10 +100,7 @@ export function ComboChart<T extends ChartRow>(
     ],
   );
   const { locale, t } = useUiI18n();
-  const height = normalizedChartHeight(
-    props.height,
-    DEFAULT_CHART_HEIGHT,
-  );
+  const height = normalizedChartHeight(props.height, DEFAULT_CHART_HEIGHT);
   const option = React.useCallback(
     (element: HTMLElement) => comboOption(element, { ...props, locale }),
     [props, locale],

@@ -1,9 +1,9 @@
-import { Callout, Icons } from "@plugmatica/ui-kit";
+import { Callout, Icons, Stack } from "@plugmatica/ui-kit";
 
 /** Each intent uses the same public Callout API. These are static sample messages. */
 export default function CalloutVariantsDemo() {
   return (
-    <div style={{ display: "grid", gap: "var(--pm-space-3)" }}>
+    <Stack gap="md">
       <Callout
         variant="neutral"
         title="Workspace note"
@@ -33,6 +33,6 @@ export default function CalloutVariantsDemo() {
         title="Invalid sample value"
         description="Enter a supported value before proceeding with this example."
       />
-    </div>
+    </Stack>
   );
 }

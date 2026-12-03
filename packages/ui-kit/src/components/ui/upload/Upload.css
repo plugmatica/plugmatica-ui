@@ -1,4 +1,5 @@
 .pm-upload {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
 }
@@ -34,7 +35,8 @@
   justify-content: center;
   gap: var(--pm-space-2);
   cursor: pointer;
-  font: inherit;
+  font-family: var(--pm-font-sans);
+  line-height: var(--pm-leading-base);
   text-align: center;
   outline: none;
   transition:
@@ -99,6 +101,8 @@
 }
 
 .pm-upload-list-item {
+  box-sizing: border-box;
+  min-inline-size: 0;
   min-height: var(--pm-upload-list-item-height);
   padding: var(--pm-space-2);
   display: grid;
@@ -179,6 +183,7 @@
 }
 
 .pm-upload-error {
+  overflow-wrap: anywhere;
   color: hsl(var(--pm-destructive-text));
   font-size: var(--pm-text-xs);
   line-height: var(--pm-leading-base);
@@ -186,4 +191,18 @@
 
 .pm-upload[data-disabled="true"] {
   opacity: var(--pm-opacity-disabled);
+}
+
+/* Explicitly keyboard-operable custom surfaces share the dropzone affordance. */
+.pm-upload-select > [role="button"] {
+  cursor: pointer;
+}
+
+.pm-upload-select > [role="button"]:focus-visible {
+  outline: none;
+  box-shadow: var(--pm-control-focus-ring);
+}
+
+.pm-upload-select > [role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
 }

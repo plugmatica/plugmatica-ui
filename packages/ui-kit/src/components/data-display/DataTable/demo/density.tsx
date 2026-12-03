@@ -1,11 +1,9 @@
 import {
+  Stack,
+  Typography,
   DataTable,
   type DataTableDensity,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@plugmatica/ui-kit";
 import * as React from "react";
 
@@ -25,30 +23,31 @@ const App: React.FC = () => {
   const [density, setDensity] = React.useState<DataTableDensity>("default");
 
   return (
-    <div className="w-full space-y-4">
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-medium">Density:</span>
-        <Select
-          value={density}
-          onValueChange={(v) => setDensity(v as DataTableDensity)}
-        >
-          <SelectTrigger className="w-[120px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="compact">Compact</SelectItem>
-            <SelectItem value="default">Default</SelectItem>
-            <SelectItem value="relaxed">Relaxed</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+    <Stack gap="lg" fullWidth>
+      <Stack direction="row" align="center" gap="sm">
+        <Typography.Text size="sm" weight="medium">
+          Density:
+        </Typography.Text>
+        <Stack width={160} shrink>
+          <Select
+            aria-label="Density"
+            value={density}
+            onValueChange={(v) => setDensity(v as DataTableDensity)}
+            options={[
+              { value: "compact", label: "Compact" },
+              { value: "default", label: "Default" },
+              { value: "relaxed", label: "Relaxed" },
+            ]}
+          />
+        </Stack>
+      </Stack>
       <DataTable
         columns={columns}
         data={data}
         density={density}
         enableColumnResizing
       />
-    </div>
+    </Stack>
   );
 };
 

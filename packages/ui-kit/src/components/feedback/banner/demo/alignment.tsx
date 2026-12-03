@@ -11,9 +11,15 @@ export default function BannerAlignmentDemo() {
       <Banner
         variant="info"
         icon={<Icon name="Radio" />}
-        description={checked ? "Local example checked." : "Local example ready for review."}
+        description={
+          checked ? "Local example checked." : "Local example ready for review."
+        }
         action={
-          <Button size="sm" variant="text" onClick={() => setChecked((value) => !value)}>
+          <Button
+            size="sm"
+            variant="text"
+            onClick={() => setChecked((value) => !value)}
+          >
             {checked ? "Reset check" : "Check example"}
           </Button>
         }
@@ -27,10 +33,15 @@ export default function BannerAlignmentDemo() {
         />
       ) : (
         <Stack direction="row">
-          <Button size="sm" onClick={() => setVisible(true)}>Restore example</Button>
+          <Button size="sm" onClick={() => setVisible(true)}>
+            Restore example
+          </Button>
         </Stack>
       )}
-      <Banner icon={null} description="A persistent notice without a leading icon or action." />
+      <Banner
+        icon={null}
+        description="A persistent notice without a leading icon or action."
+      />
     </Stack>
   );
 }

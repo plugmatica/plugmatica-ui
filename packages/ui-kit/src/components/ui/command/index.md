@@ -61,12 +61,12 @@ Individual interactive rows within the list.
 
 ### Plugmatica defaults
 
-When using the prop-driven API, the search placeholder and empty-result message come from the UI-kit locale unless explicitly overridden. Command rows use the internal Button primitive so command-palette implementation details do not accidentally register semantic extension actions.
+When using the prop-driven API, the search placeholder and empty-result message come from the UI-kit locale unless explicitly overridden. Command rows are lightweight cmdk options with their own typography, padding and semantic colours. They do not create Button instances or register semantic extension actions.
 
 ### Keyboard, layout and token mapping
 
 `Command` keeps cmdk's Arrow/Enter keyboard and disabled-item semantics. In prop-driven mode, supply stable IDs and `onSelect` callbacks on each actionable item; a label without an action is only a showcase. `CommandDialog` uses the Dialog accessibility contract, including a screen-reader-only title when no visible title is supplied. The Ctrl/⌘+K shortcut in the demo is **consumer code**, not a global library listener.
 
-`CommandList fill` is reserved for persistent/docked surfaces. The normal list retains its 300px default but clamps to available viewport height in short viewports. Shortcut alignment uses logical inline margins, so it works in LTR and RTL. `--pm-command-empty-*`, `--pm-command-group-padding`, `--pm-command-shortcut-*` and `--pm-command-footer-*` are scoped component aliases for existing defaults. Existing visual density is intentionally unchanged.
+`CommandList fill` is reserved for persistent/docked surfaces. The normal list retains its 300px default but clamps to available viewport height in short viewports. Shortcut alignment uses logical inline margins, so it works in LTR and RTL. `--pm-command-empty-*`, `--pm-command-group-padding`, `--pm-command-shortcut-*` and `--pm-command-footer-*` are scoped component aliases for existing defaults. Rows grow with their content and retain visible shortcuts. Standalone commands can be composed inside Card; searchable Select shares the cmdk interaction engine but owns its option presentation.
 
 **Acceptance boundary:** native compiled-source CSS checks are not mounted cmdk/React/keyboard navigation, modal focus management or screen-reader testing. Those checks, package builds and live docs remain open.

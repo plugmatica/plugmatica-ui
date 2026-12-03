@@ -4,6 +4,13 @@
    * =================================================================== */
   .pm-sidebar-wrapper {
     @apply flex min-h-0 w-full;
+    min-inline-size: 0;
+    box-sizing: border-box;
+  }
+
+  .pm-sidebar-wrapper:focus-visible {
+    outline: var(--pm-border-width-2) solid hsl(var(--pm-ring));
+    outline-offset: calc(-1 * var(--pm-border-width-2));
   }
 
   .pm-sidebar-wrapper:has(.pm-sidebar-root[data-variant="inset"]) {
@@ -42,6 +49,17 @@
     @apply w-[var(--pm-sidebar-width-icon)];
   }
 
+  .pm-sidebar-root:is(
+      [data-variant="floating"],
+      [data-variant="inset"]
+    )[data-collapsible="icon"][data-state="collapsed"]
+    .pm-sidebar-gap {
+    width: calc(
+      var(--pm-sidebar-width-icon) + var(--pm-sidebar-floating-padding) +
+        var(--pm-sidebar-floating-padding)
+    );
+  }
+
   /* ===================================================================
    * 3) DESKTOP CONTAINER (position + slide/width)
    * =================================================================== */
@@ -49,6 +67,7 @@
     @apply hidden min-w-0 w-[var(--pm-sidebar-width)]
              transition-[left,right,width]
              md:flex;
+    box-sizing: border-box;
     transition-duration: var(--pm-dur-2);
     transition-timing-function: var(--pm-sidebar-transition-ease);
   }
@@ -117,11 +136,13 @@
   /* variant borders/padding */
   .pm-sidebar-root[data-variant="sidebar"][data-side="left"]
     .pm-sidebar-container {
-    border-inline-end: var(--pm-border-width-1) solid hsl(var(--pm-sidebar-border));
+    border-inline-end: var(--pm-border-width-1) solid
+      hsl(var(--pm-sidebar-border));
   }
   .pm-sidebar-root[data-variant="sidebar"][data-side="right"]
     .pm-sidebar-container {
-    border-inline-start: var(--pm-border-width-1) solid hsl(var(--pm-sidebar-border));
+    border-inline-start: var(--pm-border-width-1) solid
+      hsl(var(--pm-sidebar-border));
   }
 
   /* icon rail width for sidebar variant */
@@ -141,7 +162,10 @@
     .pm-sidebar-container,
   .pm-sidebar-root[data-variant="inset"][data-collapsible="icon"][data-state="collapsed"]
     .pm-sidebar-container {
-    width: calc(var(--pm-sidebar-width-icon) + var(--pm-sidebar-floating-padding) + var(--pm-sidebar-floating-padding));
+    width: calc(
+      var(--pm-sidebar-width-icon) + var(--pm-sidebar-floating-padding) +
+        var(--pm-sidebar-floating-padding)
+    );
   }
 
   /* ===================================================================
@@ -157,6 +181,7 @@
   /* used in desktop container */
   .pm-sidebar-inner {
     @apply flex h-full min-h-0 w-full flex-col overflow-hidden;
+    box-sizing: border-box;
     background-color: hsl(var(--pm-sidebar-background));
   }
 
@@ -170,7 +195,9 @@
    * 5) NAVMENU SKIN (what actually styles items)
    * =================================================================== */
   .pm-sidebar-root .pm-nav-item-main[data-variant="default"] {
-    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-item-foreground-opacity));
+    color: hsl(
+      var(--pm-sidebar-foreground) / var(--pm-sidebar-item-foreground-opacity)
+    );
   }
 
   .pm-sidebar-root
@@ -205,6 +232,8 @@
 
   .pm-sidebar-footer {
     @apply mt-auto flex flex-col;
+    flex-shrink: 0;
+    box-sizing: border-box;
     gap: var(--pm-sidebar-section-gap);
     padding: var(--pm-sidebar-section-padding);
   }
@@ -236,7 +265,9 @@
   }
 
   .pm-sidebar-user {
-    @apply flex w-full min-w-0 items-center text-left outline-hidden;
+    @apply flex w-full min-w-0 items-center outline-hidden;
+    box-sizing: border-box;
+    text-align: start;
     gap: var(--pm-sidebar-user-gap);
     border-radius: var(--pm-sidebar-user-radius);
     padding: var(--pm-sidebar-user-padding);
@@ -244,6 +275,7 @@
     background: transparent;
     color: hsl(var(--pm-sidebar-foreground));
     font: inherit;
+    font-family: var(--pm-font-sans);
   }
 
   button.pm-sidebar-user {
@@ -292,7 +324,9 @@
     @apply truncate;
     font-size: var(--pm-sidebar-user-meta-font-size);
     line-height: var(--pm-leading-tight);
-    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-meta-foreground-opacity));
+    color: hsl(
+      var(--pm-sidebar-foreground) / var(--pm-sidebar-meta-foreground-opacity)
+    );
   }
 
   .pm-sidebar-content {
@@ -323,6 +357,7 @@
 
   .pm-sidebar-group {
     @apply relative flex w-full min-w-0 flex-col;
+    box-sizing: border-box;
     padding: var(--pm-sidebar-section-padding);
   }
 
@@ -337,7 +372,9 @@
     @apply transition-[margin,opacity];
     transition-timing-function: var(--pm-sidebar-transition-ease);
     transition-duration: var(--pm-sidebar-group-label-duration);
-    color: hsl(var(--pm-sidebar-foreground) / var(--pm-sidebar-label-foreground-opacity));
+    color: hsl(
+      var(--pm-sidebar-foreground) / var(--pm-sidebar-label-foreground-opacity)
+    );
   }
 
   /* icon rail behavior: hide labels */
@@ -417,11 +454,25 @@
     color: hsl(var(--pm-sidebar-foreground));
   }
 
+  .pm-sidebar-mobile-inner {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .pm-sidebar-mobile-title {
+    @apply sr-only;
+  }
+
   /* ===================================================================
    * 8) BRAND / HEADER RAIL BEHAVIOR
    * =================================================================== */
   .pm-sidebar-header {
     @apply flex flex-col;
+    flex-shrink: 0;
+    box-sizing: border-box;
     gap: var(--pm-sidebar-section-gap);
     padding: var(--pm-sidebar-section-padding);
   }
@@ -434,7 +485,10 @@
     @apply flex items-center;
     gap: var(--pm-space-2);
     padding-inline: var(--pm-space-2);
-    min-height: max(var(--pm-sidebar-brand-min-height), var(--pm-sidebar-brand-size));
+    min-height: max(
+      var(--pm-sidebar-brand-min-height),
+      var(--pm-sidebar-brand-size)
+    );
   }
 
   .pm-sidebar-brand {
@@ -443,7 +497,9 @@
     transition-timing-function: var(--pm-sidebar-transition-ease);
     @apply opacity-100 translate-x-0;
     max-width: var(--pm-sidebar-brand-max-width);
-    @apply whitespace-nowrap overflow-hidden shrink-0;
+    @apply whitespace-nowrap overflow-hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
   }
 
   .pm-sidebar-brand-icon {
@@ -494,6 +550,11 @@
     height: var(--pm-sidebar-trigger-size);
     min-width: var(--pm-sidebar-trigger-size);
     padding: 0;
+  }
+
+  .pm-sidebar-wrapper[data-bounded] > .pm-sidebar-inset {
+    min-block-size: 0;
+    overflow: auto;
   }
 
   .pm-sidebar-inset {

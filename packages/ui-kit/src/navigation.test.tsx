@@ -16,7 +16,9 @@ describe("host navigation bridge", () => {
   it("passes the host navigator through context without changing its options", async () => {
     const navigate = vi.fn().mockResolvedValue(undefined);
     const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <UiNavigationProvider navigate={navigate}>{children}</UiNavigationProvider>
+      <UiNavigationProvider navigate={navigate}>
+        {children}
+      </UiNavigationProvider>
     );
     const { result } = renderHook(() => useUiNavigation(), { wrapper });
     await result.current?.("/reports?sort=recent", { replace: true });
@@ -30,14 +32,18 @@ describe("host navigation bridge", () => {
     const child = vi.fn();
     const { result, rerender } = renderHook(() => useUiNavigation(), {
       wrapper: ({ children }) => (
-        <UiNavigationProvider navigate={parent}>{children}</UiNavigationProvider>
+        <UiNavigationProvider navigate={parent}>
+          {children}
+        </UiNavigationProvider>
       ),
     });
     expect(result.current).toBe(parent);
     const nested = renderHook(() => useUiNavigation(), {
       wrapper: ({ children }) => (
         <UiNavigationProvider navigate={parent}>
-          <UiNavigationProvider navigate={child}>{children}</UiNavigationProvider>
+          <UiNavigationProvider navigate={child}>
+            {children}
+          </UiNavigationProvider>
         </UiNavigationProvider>
       ),
     });
@@ -60,8 +66,15 @@ describe("host navigation bridge", () => {
     };
     expect(isPlainPrimaryClick(plain)).toBe(true);
     expect(isPlainPrimaryClick({ ...plain, button: 1 })).toBe(false);
-    expect(isPlainPrimaryClick({ ...plain, defaultPrevented: true })).toBe(false);
-    for (const modifier of ["metaKey", "ctrlKey", "shiftKey", "altKey"] as const) {
+    expect(isPlainPrimaryClick({ ...plain, defaultPrevented: true })).toBe(
+      false,
+    );
+    for (const modifier of [
+      "metaKey",
+      "ctrlKey",
+      "shiftKey",
+      "altKey",
+    ] as const) {
       expect(isPlainPrimaryClick({ ...plain, [modifier]: true })).toBe(false);
     }
   });

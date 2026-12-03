@@ -18,7 +18,12 @@ export function getHorizontalShadowVisibility(
   const maxOffset = Math.max(0, metrics.scrollWidth - metrics.clientWidth);
   const offset = Math.min(
     maxOffset,
-    Math.max(0, metrics.direction === "rtl" ? Math.abs(metrics.scrollLeft) : metrics.scrollLeft),
+    Math.max(
+      0,
+      metrics.direction === "rtl"
+        ? Math.abs(metrics.scrollLeft)
+        : metrics.scrollLeft,
+    ),
   );
   return metrics.direction === "rtl"
     ? { left: maxOffset - offset > threshold, right: offset > threshold }

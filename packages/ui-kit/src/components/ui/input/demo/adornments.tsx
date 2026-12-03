@@ -1,5 +1,11 @@
-import { Input } from "@plugmatica/ui-kit";
-import { RotateCcw, Search, X } from "lucide-react";
+import {
+  Button,
+  Checkbox,
+  Icon,
+  Input,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 export default function App() {
@@ -7,38 +13,73 @@ export default function App() {
   const [subdomain, setSubdomain] = React.useState("workspace");
   const [rtl, setRtl] = React.useState(false);
   return (
-    <div className="grid max-w-sm gap-3" dir={rtl ? "rtl" : "ltr"}>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={rtl} onChange={(event) => setRtl(event.target.checked)} />
-        Preview right-to-left placement
-      </label>
-      <div className="grid gap-1">
-        <label htmlFor="input-search-adorned" className="text-sm">Search phrase</label>
-        <Input id="input-search-adorned" prefix={<Search aria-hidden="true" />}
+    <Stack width={384} gap="md" dir={rtl ? "rtl" : "ltr"}>
+      <Checkbox
+        label="Preview right-to-left placement"
+        checked={rtl}
+        onCheckedChange={(checked) => setRtl(checked === true)}
+      />
+      <Stack gap="xs">
+        <Typography.Text as="label" htmlFor="input-search-adorned" size="sm">
+          Search phrase
+        </Typography.Text>
+        <Input
+          id="input-search-adorned"
+          prefix={<Icon name="Search" />}
           endAction={
-            <button type="button" aria-label="Clear search phrase" disabled={!query} onClick={() => setQuery("")}>
-              <X aria-hidden="true" />
-            </button>
+            <Button
+              type="button"
+              variant="text"
+              color="default"
+              size="sm"
+              leading={<Icon name="X" />}
+              aria-label="Clear search phrase"
+              disabled={!query}
+              onClick={() => setQuery("")}
+            />
           }
-          value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search plugins" />
-      </div>
-      <p role="status" className="text-xs text-muted-foreground">
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search plugins"
+        />
+      </Stack>
+      <Typography.Text as="p" role="status" size="xs" color="muted">
         {query ? `Query: ${query}` : "Search phrase cleared."}
-      </p>
-      <div className="grid gap-1">
-        <label htmlFor="input-workspace-adorned" className="text-sm">Workspace subdomain</label>
-        <Input id="input-workspace-adorned"
+      </Typography.Text>
+      <Stack gap="xs">
+        <Typography.Text as="label" htmlFor="input-workspace-adorned" size="sm">
+          Workspace subdomain
+        </Typography.Text>
+        <Input
+          id="input-workspace-adorned"
           startAction={
-            <button type="button" aria-label="Use example subdomain" onClick={() => setSubdomain("demo")}>
-              <RotateCcw aria-hidden="true" />
-            </button>
+            <Button
+              type="button"
+              variant="text"
+              color="default"
+              size="sm"
+              leading={<Icon name="RotateCcw" />}
+              aria-label="Use example subdomain"
+              onClick={() => setSubdomain("demo")}
+            />
           }
-          suffix=".app" value={subdomain} onChange={(event) => setSubdomain(event.target.value)}
-          maxLength={18} autoComplete="off" aria-describedby="input-workspace-preview" />
-      </div>
-      <p id="input-workspace-preview" className="text-xs text-muted-foreground" role="status">
+          suffix=".app"
+          value={subdomain}
+          onChange={(event) => setSubdomain(event.target.value)}
+          maxLength={18}
+          autoComplete="off"
+          aria-describedby="input-workspace-preview"
+        />
+      </Stack>
+      <Typography.Text
+        as="p"
+        id="input-workspace-preview"
+        size="xs"
+        color="muted"
+        role="status"
+      >
         Preview (local only): {subdomain || "[subdomain]"}.app
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

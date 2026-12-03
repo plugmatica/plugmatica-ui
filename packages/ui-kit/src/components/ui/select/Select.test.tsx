@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Select, SelectTrigger } from "./Select";
 
@@ -36,11 +37,22 @@ describe("Select", () => {
   });
 
   it("forwards explicit RTL direction to the searchable popup", () => {
-    render(<Select searchable dir="rtl" options={[{ value: "alpha", label: "Alpha" }]} searchPlaceholder="Find option" />);
+    render(
+      <Select
+        searchable
+        dir="rtl"
+        options={[{ value: "alpha", label: "Alpha" }]}
+        searchPlaceholder="Find option"
+      />,
+    );
     const trigger = screen.getByRole("combobox");
     expect(trigger).toHaveAttribute("dir", "rtl");
     fireEvent.click(trigger);
-    expect(screen.getByPlaceholderText("Find option").closest(".pm-select-search-content")).toHaveAttribute("dir", "rtl");
+    expect(
+      screen
+        .getByPlaceholderText("Find option")
+        .closest(".pm-select-search-content"),
+    ).toHaveAttribute("dir", "rtl");
   });
 
   it("hands searchable filtering to the caller when search is controlled", () => {
@@ -88,7 +100,14 @@ describe("Select", () => {
     expect(screen.getByText("Alpha")).toBeInTheDocument();
   });
   it("links an expanded searchable trigger to the active results list", () => {
-    render(<Select searchable options={[{ value: "alpha", label: "Alpha" }]} searchPlaceholder="Search options" aria-label="Option" />);
+    render(
+      <Select
+        searchable
+        options={[{ value: "alpha", label: "Alpha" }]}
+        searchPlaceholder="Search options"
+        aria-label="Option"
+      />,
+    );
     const trigger = screen.getByRole("combobox");
     expect(trigger).not.toHaveAttribute("aria-controls");
     fireEvent.click(trigger);
@@ -101,7 +120,14 @@ describe("Select", () => {
   it("does not submit disabled searchable values from its hidden native input", () => {
     const { rerender, container } = render(
       <form>
-        <Select searchable name="customer" defaultValue="alpha" disabled options={[{ value: "alpha", label: "Alpha" }]} aria-label="Customer" />
+        <Select
+          searchable
+          name="customer"
+          defaultValue="alpha"
+          disabled
+          options={[{ value: "alpha", label: "Alpha" }]}
+          aria-label="Customer"
+        />
       </form>,
     );
     const form = container.querySelector("form")!;
@@ -109,7 +135,13 @@ describe("Select", () => {
     expect(new FormData(form).has("customer")).toBe(false);
     rerender(
       <form>
-        <Select searchable name="customer" defaultValue="alpha" options={[{ value: "alpha", label: "Alpha" }]} aria-label="Customer" />
+        <Select
+          searchable
+          name="customer"
+          defaultValue="alpha"
+          options={[{ value: "alpha", label: "Alpha" }]}
+          aria-label="Customer"
+        />
       </form>,
     );
     expect(new FormData(form).get("customer")).toBe("alpha");
@@ -118,18 +150,35 @@ describe("Select", () => {
   it("also honours triggerProps.disabled for searchable native form submission", () => {
     const { container } = render(
       <form>
-        <Select searchable name="customer" value="beta" triggerProps={{ disabled: true }} options={[{ value: "beta", label: "Beta" }]} aria-label="Customer" />
+        <Select
+          searchable
+          name="customer"
+          value="beta"
+          triggerProps={{ disabled: true }}
+          options={[{ value: "beta", label: "Beta" }]}
+          aria-label="Customer"
+        />
       </form>,
     );
     expect(screen.getByRole("combobox")).toBeDisabled();
-    expect(new FormData(container.querySelector("form")!).has("customer")).toBe(false);
+    expect(new FormData(container.querySelector("form")!).has("customer")).toBe(
+      false,
+    );
   });
 
   it("preserves caller naming, invalid state and help relationships in searchable mode", () => {
     render(
-      <Select searchable options={[{ value: "one", label: "One" }]}
-        triggerProps={{ id: "select-field", className: "consumer", "aria-invalid": true }}
-        aria-labelledby="select-label" aria-describedby="select-help" />,
+      <Select
+        searchable
+        options={[{ value: "one", label: "One" }]}
+        triggerProps={{
+          id: "select-field",
+          className: "consumer",
+          "aria-invalid": true,
+        }}
+        aria-labelledby="select-label"
+        aria-describedby="select-help"
+      />,
     );
     const trigger = screen.getByRole("combobox");
     expect(trigger).toHaveAttribute("id", "select-field");
@@ -140,22 +189,96 @@ describe("Select", () => {
   });
 
   it("retains a selected remote option label when a search page is replaced", () => {
-    const { rerender } = render(<Select searchable options={[{ value: "beta", label: "Beta Industries" }]} value="beta" aria-label="Customer" />);
+    const { rerender } = render(
+      <Select
+        searchable
+        options={[{ value: "beta", label: "Beta Industries" }]}
+        value="beta"
+        aria-label="Customer"
+      />,
+    );
     expect(screen.getByRole("combobox")).toHaveTextContent("Beta Industries");
-    rerender(<Select searchable options={[{ value: "beta", label: "Beta Industries" }, { value: "gamma", label: "Gamma" }]} value="beta" aria-label="Customer" searchValue="gamma" onSearchValueChange={() => {}} />);
+    rerender(
+      <Select
+        searchable
+        options={[
+          { value: "beta", label: "Beta Industries" },
+          { value: "gamma", label: "Gamma" },
+        ]}
+        value="beta"
+        aria-label="Customer"
+        searchValue="gamma"
+        onSearchValueChange={() => {}}
+      />,
+    );
     expect(screen.getByRole("combobox")).toHaveTextContent("Beta Industries");
   });
 
   it("supports the owner-managed load-more action and its loading disabled state", () => {
     const onLoadMore = vi.fn();
     const { rerender } = render(
-      <Select searchable options={[{ value: "alpha", label: "Alpha" }]} hasMore onLoadMore={onLoadMore} loadMoreLabel="Next results" aria-label="Customer" />,
+      <Select
+        searchable
+        options={[{ value: "alpha", label: "Alpha" }]}
+        hasMore
+        onLoadMore={onLoadMore}
+        loadMoreLabel="Next results"
+        aria-label="Customer"
+      />,
     );
     fireEvent.click(screen.getByRole("combobox"));
     fireEvent.click(screen.getByRole("button", { name: "Next results" }));
     expect(onLoadMore).toHaveBeenCalledTimes(1);
-    rerender(<Select searchable options={[{ value: "alpha", label: "Alpha" }]} hasMore onLoadMore={onLoadMore} loadingMore loadMoreLabel="Next results" aria-label="Customer" />);
+    rerender(
+      <Select
+        searchable
+        options={[{ value: "alpha", label: "Alpha" }]}
+        hasMore
+        onLoadMore={onLoadMore}
+        loadingMore
+        loadMoreLabel="Next results"
+        aria-label="Customer"
+      />,
+    );
     expect(screen.getByRole("button", { name: "Next results" })).toBeDisabled();
   });
+});
 
+describe("Lightweight searchable Select options", () => {
+  it("uses option rows rather than Buttons and retains keyboard selection", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <Select
+        searchable
+        onValueChange={onChange}
+        searchPlaceholder="Find customer"
+        options={[
+          { value: "locked", label: "Locked", disabled: true },
+          {
+            value: "active",
+            label: "Active customer",
+            description: "Manufacturing",
+          },
+        ]}
+      />,
+    );
+    await user.click(screen.getByRole("combobox"));
+    const option = await screen.findByRole("option", {
+      name: /Active customer/,
+    });
+    expect(option.tagName).toBe("DIV");
+    expect(option).not.toHaveClass("pm-btn", "pm-command-item");
+    expect(option.querySelector("button")).toBeNull();
+    expect(screen.getByRole("option", { name: "Locked" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    await waitFor(() =>
+      expect(option).toHaveAttribute("aria-selected", "true"),
+    );
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledWith("active");
+    expect(screen.getByRole("combobox")).toHaveTextContent("Active customer");
+  });
 });

@@ -51,6 +51,7 @@
 }
 
 .pm-slider-thumb {
+  box-sizing: border-box;
   display: block;
   width: var(--pm-slider-thumb-size);
   height: var(--pm-slider-thumb-size);

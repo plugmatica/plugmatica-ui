@@ -467,7 +467,10 @@ describe("cartesianOption", () => {
 describe("DV-CORE-03 robust option construction", () => {
   it("does not advertise a missing numeric observation as zero in tooltips", () => {
     const option = cartesianOption(element(), {
-      data: [{ category: "A", output: null }, { category: "B", output: 12 }],
+      data: [
+        { category: "A", output: null },
+        { category: "B", output: 12 },
+      ],
       x: { field: "category" },
       series: [{ field: "output", label: "Output" }],
       kind: "area",
@@ -503,7 +506,10 @@ describe("DV-CORE-03 robust option construction", () => {
       stackedArea: true,
     };
     const area = cartesianOption(element(), config) as any;
-    const optedOut = cartesianOption(element(), { ...config, y: { includeZero: false } }) as any;
+    const optedOut = cartesianOption(element(), {
+      ...config,
+      y: { includeZero: false },
+    }) as any;
     expect(area.yAxis.scale).toBe(false);
     expect(optedOut.yAxis.scale).toBe(true);
   });
@@ -512,13 +518,19 @@ describe("DV-CORE-03 robust option construction", () => {
 describe("Category bars and columns", () => {
   it("shows the first source row at the top of a horizontal ranking", () => {
     const bar = cartesianOption(element(), {
-      data: [{ team: "First", total: 25 }, { team: "Second", total: 13 }],
+      data: [
+        { team: "First", total: 25 },
+        { team: "Second", total: 13 },
+      ],
       x: { field: "team" },
       series: [{ field: "total", label: "Total" }],
       kind: "bar",
     }) as any;
     const column = cartesianOption(element(), {
-      data: [{ team: "First", total: 25 }, { team: "Second", total: 13 }],
+      data: [
+        { team: "First", total: 25 },
+        { team: "Second", total: 13 },
+      ],
       x: { field: "team" },
       series: [{ field: "total", label: "Total" }],
       kind: "column",
@@ -530,16 +542,32 @@ describe("Category bars and columns", () => {
 
   it("rounds exposed negative caps without changing positive bars or stacked data", () => {
     const config = {
-      data: [{ site: "Good", variance: 7 }, { site: "Bad", variance: -3 }],
+      data: [
+        { site: "Good", variance: 7 },
+        { site: "Bad", variance: -3 },
+      ],
       x: { field: "site" as const },
       series: [{ field: "variance" as const, label: "Variance" }],
     };
     const bar = cartesianOption(element(), { ...config, kind: "bar" }) as any;
-    const column = cartesianOption(element(), { ...config, kind: "column" }) as any;
-    const stacked = cartesianOption(element(), { ...config, kind: "column", mode: "stacked" }) as any;
+    const column = cartesianOption(element(), {
+      ...config,
+      kind: "column",
+    }) as any;
+    const stacked = cartesianOption(element(), {
+      ...config,
+      kind: "column",
+      mode: "stacked",
+    }) as any;
     expect(bar.series[0].data[0]).toBe(7);
-    expect(bar.series[0].data[1]).toMatchObject({ value: -3, itemStyle: { borderRadius: [4, 0, 0, 4] } });
-    expect(column.series[0].data[1]).toMatchObject({ value: -3, itemStyle: { borderRadius: [0, 0, 4, 4] } });
+    expect(bar.series[0].data[1]).toMatchObject({
+      value: -3,
+      itemStyle: { borderRadius: [4, 0, 0, 4] },
+    });
+    expect(column.series[0].data[1]).toMatchObject({
+      value: -3,
+      itemStyle: { borderRadius: [0, 0, 4, 4] },
+    });
     expect(stacked.series[0].data).toEqual([7, -3]);
   });
 
@@ -551,10 +579,18 @@ describe("Category bars and columns", () => {
       kind: "bar" as const,
     };
     const inherited = cartesianOption(element(), {
-      ...config, series: [{ field: "total", label: "Total" }],
+      ...config,
+      series: [{ field: "total", label: "Total" }],
     }) as any;
     const overridden = cartesianOption(element(), {
-      ...config, series: [{ field: "total", label: "Total", format: { type: "integer" } as const }],
+      ...config,
+      series: [
+        {
+          field: "total",
+          label: "Total",
+          format: { type: "integer" } as const,
+        },
+      ],
     }) as any;
     expect(inherited.series[0].tooltip.valueFormatter(42)).toContain("%");
     expect(overridden.series[0].tooltip.valueFormatter(42)).toBe("42");
@@ -562,7 +598,10 @@ describe("Category bars and columns", () => {
 
   it("keeps null delivery observations distinct from observed zeroes", () => {
     const option = cartesianOption(element(), {
-      data: [{ week: "W1", count: 0 }, { week: "W2", count: null }],
+      data: [
+        { week: "W1", count: 0 },
+        { week: "W2", count: null },
+      ],
       x: { field: "week" },
       series: [{ field: "count", label: "Count" }],
       kind: "column",
@@ -633,7 +672,8 @@ describe("Combo axes and column geometry", () => {
       ],
     }) as any;
     expect(option.series[0].data[0]).toMatchObject({
-      value: -3, itemStyle: { borderRadius: [0, 0, 4, 4] },
+      value: -3,
+      itemStyle: { borderRadius: [0, 0, 4, 4] },
     });
     expect(option.series[1].data[0]).toBe(101);
   });
@@ -810,9 +850,7 @@ describe("pieOption", () => {
       valueField: "amount",
     }) as any;
 
-    expect(option.series[0].data).toEqual([
-      { name: "Positive", value: 6 },
-    ]);
+    expect(option.series[0].data).toEqual([{ name: "Positive", value: 6 }]);
   });
 
   it("supports percentage/value labels and legend placement without changing geometry on hover", () => {
@@ -897,27 +935,40 @@ describe("pieOption", () => {
   });
 });
 
-
 describe("Composition and continuous-axis regressions", () => {
   it("does not present null in a continuous-axis tooltip as an observed zero", () => {
     const option = cartesianOption(element(), {
-      data: [{ at: "2026-01-01", count: 0 }, { at: "2026-01-02", count: null }],
+      data: [
+        { at: "2026-01-01", count: 0 },
+        { at: "2026-01-02", count: null },
+      ],
       x: { field: "at", scale: "time", timeTicks: "scale" },
       series: [{ field: "count", label: "Count" }],
       kind: "line",
     }) as any;
     expect(option.series[0].data[1][1]).toBeNull();
-    expect(option.series[0].tooltip.valueFormatter([Date.UTC(2026, 0, 2), null])).toBe("—");
-    expect(option.series[0].tooltip.valueFormatter([Date.UTC(2026, 0, 1), 0])).toBe("0");
+    expect(
+      option.series[0].tooltip.valueFormatter([Date.UTC(2026, 0, 2), null]),
+    ).toBe("—");
+    expect(
+      option.series[0].tooltip.valueFormatter([Date.UTC(2026, 0, 1), 0]),
+    ).toBe("0");
   });
 
   it("omits invalid numeric X coordinates without deleting real gap points", () => {
     const option = cartesianOption(element(), {
-      data: [{ minute: 1, value: 9 }, { minute: null, value: 12 }, { minute: 2, value: null }],
+      data: [
+        { minute: 1, value: 9 },
+        { minute: null, value: 12 },
+        { minute: 2, value: null },
+      ],
       x: { field: "minute", scale: "number" },
       series: [{ field: "value", label: "Value" }],
       kind: "line",
     }) as any;
-    expect(option.series[0].data).toEqual([[1, 9], [2, null]]);
+    expect(option.series[0].data).toEqual([
+      [1, 9],
+      [2, null],
+    ]);
   });
 });

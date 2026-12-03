@@ -130,8 +130,8 @@ export function DataTableFacetedFilter<TData, TValue>({
   );
   const belowMinimumSearchLength = Boolean(
     search &&
-    normalizedMinSearchLength > 0 &&
-    search.value.trim().length < normalizedMinSearchLength,
+      normalizedMinSearchLength > 0 &&
+      search.value.trim().length < normalizedMinSearchLength,
   );
   const visibleOptions = belowMinimumSearchLength
     ? options.filter((option) => selectedValues.has(option.value))

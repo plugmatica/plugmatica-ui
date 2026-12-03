@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, Typography, DataTable } from "@plugmatica/ui-kit";
 import * as React from "react";
 import type { PaginationState } from "@tanstack/react-table";
 
@@ -15,13 +15,16 @@ const data = Array.from({ length: 50 }, (_, i) => ({
 }));
 
 export default function DataTablePaginationDemo() {
-  const [pagination, setPagination] = React.useState<PaginationState>({ pageIndex: 0, pageSize: 5 });
+  const [pagination, setPagination] = React.useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 5,
+  });
   return (
-    <div className="w-full space-y-2">
-      <p className="text-sm text-muted-foreground">
+    <Stack gap="sm" fullWidth>
+      <Typography.Text as="p" size="sm" color="muted">
         Change page or page size below. The initial 5-row size is deliberately
         nonstandard and remains available in the size selector.
-      </p>
+      </Typography.Text>
       <DataTable
         columns={columns}
         data={data}
@@ -31,9 +34,10 @@ export default function DataTablePaginationDemo() {
         enableColumnReordering
         enableColumnResizing
       />
-      <p role="status" className="text-sm text-muted-foreground">
-        Showing page {pagination.pageIndex + 1} with {pagination.pageSize} rows per page.
-      </p>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Showing page {pagination.pageIndex + 1} with {pagination.pageSize} rows
+        per page.
+      </Typography.Text>
+    </Stack>
   );
 }

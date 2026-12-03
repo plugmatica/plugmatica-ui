@@ -1,4 +1,4 @@
-import { Stepper } from "@plugmatica/ui-kit";
+import { Stack, Checkbox, Typography, Stepper } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 /** Non-linear, controlled selection with a permission-style local prerequisite. */
@@ -8,7 +8,12 @@ export default function StepperInteractiveDemo() {
   const steps = [
     { key: "draft", title: "Draft", description: "Prepare content" },
     { key: "review", title: "Review", description: "Check the details" },
-    { key: "publish", title: "Publish", description: "Requires approval", disabled: !approved },
+    {
+      key: "publish",
+      title: "Publish",
+      description: "Requires approval",
+      disabled: !approved,
+    },
   ];
   const selectStep = (index: number) => setActive(index);
   const changeApproval = (checked: boolean) => {
@@ -17,16 +22,28 @@ export default function StepperInteractiveDemo() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-5">
-      <Stepper items={steps} value={active} onValueChange={selectStep} aria-label="Editorial workflow" />
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={approved} onChange={(event) => changeApproval(event.target.checked)} />
-        Approve publication (local demo state)
-      </label>
-      <p aria-live="polite" className="text-sm text-muted-foreground">
-        Selected: {steps[active].title}. {approved ? "Publish is selectable." : "Publish is disabled until approved."}
-      </p>
-      <p className="text-xs text-muted-foreground">Tab to a step and press Enter or Space; disabled steps cannot be selected.</p>
-    </div>
+    <Stack gap="lg" fullWidth>
+      <Stepper
+        items={steps}
+        value={active}
+        onValueChange={selectStep}
+        aria-label="Editorial workflow"
+      />
+      <Checkbox
+        label="Approve publication (local demo state)"
+        checked={approved}
+        onCheckedChange={(checked) => changeApproval(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" aria-live="polite">
+        Selected: {steps[active].title}.{" "}
+        {approved
+          ? "Publish is selectable."
+          : "Publish is disabled until approved."}
+      </Typography.Text>
+      <Typography.Text as="p" size="xs" color="muted">
+        Tab to a step and press Enter or Space; disabled steps cannot be
+        selected.
+      </Typography.Text>
+    </Stack>
   );
 }

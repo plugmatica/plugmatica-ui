@@ -1,15 +1,10 @@
+import { Grid, Stack } from "@plugmatica/ui-kit";
 import { Stat } from "@plugmatica/data-viz";
 
 export default function StatVariantsDemo() {
   return (
-    <div style={{ display: "grid", gap: 20 }}>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          gap: 16,
-        }}
-      >
+    <Stack gap="lg">
+      <Grid layout="auto-fit" minItemWidth={220} gap="lg">
         <Stat
           label="Plain"
           value={18420}
@@ -33,16 +28,9 @@ export default function StatVariantsDemo() {
           variant="soft"
           tone="info"
         />
-      </div>
+      </Grid>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: 16,
-          alignItems: "stretch",
-        }}
-      >
+      <Grid layout="auto-fit" minItemWidth={200} gap="lg" align="stretch">
         <Stat
           label="Small · dense"
           value={18400}
@@ -77,7 +65,7 @@ export default function StatVariantsDemo() {
           tone="success"
           accent
         />
-      </div>
-    </div>
+      </Grid>
+    </Stack>
   );
 }

@@ -48,4 +48,10 @@ export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
    * @defaultValue "+"
    */
   separator?: string;
+
+  /** Explicit shortcut keys, for keys containing the separator or constructed combinations. Takes precedence over children. */
+  keys?: readonly string[];
+
+  /** Permit unusually long key labels to wrap within available inline space. */
+  wrap?: boolean;
 }

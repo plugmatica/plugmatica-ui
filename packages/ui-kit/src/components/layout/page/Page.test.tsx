@@ -102,25 +102,41 @@ describe("Page DOM semantics and owner interactions", () => {
     const make = (keys: string[]) => (
       <Page>
         {keys.map((key) => (
-          <section key={key} data-owner-section={key}>{key}</section>
+          <section key={key} data-owner-section={key}>
+            {key}
+          </section>
         ))}
       </Page>
     );
     const { container, rerender } = render(make(["inbound", "outbound"]));
-    const order = () => Array.from(container.querySelectorAll("[data-owner-section]"))
-      .map((element) => element.getAttribute("data-owner-section"));
+    const order = () =>
+      Array.from(container.querySelectorAll("[data-owner-section]")).map(
+        (element) => element.getAttribute("data-owner-section"),
+      );
     expect(order()).toEqual(["inbound", "outbound"]);
     rerender(make(["outbound", "inbound"]));
     expect(order()).toEqual(["outbound", "inbound"]);
   });
 
   it("preserves a numeric zero as a direct owner item", () => {
-    const { container } = render(<Page><span>Before</span>{0}<span>After</span></Page>);
-    expect(container.querySelector(".pm-page")?.textContent).toBe("Before0After");
+    const { container } = render(
+      <Page>
+        <span>Before</span>
+        {0}
+        <span>After</span>
+      </Page>,
+    );
+    expect(container.querySelector(".pm-page")?.textContent).toBe(
+      "Before0After",
+    );
   });
 
   it("keeps a main landmark opt-in rather than nested by default", () => {
-    const { container } = render(<Page><section>Page content</section></Page>);
+    const { container } = render(
+      <Page>
+        <section>Page content</section>
+      </Page>,
+    );
     expect(container.querySelector("main, [role=main]")).toBeNull();
   });
 });

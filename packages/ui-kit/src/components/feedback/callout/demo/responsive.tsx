@@ -1,4 +1,4 @@
-import { Button, Callout } from "@plugmatica/ui-kit";
+import { Button, Callout, Stack, Typography, Slider } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** Change the parent width: Callout responds to its container, not viewport alone. */
@@ -9,21 +9,24 @@ export default function CalloutResponsiveDemo() {
   const detailsId = React.useId();
 
   return (
-    <div style={{ display: "grid", gap: "var(--pm-space-3)" }}>
-      <div>
-        <label htmlFor={widthId}>Callout container width</label>{" "}
-        <input
-          id={widthId}
-          type="range"
+    <Stack gap="md">
+      <Stack gap="md">
+        <Typography.Text id={widthId} weight="medium" size="sm">
+          Callout container width
+        </Typography.Text>
+        <Slider
+          aria-labelledby={widthId}
+          value={[width]}
           min={240}
           max={720}
           step={20}
-          value={width}
-          onChange={(event) => setWidth(Number(event.target.value))}
-        />{" "}
-        <output htmlFor={widthId}>{width} px</output>
-      </div>
-      <div style={{ width, maxWidth: "100%" }}>
+          onValueChange={([value]) => setWidth(value)}
+        />
+        <Typography.Text size="sm" color="muted">
+          {width} px
+        </Typography.Text>
+      </Stack>
+      <Stack width={width} shrink>
         <Callout
           variant="warning"
           title="Review sample integration credentials"
@@ -40,10 +43,17 @@ export default function CalloutResponsiveDemo() {
             </Button>
           }
         />
-      </div>
-      <p id={detailsId} role="status" hidden={!inspected}>
-        Example only: the integration has no credentials configured and no request is sent.
-      </p>
-    </div>
+      </Stack>
+      <Typography.Text
+        as="p"
+        id={detailsId}
+        role="status"
+        hidden={!inspected}
+        size="sm"
+      >
+        Example only: the integration has no credentials configured and no
+        request is sent.
+      </Typography.Text>
+    </Stack>
   );
 }

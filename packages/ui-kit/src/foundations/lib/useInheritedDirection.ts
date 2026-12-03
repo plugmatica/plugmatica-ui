@@ -17,14 +17,25 @@ export function useInheritedDirection<T extends HTMLElement>(
       const resolved = resolveElementDirection(parent);
       // Do not override an external Radix DirectionProvider with an assumed
       // LTR when neither DOM ancestry nor CSS specifies a direction.
-      setInherited(includeSelf || parent.closest("[dir]") || resolved === "rtl" ? resolved : undefined);
+      setInherited(
+        includeSelf || parent.closest("[dir]") || resolved === "rtl"
+          ? resolved
+          : undefined,
+      );
     };
     update();
     const Observer = parent.ownerDocument.defaultView?.MutationObserver;
     if (!Observer) return;
     const observer = new Observer(update);
-    for (let node: HTMLElement | null = parent; node; node = node.parentElement) {
-      observer.observe(node, { attributes: true, attributeFilter: ["dir", "class", "style"] });
+    for (
+      let node: HTMLElement | null = parent;
+      node;
+      node = node.parentElement
+    ) {
+      observer.observe(node, {
+        attributes: true,
+        attributeFilter: ["dir", "class", "style"],
+      });
     }
     return () => observer.disconnect();
   }, [root, explicit, includeSelf]);

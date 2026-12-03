@@ -23,7 +23,8 @@ export const RadioGroup = React.forwardRef<
   React.ElementRef<typeof RadioGroupPrimitive.Root>,
   RadioGroupProps
 >(({ className, dir, ...props }, ref) => {
-  const root = React.useRef<React.ElementRef<typeof RadioGroupPrimitive.Root>>(null);
+  const root =
+    React.useRef<React.ElementRef<typeof RadioGroupPrimitive.Root>>(null);
   const direction = useInheritedDirection(root, dir);
   React.useImperativeHandle(ref, () => root.current!, []);
   return (
@@ -87,7 +88,8 @@ export const Radio = React.forwardRef<
     // Prefer the actual visible label over the label's combined text and help.
     // Respect a consumer's explicit aria-label or aria-labelledby precedence.
     const labelledBy =
-      ariaLabelledBy ?? (hasLabel && !props["aria-label"] ? labelId : undefined);
+      ariaLabelledBy ??
+      (hasLabel && !props["aria-label"] ? labelId : undefined);
     // Keep caller-supplied help text while making the visible secondary text
     // available to assistive technology (the label still names the control).
     const describedBy =
@@ -130,7 +132,9 @@ export const Radio = React.forwardRef<
 
         <label className="pm-radio-text" htmlFor={controlId}>
           {hasLabel && (
-            <span id={labelId} className="pm-radio-label">{label}</span>
+            <span id={labelId} className="pm-radio-label">
+              {label}
+            </span>
           )}
           {hasDescription && (
             <span id={descriptionId} className="pm-radio-description">

@@ -97,10 +97,8 @@ export interface SidebarHeaderConfig {
 }
 
 /** High-level navigation configuration rendered through SidebarMenu/NavMenu. @public */
-export interface SidebarNavigationConfig extends Omit<
-  SidebarMenuProps,
-  "children" | "items"
-> {
+export interface SidebarNavigationConfig
+  extends Omit<SidebarMenuProps, "children" | "items"> {
   /** Props-first navigation tree. */
   items: SidebarNavigationItem[];
   /** Accessible label for the navigation landmark wrapping the menu. */
@@ -410,11 +408,11 @@ export function Sidebar({
           data-mobile="true"
           className="pm-sidebar-sheet"
         >
-          <SheetHeader className="sr-only">
+          <SheetHeader className="pm-sidebar-mobile-title">
             <SheetTitle>{t("sidebar.title")}</SheetTitle>
             <SheetDescription>{t("sidebar.mobile")}</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{sidebarContent}</div>
+          <div className="pm-sidebar-mobile-inner">{sidebarContent}</div>
         </SheetContent>
       </Sheet>
     );

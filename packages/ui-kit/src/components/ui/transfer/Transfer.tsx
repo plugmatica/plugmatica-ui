@@ -12,10 +12,11 @@ export interface TransferItem {
   disabled?: boolean;
 }
 
-export interface TransferProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "defaultValue" | "onChange"
-> {
+export interface TransferProps
+  extends Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "defaultValue" | "onChange"
+  > {
   /** Additional CSS class names applied to the transfer root. */
   className?: string;
   /** Items available in the transfer source and target lists. */
@@ -70,7 +71,10 @@ export const Transfer = React.forwardRef<HTMLDivElement, TransferProps>(
     // A preselected disabled item may remain in the target list, but must
     // never be moved by a stale checked key when the dataSource changes.
     const movableKeys = React.useMemo(
-      () => new Set(dataSource.filter((item) => !item.disabled).map((item) => item.key)),
+      () =>
+        new Set(
+          dataSource.filter((item) => !item.disabled).map((item) => item.key),
+        ),
       [dataSource],
     );
     const leftDataSource = React.useMemo(
@@ -97,7 +101,9 @@ export const Transfer = React.forwardRef<HTMLDivElement, TransferProps>(
     const moveToRight = React.useCallback(() => {
       if (disabled) return;
       const moveKeys = new Set(
-        selectedKeys.filter((key) => movableKeys.has(key) && !targetKeys.has(key)),
+        selectedKeys.filter(
+          (key) => movableKeys.has(key) && !targetKeys.has(key),
+        ),
       );
       if (moveKeys.size === 0) return;
 
@@ -112,12 +118,22 @@ export const Transfer = React.forwardRef<HTMLDivElement, TransferProps>(
       setSelectedKeys((previous) =>
         previous.filter((key) => !moveKeys.has(key)),
       );
-    }, [dataSource, disabled, selectedKeys, setValue, targetKeys, movableKeys, value]);
+    }, [
+      dataSource,
+      disabled,
+      selectedKeys,
+      setValue,
+      targetKeys,
+      movableKeys,
+      value,
+    ]);
 
     const moveToLeft = React.useCallback(() => {
       if (disabled) return;
       const moveKeys = new Set(
-        selectedKeys.filter((key) => movableKeys.has(key) && targetKeys.has(key)),
+        selectedKeys.filter(
+          (key) => movableKeys.has(key) && targetKeys.has(key),
+        ),
       );
       if (moveKeys.size === 0) return;
 
@@ -185,10 +201,18 @@ export const Transfer = React.forwardRef<HTMLDivElement, TransferProps>(
             className="pm-transfer-action"
             onClick={moveToRight}
             disabled={
-              disabled || !selectedKeys.some((key) => movableKeys.has(key) && !targetKeys.has(key))
+              disabled ||
+              !selectedKeys.some(
+                (key) => movableKeys.has(key) && !targetKeys.has(key),
+              )
             }
             aria-label={t("transfer.moveTo", { target: resolvedTitles[1] })}
-            leading={<ChevronRight aria-hidden="true" className="pm-transfer-action-to-target" />}
+            leading={
+              <ChevronRight
+                aria-hidden="true"
+                className="pm-transfer-action-to-target"
+              />
+            }
           />
           <ButtonPrimitive
             variant="outlined"
@@ -196,10 +220,18 @@ export const Transfer = React.forwardRef<HTMLDivElement, TransferProps>(
             className="pm-transfer-action"
             onClick={moveToLeft}
             disabled={
-              disabled || !selectedKeys.some((key) => movableKeys.has(key) && targetKeys.has(key))
+              disabled ||
+              !selectedKeys.some(
+                (key) => movableKeys.has(key) && targetKeys.has(key),
+              )
             }
             aria-label={t("transfer.moveTo", { target: resolvedTitles[0] })}
-            leading={<ChevronLeft aria-hidden="true" className="pm-transfer-action-to-source" />}
+            leading={
+              <ChevronLeft
+                aria-hidden="true"
+                className="pm-transfer-action-to-source"
+              />
+            }
           />
         </div>
         {renderList(rightDataSource, resolvedTitles[1], targetTitleId)}

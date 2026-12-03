@@ -8,7 +8,6 @@ import type { CalendarEvent } from "./types";
 const currentDate = new Date(2026, 1, 15);
 
 describe("MonthView", () => {
-
   it("renders days and events", () => {
     const events: CalendarEvent[] = [
       {
@@ -86,15 +85,24 @@ describe("MonthView", () => {
   });
 });
 
-
 describe("MonthView RTL navigation", () => {
   it("uses visual horizontal direction while preserving Enter selection", async () => {
     const user = userEvent.setup();
     const onDateSelect = vi.fn();
-    render(<div dir="rtl"><MonthView currentDate={currentDate} events={[]} onDateSelect={onDateSelect} /></div>);
+    render(
+      <div dir="rtl">
+        <MonthView
+          currentDate={currentDate}
+          events={[]}
+          onDateSelect={onDateSelect}
+        />
+      </div>,
+    );
     screen.getByRole("gridcell", { name: /15 February 2026/i }).focus();
     await user.keyboard("{ArrowLeft}{Enter}");
-    expect(screen.getByRole("gridcell", { name: /16 February 2026/i })).toHaveFocus();
+    expect(
+      screen.getByRole("gridcell", { name: /16 February 2026/i }),
+    ).toHaveFocus();
     expect(onDateSelect.mock.calls[0][0].getDate()).toBe(16);
   });
 });

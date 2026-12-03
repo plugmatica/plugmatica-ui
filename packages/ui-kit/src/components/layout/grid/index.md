@@ -99,6 +99,7 @@ Fluid grids default to `packing="ordered"`, which lets CSS auto-placement progre
 - **Balanced dynamic rows**: `layout="balanced"` responds to container width and live item count, keeps the minimum row count, and redistributes items evenly across those rows; `maxItemWidth` remains a soft ceiling for uniform rows.
 - **Fluid composition**: `layout="fluid"` with responsive `columns` avoids tall shared rows and reacts to the Grid container itself.
 - **Responsive item size**: `Grid.Item span={...}` supports per-tier column spans and `"full"`.
+- **Item width**: direct items can shrink to their assigned track without `min-w-0`; their content is still responsible for wrapping. Fixed columns remain fixed, so choose an adaptive layout when a minimum usable card width matters.
 - **Gaps**: `gap` uses the UI-kit spacing scale (`none`, `sm`, `md`, `lg`, `xl`).
 - **Alignment**: conventional layouts default to `stretch`. Balanced extension wrappers also propagate that stretch to their rendered item so owner and contributed cards share the height of the tallest item in each row. Fluid items intentionally retain their natural height.
 - **Auto rows**: `autoRows="equal"` remains available for conventional fixed/auto-fit/balanced layouts. Fluid mode manages its own row tracks.
@@ -106,7 +107,7 @@ Fluid grids default to `packing="ordered"`, which lets CSS auto-placement progre
 
 ### Examples
 
-The previews are deterministic and local to the documentation page. Resizing a preview changes only that example; **no backend data is saved**. Use the built-in controls to check each layout response.
+The previews are deterministic and local to the documentation page. They use public component APIs. The two width sliders size only an ordinary embedding `div`, so they can demonstrate the real Grid container measurement; those inline dimensions are test inputs, not Grid style overrides. Resizing a preview changes only that example; **no backend data is saved**. Use the built-in controls to check each layout response.
 
 {{ src: "layout/grid/demo/basic" title: "Fixed Columns" description: "Change the fixed column count to learn when explicit structure is appropriate." }}
 {{ src: "layout/grid/demo/responsive" title: "Adaptive and Fluid Grid" description: "Resize the example container and compare auto-fit sizing with fluid heights and spans." }}

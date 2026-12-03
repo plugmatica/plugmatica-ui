@@ -28,9 +28,19 @@ test("UI Kit publication contents preserve exports, JSON imports and CSS contrac
     throw new Error("Verification failed");
   }
 
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-  const inventory = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, env: npmEnvironment(), encoding: "utf8" }))[0];
-  const names = new Set<string>(inventory.files.map((entry: { path: string }) => entry.path));
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(root, "package.json"), "utf8"),
+  );
+  const inventory = JSON.parse(
+    execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
+      cwd: root,
+      env: npmEnvironment(),
+      encoding: "utf8",
+    }),
+  )[0];
+  const names = new Set<string>(
+    inventory.files.map((entry: { path: string }) => entry.path),
+  );
   for (const required of [
     "package.json",
     "README.md",
@@ -55,11 +65,23 @@ test("UI Kit publication contents preserve exports, JSON imports and CSS contrac
     failures.push("publication manifest still contains a workspace: protocol");
 
   if (!manifest.dependencies?.["@plugmatica/semantic-contracts"])
-    failures.push("published UI must depend on the canonical semantic-contracts package");
-  for (const field of ["dependencies", "peerDependencies", "optionalDependencies"]) {
+    failures.push(
+      "published UI must depend on the canonical semantic-contracts package",
+    );
+  for (const field of [
+    "dependencies",
+    "peerDependencies",
+    "optionalDependencies",
+  ]) {
     for (const dependency of Object.keys(manifest[field] ?? {})) {
-      if (/^@plugmatica\/(?:core-sdk|plugin-sdk|api-client|auth-client)$/.test(dependency))
-        failures.push(`published UI ${field} leaks platform dependency ${dependency}`);
+      if (
+        /^@plugmatica\/(?:core-sdk|plugin-sdk|api-client|auth-client)$/.test(
+          dependency,
+        )
+      )
+        failures.push(
+          `published UI ${field} leaks platform dependency ${dependency}`,
+        );
     }
   }
 
@@ -71,23 +93,29 @@ test("UI Kit publication contents preserve exports, JSON imports and CSS contrac
     if (!/^dist\/.*\.js$/.test(name)) continue;
     const content = fs.readFileSync(path.join(root, name));
     const output = ts.createSourceFile(
-      name, content.toString("utf8"), ts.ScriptTarget.Latest, true,
+      name,
+      content.toString("utf8"),
+      ts.ScriptTarget.Latest,
+      true,
       ts.ScriptKind.JS,
     );
     for (const statement of output.statements) {
-      if (!ts.isImportDeclaration(statement) ||
-          !ts.isStringLiteral(statement.moduleSpecifier) ||
-          !statement.moduleSpecifier.text.endsWith(".json")) continue;
+      if (
+        !ts.isImportDeclaration(statement) ||
+        !ts.isStringLiteral(statement.moduleSpecifier) ||
+        !statement.moduleSpecifier.text.endsWith(".json")
+      )
+        continue;
       const hasJsonAttribute =
         statement.attributes?.token === ts.SyntaxKind.WithKeyword &&
-        statement.attributes.elements.some((attribute) =>
-          attribute.name.text === "type" &&
-          attribute.value.text === "json",
+        statement.attributes.elements.some(
+          (attribute) =>
+            attribute.name.text === "type" && attribute.value.text === "json",
         );
       if (!hasJsonAttribute) {
         failures.push(
           `${name}: external JSON import ${statement.moduleSpecifier.text} ` +
-          'must preserve `with { type: "json" }` in the published ESM output',
+            'must preserve `with { type: "json" }` in the published ESM output',
         );
       }
     }

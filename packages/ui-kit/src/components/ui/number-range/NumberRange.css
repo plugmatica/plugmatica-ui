@@ -1,26 +1,42 @@
 @layer components {
-  /* No fixed width or desktop density change: two NumberInput wrappers must
-     shrink inside flex/grid hosts without their 100% widths overflowing. */
+  /* Keep the two editable fields readable in narrow hosts, not just inside
+     the outer box. The component owns its responsive arrangement. */
   .pm-number-range {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     width: 100%;
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
     align-items: center;
     gap: var(--pm-number-range-gap);
+    container: pm-number-range / inline-size;
   }
 
   .pm-number-range > .pm-input-wrap,
   .pm-number-range > .pm-number-input {
-    flex: 1 1 0;
-    min-width: 0;
-    width: 0;
-    max-width: 100%;
+    /* Each endpoint fills its own track rather than growing from width: 0. */
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .pm-number-range-separator {
-    flex: 0 0 auto;
     color: var(--pm-number-range-separator-fg);
+  }
+
+  /* Below this structural threshold, two steppers per field would consume
+     most of the editable width. Preserve both fields and the range separator. */
+  @container pm-number-range (max-width: 16rem) {
+    .pm-number-range > .pm-input-wrap,
+    .pm-number-range > .pm-number-input {
+      grid-column: 1 / -1;
+    }
+
+    .pm-number-range > .pm-number-range-separator {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
   }
 }

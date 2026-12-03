@@ -21,7 +21,7 @@ to control sizing and shape consistently across the platform. All size, colour, 
 {{ src: "ui/avatar/demo/sizes" title: "Four token-controlled sizes" description: "Compare `sm`, `md`, `lg`, and `xl` with readable labels. Component tokens supply each size and font scale." }}
 {{ src: "ui/avatar/demo/shapes" title: "People and team shapes" description: "Circle and square shapes use semantic radius tokens without changing Avatar usage." }}
 {{ src: "ui/avatar/demo/initials" title: "Initials fallback" description: "Use initials as a simple, brand-neutral fallback. Initials are a great fallback when you don't have an image (or you don't want to load one)." }}
-{{ src: "ui/avatar/demo/in-list" title: "Avatar in a team list" description: "An avatar with a loaded image and one with initials, alongside truncation-safe name and email details." }}
+{{ src: "ui/avatar/demo/in-list" title: "Avatar in a team list" description: "An avatar with a loaded image and one with initials, inside a public List with accessible name and email details." }}
 {{ src: "ui/avatar/demo/broken-image" title: "Recover from a failed image" description: "A deterministic invalid image triggers the fallback and `imgProps.onError`; click retry to load a valid replacement and see `onLoad` feedback, then reproduce a fresh invalid source." }}
 
 ### Image loading and recovery

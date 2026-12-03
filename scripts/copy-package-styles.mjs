@@ -6,7 +6,8 @@ import path from "node:path";
 const packageRoot = process.cwd();
 const source = path.join(packageRoot, "src", "styles.css");
 const dist = path.join(packageRoot, "dist");
-if (!fs.existsSync(source)) throw new Error(`Missing source stylesheet: ${source}`);
+if (!fs.existsSync(source))
+  throw new Error(`Missing source stylesheet: ${source}`);
 if (!fs.existsSync(path.join(packageRoot, "package.json"))) {
   throw new Error(`Expected a public package root: ${packageRoot}`);
 }

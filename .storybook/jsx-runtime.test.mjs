@@ -26,23 +26,38 @@ for (const configType of ["DEVELOPMENT", "PRODUCTION"]) {
   test(`${configType}: Vite compiles real workshop sources using automatic JSX`, async () => {
     // Exercise the actual workshop override, including an incoming classic
     // compiler setting, without starting a server or using browser automation.
-    const final = await config.viteFinal({ root, esbuild: { jsx: "transform" } }, { configType });
+    const final = await config.viteFinal(
+      { root, esbuild: { jsx: "transform" } },
+      { configType },
+    );
     assert.equal(final.esbuild.jsx, "automatic");
     assert.equal(final.esbuild.jsxImportSource, "react");
     for (const relative of inputs) {
       const filename = path.join(root, relative);
-      const result = await transformWithEsbuild(readFileSync(filename, "utf8"), filename, final.esbuild);
+      const result = await transformWithEsbuild(
+        readFileSync(filename, "utf8"),
+        filename,
+        final.esbuild,
+      );
       assert.match(result.code, /react\/jsx(?:-dev)?-runtime/, relative);
     }
     // Render a component deliberately lacking a React import. The old classic
     // transform emits an unbound React.createElement call here.
     const probe = await transformWithEsbuild(
-      'export default function Probe() { return <button>Workshop JSX</button>; }',
+      "export default function Probe() { return <button>Workshop JSX</button>; }",
       path.join(root, ".storybook/__jsx_runtime_probe.tsx"),
       { ...final.esbuild, format: "cjs" },
     );
     const module = { exports: {} };
-    Function("require", "module", "exports", probe.code)(require, module, module.exports);
-    assert.equal(renderToStaticMarkup(module.exports.default()), "<button>Workshop JSX</button>");
+    Function(
+      "require",
+      "module",
+      "exports",
+      probe.code,
+    )(require, module, module.exports);
+    assert.equal(
+      renderToStaticMarkup(module.exports.default()),
+      "<button>Workshop JSX</button>",
+    );
   });
 }

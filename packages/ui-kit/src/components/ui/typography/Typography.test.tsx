@@ -39,6 +39,22 @@ describe("Typography", () => {
     expect(text).toHaveAttribute("data-leading", "tight");
   });
 
+  it("forwards explicit formatting through component-owned attributes", () => {
+    const { rerender } = render(
+      <Typography.Text as="p" italic underline align="center">
+        Preview
+      </Typography.Text>,
+    );
+    const text = screen.getByText("Preview");
+    expect(text).toHaveAttribute("data-italic");
+    expect(text).toHaveAttribute("data-underline");
+    expect(text).toHaveAttribute("data-text-align", "center");
+    rerender(<Typography.Text as="p">Preview</Typography.Text>);
+    expect(text).not.toHaveAttribute("data-italic");
+    expect(text).not.toHaveAttribute("data-underline");
+    expect(text).not.toHaveAttribute("data-text-align");
+  });
+
   it("adds truncate data attribute when truncate is true", () => {
     render(<Typography.Text truncate>Truncated text</Typography.Text>);
 
@@ -77,14 +93,28 @@ describe("Typography contracts", () => {
   });
 
   it("keeps native heading rank separate from visual text size", () => {
-    render(<Typography.Text as="h3" size="xs">Small semantic heading</Typography.Text>);
-    const heading = screen.getByRole("heading", { name: "Small semantic heading", level: 3 });
+    render(
+      <Typography.Text as="h3" size="xs">
+        Small semantic heading
+      </Typography.Text>,
+    );
+    const heading = screen.getByRole("heading", {
+      name: "Small semantic heading",
+      level: 3,
+    });
     expect(heading).toHaveAttribute("data-size", "xs");
   });
 
   it("forwards consumer class and style with both overflow attributes", () => {
     render(
-      <Typography.Text as="div" className="consumer" style={{ maxWidth: 180 }} truncate nowrap title="Full label">
+      <Typography.Text
+        as="div"
+        className="consumer"
+        style={{ maxWidth: 180 }}
+        truncate
+        nowrap
+        title="Full label"
+      >
         Full label
       </Typography.Text>,
     );
@@ -98,12 +128,22 @@ describe("Typography contracts", () => {
   it("supports semantic and inherited colours without altering the native element", () => {
     render(
       <>
-        <Typography.Text as="p" color="subtle">Supporting copy</Typography.Text>
-        <Typography.Text as="strong" color="inherit" weight="bold">Strong copy</Typography.Text>
+        <Typography.Text as="p" color="subtle">
+          Supporting copy
+        </Typography.Text>
+        <Typography.Text as="strong" color="inherit" weight="bold">
+          Strong copy
+        </Typography.Text>
       </>,
     );
-    expect(screen.getByText("Supporting copy")).toHaveAttribute("data-color", "subtle");
+    expect(screen.getByText("Supporting copy")).toHaveAttribute(
+      "data-color",
+      "subtle",
+    );
     expect(screen.getByText("Strong copy").tagName).toBe("STRONG");
-    expect(screen.getByText("Strong copy")).toHaveAttribute("data-weight", "bold");
+    expect(screen.getByText("Strong copy")).toHaveAttribute(
+      "data-weight",
+      "bold",
+    );
   });
 });

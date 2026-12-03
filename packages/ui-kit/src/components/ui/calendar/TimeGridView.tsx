@@ -287,68 +287,75 @@ export const TimeGridView = React.forwardRef<HTMLDivElement, TimeGridViewProps>(
                   })}
 
                   <div className="pm-calendar-time-events">
-                    {positionedEvents.map(({ event, width, insetInlineStart }) => {
-                      const segment = eventDaySegment(event, day);
-                      const startMinutes =
-                        segment.start.getHours() * 60 +
-                        segment.start.getMinutes();
-                      const endMinutes = isSameDay(segment.end, day)
-                        ? segment.end.getHours() * 60 + segment.end.getMinutes()
-                        : 1440;
-                      const durationMinutes = endMinutes - startMinutes;
-                      return (
-                        <DraggableEvent
-                          key={event.id}
-                          event={event}
-                          segmentDate={segment.start}
-                          disabled={!enableDragAndDrop || !onEventMove}
-                        >
-                          <button
-                            type="button"
-                            className="pm-calendar-time-event"
-                            style={{
-                              top: `${startMinutes * pixelsPerMinute}px`,
-                              height: `${Math.max(18, durationMinutes * pixelsPerMinute)}px`,
-                              width,
-                              insetInlineStart,
-                            }}
-                            aria-keyshortcuts={
-                              onEventMove
-                                ? "Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown"
-                                : undefined
-                            }
-                            onClick={(clickEvent) => {
-                              clickEvent.stopPropagation();
-                              onEventClick?.(event);
-                            }}
-                            onKeyDown={(keyEvent) => {
-                              if (!onEventMove || !keyEvent.altKey) return;
-                              const step = isRtlCalendarTarget(keyEvent.currentTarget) ? -1 : 1;
-                              const move =
-                                keyEvent.key === "ArrowLeft"
-                                  ? (date: Date) => addDays(date, -step)
-                                  : keyEvent.key === "ArrowRight"
-                                    ? (date: Date) => addDays(date, step)
-                                    : keyEvent.key === "ArrowUp"
-                                      ? (date: Date) => addHours(date, -1)
-                                      : keyEvent.key === "ArrowDown"
-                                        ? (date: Date) => addHours(date, 1)
-                                        : null;
-                              if (!move) return;
-                              keyEvent.preventDefault();
-                              keyEvent.stopPropagation();
-                              onEventMove(
-                                event,
-                                move(event.start),
-                                move(event.end),
-                              );
-                            }}
+                    {positionedEvents.map(
+                      ({ event, width, insetInlineStart }) => {
+                        const segment = eventDaySegment(event, day);
+                        const startMinutes =
+                          segment.start.getHours() * 60 +
+                          segment.start.getMinutes();
+                        const endMinutes = isSameDay(segment.end, day)
+                          ? segment.end.getHours() * 60 +
+                            segment.end.getMinutes()
+                          : 1440;
+                        const durationMinutes = endMinutes - startMinutes;
+                        return (
+                          <DraggableEvent
+                            key={event.id}
+                            event={event}
+                            segmentDate={segment.start}
+                            disabled={!enableDragAndDrop || !onEventMove}
                           >
-                            {renderEvent ? renderEvent(event) : event.title}
-                          </button>
-                        </DraggableEvent>
-                      );
-                    })}
+                            <button
+                              type="button"
+                              className="pm-calendar-time-event"
+                              style={{
+                                top: `${startMinutes * pixelsPerMinute}px`,
+                                height: `${Math.max(18, durationMinutes * pixelsPerMinute)}px`,
+                                width,
+                                insetInlineStart,
+                              }}
+                              aria-keyshortcuts={
+                                onEventMove
+                                  ? "Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown"
+                                  : undefined
+                              }
+                              onClick={(clickEvent) => {
+                                clickEvent.stopPropagation();
+                                onEventClick?.(event);
+                              }}
+                              onKeyDown={(keyEvent) => {
+                                if (!onEventMove || !keyEvent.altKey) return;
+                                const step = isRtlCalendarTarget(
+                                  keyEvent.currentTarget,
+                                )
+                                  ? -1
+                                  : 1;
+                                const move =
+                                  keyEvent.key === "ArrowLeft"
+                                    ? (date: Date) => addDays(date, -step)
+                                    : keyEvent.key === "ArrowRight"
+                                      ? (date: Date) => addDays(date, step)
+                                      : keyEvent.key === "ArrowUp"
+                                        ? (date: Date) => addHours(date, -1)
+                                        : keyEvent.key === "ArrowDown"
+                                          ? (date: Date) => addHours(date, 1)
+                                          : null;
+                                if (!move) return;
+                                keyEvent.preventDefault();
+                                keyEvent.stopPropagation();
+                                onEventMove(
+                                  event,
+                                  move(event.start),
+                                  move(event.end),
+                                );
+                              }}
+                            >
+                              {renderEvent ? renderEvent(event) : event.title}
+                            </button>
+                          </DraggableEvent>
+                        );
+                      },
+                    )}
                   </div>
                 </div>
               );

@@ -1,11 +1,14 @@
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { DemoExtensionHost } from "../../../../demo-support/DemoExtensionHost";
 
 const runtime = {
   renderUi: ({ point }: { point: string }) =>
     point === "content.after" ? (
-      <span aria-label="Extension badge"> + Audit</span>
+      <Typography.Text aria-label="Extension badge" color="inherit" size="sm">
+        {" "}
+        + Audit
+      </Typography.Text>
     ) : null,
 };
 
@@ -14,13 +17,13 @@ export default function ButtonSemanticDefaultDemo() {
   const [extendedCount, setExtendedCount] = React.useState(0);
 
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack gap="md">
+      <Typography.Text as="p" size="sm">
         Button is always the Plugmatica action component. The same public API
         works normally when no runtime contribution is present and becomes
         extension-aware automatically when compiler/runtime context exists.
-      </p>
-      <div className="flex gap-2">
+      </Typography.Text>
+      <Stack direction="row" wrap gap="sm">
         <Button onClick={() => setPlainCount((value) => value + 1)}>
           Local action
         </Button>
@@ -32,10 +35,10 @@ export default function ButtonSemanticDefaultDemo() {
             Save draft
           </Button>
         </DemoExtensionHost>
-      </div>
-      <p role="status">
+      </Stack>
+      <Typography.Text as="p" size="sm" role="status">
         Local: {plainCount}; extension-aware: {extendedCount}.
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

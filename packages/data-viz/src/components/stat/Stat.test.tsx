@@ -1,6 +1,6 @@
 import * as React from "react";
-import { render } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { Stat } from "./Stat";
 
 describe("Stat", () => {
@@ -364,16 +364,201 @@ describe("Stat", () => {
     expect(icon?.getAttribute("style")).toBeNull();
   });
   it("does not round positive fractional progress to zero or incomplete progress to 100%", () => {
-    const { container, rerender } = render(<Stat label="Progress" value={0.4} progress={{ value: 0.4, label: "Complete" }} />);
+    const { container, rerender } = render(
+      <Stat
+        label="Progress"
+        value={0.4}
+        progress={{ value: 0.4, label: "Complete" }}
+      />,
+    );
     expect(container.textContent).toContain("0.4%");
-    rerender(<Stat label="Progress" value={99.8} progress={{ value: 99.8, label: "Complete" }} />);
+    rerender(
+      <Stat
+        label="Progress"
+        value={99.8}
+        progress={{ value: 99.8, label: "Complete" }}
+      />,
+    );
     expect(container.textContent).toContain("99.8%");
-    expect(container.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("99.8");
+    expect(
+      container
+        .querySelector('[role="progressbar"]')
+        ?.getAttribute("aria-valuenow"),
+    ).toBe("99.8");
   });
 
   it("keeps loading aria-busy true when a forwarded attribute attempts to clear it", () => {
-    const { container } = render(<Stat label="Loading" value={0} loading aria-busy={false} />);
-    expect(container.querySelector('[data-slot="stat"]')?.getAttribute("aria-busy")).toBe("true");
+    const { container } = render(
+      <Stat label="Loading" value={0} loading aria-busy={false} />,
+    );
+    expect(
+      container.querySelector('[data-slot="stat"]')?.getAttribute("aria-busy"),
+    ).toBe("true");
+  });
+});
+
+describe("Stat embedded history and drill-down", () => {
+  it("reuses the accessible Sparkline with gaps, baseline and normalized height", () => {
+    const { getByRole, container, rerender, queryByRole } = render(
+      <Stat
+        label="Orders"
+        value={18}
+        sparkline={{
+          values: [1, 3, null, 4, 8],
+          label: "Orders over five days",
+          tone: "success",
+          variant: "area",
+          baseline: 3,
+          height: 48,
+        }}
+      />,
+    );
+    expect(getByRole("img", { name: "Orders over five days" })).toBeTruthy();
+    expect(
+      container.querySelectorAll(".pm-data-viz-sparkline-line"),
+    ).toHaveLength(2);
+    expect(
+      container.querySelector(".pm-data-viz-sparkline-baseline"),
+    ).not.toBeNull();
+    expect(
+      container.querySelector<HTMLElement>('[data-slot="data-viz-sparkline"]')
+        ?.style.height,
+    ).toBe("48px");
+    rerender(
+      <Stat
+        label="Orders"
+        value={18}
+        loading
+        sparkline={{
+          values: [1, 3],
+          label: "Orders over five days",
+          height: 48,
+        }}
+      />,
+    );
+    expect(queryByRole("img")).toBeNull();
+    expect(
+      container.querySelector<HTMLElement>(
+        ".pm-data-viz-stat-skeleton-sparkline",
+      )?.parentElement?.style.height,
+    ).toBe("48px");
   });
 
+  it("activates the native drill-down button and non-interactive card content exactly once", () => {
+    const activate = vi.fn();
+    const secondary = vi.fn();
+    const { getByRole, getByText, container, rerender } = render(
+      <Stat
+        label="Orders"
+        value={18}
+        variant="panel"
+        action={{ label: "View orders", onSelect: activate }}
+        footer={<button onClick={secondary}>Refresh</button>}
+      />,
+    );
+    fireEvent.click(getByText("Orders"));
+    expect(activate).toHaveBeenCalledTimes(1);
+    fireEvent.click(getByRole("button", { name: "View orders" }));
+    expect(activate).toHaveBeenCalledTimes(2);
+    fireEvent.click(getByRole("button", { name: "Refresh" }));
+    expect(secondary).toHaveBeenCalledTimes(1);
+    expect(activate).toHaveBeenCalledTimes(2);
+    expect(
+      container.querySelector('[data-slot="stat"]')?.getAttribute("role"),
+    ).toBeNull();
+    rerender(
+      <Stat
+        label="Orders"
+        value={18}
+        action={{ label: "View orders", onSelect: activate, disabled: true }}
+      />,
+    );
+    expect(
+      (getByRole("button", { name: "View orders" }) as HTMLButtonElement)
+        .disabled,
+    ).toBe(true);
+    fireEvent.click(getByText("Orders"));
+    expect(activate).toHaveBeenCalledTimes(2);
+    rerender(
+      <Stat
+        label="Orders"
+        value={18}
+        action={{ label: "View orders", onSelect: activate }}
+        loading
+        footer="Updated just now"
+      />,
+    );
+    fireEvent.click(getByText("Orders"));
+    expect(activate).toHaveBeenCalledTimes(2);
+    expect(
+      container.querySelector(".pm-data-viz-stat-skeleton-action"),
+    ).not.toBeNull();
+    expect(
+      container.querySelector(".pm-data-viz-stat-skeleton-footer"),
+    ).not.toBeNull();
+  });
+});
+
+it("embeds one compact sparkline beside the value and preserves its loading height", () => {
+  const series = {
+    values: [1, null, 3],
+    label: "Orders history",
+    placement: "inline" as const,
+    connectMissing: true,
+  };
+  const { container, getByRole, queryByRole, rerender } = render(
+    <Stat label="Orders" value={18} sparkline={series} />,
+  );
+  const group = container.querySelector(
+    ".pm-data-viz-stat-value-with-sparkline",
+  );
+  expect(group?.contains(getByRole("img", { name: "Orders history" }))).toBe(
+    true,
+  );
+  expect(group?.querySelectorAll(".pm-data-viz-sparkline-line")).toHaveLength(
+    1,
+  );
+  expect(group?.querySelector(".pm-data-viz-sparkline-end")).toBeNull();
+  rerender(
+    <Stat
+      label="Orders"
+      value={18}
+      trend={{ value: "+7%", direction: "up" }}
+      sparkline={{ ...series, height: 20, showEndPoint: true }}
+    />,
+  );
+  expect(
+    group
+      ?.querySelector(".pm-data-viz-stat-inline-metric")
+      ?.contains(group?.querySelector(".pm-data-viz-stat-trend") ?? null),
+  ).toBe(true);
+  expect(
+    group?.querySelector<HTMLElement>('[data-size="sm"]')?.style.height,
+  ).toBe("20px");
+  expect(group?.querySelector(".pm-data-viz-sparkline-end")).not.toBeNull();
+  rerender(<Stat label="Orders" value={18} sparkline={series} />);
+  expect(
+    group?.querySelector<HTMLElement>('[data-size="sm"]')?.style.height,
+  ).toBe("28px");
+  rerender(<Stat label="Orders" value={18} sparkline={series} loading />);
+  expect(queryByRole("img")).toBeNull();
+  expect(
+    container.querySelector<HTMLElement>(".pm-data-viz-stat-skeleton-sparkline")
+      ?.parentElement?.style.height,
+  ).toBe("28px");
+  rerender(
+    <Stat
+      label="Orders"
+      value={18}
+      sparkline={{ ...series, placement: "below" }}
+    />,
+  );
+  expect(
+    container.querySelector(".pm-data-viz-stat-value-with-sparkline"),
+  ).toBeNull();
+  expect(
+    container.querySelector<HTMLElement>('[data-slot="data-viz-sparkline"]')
+      ?.style.height,
+  ).toBe("32px");
+  expect(container.querySelector(".pm-data-viz-sparkline-end")).not.toBeNull();
 });

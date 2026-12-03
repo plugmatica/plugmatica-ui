@@ -81,30 +81,56 @@ describe("Transfer", () => {
   it("preserves controlled keys that have not arrived in the current data source", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Transfer dataSource={dataSource} value={["remote-key"]} onValueChange={onValueChange} />);
+    render(
+      <Transfer
+        dataSource={dataSource}
+        value={["remote-key"]}
+        onValueChange={onValueChange}
+      />,
+    );
     await user.click(screen.getByRole("checkbox", { name: "Item 1" }));
-    await user.click(screen.getByRole("button", { name: "Move selected items to Target" }));
+    await user.click(
+      screen.getByRole("button", { name: "Move selected items to Target" }),
+    );
     expect(onValueChange).toHaveBeenCalledWith(["1", "remote-key"]);
   });
 
   it("never moves a newly disabled item from a stale checked selection", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    const items = [{ key: "a", title: "Editable" }, { key: "b", title: "Other" }];
-    const { rerender } = render(<Transfer dataSource={items} onValueChange={onValueChange} />);
+    const items = [
+      { key: "a", title: "Editable" },
+      { key: "b", title: "Other" },
+    ];
+    const { rerender } = render(
+      <Transfer dataSource={items} onValueChange={onValueChange} />,
+    );
     await user.click(screen.getByRole("checkbox", { name: "Editable" }));
-    rerender(<Transfer dataSource={[{ ...items[0], disabled: true }, items[1]]} onValueChange={onValueChange} />);
+    rerender(
+      <Transfer
+        dataSource={[{ ...items[0], disabled: true }, items[1]]}
+        onValueChange={onValueChange}
+      />,
+    );
     expect(screen.getByRole("checkbox", { name: "Editable" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Move selected items to Target" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Move selected items to Target" }),
+    ).toBeDisabled();
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
   it("keeps preselected disabled target items but prevents moving them", () => {
     render(<Transfer dataSource={dataSource} defaultValue={["3"]} />);
     const target = screen.getByRole("group", { name: "Target" });
-    expect(target).toContainElement(screen.getByRole("checkbox", { name: "Disabled item" }));
-    expect(screen.getByRole("checkbox", { name: "Disabled item" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Move selected items to Source" })).toBeDisabled();
+    expect(target).toContainElement(
+      screen.getByRole("checkbox", { name: "Disabled item" }),
+    );
+    expect(
+      screen.getByRole("checkbox", { name: "Disabled item" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Move selected items to Source" }),
+    ).toBeDisabled();
   });
 
   it("renders explicit empty states for either panel", () => {

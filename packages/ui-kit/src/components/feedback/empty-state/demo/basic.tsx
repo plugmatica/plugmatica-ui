@@ -1,4 +1,11 @@
-import { EmptyState, Icons } from "@plugmatica/ui-kit";
+import {
+  EmptyState,
+  Icons,
+  Stack,
+  Typography,
+  List,
+  Checkbox,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const sampleItems = [
@@ -8,37 +15,43 @@ const sampleItems = [
 
 const App = () => {
   const [archivedOnly, setArchivedOnly] = React.useState(true);
-  const visibleItems = sampleItems.filter((item) => !archivedOnly || item.archived);
+  const visibleItems = sampleItems.filter(
+    (item) => !archivedOnly || item.archived,
+  );
 
   return (
-    <div className="grid gap-3">
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={archivedOnly}
-          onChange={(event) => setArchivedOnly(event.currentTarget.checked)}
-        />
-        Archived items only
-      </label>
-      <p role="status" className="text-sm">
-        {visibleItems.length} {visibleItems.length === 1 ? "item" : "items"} match the current filter.
-      </p>
+    <Stack gap="md">
+      <Checkbox
+        label="Archived items only"
+        checked={archivedOnly}
+        onCheckedChange={(checked) => setArchivedOnly(checked === true)}
+      />
+      <Typography.Text as="p" role="status" size="sm">
+        {visibleItems.length} {visibleItems.length === 1 ? "item" : "items"}{" "}
+        match the current filter.
+      </Typography.Text>
       {visibleItems.length === 0 ? (
         <EmptyState
           icon={<Icons.Search aria-hidden="true" />}
           title="No archived items"
           description="Clear the archived-only filter to show the available sample items."
-          actions={[{ key: "clear-filter", label: "Clear filter", variant: "outlined" }]}
+          actions={[
+            { key: "clear-filter", label: "Clear filter", variant: "outlined" },
+          ]}
           onAction={(action) => {
             if (action.key === "clear-filter") setArchivedOnly(false);
           }}
         />
       ) : (
-        <ul className="list-disc pl-6">
-          {visibleItems.map((item) => <li key={item.id}>{item.name}</li>)}
-        </ul>
+        <List
+          density="compact"
+          items={visibleItems.map((item) => ({
+            id: item.id,
+            title: item.name,
+          }))}
+        />
       )}
-    </div>
+    </Stack>
   );
 };
 

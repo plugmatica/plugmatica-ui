@@ -19,9 +19,11 @@ The `RadioGroup` component is used when users need to select exactly one option 
 - **Labels & Descriptions**: A `label` names the radio, and a visible `description` is automatically connected through `aria-describedby`. An explicit `aria-describedby` is preserved and combined with the generated description ID.
 - **Orientation**: The Radix `orientation` prop controls arrow-key navigation. The supplied `.pm-radio-group` layout is vertical; horizontal visual arrangement requires a consumer layout override, not just `orientation`.
 
+Use `Stack` to arrange a group and its feedback. With `Form`, register the control through `Form.Radio` and read the validated values from `onSubmit`. A standalone named `RadioGroup` also supports native HTML form submission.
+
 ### Examples
 
-{{ src: "ui/radio/demo/basic" title: "Uncontrolled Form Submission" description: "Use a named, uncontrolled RadioGroup in a native form and display the submitted selection locally." }}
+{{ src: "ui/radio/demo/basic" title: "Form submission" description: "Use Form.Radio with typed form defaults and display the submitted selection locally." }}
 {{ src: "ui/radio/demo/states" title: "Controlled and Disabled States" description: "Change a controlled choice, compare a permanently unavailable item, and toggle the whole group's disabled state." }}
 {{ src: "ui/radio/demo/with-description" title: "Accessible help and RTL layout" description: "Combine external and visible help text, then switch a narrow example between LTR and RTL." }}
 

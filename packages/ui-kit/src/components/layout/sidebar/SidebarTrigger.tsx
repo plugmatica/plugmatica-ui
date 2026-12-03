@@ -8,10 +8,8 @@ import { useUiI18n } from "../../../i18n";
 import { Button, type ButtonProps } from "../../ui/button/Button";
 import { useSidebar } from "./SidebarProvider";
 
-export interface SidebarTriggerProps extends Omit<
-  ButtonProps,
-  "children" | "leading" | "type"
-> {}
+export interface SidebarTriggerProps
+  extends Omit<ButtonProps, "children" | "leading" | "type"> {}
 
 /** Icon button that toggles the sidebar. @public */
 export function SidebarTrigger({

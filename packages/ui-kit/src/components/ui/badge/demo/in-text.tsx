@@ -1,12 +1,11 @@
-import { Badge } from "@plugmatica/ui-kit";
+import { Badge, Typography } from "@plugmatica/ui-kit";
 import type React from "react";
 
 const App: React.FC = () => (
-  <span className="text-sm text-muted-foreground space-x-2">
-    <span>Current plan:</span>
-    <Badge>Pro</Badge>
+  <Typography.Text as="p" size="sm" color="muted">
+    Current plan: <Badge>Pro</Badge>{" "}
     <Badge variant="outline">Billed monthly</Badge>
-  </span>
+  </Typography.Text>
 );
 
 export default App;

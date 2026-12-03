@@ -9,15 +9,21 @@ import NarrowDemo from "./demo/narrow";
 describe("PageHeader live documentation demos", () => {
   it("renders the canonical basic page title without an action region", () => {
     const { container } = render(<BasicDemo />);
-    expect(screen.getByRole("heading", { name: "Customers", level: 1 })).toBeInTheDocument();
-    expect(container.querySelector('[data-pm-extension-point="actions"]')).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Customers", level: 1 }),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('[data-pm-extension-point="actions"]'),
+    ).toBeNull();
   });
 
   it("adds and resets local sample records through semantic owner actions", async () => {
     const user = userEvent.setup();
     render(<ActionsDemo />);
     expect(screen.getByRole("status")).toHaveTextContent("Showing 2 of 2");
-    await user.click(screen.getByRole("button", { name: "Add sample customer" }));
+    await user.click(
+      screen.getByRole("button", { name: "Add sample customer" }),
+    );
     expect(screen.getByRole("status")).toHaveTextContent("Showing 3 of 3");
     expect(screen.getByText(/Sample customer 3/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Reset sample" }));
@@ -26,29 +32,42 @@ describe("PageHeader live documentation demos", () => {
   });
 
   it("filters owner-defined records with a labelled actionContent control", async () => {
-    const user = userEvent.setup();
     render(<ActionsDemo />);
-    await user.selectOptions(screen.getByLabelText("Show customers"), "active");
+    fireEvent.click(screen.getByRole("combobox", { name: "Show customers" }));
+    fireEvent.click(
+      await screen.findByRole("option", { name: "Active customers" }),
+    );
     expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 2");
     expect(screen.queryByText(/Ridgeway/)).toBeNull();
-    await user.selectOptions(screen.getByLabelText("Show customers"), "all");
+    fireEvent.click(screen.getByRole("combobox", { name: "Show customers" }));
+    fireEvent.click(
+      await screen.findByRole("option", { name: "All customers" }),
+    );
     expect(screen.getByText(/Ridgeway/)).toBeInTheDocument();
   });
 
   it("resizes the narrow preview with its labelled range control", () => {
     render(<NarrowDemo />);
-    const slider = screen.getByRole("slider", { name: /Preview container width/ });
-    fireEvent.change(slider, { target: { value: "600" } });
+    const slider = screen.getByRole("slider", {
+      name: /Preview container width/,
+    });
+    fireEvent.keyDown(slider, { key: "End" });
+    for (let step = 0; step < 32; step++)
+      fireEvent.keyDown(slider, { key: "ArrowLeft" });
     expect(screen.getByRole("status")).toHaveTextContent("600 px");
-    expect(slider).toHaveValue("600");
+    expect(slider).toHaveAttribute("aria-valuenow", "600");
   });
 
   it("uses the semantic action lifecycle to change preview width", async () => {
     const user = userEvent.setup();
     render(<NarrowDemo />);
-    await user.click(screen.getByRole("button", { name: "Use expanded preview" }));
+    await user.click(
+      screen.getByRole("button", { name: "Use expanded preview" }),
+    );
     expect(screen.getByRole("status")).toHaveTextContent("760 px");
-    await user.click(screen.getByRole("button", { name: "Use compact preview" }));
+    await user.click(
+      screen.getByRole("button", { name: "Use compact preview" }),
+    );
     expect(screen.getByRole("status")).toHaveTextContent("305 px");
   });
 });

@@ -83,12 +83,24 @@ describe("TimePicker off-step persistence and range interactions", () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
     const { rerender } = render(
-      <TimePicker value="09:10" minuteStep={15} onValueChange={onValueChange} aria-label="Existing appointment" />,
+      <TimePicker
+        value="09:10"
+        minuteStep={15}
+        onValueChange={onValueChange}
+        aria-label="Existing appointment"
+      />,
     );
-    const trigger = screen.getByRole("combobox", { name: "Existing appointment" });
+    const trigger = screen.getByRole("combobox", {
+      name: "Existing appointment",
+    });
     expect(trigger).toHaveTextContent("09:10");
     rerender(
-      <TimePicker value="09:10" minuteStep={30} onValueChange={onValueChange} aria-label="Existing appointment" />,
+      <TimePicker
+        value="09:10"
+        minuteStep={30}
+        onValueChange={onValueChange}
+        aria-label="Existing appointment"
+      />,
     );
     expect(trigger).toHaveTextContent("09:10");
     await user.click(trigger);
@@ -99,9 +111,19 @@ describe("TimePicker off-step persistence and range interactions", () => {
 
   it("does not manufacture options for malformed legacy values", async () => {
     const user = userEvent.setup();
-    render(<TimePicker value="25:99" minuteStep={30} aria-label="Malformed old value" />);
-    await user.click(screen.getByRole("combobox", { name: "Malformed old value" }));
-    expect(screen.queryByRole("option", { name: "25:99" })).not.toBeInTheDocument();
+    render(
+      <TimePicker
+        value="25:99"
+        minuteStep={30}
+        aria-label="Malformed old value"
+      />,
+    );
+    await user.click(
+      screen.getByRole("combobox", { name: "Malformed old value" }),
+    );
+    expect(
+      screen.queryByRole("option", { name: "25:99" }),
+    ).not.toBeInTheDocument();
   });
 
   it("updates one range endpoint while preserving the other and names both fields", async () => {
@@ -116,7 +138,9 @@ describe("TimePicker off-step persistence and range interactions", () => {
       />,
     );
     const start = screen.getByRole("combobox", { name: "Work starts" });
-    expect(screen.getByRole("combobox", { name: "Work ends" })).toHaveTextContent("17:00");
+    expect(
+      screen.getByRole("combobox", { name: "Work ends" }),
+    ).toHaveTextContent("17:00");
     await user.click(start);
     await user.click(screen.getByRole("option", { name: "09:00" }));
     expect(onValueChange).toHaveBeenCalledWith(["09:00", "17:00"]);

@@ -38,7 +38,12 @@ export function advancedFilterFn<TData>(
   row: Row<TData>,
   id: string,
   filterValue:
-    AdvancedFilterValue | string | number | boolean | null | undefined,
+    | AdvancedFilterValue
+    | string
+    | number
+    | boolean
+    | null
+    | undefined,
 ): boolean {
   const normalizedFilter =
     filterValue != null &&
@@ -52,8 +57,10 @@ export function advancedFilterFn<TData>(
   const rowValue = row.getValue(id);
   const stringRowValue = rowValue == null ? "" : String(rowValue).toLowerCase();
   const stringFilterValue = String(value).toLowerCase();
-  const rowNumber = rowValue == null || rowValue === "" ? NaN : Number(rowValue);
-  const filterNumber = typeof value === "string" && !value.trim() ? NaN : Number(value);
+  const rowNumber =
+    rowValue == null || rowValue === "" ? NaN : Number(rowValue);
+  const filterNumber =
+    typeof value === "string" && !value.trim() ? NaN : Number(value);
 
   switch (operator) {
     case "contains":
@@ -65,9 +72,17 @@ export function advancedFilterFn<TData>(
     case "endsWith":
       return stringRowValue.endsWith(stringFilterValue);
     case "gt":
-      return Number.isFinite(rowNumber) && Number.isFinite(filterNumber) && rowNumber > filterNumber;
+      return (
+        Number.isFinite(rowNumber) &&
+        Number.isFinite(filterNumber) &&
+        rowNumber > filterNumber
+      );
     case "lt":
-      return Number.isFinite(rowNumber) && Number.isFinite(filterNumber) && rowNumber < filterNumber;
+      return (
+        Number.isFinite(rowNumber) &&
+        Number.isFinite(filterNumber) &&
+        rowNumber < filterNumber
+      );
     default:
       return true;
   }
@@ -76,14 +91,18 @@ export function advancedFilterFn<TData>(
 /** Present a scalar or advanced-filter draft without leaking [object Object]. */
 export function getDataTableFilterRowText(filterValue: unknown): string {
   if (filterValue == null || Array.isArray(filterValue)) return "";
-  const value = typeof filterValue === "object"
-    ? (filterValue as AdvancedFilterValue).value
-    : filterValue;
+  const value =
+    typeof filterValue === "object"
+      ? (filterValue as AdvancedFilterValue).value
+      : filterValue;
   return value == null ? "" : String(value);
 }
 
 /** Preserve an active advanced operator while editing its persistent filter row. */
-export function updateDataTableFilterRowValue(previous: unknown, value: string): unknown {
+export function updateDataTableFilterRowValue(
+  previous: unknown,
+  value: string,
+): unknown {
   if (previous && typeof previous === "object" && !Array.isArray(previous)) {
     return value.trim() ? { ...previous, value } : undefined;
   }

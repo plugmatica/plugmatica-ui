@@ -4,15 +4,23 @@ import { cn } from "../../../foundations/lib/cn";
 import { resolveElementDirection } from "../../../foundations/lib/resolveDirection";
 import { getHorizontalShadowVisibility } from "./scrollAreaShadows";
 
-export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<
-  typeof ScrollAreaPrimitive.Root
-> {
+export interface ScrollAreaProps
+  extends React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root> {
   /** Axis or axes along which the component lays out or scrolls content. */
   orientation?: "vertical" | "horizontal" | "both";
   /** Controls whether scrollbars appear automatically or remain hidden. */
   visibility?: "auto" | "hidden";
   /** Shows an edge shadow to indicate additional scrollable content when true. */
   showShadow?: boolean;
+  /** Explicit width, capped by the available inline space (numbers are CSS pixels). */
+  width?: React.CSSProperties["width"];
+  /** Explicit height (numbers are CSS pixels); bounds vertical scrolling. */
+  height?: React.CSSProperties["height"];
+  /** Accessibility attributes for the actual scrollable viewport, not the outer root. */
+  viewportProps?: Pick<
+    React.HTMLAttributes<HTMLDivElement>,
+    "tabIndex" | "role" | "aria-label" | "aria-labelledby" | "aria-describedby"
+  >;
 }
 
 export const ScrollArea = React.forwardRef<
@@ -27,6 +35,10 @@ export const ScrollArea = React.forwardRef<
       orientation = "vertical",
       visibility = "auto",
       showShadow = false,
+      width,
+      height,
+      viewportProps,
+      style,
       ...props
     },
     ref,
@@ -123,7 +135,11 @@ export const ScrollArea = React.forwardRef<
       <ScrollAreaPrimitive.Root
         ref={ref}
         className={cn("pm-scroll-area", className)}
+        data-orientation={orientation}
         dir={dir}
+        style={
+          width == null && height == null ? style : { width, height, ...style }
+        }
         {...props}
       >
         {showShadow && hasVertical ? (
@@ -148,6 +164,7 @@ export const ScrollArea = React.forwardRef<
         <ScrollAreaPrimitive.Viewport
           ref={viewportRef}
           className="pm-scroll-area-viewport"
+          {...viewportProps}
           onScroll={showShadow ? handleScroll : undefined}
         >
           {children}

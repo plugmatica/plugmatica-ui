@@ -1,6 +1,8 @@
 @layer components {
   .pm-page-header {
     display: flex;
+    box-sizing: border-box;
+    inline-size: 100%;
     min-width: 0;
     align-items: flex-start;
     justify-content: space-between;
@@ -35,8 +37,65 @@
   }
 
   .pm-page-header-actions {
+    min-inline-size: 0;
     max-width: 100%;
     margin-inline-start: auto;
+  }
+
+  .pm-page-header-actions > .pm-stack {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :is(
+    .pm-page-header-actions > .pm-btn,
+    .pm-page-header-actions > .pm-stack > .pm-btn
+  ):not([data-icon-only]) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    height: auto;
+    min-height: var(--pm-btn-height-md);
+    white-space: normal;
+    line-height: var(--pm-leading-base);
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])
+    .pm-btn-label {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="sm"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="md"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  :is(
+      .pm-page-header-actions > .pm-btn,
+      .pm-page-header-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="lg"] {
+    min-height: var(--pm-btn-height-compact-lg);
   }
 
   @container pm-page-header (max-width: 40rem) {
@@ -57,7 +116,6 @@
       width: 100%;
       max-width: 100%;
       height: auto;
-      min-height: var(--pm-control-height-md);
       justify-content: center;
       white-space: normal;
       text-align: center;

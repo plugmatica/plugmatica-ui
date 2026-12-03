@@ -16,14 +16,18 @@ import {
 } from "../spatial/SpatialExtensionGrid";
 
 export type CardVariant =
-  "default" | "outline" | "subtle" | "ghost" | "elevated" | "panel";
+  | "default"
+  | "outline"
+  | "subtle"
+  | "ghost"
+  | "elevated"
+  | "panel";
 export type CardDensity = "compact" | "default" | "relaxed";
 export type CardDividers = "none" | "header" | "footer" | "both";
 export type CardContentInset = "default" | "none";
 
 export interface CardProps
-  extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title">,
     SemanticExtensionProps {
   /** Visual variant used to render the card. */
   variant?: CardVariant;

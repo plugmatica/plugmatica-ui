@@ -3,7 +3,13 @@ import * as React from "react";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { useInheritedDirection } from "../../../foundations/lib/useInheritedDirection";
 import { useUiI18n } from "../../../i18n";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "../../overlay/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "../../overlay/dropdown-menu";
 import { readTabOverflow, revealTab, scrollTabs } from "./tabOverflow";
 import {
   ExtensionOwnerProvider,
@@ -28,8 +34,7 @@ export interface TabItem {
 }
 
 export interface TabsProps
-  extends
-    Omit<
+  extends Omit<
       React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root>,
       "children" | "onValueChange"
     >,
@@ -103,26 +108,43 @@ export const Tabs = React.forwardRef<
   const direction = useInheritedDirection(root, dir);
   const horizontal = props.orientation !== "vertical";
   const shellRef = React.useRef<HTMLDivElement>(null);
-  const listRef = React.useRef<React.ElementRef<typeof TabsPrimitive.List>>(null);
-  const [overflow, setOverflow] = React.useState({ visible: false, before: false, after: false });
+  const listRef =
+    React.useRef<React.ElementRef<typeof TabsPrimitive.List>>(null);
+  const [overflow, setOverflow] = React.useState({
+    visible: false,
+    before: false,
+    after: false,
+  });
   const measure = React.useCallback(() => {
-    const shell = shellRef.current, list = listRef.current;
+    const shell = shellRef.current,
+      list = listRef.current;
     if (!shell || !list) return;
     const next = readTabOverflow(shell, list);
-    setOverflow(previous => previous.visible === next.visible && previous.before === next.before && previous.after === next.after ? previous : next);
+    setOverflow((previous) =>
+      previous.visible === next.visible &&
+      previous.before === next.before &&
+      previous.after === next.after
+        ? previous
+        : next,
+    );
   }, []);
   const revealActive = React.useCallback(() => {
     const list = listRef.current;
-    if (horizontal && list) revealTab(list, list.querySelector('[role="tab"][data-state="active"]'));
+    if (horizontal && list)
+      revealTab(list, list.querySelector('[role="tab"][data-state="active"]'));
   }, [horizontal]);
   React.useLayoutEffect(() => {
-    const shell = shellRef.current, list = listRef.current;
+    const shell = shellRef.current,
+      list = listRef.current;
     if (!horizontal || !shell || !list) return;
     measure();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(() => {
-      measure();
-      revealActive();
-    });
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(() => {
+            measure();
+            revealActive();
+          });
     observer?.observe(shell);
     observer?.observe(list);
     for (const trigger of Array.from(list.children)) observer?.observe(trigger);
@@ -132,7 +154,14 @@ export const Tabs = React.forwardRef<
     if (!horizontal) return;
     revealActive();
     measure();
-  }, [horizontal, model.value, direction, overflow.visible, revealActive, measure]);
+  }, [
+    horizontal,
+    model.value,
+    direction,
+    overflow.visible,
+    revealActive,
+    measure,
+  ]);
   const list = (
     <TabsPrimitive.List
       ref={listRef}
@@ -142,13 +171,24 @@ export const Tabs = React.forwardRef<
       aria-label={tabListAriaLabel}
       aria-labelledby={tabListAriaLabelledBy}
       onScroll={horizontal ? measure : undefined}
-      onFocusCapture={horizontal ? (event) => {
-        const target = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]');
-        if (listRef.current) revealTab(listRef.current, target);
-      } : undefined}
+      onFocusCapture={
+        horizontal
+          ? (event) => {
+              const target = (event.target as HTMLElement).closest<HTMLElement>(
+                '[role="tab"]',
+              );
+              if (listRef.current) revealTab(listRef.current, target);
+            }
+          : undefined
+      }
     >
       {model.items.map((item) => (
-        <TabsPrimitive.Trigger key={item.key} value={item.key} disabled={item.disabled} className="pm-tabs-trigger">
+        <TabsPrimitive.Trigger
+          key={item.key}
+          value={item.key}
+          disabled={item.disabled}
+          className="pm-tabs-trigger"
+        >
           {item.label}
         </TabsPrimitive.Trigger>
       ))}
@@ -173,30 +213,61 @@ export const Tabs = React.forwardRef<
         {model.loading ? <ExtensionLoadingState /> : null}
         {model.error ? <ExtensionErrorState error={model.error} /> : null}
         {horizontal ? (
-          <div ref={shellRef} className="pm-tabs-strip" data-overflow={overflow.visible ? "true" : undefined}>
+          <div
+            ref={shellRef}
+            className="pm-tabs-strip"
+            data-overflow={overflow.visible ? "true" : undefined}
+          >
             {overflow.visible && (
-              <button type="button" className="pm-tabs-scroll-control" aria-label={t("tabs.scrollPrevious")}
-                aria-disabled={!overflow.before} onClick={() => overflow.before && scroll(-1)}>
-                <ChevronLeft aria-hidden="true" className="pm-tabs-scroll-chevron" />
+              <button
+                type="button"
+                className="pm-tabs-scroll-control"
+                aria-label={t("tabs.scrollPrevious")}
+                aria-disabled={!overflow.before}
+                onClick={() => overflow.before && scroll(-1)}
+              >
+                <ChevronLeft
+                  aria-hidden="true"
+                  className="pm-tabs-scroll-chevron"
+                />
               </button>
             )}
             {list}
             {overflow.visible && (
               <>
-                <button type="button" className="pm-tabs-scroll-control" aria-label={t("tabs.scrollNext")}
-                  aria-disabled={!overflow.after} onClick={() => overflow.after && scroll(1)}>
-                  <ChevronRight aria-hidden="true" className="pm-tabs-scroll-chevron" />
+                <button
+                  type="button"
+                  className="pm-tabs-scroll-control"
+                  aria-label={t("tabs.scrollNext")}
+                  aria-disabled={!overflow.after}
+                  onClick={() => overflow.after && scroll(1)}
+                >
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="pm-tabs-scroll-chevron"
+                  />
                 </button>
                 <DropdownMenu dir={direction}>
                   <DropdownMenuTrigger asChild>
-                    <button type="button" className="pm-tabs-scroll-control" aria-label={t("tabs.more")}>
+                    <button
+                      type="button"
+                      className="pm-tabs-scroll-control"
+                      aria-label={t("tabs.more")}
+                    >
                       <MoreHorizontal aria-hidden="true" />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuRadioGroup value={model.value} onValueChange={(next) => void model.select(next)}>
-                      {model.items.map(item => (
-                        <DropdownMenuRadioItem key={item.key} value={item.key} disabled={item.disabled}>
+                    <DropdownMenuRadioGroup
+                      value={model.value}
+                      onValueChange={(next) => void model.select(next)}
+                    >
+                      {model.items.map((item) => (
+                        <DropdownMenuRadioItem
+                          key={item.key}
+                          value={item.key}
+                          disabled={item.disabled}
+                        >
                           {item.label}
                         </DropdownMenuRadioItem>
                       ))}
@@ -206,7 +277,9 @@ export const Tabs = React.forwardRef<
               </>
             )}
           </div>
-        ) : list}
+        ) : (
+          list
+        )}
         {model.scope.render("actions", model.payload)}
         {model.scope.render("content.before", model.payload)}
         {model.items.map((item) => (

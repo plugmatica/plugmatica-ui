@@ -60,7 +60,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({
   });
 
   // Invalid consumer lengths must not reach Array.from or focus an absent cell.
-  const slotCount = Number.isFinite(length) ? Math.max(1, Math.floor(length)) : 6;
+  const slotCount = Number.isFinite(length)
+    ? Math.max(1, Math.floor(length))
+    : 6;
   const current = String(otp ?? "").slice(0, slotCount);
   const chars = Array.from({ length: slotCount }, (_, i) => current[i] ?? "");
 
@@ -181,7 +183,9 @@ export const OtpInput: React.FC<OtpInputProps> = ({
       role="group"
       aria-label={effectiveAriaLabel}
     >
-      {name ? <input type="hidden" name={name} value={current} disabled={disabled} /> : null}
+      {name ? (
+        <input type="hidden" name={name} value={current} disabled={disabled} />
+      ) : null}
 
       {chars.map((ch, i) => (
         <Input

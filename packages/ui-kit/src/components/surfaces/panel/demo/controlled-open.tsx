@@ -1,4 +1,4 @@
-import { Checkbox, Panel } from "@plugmatica/ui-kit";
+import { Typography, Stack, Checkbox, Panel } from "@plugmatica/ui-kit";
 import { useMemo, useState } from "react";
 import {
   DemoExtensionHost,
@@ -23,11 +23,11 @@ export default function PanelControlledOpenDemo() {
     [blocked],
   );
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack gap="md">
+      <Typography.Text as="p">
         Close retains the heading and exposes Open. Both controls pass through
         the same operation lifecycle.
-      </p>
+      </Typography.Text>
       <Checkbox
         checked={blocked}
         onCheckedChange={(checked) => setBlocked(checked === true)}
@@ -40,10 +40,12 @@ export default function PanelControlledOpenDemo() {
           open={open}
           onOpenChange={setOpen}
         >
-          <p>Contextual activity content.</p>
+          <Typography.Text as="p">Contextual activity content.</Typography.Text>
         </Panel>
       </DemoExtensionHost>
-      <p role="status">{status}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {status}
+      </Typography.Text>
+    </Stack>
   );
 }

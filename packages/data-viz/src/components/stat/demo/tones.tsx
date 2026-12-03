@@ -1,14 +1,9 @@
+import { Grid } from "@plugmatica/ui-kit";
 import { Stat } from "@plugmatica/data-viz";
 
 export default function StatTonesDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid layout="auto-fit" minItemWidth={190} gap="lg">
       <Stat
         label="Backlog"
         value={63}
@@ -63,6 +58,6 @@ export default function StatTonesDemo() {
         status={{ label: "Action", tone: "danger" }}
         supportingText="Loads outside SLA"
       />
-    </div>
+    </Grid>
   );
 }

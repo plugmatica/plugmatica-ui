@@ -12,7 +12,7 @@ Number Range provides a pair of inputs for selecting a minimum and maximum value
 - For price filters.
 - To define any numerical range (e.g. dimensions, quantity).
 
-The two fields each have +/- steppers and commit their typed values on blur or Enter. The first is limited by the current maximum; the second is limited by the current minimum. A group-level `aria-label` supplies contextual names for both inputs. The `min` and `max` props set hard limits. For very narrow containers, both input wrappers shrink; avoid placing this two-field control in an extremely narrow icon-only slot.
+The two fields each have +/- steppers and commit their typed values on blur or Enter. The first is limited by the current maximum; the second is limited by the current minimum. A group-level `aria-label` supplies contextual names for both inputs. The `min` and `max` props set hard limits. When the containing range is 16rem wide or narrower, the component stacks the minimum and maximum fields with the separator between them. This preserves space for the editable numbers and both steppers without caller styling. At wider sizes, the fields share a row.
 
 ### Examples
 

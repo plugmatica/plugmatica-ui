@@ -8,9 +8,15 @@ import { Button } from "../components/ui/button/Button";
 const nativeRequire = createRequire(import.meta.url);
 // Testing Library may be installed under a different pnpm virtual store from
 // the package-local react-dom. Its CJS renderer controls the hook dispatcher.
-const testingLibraryRequire = createRequire(nativeRequire.resolve("@testing-library/react"));
-const rendererRequire = createRequire(testingLibraryRequire.resolve("react-dom/client"));
-const testingLibraryClient = testingLibraryRequire("react-dom/client") as typeof import("react-dom/client");
+const testingLibraryRequire = createRequire(
+  nativeRequire.resolve("@testing-library/react"),
+);
+const rendererRequire = createRequire(
+  testingLibraryRequire.resolve("react-dom/client"),
+);
+const testingLibraryClient = testingLibraryRequire(
+  "react-dom/client",
+) as typeof import("react-dom/client");
 
 function HookProbe() {
   const [count, setCount] = React.useState(0);
@@ -36,10 +42,18 @@ describe("UI Kit React renderer identity", () => {
 
   it("shares the React 19 internal hook dispatcher with native requires", () => {
     const rendererReact = rendererRequire("react") as typeof React;
-    const internalsKey = "__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE";
-    const sourceInternals = (React as unknown as Record<string, unknown>)[internalsKey];
-    const nativeInternals = (rendererReact as unknown as Record<string, unknown>)[internalsKey];
-    expect(sourceInternals, "React's dispatcher object differs from Testing Library's renderer React").toBe(nativeInternals);
+    const internalsKey =
+      "__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE";
+    const sourceInternals = (React as unknown as Record<string, unknown>)[
+      internalsKey
+    ];
+    const nativeInternals = (
+      rendererReact as unknown as Record<string, unknown>
+    )[internalsKey];
+    expect(
+      sourceInternals,
+      "React's dispatcher object differs from Testing Library's renderer React",
+    ).toBe(nativeInternals);
   });
 
   it("renders source hooks through Testing Library's native renderer without RTL", async () => {
@@ -73,6 +87,8 @@ describe("UI Kit React renderer identity", () => {
 
   it("renders a semantic Button with its internal extension hooks", () => {
     render(<Button>Healthy dispatcher</Button>);
-    expect(screen.getByRole("button", { name: "Healthy dispatcher" })).toBeTruthy();
+    expect(
+      screen.getByRole("button", { name: "Healthy dispatcher" }),
+    ).toBeTruthy();
   });
 });

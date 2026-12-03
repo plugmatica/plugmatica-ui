@@ -1,4 +1,4 @@
-import { SettingsSection, Switch } from "@plugmatica/ui-kit";
+import { SettingsSection, Switch, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function SettingsSectionBasicDemo() {
@@ -13,7 +13,9 @@ export default function SettingsSectionBasicDemo() {
         onCheckedChange={setEnabled}
         aria-label="Email notifications"
       />
-      <p role="status">Email notifications are {enabled ? "on" : "off"} (local preference).</p>
+      <Typography.Text as="p" role="status">
+        Email notifications are {enabled ? "on" : "off"} (local preference).
+      </Typography.Text>
     </SettingsSection>
   );
 }

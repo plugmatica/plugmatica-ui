@@ -1,5 +1,11 @@
 import * as React from "react";
-import { PageHeader, Stack } from "@plugmatica/ui-kit";
+import {
+  Typography,
+  List,
+  Select,
+  PageHeader,
+  Stack,
+} from "@plugmatica/ui-kit";
 
 const startingCustomers = [
   { id: 1, name: "Northwind", active: true },
@@ -10,9 +16,12 @@ const startingCustomers = [
 export default function PageHeaderActionsDemo() {
   const [customers, setCustomers] = React.useState(startingCustomers);
   const [filter, setFilter] = React.useState("all");
-  const [message, setMessage] = React.useState("Two sample customer records loaded.");
-  const filterId = React.useId();
-  const visible = customers.filter((customer) => filter === "all" || customer.active);
+  const [message, setMessage] = React.useState(
+    "Two sample customer records loaded.",
+  );
+  const visible = customers.filter(
+    (customer) => filter === "all" || customer.active,
+  );
 
   return (
     <Stack align="stretch" gap="sm">
@@ -20,8 +29,18 @@ export default function PageHeaderActionsDemo() {
         title="Customers"
         description="Try the ordered owner actions and the extra local filter control."
         actions={[
-          { key: "reset", label: "Reset sample", variant: "outlined", order: 10 },
-          { key: "create", label: "Add sample customer", color: "primary", order: 20 },
+          {
+            key: "reset",
+            label: "Reset sample",
+            variant: "outlined",
+            order: 10,
+          },
+          {
+            key: "create",
+            label: "Add sample customer",
+            color: "primary",
+            order: 20,
+          },
         ]}
         onAction={(action) => {
           if (action.key === "reset") {
@@ -30,33 +49,39 @@ export default function PageHeaderActionsDemo() {
           } else if (action.key === "create") {
             setCustomers((current) => [
               ...current,
-              { id: current.length + 1, name: `Sample customer ${current.length + 1}`, active: true },
+              {
+                id: current.length + 1,
+                name: `Sample customer ${current.length + 1}`,
+                active: true,
+              },
             ]);
             setMessage("A local sample customer was added.");
           }
         }}
         actionContent={
-          <span>
-            <label htmlFor={filterId}>Show customers</label>{" "}
-            <select
-              id={filterId}
+          <Stack width={200} shrink>
+            <Select
               value={filter}
-              onChange={(event) => setFilter(event.currentTarget.value)}
-            >
-              <option value="all">All</option>
-              <option value="active">Active only</option>
-            </select>
-          </span>
+              onValueChange={setFilter}
+              triggerProps={{ "aria-label": "Show customers" }}
+              options={[
+                { value: "all", label: "All customers" },
+                { value: "active", label: "Active customers" },
+              ]}
+            />
+          </Stack>
         }
       />
-      <p role="status">{message} Showing {visible.length} of {customers.length}.</p>
-      <ul aria-label="Local sample customers">
-        {visible.map((customer) => (
-          <li key={customer.id}>
-            {customer.name} — {customer.active ? "Active" : "Inactive"}
-          </li>
-        ))}
-      </ul>
+      <Typography.Text as="p" role="status">
+        {message} Showing {visible.length} of {customers.length}.
+      </Typography.Text>
+      <List
+        aria-label="Local sample customers"
+        items={visible.map((customer) => ({
+          id: String(customer.id),
+          title: `${customer.name} — ${customer.active ? "Active" : "Inactive"}`,
+        }))}
+      />
     </Stack>
   );
 }

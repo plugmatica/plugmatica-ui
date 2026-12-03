@@ -22,7 +22,10 @@ describe("Collapsible", () => {
     const user = userEvent.setup();
     const change = vi.fn();
     render(
-      <Collapsible onOpenChange={change} trigger={<button type="button">Advanced</button>}>
+      <Collapsible
+        onOpenChange={change}
+        trigger={<button type="button">Advanced</button>}
+      >
         <p>Keyboard content</p>
       </Collapsible>,
     );
@@ -38,7 +41,14 @@ describe("Collapsible", () => {
   it("does not open with a disabled root and trigger", async () => {
     const user = userEvent.setup();
     render(
-      <Collapsible disabled trigger={<button type="button" disabled>Unavailable</button>}>
+      <Collapsible
+        disabled
+        trigger={
+          <button type="button" disabled>
+            Unavailable
+          </button>
+        }
+      >
         <p>Disabled content</p>
       </Collapsible>,
     );

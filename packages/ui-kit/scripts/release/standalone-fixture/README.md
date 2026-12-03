@@ -7,7 +7,15 @@ or a host. Both modes run the same installed and behavioural checks:
 - `pnpm acceptance:ui:packed` (after `pnpm build`): pack the five verified build
   outputs, install exact archives in an isolated application and check SHA-512
   integrity and the resolved lock graph. No UI package can silently fall back to
-  a registry version. Other packages resolve from the public registry.
+  a registry version. Other packages resolve from the public registry. The
+  packed lane also copies the canonical demo catalogue, typechecks it against
+  the installed declarations and builds it separately with each public UI
+  stylesheet. There is no demo utility compiler or workspace alias.
+- `pnpm acceptance:ui:catalogue` adds local Chromium mounts of all canonical
+  examples in each of the two CSS builds and both themes. The new
+  `evidence/catalogue.json` distinguishes the build-only lane from an actual
+  browser pass. The browser gate requires a working local Chromium/Chrome;
+  see the repository's `scripts/catalogue/README.md`.
 - `pnpm acceptance:ui:standalone` (after publication): install exact versions from
   the public registry; reject all local artifacts and links; verify signatures
   and available attestations. The release workflow compares published bytes to

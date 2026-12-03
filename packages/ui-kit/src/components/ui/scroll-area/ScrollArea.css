@@ -1,15 +1,31 @@
 .pm-scroll-area {
   position: relative;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-inline-size: 0;
   overflow: hidden;
 }
 
 .pm-scroll-area-viewport {
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
   border-radius: inherit;
 }
 
+/* Radix measures the viewport's immediate display:table wrapper. When
+ * horizontal scrolling is enabled, measure its natural content extent rather
+ * than forcing flex/grid descendants into the viewport width. Keep short
+ * content at least as wide as the viewport, as in vertical mode. */
+.pm-scroll-area:is([data-orientation="horizontal"], [data-orientation="both"])
+  > .pm-scroll-area-viewport
+  > div {
+  inline-size: max-content;
+  min-inline-size: 100%;
+}
+
 .pm-scroll-area-scrollbar {
+  box-sizing: border-box;
   display: flex;
   padding: var(--pm-scroll-area-scrollbar-padding);
   background: var(--pm-scroll-area-track-bg);

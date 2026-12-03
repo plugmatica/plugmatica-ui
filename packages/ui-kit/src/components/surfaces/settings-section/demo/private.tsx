@@ -1,22 +1,24 @@
-import { SettingsSection, Switch } from "@plugmatica/ui-kit";
+import { SettingsSection, Switch, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { DemoExtensionHost } from "../../../../demo-support/DemoExtensionHost";
 
 const runtime = {
   renderUi: ({ point }: { point: string }) =>
     point === "items.after" ? (
-      <p>Contributed policy: settings are audited.</p>
+      <Typography.Text as="p">
+        Contributed policy: settings are audited.
+      </Typography.Text>
     ) : null,
 };
 
 export default function SemanticSettingsDemo() {
   const [enabled, setEnabled] = React.useState(false);
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack shrink gap="md">
+      <Typography.Text as="p">
         SettingsSection is semantic by construction, so the contributed policy
         remains part of its standard topology.
-      </p>
+      </Typography.Text>
       <DemoExtensionHost surface="settings_section" runtime={runtime}>
         <SettingsSection
           extension="developer.preferences"
@@ -28,11 +30,11 @@ export default function SemanticSettingsDemo() {
             onCheckedChange={setEnabled}
             label="Show developer details"
           />
-          <p role="status">
+          <Typography.Text as="p" role="status">
             Developer details {enabled ? "enabled" : "disabled"}.
-          </p>
+          </Typography.Text>
         </SettingsSection>
       </DemoExtensionHost>
-    </div>
+    </Stack>
   );
 }

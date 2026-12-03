@@ -13,29 +13,29 @@ names. For buttons, place icons in the `leading` or `trailing` slot.
 ### Usage
 
 ```tsx
-import { Button, Icon, Icons, hasIcon } from "@plugmatica/ui-kit";
+import { Button, Icon, Icons, Stack, Typography, hasIcon } from "@plugmatica/ui-kit";
 
 export function Example() {
   const known = hasIcon("file-spreadsheet");
   return (
-    <div>
+    <Stack gap="sm" align="start">
       <Button leading={<Icons.Search aria-hidden="true" />}>Search</Button>
       <Icon name="FileSpreadsheet" />
       <Icon name="file-spreadsheet" size={24} />
       <Icon name="UnknownPluginGlyph" fallbackIcon="CircleHelp" />
       <Icon name="UnknownPluginGlyph" fallbackIcon={null} />
-      <span>{known ? "Spreadsheet icon available" : "Unknown icon"}</span>
-    </div>
+      <Typography.Text size="sm">{known ? "Spreadsheet icon available" : "Unknown icon"}</Typography.Text>
+    </Stack>
   );
 }
 ```
 
 Use the default 16 px icon size for routine labels. `size` is the Lucide SVG
-size prop; supply it to override the default. `className` utilities such as
-`h-6 w-6` can override dimensions too. These classes use the UI Kit's Tailwind
-token bridge. No additional icon-specific CSS or theme-dependent glyph sizes
-are required. Icon strokes and colours follow Lucide's props and
-`currentColor` unless explicitly overridden.
+size prop; supply it to override the default. The default size is an actual SVG
+attribute, independent of utility CSS. For semantic strokes, use `tone` (default,
+muted, primary, success, warning, danger or info). Without `tone`, icons inherit
+`currentColor`; an explicitly supplied Lucide `color` takes precedence. Buttons
+continue to control their icon-slot size using their existing `iconSize` prop.
 
 `resolveIcon(name)` returns a named Lucide glyph component or `null` and
 `hasIcon(name)` checks availability. Exact Lucide names and basic hyphen,

@@ -7,7 +7,7 @@ import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
 import { useUiI18n } from "../../../i18n";
 import { Dialog } from "../../overlay/dialog/Dialog";
-import { ButtonPrimitive, type ButtonColor } from "../button/Button";
+import type { ButtonColor } from "../button/Button";
 import { Input } from "../input/Input";
 import { Separator } from "../separator/Separator";
 import { Spinner } from "../spinner/Spinner";
@@ -33,9 +33,8 @@ export interface CommandGroupProp {
   items: CommandItemProp[];
 }
 
-export interface CommandProps extends React.ComponentPropsWithoutRef<
-  typeof CommandPrimitive
-> {
+export interface CommandProps
+  extends React.ComponentPropsWithoutRef<typeof CommandPrimitive> {
   /**
    * Optional items to render. When provided, Command renders a list of items automatically.
    */
@@ -84,7 +83,11 @@ export const CommandInput = React.forwardRef<
     <CommandPrimitive.Input ref={ref} asChild {...props}>
       <Input
         prefix={
-          loading ? <Spinner size="sm" /> : <Search className="opacity-50" />
+          loading ? (
+            <Spinner size="sm" />
+          ) : (
+            <Search className="pm-command-input-icon" aria-hidden="true" />
+          )
         }
         size="md"
         className={cn("pm-command-input", className)}
@@ -95,9 +98,8 @@ export const CommandInput = React.forwardRef<
 ));
 CommandInput.displayName = CommandPrimitive.Input.displayName;
 
-export interface CommandListProps extends React.ComponentPropsWithoutRef<
-  typeof CommandPrimitive.List
-> {
+export interface CommandListProps
+  extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.List> {
   /** Fill the available height of a persistent command surface instead of using the popover-oriented max height. */
   fill?: boolean;
 }
@@ -154,27 +156,40 @@ export const CommandItem = React.forwardRef<
   }
 >(
   (
-    { className, leading, trailing, color = "secondary", children, ...props },
+    {
+      className,
+      leading,
+      trailing,
+      color = "secondary",
+      children,
+      asChild = false,
+      ...props
+    },
     ref,
-  ) => (
-    <CommandPrimitive.Item
-      ref={ref}
-      asChild
-      className={cn("pm-command-item", className)}
-      {...props}
-    >
-      <ButtonPrimitive
-        variant="text"
-        color={color}
-        justify="start"
-        className="w-full font-normal pm-command-item-btn"
-        leading={leading}
-        trailing={trailing}
+  ) => {
+    const content = (
+      <>
+        {leading != null && (
+          <span className="pm-command-item-leading">{leading}</span>
+        )}
+        <span className="pm-command-item-label">{children}</span>
+        {trailing != null && (
+          <span className="pm-command-item-trailing">{trailing}</span>
+        )}
+      </>
+    );
+    return (
+      <CommandPrimitive.Item
+        ref={ref}
+        asChild={asChild}
+        className={cn("pm-command-item", className)}
+        data-color={color}
+        {...props}
       >
-        {children}
-      </ButtonPrimitive>
-    </CommandPrimitive.Item>
-  ),
+        {asChild ? <div>{content}</div> : content}
+      </CommandPrimitive.Item>
+    );
+  },
 );
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 

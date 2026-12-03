@@ -10,6 +10,7 @@
 }
 
 .pm-transfer-list {
+  box-sizing: border-box;
   width: var(--pm-transfer-list-width);
   min-width: 0;
   flex: 1 1 var(--pm-transfer-list-width);
@@ -24,6 +25,7 @@
 }
 
 .pm-transfer-list-header {
+  box-sizing: border-box;
   min-height: var(--pm-control-height-sm);
   padding: var(--pm-space-2) var(--pm-space-3);
   border-bottom: var(--pm-border-width-1) solid var(--pm-transfer-border);
@@ -43,11 +45,14 @@
 }
 
 .pm-transfer-list-count {
+  box-sizing: border-box;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--pm-size-2);
-  height: var(--pm-size-2);
+  min-height: var(--pm-size-2);
+  line-height: var(--pm-leading-base);
   padding-inline: var(--pm-space-1);
   border-radius: var(--pm-radius-full);
   background: hsl(var(--pm-muted));
@@ -113,6 +118,8 @@
 }
 
 .pm-transfer-empty {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   height: 100%;
   min-height: var(--pm-size-5);
   padding: var(--pm-space-4);

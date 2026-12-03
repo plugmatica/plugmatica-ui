@@ -1,4 +1,4 @@
-import { Timeline } from "@plugmatica/ui-kit";
+import { Stack, Timeline } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const events = [
@@ -23,9 +23,9 @@ const events = [
 ];
 
 const App: React.FC = () => (
-  <div className="p-4">
+  <Stack gap="sm" padding="lg">
     <Timeline events={events} />
-  </div>
+  </Stack>
 );
 
 export default App;

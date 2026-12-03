@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Button } from "@plugmatica/ui-kit";
+import { Badge, Button, Stack, Typography } from "@plugmatica/ui-kit";
 
 /** Interactive local counters; clicks do not alter any backend data. */
 export default function BadgeWithButtonDemo() {
@@ -7,8 +7,8 @@ export default function BadgeWithButtonDemo() {
   const [openIssues, setOpenIssues] = React.useState(12);
 
   return (
-    <div className="flex flex-col items-start gap-3">
-      <div className="flex flex-wrap items-center gap-3">
+    <Stack align="start" gap="md">
+      <Stack direction="row" wrap align="center" gap="md">
         <Button
           size="sm"
           disabled={unread === 0}
@@ -44,10 +44,11 @@ export default function BadgeWithButtonDemo() {
         >
           Reset counters
         </Button>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
-        {unread} unread notifications; {openIssues} open issues (local demo only).
-      </p>
-    </div>
+      </Stack>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        {unread} unread notifications; {openIssues} open issues (local demo
+        only).
+      </Typography.Text>
+    </Stack>
   );
 }

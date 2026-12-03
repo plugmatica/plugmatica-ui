@@ -14,9 +14,11 @@ sidebar_position: 1
 - **Remote catalogue**: supply `searchValue`, `onSearchValueChange`, current `options`, and optionally `minSearchLength`, `loading`, `hasMore`, `onLoadMore`, and `loadingMore`. The caller owns query cancellation, paging and permission checks.
 - **Grouped options**: use `SelectTrigger`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`, and `SelectSeparator` in compound mode. Disable an unavailable `SelectItem` rather than silently omitting it.
 
+Searchable result rows size to their contents. Titles and descriptions use normal line height with token-driven vertical padding; long labels truncate within the row rather than overflowing adjacent content.
+
 ### Examples
 
-{{ src: "ui/select/demo/basic" title: "Basic form Select" description: "An uncontrolled declarative select with a real local form submit and form-data feedback." }}
+{{ src: "ui/select/demo/basic" title: "Basic form Select" description: "A registered Form.Select submits typed values directly to the local onSubmit callback." }}
 {{ src: "ui/select/demo/searchable" title: "Local searchable Select" description: "Built-in local filtering, rich textValue labels, clear action and live selection feedback." }}
 {{ src: "ui/select/demo/controlled-search" title: "Controlled / simulated remote search" description: "Delayed query responses, a minimum search length, paging and selected-label hydration; this is an explicitly local simulation." }}
 {{ src: "ui/select/demo/sizes" title: "Control sizes" description: "Interactive sm/md/lg trigger comparison using the shared form-control scale." }}
@@ -53,7 +55,7 @@ Opening the searchable popup focuses its input; `aria-controls` links the expand
 
 ### Layout and direction
 
-Trigger, dropdown and options include their borders and padding in sizing without Tailwind preflight. Options wrap within the available popup width, and the selected indicator uses inline-start placement. Supply `dir="rtl"` on `Select` to mirror an explicitly directed control and its portalled popup, including searchable mode.
+Trigger, dropdown and options include their borders and padding in sizing without Tailwind preflight. Searchable and standard triggers share the same font size presets and invalid border/focus treatment (`triggerProps={{ "aria-invalid": true }}`). Options wrap within the available popup width, and the selected indicator uses inline-start placement. Supply `dir="rtl"` on `Select` to mirror an explicitly directed control and its portalled popup, including searchable mode.
 
 ### Accessibility
 

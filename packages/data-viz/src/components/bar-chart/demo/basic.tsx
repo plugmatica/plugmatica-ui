@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { BarChart } from "@plugmatica/data-viz";
 
@@ -14,26 +15,31 @@ export default function BasicBarChartDemo() {
     highestFirst ? b.cases - a.cases : a.cases - b.cases,
   );
   return (
-    <section aria-label="Horizontal ranking order">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={highestFirst}
-          onChange={(event) => setHighestFirst(event.currentTarget.checked)}
-        />
-        Highest volume first
-      </label>
-      <p role="status">
-        {highestFirst ? "First bar: North Coast Foods" : "First bar: Regional Wholesale"}
-      </p>
+    <Stack gap="md" role="region" aria-label="Horizontal ranking order">
+      <Checkbox
+        label="Highest volume first"
+        checked={highestFirst}
+        onCheckedChange={(checked) => setHighestFirst(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {highestFirst
+          ? "First bar: North Coast Foods"
+          : "First bar: Regional Wholesale"}
+      </Typography.Text>
       <BarChart
         label="Cases by customer"
         description="The first data row appears at the top of the horizontal chart; toggle source ranking order."
         data={ordered}
         x={{ field: "customer", label: "Customer" }}
-        y={{ label: "Cases", min: 0, format: { type: "integer", notation: "compact" } }}
-        series={[{ field: "cases", label: "Cases", format: { type: "integer" } }]}
+        y={{
+          label: "Cases",
+          min: 0,
+          format: { type: "integer", notation: "compact" },
+        }}
+        series={[
+          { field: "cases", label: "Cases", format: { type: "integer" } },
+        ]}
       />
-    </section>
+    </Stack>
   );
 }

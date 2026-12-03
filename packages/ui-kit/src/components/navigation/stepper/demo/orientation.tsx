@@ -1,4 +1,4 @@
-import { Stepper } from "@plugmatica/ui-kit";
+import { Stack, Typography, Stepper } from "@plugmatica/ui-kit";
 
 const stages = [
   { title: "Configure", description: "Workspace preferences" },
@@ -9,15 +9,30 @@ const stages = [
 /** Compare orientation and indicator sizes without introducing click handlers. */
 export default function StepperOrientationDemo() {
   return (
-    <div className="grid w-full gap-8">
-      <section>
-        <h3 className="mb-4 text-sm font-medium">Horizontal • small indicators</h3>
-        <Stepper items={stages} value={1} size="sm" aria-label="Compact horizontal progress" />
-      </section>
-      <section>
-        <h3 className="mb-4 text-sm font-medium">Vertical • large indicators</h3>
-        <Stepper items={stages} value={1} size="lg" direction="vertical" aria-label="Large vertical progress" />
-      </section>
-    </div>
+    <Stack gap="xl" fullWidth>
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Horizontal • small indicators
+        </Typography.Text>
+        <Stepper
+          items={stages}
+          value={1}
+          size="sm"
+          aria-label="Compact horizontal progress"
+        />
+      </Stack>
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Vertical • large indicators
+        </Typography.Text>
+        <Stepper
+          items={stages}
+          value={1}
+          size="lg"
+          direction="vertical"
+          aria-label="Large vertical progress"
+        />
+      </Stack>
+    </Stack>
   );
 }

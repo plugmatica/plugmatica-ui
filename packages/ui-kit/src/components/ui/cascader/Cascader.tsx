@@ -12,10 +12,11 @@ export interface CascaderOption {
   disabled?: boolean;
 }
 
-export interface CascaderProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "className" | "defaultValue" | "onChange" | "value"
-> {
+export interface CascaderProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "className" | "defaultValue" | "onChange" | "value"
+  > {
   /** Additional CSS class names applied to the cascader root. */
   className?: string;
   /** Options available for selection in the cascader. */
@@ -62,7 +63,9 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
     const rootRef = React.useRef<HTMLDivElement>(null);
     // Popover portals to document.body, which does not inherit an embedded
     // plugin's `dir`. Carry the trigger's actual direction into that portal.
-    const [menuDirection, setMenuDirection] = React.useState<"ltr" | "rtl">("ltr");
+    const [menuDirection, setMenuDirection] = React.useState<"ltr" | "rtl">(
+      "ltr",
+    );
     const [activePath, setActivePath] = React.useState<string[]>(value);
     const optionRefs = React.useRef(new Map<string, HTMLButtonElement>());
     const [pendingFocus, setPendingFocus] = React.useState<{
@@ -145,9 +148,13 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
         menu: CascaderOption[],
       ) => {
         let target: CascaderOption | undefined;
-        const explicitDir = event.currentTarget.closest("[dir]")?.getAttribute("dir");
-        const isRtl = explicitDir === "rtl" ||
-          (explicitDir !== "ltr" && getComputedStyle(event.currentTarget).direction === "rtl");
+        const explicitDir = event.currentTarget
+          .closest("[dir]")
+          ?.getAttribute("dir");
+        const isRtl =
+          explicitDir === "rtl" ||
+          (explicitDir !== "ltr" &&
+            getComputedStyle(event.currentTarget).direction === "rtl");
         const forwardKey = isRtl ? "ArrowLeft" : "ArrowRight";
         const backKey = isRtl ? "ArrowRight" : "ArrowLeft";
         if (event.key === forwardKey) {
@@ -222,10 +229,17 @@ export const Cascader = React.forwardRef<HTMLButtonElement, CascaderProps>(
             if (disabled) return;
             setIsOpen(open);
             if (open) {
-              const trigger = rootRef.current?.querySelector(".pm-cascader-trigger");
-              const explicitDir = trigger?.closest("[dir]")?.getAttribute("dir");
-              const rtl = explicitDir === "rtl" ||
-                (explicitDir !== "ltr" && trigger && getComputedStyle(trigger).direction === "rtl");
+              const trigger = rootRef.current?.querySelector(
+                ".pm-cascader-trigger",
+              );
+              const explicitDir = trigger
+                ?.closest("[dir]")
+                ?.getAttribute("dir");
+              const rtl =
+                explicitDir === "rtl" ||
+                (explicitDir !== "ltr" &&
+                  trigger &&
+                  getComputedStyle(trigger).direction === "rtl");
               setMenuDirection(rtl ? "rtl" : "ltr");
               setActivePath(value);
             }

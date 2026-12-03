@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import ActionDemo from "./demo/basic";
 import { describe, expect, it, vi } from "vitest";
 import {
   DropdownMenu,
@@ -59,7 +60,6 @@ describe("DropdownMenu", () => {
   });
 });
 
-
 describe("DropdownMenu selection and disabled-action contracts (mounted Radix)", () => {
   it("never invokes a disabled item and dispatches an enabled command", async () => {
     const user = userEvent.setup();
@@ -69,17 +69,25 @@ describe("DropdownMenu selection and disabled-action contracts (mounted Radix)",
       <DropdownMenu>
         <DropdownMenuTrigger>Commands</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem disabled onSelect={onDisabled}>Disabled command</DropdownMenuItem>
-          <DropdownMenuItem onSelect={onSelected}>Enabled command</DropdownMenuItem>
+          <DropdownMenuItem disabled onSelect={onDisabled}>
+            Disabled command
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={onSelected}>
+            Enabled command
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>,
     );
     await user.click(screen.getByRole("button", { name: "Commands" }));
-    expect(screen.getByRole("menuitem", { name: "Disabled command" })).toHaveAttribute("data-disabled");
+    expect(
+      screen.getByRole("menuitem", { name: "Disabled command" }),
+    ).toHaveAttribute("data-disabled");
     await user.click(screen.getByRole("menuitem", { name: "Enabled command" }));
     expect(onDisabled).not.toHaveBeenCalled();
     expect(onSelected).toHaveBeenCalledTimes(1);
-    await waitFor(() => expect(screen.queryByRole("menu")).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
+    );
   });
 
   it("exposes controlled checkbox selection semantics", async () => {
@@ -89,16 +97,40 @@ describe("DropdownMenu selection and disabled-action contracts (mounted Radix)",
       <DropdownMenu>
         <DropdownMenuTrigger>View</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuCheckboxItem checked={false} onCheckedChange={onCheckedChange}>
+          <DropdownMenuCheckboxItem
+            checked={false}
+            onCheckedChange={onCheckedChange}
+          >
             Show archived
           </DropdownMenuCheckboxItem>
         </DropdownMenuContent>
       </DropdownMenu>,
     );
     await user.click(screen.getByRole("button", { name: "View" }));
-    expect(screen.getByRole("menuitemcheckbox", { name: "Show archived" }))
-      .toHaveAttribute("aria-checked", "false");
-    await user.click(screen.getByRole("menuitemcheckbox", { name: "Show archived" }));
+    expect(
+      screen.getByRole("menuitemcheckbox", { name: "Show archived" }),
+    ).toHaveAttribute("aria-checked", "false");
+    await user.click(
+      screen.getByRole("menuitemcheckbox", { name: "Show archived" }),
+    );
     expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+});
+
+describe("DropdownMenu action demo", () => {
+  it("retains accessible action names and selection feedback with public icons", async () => {
+    const user = userEvent.setup();
+    render(<ActionDemo />);
+    const trigger = screen.getByRole("button", { name: "Customer actions" });
+    await user.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("menu")).toBeInTheDocument();
+    await user.click(await screen.findByRole("menuitem", { name: "View" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument(),
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "View selected (demo only)",
+    );
   });
 });

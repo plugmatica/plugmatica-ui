@@ -2,7 +2,12 @@ import type { SemanticExtensionProps } from "@plugmatica/ui-kit/semantic";
 
 /** Platform-owned semantic tones. They describe meaning, never arbitrary colour. */
 export type DataVizTone =
-  "neutral" | "primary" | "success" | "info" | "warning" | "danger";
+  | "neutral"
+  | "primary"
+  | "success"
+  | "info"
+  | "warning"
+  | "danger";
 
 /** Number notation used by locale-aware formatters. */
 export type DataVizNumberNotation = "standard" | "compact";
@@ -80,10 +85,11 @@ export interface ChartDimension<T extends ChartRow> {
 }
 
 /** Numeric X dimension required by ScatterChart. */
-export interface NumericChartDimension<T extends ChartRow> extends Omit<
-  ChartDimension<T>,
-  "field" | "scale" | "dateDisplay" | "timeTicks" | "min" | "max"
-> {
+export interface NumericChartDimension<T extends ChartRow>
+  extends Omit<
+    ChartDimension<T>,
+    "field" | "scale" | "dateDisplay" | "timeTicks" | "min" | "max"
+  > {
   /** Numeric source field plotted on the X axis. */
   field: NumericFieldOf<T>;
   /** Scatter dimensions always use a continuous numeric scale. */
@@ -165,7 +171,11 @@ export type ChartBarMode = "grouped" | "stacked";
 
 /** Semantic meaning applied to reference lines and bands. */
 export type ChartReferenceIntent =
-  "neutral" | "target" | "success" | "warning" | "danger";
+  | "neutral"
+  | "target"
+  | "success"
+  | "warning"
+  | "danger";
 
 /** Semantic threshold on the primary value axis of a normal cartesian chart. */
 export interface ChartReferenceLine {
@@ -203,7 +213,11 @@ export interface ComboChartReferenceBand extends ChartReferenceBand {
 
 /** Direct slice-label content used when a composition chart shows labels. */
 export type CompositionLabelMode =
-  "none" | "category" | "value" | "percent" | "category-and-percent";
+  | "none"
+  | "category"
+  | "value"
+  | "percent"
+  | "category-and-percent";
 
 /** Optional summary rendered in the centre of a DonutChart. PieChart ignores it. */
 export interface DonutCenterSummary {
@@ -216,9 +230,8 @@ export interface DonutCenterSummary {
 }
 
 /** Shared public props for line, area, column and bar charts. */
-export interface CartesianChartCommonProps<
-  T extends ChartRow,
-> extends SemanticExtensionProps {
+export interface CartesianChartCommonProps<T extends ChartRow>
+  extends SemanticExtensionProps {
   /** Source rows. Rows without plottable observations are ignored by the renderer. */
   data: readonly T[];
   /** Required accessible chart name. */
@@ -252,9 +265,8 @@ export interface CartesianChartCommonProps<
 }
 
 /** Shared public props for PieChart and DonutChart. */
-export interface CompositionChartProps<
-  T extends ChartRow,
-> extends SemanticExtensionProps {
+export interface CompositionChartProps<T extends ChartRow>
+  extends SemanticExtensionProps {
   /** Source rows used to derive composition slices. */
   data: readonly T[];
   /** Required accessible chart name. */

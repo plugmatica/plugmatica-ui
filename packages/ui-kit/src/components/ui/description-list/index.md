@@ -13,6 +13,8 @@ Description List (`DescriptionList`) is a component designed to display structur
 - To show configuration summaries or metadata.
 - To present read-only data in a structured, accessible format.
 
+The `zebra` option alternates a semantic surface blended from the muted and border roles, providing clearer row separation on Card and application backgrounds in both themes. Override `--pm-description-list-zebra-bg` for intentional theme customization.
+
 ### Examples
 
 {{ src: "ui/description-list/demo/basic" title: "Basic usage" description: "Basic horizontal description list with fixed label width." }}

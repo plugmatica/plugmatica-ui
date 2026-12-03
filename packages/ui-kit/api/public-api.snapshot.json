@@ -564,6 +564,7 @@
       "source": "src/components/surfaces/accordion/Accordion.tsx",
       "declaration": "export type AccordionProps = ( | AccordionPrimitive.AccordionSingleProps | AccordionPrimitive.AccordionMultipleProps ) &",
       "props": [
+        "chevronPosition",
         "contentClassName",
         "itemClassName",
         "items",
@@ -580,7 +581,7 @@
       "name": "AppToastProviderProps",
       "kind": "interface",
       "source": "src/components/overlay/toast/use-toast.tsx",
-      "declaration": "export interface AppToastProviderProps extends React.ComponentPropsWithoutRef< typeof RadixToastProvider >",
+      "declaration": "export interface AppToastProviderProps extends React.ComponentPropsWithoutRef<typeof RadixToastProvider>",
       "props": [
         "children",
         "duration"
@@ -633,7 +634,7 @@
       "name": "BannerProps",
       "kind": "interface",
       "source": "src/components/feedback/banner/Banner.tsx",
-      "declaration": "export interface BannerProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "declaration": "export interface BannerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
       "props": [
         "action",
         "description",
@@ -657,7 +658,7 @@
       "name": "BreadcrumbProps",
       "kind": "interface",
       "source": "src/components/navigation/breadcrumb/Breadcrumb.tsx",
-      "declaration": "export interface BreadcrumbProps extends Omit< React.ComponentPropsWithoutRef<\"nav\">, \"children\" >",
+      "declaration": "export interface BreadcrumbProps extends Omit<React.ComponentPropsWithoutRef<\"nav\">, \"children\">",
       "props": [
         "items",
         "listClassName",
@@ -711,7 +712,7 @@
       "name": "CalendarProps",
       "kind": "interface",
       "source": "src/components/ui/calendar/types.ts",
-      "declaration": "export interface CalendarProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"onSelect\" >",
+      "declaration": "export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">",
       "props": [
         "className",
         "date",
@@ -746,7 +747,7 @@
       "name": "CalloutProps",
       "kind": "interface",
       "source": "src/components/feedback/callout/Callout.tsx",
-      "declaration": "export interface CalloutProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "declaration": "export interface CalloutProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
       "props": [
         "actions",
         "description",
@@ -845,7 +846,7 @@
       "name": "CollapsibleProps",
       "kind": "interface",
       "source": "src/components/surfaces/collapsible/Collapsible.tsx",
-      "declaration": "export interface CollapsibleProps extends React.ComponentPropsWithoutRef< typeof CollapsiblePrimitive.Root >",
+      "declaration": "export interface CollapsibleProps extends React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Root>",
       "props": [
         "contentClassName",
         "trigger",
@@ -904,7 +905,7 @@
       "name": "CommandListProps",
       "kind": "interface",
       "source": "src/components/ui/command/Command.tsx",
-      "declaration": "export interface CommandListProps extends React.ComponentPropsWithoutRef< typeof CommandPrimitive.List >",
+      "declaration": "export interface CommandListProps extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>",
       "props": [
         "fill"
       ],
@@ -919,7 +920,7 @@
       "name": "CommandProps",
       "kind": "interface",
       "source": "src/components/ui/command/Command.tsx",
-      "declaration": "export interface CommandProps extends React.ComponentPropsWithoutRef< typeof CommandPrimitive >",
+      "declaration": "export interface CommandProps extends React.ComponentPropsWithoutRef<typeof CommandPrimitive>",
       "props": [
         "emptyContent",
         "footer",
@@ -1016,6 +1017,7 @@
         "hideToolbar",
         "loading",
         "loadingState",
+        "maxInlineActions",
         "onExport",
         "onRefresh",
         "onRowActionError",
@@ -1189,7 +1191,7 @@
       "name": "DropdownMenuItemProps",
       "kind": "interface",
       "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
-      "declaration": "export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.Item >",
+      "declaration": "export interface DropdownMenuItemProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item>",
       "props": [
         "destructive",
         "inset"
@@ -1205,7 +1207,7 @@
       "name": "DropdownMenuLabelProps",
       "kind": "interface",
       "source": "src/components/overlay/dropdown-menu/DropdownMenu.tsx",
-      "declaration": "export interface DropdownMenuLabelProps extends React.ComponentPropsWithoutRef< typeof DropdownMenuPrimitive.Label >",
+      "declaration": "export interface DropdownMenuLabelProps extends React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Label>",
       "props": [
         "inset"
       ],
@@ -1261,7 +1263,7 @@
       "name": "EmptyStateProps",
       "kind": "interface",
       "source": "src/components/feedback/empty-state/EmptyState.tsx",
-      "declaration": "export interface EmptyStateProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "declaration": "export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
       "props": [
         "actionContent",
         "actions",
@@ -1289,7 +1291,7 @@
       "name": "ErrorStateProps",
       "kind": "interface",
       "source": "src/components/feedback/error-state/ErrorState.tsx",
-      "declaration": "export interface ErrorStateProps extends Omit< EmptyStateProps, \"variant\" | \"title\" | \"actions\" >",
+      "declaration": "export interface ErrorStateProps extends Omit<EmptyStateProps, \"variant\" | \"title\" | \"actions\">",
       "props": [
         "actions",
         "retryAction",
@@ -1306,7 +1308,7 @@
       "name": "FormErrorSummaryProps",
       "kind": "interface",
       "source": "src/components/form/Form.tsx",
-      "declaration": "export interface FormErrorSummaryProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"title\" >",
+      "declaration": "export interface FormErrorSummaryProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">",
       "props": [
         "title"
       ],
@@ -1446,7 +1448,8 @@
         "decorative",
         "fallbackIcon",
         "name",
-        "renderFallback"
+        "renderFallback",
+        "tone"
       ],
       "controlled": [],
       "uncontrolled": [],
@@ -1483,9 +1486,11 @@
       "declaration": "export interface KbdProps extends React.HTMLAttributes<HTMLElement>",
       "props": [
         "autoParse",
+        "keys",
         "separator",
         "size",
-        "variant"
+        "variant",
+        "wrap"
       ],
       "controlled": [],
       "uncontrolled": [],
@@ -1498,7 +1503,7 @@
       "name": "ListProps",
       "kind": "interface",
       "source": "src/components/data-display/list/List.tsx",
-      "declaration": "export interface ListProps extends Omit< React.HTMLAttributes<HTMLUListElement>, \"onSelect\" >",
+      "declaration": "export interface ListProps extends Omit<React.HTMLAttributes<HTMLUListElement>, \"onSelect\">",
       "props": [
         "density",
         "dividers",
@@ -1555,7 +1560,7 @@
       "name": "NavMenuItemProps",
       "kind": "interface",
       "source": "src/components/navigation/nav-menu/NavMenu.tsx",
-      "declaration": "export interface NavMenuItemProps extends Omit< React.LiHTMLAttributes<HTMLLIElement>, \"onClick\" >",
+      "declaration": "export interface NavMenuItemProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, \"onClick\">",
       "props": [
         "badge",
         "collapsible",
@@ -1753,14 +1758,22 @@
       "props": [
         "hideOnSinglePage",
         "onPageChange",
+        "onPageSizeChange",
         "page",
+        "pageCount",
         "pageSize",
-        "total"
+        "pageSizeOptions",
+        "showFirstLast",
+        "showPageStatus",
+        "showWhenEmpty",
+        "total",
+        "variant"
       ],
       "controlled": [],
       "uncontrolled": [],
       "callbacks": [
-        "onPageChange"
+        "onPageChange",
+        "onPageSizeChange"
       ],
       "states": [],
       "accessibility": [],
@@ -1795,7 +1808,7 @@
       "name": "PasswordInputProps",
       "kind": "interface",
       "source": "src/components/ui/input/password/PasswordInput.tsx",
-      "declaration": "export interface PasswordInputProps extends Omit< InputProps, \"type\" | \"endAction\" >",
+      "declaration": "export interface PasswordInputProps extends Omit<InputProps, \"type\" | \"endAction\">",
       "props": [
         "toggleLabel"
       ],
@@ -1810,7 +1823,7 @@
       "name": "PopoverContentProps",
       "kind": "interface",
       "source": "src/components/overlay/popover/Popover.tsx",
-      "declaration": "export interface PopoverContentProps extends React.ComponentPropsWithoutRef< typeof PopoverPrimitive.Content >",
+      "declaration": "export interface PopoverContentProps extends React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -1832,7 +1845,8 @@
         "size",
         "thickness",
         "type",
-        "value"
+        "value",
+        "valuePosition"
       ],
       "controlled": [
         "value"
@@ -1910,7 +1924,7 @@
       "name": "RateProps",
       "kind": "interface",
       "source": "src/components/ui/rate/Rate.tsx",
-      "declaration": "export interface RateProps extends Omit< React.HTMLAttributes<HTMLDivElement>, \"onChange\" >",
+      "declaration": "export interface RateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">",
       "props": [
         "allowClear",
         "count",
@@ -1987,11 +2001,14 @@
       "name": "ScrollAreaProps",
       "kind": "interface",
       "source": "src/components/ui/scroll-area/ScrollArea.tsx",
-      "declaration": "export interface ScrollAreaProps extends React.ComponentPropsWithoutRef< typeof ScrollAreaPrimitive.Root >",
+      "declaration": "export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>",
       "props": [
+        "height",
         "orientation",
         "showShadow",
-        "visibility"
+        "viewportProps",
+        "visibility",
+        "width"
       ],
       "controlled": [],
       "uncontrolled": [],
@@ -2020,7 +2037,7 @@
       "name": "SelectContentProps",
       "kind": "interface",
       "source": "src/components/ui/select/Select.tsx",
-      "declaration": "export interface SelectContentProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Content >",
+      "declaration": "export interface SelectContentProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -2033,7 +2050,7 @@
       "name": "SelectItemProps",
       "kind": "interface",
       "source": "src/components/ui/select/Select.tsx",
-      "declaration": "export interface SelectItemProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Item >",
+      "declaration": "export interface SelectItemProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -2046,7 +2063,7 @@
       "name": "SelectLabelProps",
       "kind": "interface",
       "source": "src/components/ui/select/Select.tsx",
-      "declaration": "export interface SelectLabelProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Label >",
+      "declaration": "export interface SelectLabelProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label>",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -2099,7 +2116,7 @@
       "name": "SelectSeparatorProps",
       "kind": "interface",
       "source": "src/components/ui/select/Select.tsx",
-      "declaration": "export interface SelectSeparatorProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Separator >",
+      "declaration": "export interface SelectSeparatorProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator>",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -2112,7 +2129,7 @@
       "name": "SelectTriggerProps",
       "kind": "interface",
       "source": "src/components/ui/select/Select.tsx",
-      "declaration": "export interface SelectTriggerProps extends React.ComponentPropsWithoutRef< typeof SelectPrimitive.Trigger >",
+      "declaration": "export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>",
       "props": [
         "placeholder",
         "size"
@@ -2199,7 +2216,7 @@
       "name": "SheetContentProps",
       "kind": "interface",
       "source": "src/components/ui/sheet/Sheet.tsx",
-      "declaration": "export interface SheetContentProps extends React.ComponentPropsWithoutRef< typeof DialogPrimitive.Content >",
+      "declaration": "export interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>",
       "props": [
         "closeButton",
         "closeButtonLabel",
@@ -2450,6 +2467,7 @@
       "declaration": "export interface SidebarProviderProps extends React.ComponentProps<\"div\">",
       "props": [
         "defaultOpen",
+        "height",
         "keyboardShortcut",
         "onOpenChange",
         "open"
@@ -2497,7 +2515,7 @@
       "name": "SidebarTriggerProps",
       "kind": "interface",
       "source": "src/components/layout/sidebar/SidebarTrigger.tsx",
-      "declaration": "export interface SidebarTriggerProps extends Omit< ButtonProps, \"children\" | \"leading\" | \"type\" >",
+      "declaration": "export interface SidebarTriggerProps extends Omit<ButtonProps, \"children\" | \"leading\" | \"type\">",
       "props": [],
       "controlled": [],
       "uncontrolled": [],
@@ -2536,7 +2554,10 @@
       "kind": "interface",
       "source": "src/components/ui/skeleton/Skeleton.tsx",
       "declaration": "export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement>",
-      "props": [],
+      "props": [
+        "height",
+        "width"
+      ],
       "controlled": [],
       "uncontrolled": [],
       "callbacks": [],
@@ -2548,7 +2569,7 @@
       "name": "SliderProps",
       "kind": "interface",
       "source": "src/components/ui/slider/Slider.tsx",
-      "declaration": "export interface SliderProps extends React.ComponentPropsWithoutRef< typeof SliderPrimitive.Root >",
+      "declaration": "export interface SliderProps extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root>",
       "props": [
         "thumbAriaLabels"
       ],
@@ -2601,11 +2622,13 @@
         "fullWidth",
         "gap",
         "grow",
+        "height",
         "indent",
         "justify",
         "padding",
         "paddingBlock",
         "shrink",
+        "width",
         "wrap"
       ],
       "controlled": [],
@@ -2619,7 +2642,7 @@
       "name": "StepperProps",
       "kind": "interface",
       "source": "src/components/navigation/stepper/types.ts",
-      "declaration": "export interface StepperProps extends Omit< React.OlHTMLAttributes<HTMLOListElement>, \"onChange\" >",
+      "declaration": "export interface StepperProps extends Omit<React.OlHTMLAttributes<HTMLOListElement>, \"onChange\">",
       "props": [
         "defaultValue",
         "direction",
@@ -2851,7 +2874,7 @@
       "name": "TooltipProps",
       "kind": "interface",
       "source": "src/components/ui/tooltip/Tooltip.tsx",
-      "declaration": "export interface TooltipProps extends Omit< TooltipContentPrimitiveProps, \"children\" | \"content\" >",
+      "declaration": "export interface TooltipProps extends Omit<TooltipContentPrimitiveProps, \"children\" | \"content\">",
       "props": [
         "children",
         "content",
@@ -2912,7 +2935,7 @@
       "name": "TreeProps",
       "kind": "interface",
       "source": "src/components/ui/tree/Tree.tsx",
-      "declaration": "export interface TreeProps extends Pick< React.AriaAttributes, \"aria-label\" | \"aria-labelledby\" >",
+      "declaration": "export interface TreeProps extends Pick<React.AriaAttributes, \"aria-label\" | \"aria-labelledby\">",
       "props": [
         "allowParentSelection",
         "className",
@@ -2976,13 +2999,16 @@
       "source": "src/components/ui/typography/Typography.tsx",
       "declaration": "export interface TypographyTextProps extends React.HTMLAttributes<HTMLElement>",
       "props": [
+        "align",
         "as",
         "color",
         "htmlFor",
+        "italic",
         "leading",
         "nowrap",
         "size",
         "truncate",
+        "underline",
         "weight"
       ],
       "controlled": [],
@@ -3035,7 +3061,7 @@
       "name": "WizardProps",
       "kind": "interface",
       "source": "src/components/form/Wizard.tsx",
-      "declaration": "export interface WizardProps< TFieldValues extends FieldValues = FieldValues, > extends SemanticExtensionProps",
+      "declaration": "export interface WizardProps<TFieldValues extends FieldValues = FieldValues> extends SemanticExtensionProps",
       "props": [
         "children",
         "className",

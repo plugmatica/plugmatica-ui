@@ -14,7 +14,12 @@ import {
  * @public
  */
 export type ButtonVariant =
-  "solid" | "outlined" | "dashed" | "filled" | "text" | "link";
+  | "solid"
+  | "outlined"
+  | "dashed"
+  | "filled"
+  | "text"
+  | "link";
 
 /**
  * Semantic color intent of the button.
@@ -120,8 +125,7 @@ export type ButtonJustify = "start" | "center" | "end" | "between";
  * @public
  */
 export interface ButtonProps
-  extends
-    React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     SemanticExtensionProps {
   /**
    * Visual style of the button.

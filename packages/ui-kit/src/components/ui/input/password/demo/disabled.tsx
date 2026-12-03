@@ -1,19 +1,45 @@
-import { PasswordInput } from "@plugmatica/ui-kit";
+import { PasswordInput, Stack, Typography } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const App: React.FC = () => (
-  <div className="grid w-full max-w-sm gap-4">
-    <div className="grid gap-2">
-      <label htmlFor="password-disabled" className="text-sm font-medium">Locked account</label>
-      <PasswordInput id="password-disabled" disabled defaultValue="not-a-real-secret" />
-      <p className="text-xs opacity-70">Disabled: neither typing nor revealing is available.</p>
-    </div>
-    <div className="grid gap-2">
-      <label htmlFor="password-readonly" className="text-sm font-medium">Read-only preview</label>
-      <PasswordInput id="password-readonly" readOnly defaultValue="sample-only" />
-      <p className="text-xs opacity-70">Read-only: cannot edit, but the visibility control remains usable.</p>
-    </div>
-  </div>
+  <Stack width={384} gap="lg">
+    <Stack gap="sm">
+      <Typography.Text
+        as="label"
+        htmlFor="password-disabled"
+        size="sm"
+        weight="medium"
+      >
+        Locked account
+      </Typography.Text>
+      <PasswordInput
+        id="password-disabled"
+        disabled
+        defaultValue="not-a-real-secret"
+      />
+      <Typography.Text as="p" size="xs" color="muted">
+        Disabled: neither typing nor revealing is available.
+      </Typography.Text>
+    </Stack>
+    <Stack gap="sm">
+      <Typography.Text
+        as="label"
+        htmlFor="password-readonly"
+        size="sm"
+        weight="medium"
+      >
+        Read-only preview
+      </Typography.Text>
+      <PasswordInput
+        id="password-readonly"
+        readOnly
+        defaultValue="sample-only"
+      />
+      <Typography.Text as="p" size="xs" color="muted">
+        Read-only: cannot edit, but the visibility control remains usable.
+      </Typography.Text>
+    </Stack>
+  </Stack>
 );
 
 export default App;

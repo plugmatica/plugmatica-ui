@@ -90,7 +90,9 @@ describe("chartTheme", () => {
     expect(theme.palette[1]).toBe("rgba(51, 102, 153, 0.502)");
     expect(theme.palette[2]).toBe("rgb(36, 99, 235)");
     expect(theme.palette[3]).toMatch(/^rgb\(/);
-    expect(theme.palette.every((colour) => !colour.includes("var("))).toBe(true);
+    expect(theme.palette.every((colour) => !colour.includes("var("))).toBe(
+      true,
+    );
   });
 
   it("detects dark surfaces so renderer contrast can adapt without plugin input", () => {

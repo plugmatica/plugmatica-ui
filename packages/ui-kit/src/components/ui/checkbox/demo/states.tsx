@@ -1,4 +1,4 @@
-import { Checkbox } from "@plugmatica/ui-kit";
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const channels = ["Email", "Push", "SMS"] as const;
@@ -15,14 +15,16 @@ const App: React.FC = () => {
         : "indeterminate";
 
   return (
-    <div className="grid gap-3">
+    <Stack gap="md">
       <Checkbox
         checked={selectAllState}
-        onCheckedChange={(checked) => setSelected(checked === true ? [...channels] : [])}
+        onCheckedChange={(checked) =>
+          setSelected(checked === true ? [...channels] : [])
+        }
         label="Select all channels"
         description="Mixed when some, but not all, channels are selected."
       />
-      <div className="grid gap-2">
+      <Stack gap="sm">
         {channels.map((channel) => (
           <Checkbox
             key={channel}
@@ -31,17 +33,25 @@ const App: React.FC = () => {
             onCheckedChange={(checked) =>
               setSelected((previous) =>
                 checked === true
-                  ? previous.includes(channel) ? previous : [...previous, channel]
+                  ? previous.includes(channel)
+                    ? previous
+                    : [...previous, channel]
                   : previous.filter((item) => item !== channel),
               )
             }
           />
         ))}
-      </div>
-      <p role="status" aria-live="polite">
-        {selected.length} of {channels.length} selected; select-all state: {selectAllState === "indeterminate" ? "mixed" : selectAllState ? "checked" : "unchecked"}.
-      </p>
-    </div>
+      </Stack>
+      <Typography.Text as="p" role="status" aria-live="polite">
+        {selected.length} of {channels.length} selected; select-all state:{" "}
+        {selectAllState === "indeterminate"
+          ? "mixed"
+          : selectAllState
+            ? "checked"
+            : "unchecked"}
+        .
+      </Typography.Text>
+    </Stack>
   );
 };
 

@@ -63,3 +63,5 @@ The defaults reuse foundation spacing, border and semantic focus colors. The num
 - The Radix toolbar root manages roving focus. `Tab` enters/exits the toolbar; `Left`/`Right` navigate controls (respecting RTL). `Space`/`Enter` activate focused enabled controls.
 - `aria-pressed` expresses toggle/group state; use explicit accessible group labels and keep visually distinguished disabled actions noninteractive.
 - Toolbar may wrap on narrow viewports. Confirm the arrow-key order and focus ring with your actual application shell; the CSS fixture checks the geometry, not the full React/assistive-technology contract.
+
+Long direct action and group-choice labels wrap rather than overflowing a narrow toolbar. The editor history example uses public Typography `weight`, `italic`, `underline` and `align` props; no utility classes are required for live formatting.

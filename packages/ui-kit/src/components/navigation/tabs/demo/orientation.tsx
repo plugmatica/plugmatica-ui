@@ -1,18 +1,36 @@
-import { Tabs } from "@plugmatica/ui-kit";
+import { Stack, Typography, Tabs } from "@plugmatica/ui-kit";
 
 const items = [
-  { label: "General", value: "general", content: <p>Language and locale preferences.</p> },
-  { label: "Security", value: "security", content: <p>Multi-factor authentication and sign-in policies.</p> },
+  {
+    label: "General",
+    value: "general",
+    content: (
+      <Typography.Text as="p">Language and locale preferences.</Typography.Text>
+    ),
+  },
+  {
+    label: "Security",
+    value: "security",
+    content: (
+      <Typography.Text as="p">
+        Multi-factor authentication and sign-in policies.
+      </Typography.Text>
+    ),
+  },
   {
     label: "Notification preferences",
     value: "notifications",
-    content: <p>Choose which product events generate notifications.</p>,
+    content: (
+      <Typography.Text as="p">
+        Choose which product events generate notifications.
+      </Typography.Text>
+    ),
   },
 ];
 
 export default function TabsOrientationDemo() {
   return (
-    <div className="w-full max-w-2xl">
+    <Stack width={672}>
       <Tabs
         items={items}
         defaultValue="general"
@@ -20,6 +38,6 @@ export default function TabsOrientationDemo() {
         variant="underline"
         tabListAriaLabel="Settings categories"
       />
-    </div>
+    </Stack>
   );
 }

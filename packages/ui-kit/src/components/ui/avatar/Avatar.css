@@ -2,6 +2,8 @@
   .pm-avatar {
     position: relative;
     display: inline-flex;
+    box-sizing: border-box;
+    font-family: var(--pm-font-sans);
     flex-shrink: 0;
     overflow: hidden;
     align-items: center;
@@ -51,6 +53,7 @@
   }
 
   .pm-avatar-image {
+    display: block;
     object-fit: cover;
   }
 

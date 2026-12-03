@@ -62,7 +62,13 @@ export const NumberRange = React.forwardRef<HTMLInputElement, NumberRangeProps>(
           aria-label={ariaLabel ? `${ariaLabel} minimum` : "Minimum value"}
           disabled={disabled}
           min={min}
-          max={range[1] === null ? max : max === undefined ? range[1] : Math.min(range[1], max)}
+          max={
+            range[1] === null
+              ? max
+              : max === undefined
+                ? range[1]
+                : Math.min(range[1], max)
+          }
           {...props}
         />
         <span className="pm-number-range-separator" aria-hidden="true">
@@ -76,7 +82,13 @@ export const NumberRange = React.forwardRef<HTMLInputElement, NumberRangeProps>(
           placeholder={placeholder[1]}
           aria-label={ariaLabel ? `${ariaLabel} maximum` : "Maximum value"}
           disabled={disabled}
-          min={range[0] === null ? min : min === undefined ? range[0] : Math.max(range[0], min)}
+          min={
+            range[0] === null
+              ? min
+              : min === undefined
+                ? range[0]
+                : Math.max(range[0], min)
+          }
           max={max}
         />
       </div>

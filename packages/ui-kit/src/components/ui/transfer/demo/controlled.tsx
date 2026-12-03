@@ -1,4 +1,4 @@
-import { Button, Transfer } from "@plugmatica/ui-kit";
+import { Button, Transfer, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const channels = [
@@ -10,16 +10,34 @@ const channels = [
 export default function TransferControlledDemo() {
   const [enabled, setEnabled] = React.useState<string[]>(["email"]);
   return (
-    <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outlined" onClick={() => setEnabled([])}>Clear all</Button>
-        <Button size="sm" variant="outlined" onClick={() => setEnabled(channels.map((channel) => channel.key))}>Select all</Button>
-      </div>
-      <Transfer dataSource={channels} value={enabled} onValueChange={setEnabled}
-        titles={["Available channels", "Subscribed channels"]} />
-      <output className="text-sm text-muted-foreground" aria-live="polite">
+    <Stack shrink gap="md">
+      <Stack direction="row" wrap align="center" gap="sm">
+        <Button size="sm" variant="outlined" onClick={() => setEnabled([])}>
+          Clear all
+        </Button>
+        <Button
+          size="sm"
+          variant="outlined"
+          onClick={() => setEnabled(channels.map((channel) => channel.key))}
+        >
+          Select all
+        </Button>
+      </Stack>
+      <Transfer
+        dataSource={channels}
+        value={enabled}
+        onValueChange={setEnabled}
+        titles={["Available channels", "Subscribed channels"]}
+      />
+      <Typography.Text
+        as="div"
+        size="sm"
+        color="muted"
+        aria-live="polite"
+        role="status"
+      >
         Controlled value: {JSON.stringify(enabled)}
-      </output>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

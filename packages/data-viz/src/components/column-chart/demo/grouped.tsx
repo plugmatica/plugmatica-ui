@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { ColumnChart } from "@plugmatica/data-viz";
 
@@ -10,18 +11,15 @@ const data = [
 export default function GroupedColumnChartDemo() {
   const [stacked, setStacked] = React.useState(false);
   return (
-    <section aria-label="Column arrangement controls">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={stacked}
-          onChange={(event) => setStacked(event.currentTarget.checked)}
-        />
-        Stack inbound and outbound loads
-      </label>
-      <p role="status">
+    <Stack gap="md" role="region" aria-label="Column arrangement controls">
+      <Checkbox
+        label="Stack inbound and outbound loads"
+        checked={stacked}
+        onCheckedChange={(checked) => setStacked(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         {stacked ? "Additive totals per site" : "Side-by-side volumes per site"}
-      </p>
+      </Typography.Text>
       <ColumnChart
         label="Loads by site"
         description="Compare independent side-by-side volumes with additive totals using the same source data."
@@ -30,8 +28,11 @@ export default function GroupedColumnChartDemo() {
         x={{ field: "site", label: "Site" }}
         y={{ label: "Loads", min: 0, format: { type: "integer" } }}
         legend={{ position: "bottom" }}
-        series={[{ field: "inbound", label: "Inbound" }, { field: "outbound", label: "Outbound" }]}
+        series={[
+          { field: "inbound", label: "Inbound" },
+          { field: "outbound", label: "Outbound" },
+        ]}
       />
-    </section>
+    </Stack>
   );
 }

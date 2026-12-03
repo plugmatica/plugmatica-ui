@@ -76,25 +76,52 @@ describe("Timeline Component", () => {
   });
 
   it("keeps every horizontal alternating event visible", () => {
-    render(<Timeline orientation="horizontal" layout="alternate" events={mockEvents} />);
+    render(
+      <Timeline
+        orientation="horizontal"
+        layout="alternate"
+        events={mockEvents}
+      />,
+    );
     expect(screen.getByText("Event 1")).toBeVisible();
     expect(screen.getByText("Event 2")).toBeVisible();
-    expect(screen.getByText("Event 1").closest(".pm-timeline-left")).not.toBeNull();
-    expect(screen.getByText("Event 2").closest(".pm-timeline-right")).not.toBeNull();
+    expect(
+      screen.getByText("Event 1").closest(".pm-timeline-left"),
+    ).not.toBeNull();
+    expect(
+      screen.getByText("Event 2").closest(".pm-timeline-right"),
+    ).not.toBeNull();
   });
 
   it("uses unique expanded-content IDs across timeline instances", () => {
-    const event = { id: "shared", title: "Details", content: "Expanded notes", isExpandable: true };
-    const { container } = render(<><Timeline events={[event]} /><Timeline events={[event]} /></>);
-    const controls = Array.from(container.querySelectorAll<HTMLButtonElement>("button[aria-controls]"));
+    const event = {
+      id: "shared",
+      title: "Details",
+      content: "Expanded notes",
+      isExpandable: true,
+    };
+    const { container } = render(
+      <>
+        <Timeline events={[event]} />
+        <Timeline events={[event]} />
+      </>,
+    );
+    const controls = Array.from(
+      container.querySelectorAll<HTMLButtonElement>("button[aria-controls]"),
+    );
     expect(controls).toHaveLength(2);
     const ids = controls.map((button) => button.getAttribute("aria-controls"));
     expect(new Set(ids).size).toBe(2);
-    for (const id of ids) expect(document.getElementById(id!)).toBeInTheDocument();
+    for (const id of ids)
+      expect(document.getElementById(id!)).toBeInTheDocument();
   });
 
   it("does not throw for an invalid Date timestamp", () => {
-    render(<Timeline events={[{ id: 1, title: "Imported event", timestamp: new Date(NaN) }]} />);
+    render(
+      <Timeline
+        events={[{ id: 1, title: "Imported event", timestamp: new Date(NaN) }]}
+      />,
+    );
     expect(screen.getByText("Imported event")).toBeInTheDocument();
   });
 
@@ -112,10 +139,29 @@ describe("Timeline Component", () => {
 });
 
 it("alternates grouped horizontal events and preserves expansion", async () => {
-  const user=userEvent.setup();
-  const events=[{id:"1",group:"A",title:"First",content:<button>Nested action</button>,isExpandable:true},{id:"2",group:"A",title:"Second"},{id:"3",group:"B",title:"Third"}];
-  render(<Timeline events={events} orientation="horizontal" layout="alternate" groupBy="group"/>);
+  const user = userEvent.setup();
+  const events = [
+    {
+      id: "1",
+      group: "A",
+      title: "First",
+      content: <button>Nested action</button>,
+      isExpandable: true,
+    },
+    { id: "2", group: "A", title: "Second" },
+    { id: "3", group: "B", title: "Third" },
+  ];
+  render(
+    <Timeline
+      events={events}
+      orientation="horizontal"
+      layout="alternate"
+      groupBy="group"
+    />,
+  );
   expect(screen.getByText("Third").closest(".pm-timeline-left")).not.toBeNull();
-  await user.click(screen.getByRole("button",{name:"Expand timeline event"}));
-  expect(screen.getByRole("button",{name:"Nested action"})).toBeVisible();
+  await user.click(
+    screen.getByRole("button", { name: "Expand timeline event" }),
+  );
+  expect(screen.getByRole("button", { name: "Nested action" })).toBeVisible();
 });

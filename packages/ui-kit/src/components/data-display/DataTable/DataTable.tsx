@@ -176,8 +176,7 @@ function SelectionCheckbox(props: React.ComponentProps<typeof Checkbox>) {
  * @public
  */
 export interface DataTableProps<TData>
-  extends
-    Partial<Omit<TableOptions<TData>, "getCoreRowModel">>,
+  extends Partial<Omit<TableOptions<TData>, "getCoreRowModel">>,
     SemanticExtensionProps {
   /**
    * Data to be displayed in the table.
@@ -336,6 +335,8 @@ export interface DataTableProps<TData>
    * @defaultValue "inline"
    */
   rowActionsMode?: DataTableRowActionsMode;
+  /** Maximum resolved actions shown inline before an overflow menu. Defaults to 3; 0 keeps all actions in the menu. */
+  maxInlineActions?: number;
   /**
    * Whether to enable advanced column-specific filtering with operators.
    */
@@ -569,6 +570,7 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
     onRowActionError,
     rowActionsHeader,
     rowActionsMode = "inline",
+    maxInlineActions = 3,
     enableAdvancedFiltering = false,
     ...options
   } = forwardedProps as DataTableProps<TData> & CompiledExtensionCarrier;
@@ -791,6 +793,10 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
     onRowActionError,
   );
 
+  const inlineActionLimit = Number.isFinite(maxInlineActions)
+    ? Math.max(0, Math.floor(maxInlineActions))
+    : 3;
+
   const renderRowActionCell = React.useCallback(
     (row: Row<TData>): React.ReactNode => {
       const payload = {
@@ -816,7 +822,7 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
 
       if (!hasRenderableNode(content)) return null;
 
-      if (rowActionsMode === "menu") {
+      if (rowActionsMode === "menu" || inlineActionLimit === 0) {
         return (
           <DataTableRowActionsMenu
             scope={scope}
@@ -826,12 +832,28 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
         );
       }
 
+      // Partition the resolved region once, in owner/contribution order.
+      // Fragments are transparent; custom components remain a single action.
+      const actions = flattenRowActionNodes(content);
+      const inline = actions.slice(0, inlineActionLimit);
+      const overflow = actions.slice(inlineActionLimit);
       return (
         <ResolvedExtensionRegion
           scope={scope}
           point="row.actions"
           className="pm-datatable-row-actions"
-          content={content}
+          content={
+            <>
+              {inline}
+              {overflow.length > 0 ? (
+                <DataTableRowActionsMenu
+                  scope={scope}
+                  content={overflow}
+                  label={t("table.actionsForRow", { row: row.id })}
+                />
+              ) : null}
+            </>
+          }
         />
       );
     },
@@ -840,6 +862,7 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
       declarativeRowActions.render,
       renderRowActions,
       rowActionsMode,
+      inlineActionLimit,
       scope,
       t,
       tableActions,
@@ -910,9 +933,26 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
       declarativeRowActions.hasActions ||
       renderRowActions
     ) {
+      const estimatedActions =
+        declarativeRowActions.maxVisibleActions +
+        Number(Boolean(renderRowActions)) +
+        Number(hasContributedRowActions);
       nextColumns.push({
         id: DATA_TABLE_ROW_ACTIONS_COLUMN_ID,
-        size: 72,
+        // Estimate from visible owner commands and allow space for an overflow
+        // trigger. Do not measure every rendered row or defeat manual resizing.
+        size:
+          rowActionsMode === "menu" || inlineActionLimit === 0
+            ? 72
+            : Math.min(
+                320,
+                Math.max(
+                  112,
+                  Math.min(inlineActionLimit, estimatedActions) * 80 +
+                    16 +
+                    (estimatedActions > inlineActionLimit ? 32 : 0),
+                ),
+              ),
         minSize: 56,
         enableSorting: false,
         enableColumnFilter: false,
@@ -947,6 +987,8 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
     renderRowActions,
     rowActionsHeader,
     rowActionsMode,
+    inlineActionLimit,
+    declarativeRowActions.maxVisibleActions,
     scope,
     showSelection,
     t,
@@ -972,8 +1014,24 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
     });
   }, [tableColumns]);
 
+  // Remote totals can lag behind a loaded page. Keep TanStack's count and
+  // the shared Pagination footer consistent with the records actually present.
+  // An explicit pageCount (including -1 for unknown totals) stays authoritative.
+  const effectiveRowCount =
+    options.manualPagination &&
+    options.pageCount == null &&
+    options.rowCount != null &&
+    data.length > 0
+      ? Math.max(
+          options.rowCount,
+          effectivePagination.pageIndex * effectivePagination.pageSize +
+            data.length,
+        )
+      : options.rowCount;
+
   const table = useReactTable({
     ...options,
+    rowCount: effectiveRowCount,
     data,
     columns: tableColumns,
     state: {
@@ -1655,6 +1713,24 @@ export function DataTable<TData>(forwardedProps: DataTableProps<TData>) {
   );
 }
 
+/** Preserve action identities through transparent arrays and fragments. */
+function flattenRowActionNodes(
+  content: React.ReactNode,
+  prefix = "",
+): React.ReactNode[] {
+  return React.Children.toArray(content).flatMap((child, index) => {
+    if (!hasRenderableNode(child)) return [];
+    const key = `${prefix}/${React.isValidElement(child) ? (child.key ?? index) : index}`;
+    if (
+      React.isValidElement<{ children?: React.ReactNode }>(child) &&
+      child.type === React.Fragment
+    ) {
+      return flattenRowActionNodes(child.props.children, key);
+    }
+    return [<React.Fragment key={key}>{child}</React.Fragment>];
+  });
+}
+
 function DataTableRowActionsMenu({
   scope,
   content,
@@ -1724,6 +1800,8 @@ function adaptRowActionsToMenuItems(
       if (child.type === Button) {
         const button = child as React.ReactElement<ButtonProps>;
         action = React.cloneElement(button, {
+          justify: "start",
+          multiline: true,
           onActionResult: (result) => {
             try {
               button.props.onActionResult?.(result);

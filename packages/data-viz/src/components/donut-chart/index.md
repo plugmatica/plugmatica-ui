@@ -24,3 +24,5 @@ This component is a standard Plugmatica `chart` semantic surface. The compiler d
 ### API reference
 
 <!-- AUTO_PROPS -->
+
+A non-interactive external side legend with values uses the chart’s own available width (including outside semantic extension hosts). At very narrow widths it stacks below the chart to preserve the plotting area; the requested side placement is retained when space permits.

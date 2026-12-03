@@ -36,8 +36,7 @@ export type PageHeaderActionContribution = {
 };
 
 export interface PageHeaderProps
-  extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "children">,
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title" | "children">,
     SemanticExtensionProps {
   /** Primary title content displayed by the page header. */
   title: React.ReactNode;

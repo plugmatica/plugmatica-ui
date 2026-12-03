@@ -105,6 +105,11 @@
 
   .pm-breadcrumb-page {
     font-weight: var(--pm-font-weight-normal);
+    color: var(--pm-breadcrumb-fg);
+  }
+
+  .pm-breadcrumb-page[aria-current="page"] {
+    font-weight: var(--pm-font-weight-semibold);
     color: var(--pm-breadcrumb-fg-active);
   }
 

@@ -162,7 +162,7 @@ const ToastContext = React.createContext<ToastContextValue | null>(null);
  * toast({
  *   description: "New update available",
  *   variant: "info",
- *   icon: <Icons.Download className="h-4 w-4" />
+ *   icon: <Icon name="Download" />
  * });
  * ```
  */
@@ -174,9 +174,8 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-export interface AppToastProviderProps extends React.ComponentPropsWithoutRef<
-  typeof RadixToastProvider
-> {
+export interface AppToastProviderProps
+  extends React.ComponentPropsWithoutRef<typeof RadixToastProvider> {
   /**
    * Your application content.
    */

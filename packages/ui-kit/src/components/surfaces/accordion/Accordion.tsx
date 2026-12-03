@@ -30,6 +30,8 @@ export type AccordionProps = (
    * Array of accordion items.
    */
   items: AccordionItem[];
+  /** Position of the disclosure chevron relative to the label. Defaults to end. */
+  chevronPosition?: "start" | "end";
   /**
    * Optional className for the accordion items.
    */
@@ -66,6 +68,7 @@ export const Accordion = React.forwardRef<
   (
     {
       items,
+      chevronPosition = "end",
       className,
       itemClassName,
       triggerClassName,
@@ -79,6 +82,7 @@ export const Accordion = React.forwardRef<
         ref={ref}
         className={cn("pm-accordion", className)}
         {...props}
+        data-chevron-position={chevronPosition}
       >
         {items.map((item) => (
           <AccordionPrimitive.Item

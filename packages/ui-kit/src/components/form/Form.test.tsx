@@ -48,17 +48,21 @@ describe("Form production contract", () => {
 
   it("renders root.server errors as announcements, not links to nonexistent fields", async () => {
     function Harness() {
-      const form = useForm<{ name: string }>({ defaultValues: { name: "Northwind" } });
+      const form = useForm<{ name: string }>({
+        defaultValues: { name: "Northwind" },
+      });
       return (
         <Form form={form} onSubmit={() => undefined}>
           <Form.ErrorSummary />
           <Form.Input name="name" label="Name" />
           <Button
             type="button"
-            onClick={() => form.setError("root.server", {
-              type: "server",
-              message: "Service unavailable, please retry.",
-            })}
+            onClick={() =>
+              form.setError("root.server", {
+                type: "server",
+                message: "Service unavailable, please retry.",
+              })
+            }
           >
             Simulate service error
           </Button>
@@ -68,9 +72,17 @@ describe("Form production contract", () => {
 
     const user = userEvent.setup();
     render(<Harness />);
-    await user.click(screen.getByRole("button", { name: "Simulate service error" }));
-    expect(await screen.findByText("Service unavailable, please retry.")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Service unavailable, please retry." })).not.toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Simulate service error" }),
+    );
+    expect(
+      await screen.findByText("Service unavailable, please retry."),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", {
+        name: "Service unavailable, please retry.",
+      }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
@@ -155,11 +167,15 @@ describe("Form production contract", () => {
     await user.click(screen.getByRole("button", { name: "Next" }));
 
     expect(screen.getByLabelText("Name")).toHaveFocus();
-    expect(screen.queryByRole("textbox", { name: "Team" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("textbox", { name: "Team" }),
+    ).not.toBeInTheDocument();
 
     await user.type(screen.getByLabelText("Name"), "Ada");
     await user.click(screen.getByRole("button", { name: "Next" }));
-    expect(await screen.findByRole("textbox", { name: "Team" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("textbox", { name: "Team" }),
+    ).toBeInTheDocument();
   });
 
   it("uses stable step keys for controlled wizard state", async () => {
@@ -278,21 +294,35 @@ describe("Form production contract", () => {
   });
 });
 
-
 describe("bounded form composition", () => {
   it("supports a fill layout and safe submit-error copy without forwarding custom props", async () => {
     function Harness() {
-      const form = useForm<{ name: string }>({ defaultValues: { name: "Northwind" } });
-      return <Form form={form} fill submitErrorMessage="Please try again" onSubmit={async () => { throw new Error("private SQL"); }}>
-        <Form.Input name="name" label="Name" />
-        <Button type="submit">Save</Button>
-      </Form>;
+      const form = useForm<{ name: string }>({
+        defaultValues: { name: "Northwind" },
+      });
+      return (
+        <Form
+          form={form}
+          fill
+          submitErrorMessage="Please try again"
+          onSubmit={async () => {
+            throw new Error("private SQL");
+          }}
+        >
+          <Form.Input name="name" label="Name" />
+          <Button type="submit">Save</Button>
+        </Form>
+      );
     }
     const { container } = render(<Harness />);
     expect(container.querySelector('form[data-fill="true"]')).not.toBeNull();
-    expect(container.querySelector("form")?.hasAttribute("submitErrorMessage")).toBe(false);
+    expect(
+      container.querySelector("form")?.hasAttribute("submitErrorMessage"),
+    ).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Please try again");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Please try again",
+    );
     expect(screen.queryByText("private SQL")).toBeNull();
   });
 });

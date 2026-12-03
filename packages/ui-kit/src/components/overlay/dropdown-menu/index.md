@@ -21,7 +21,7 @@ Direct SVG icons inside menu items are normalized to the menu icon token (16px b
 
 ### Height, viewport constraints and tokens
 
-Menu content is portaled and collision-aware. It is clamped to Radix's available height (with a viewport fallback) and scrolls when there are many actions; avoid putting arbitrary form controls in the menu. Long shortcuts and labels should be tested at narrow widths and at high zoom. The inset and check/radio indicator use logical inline positioning, and the submenu chevron reverses in RTL direction.
+Menu content is portaled and collision-aware. Its width is clamped to Radix’s available width as well as the viewport safe insets; item minimum heights include their padding without preflight, and long labels wrap. It is clamped to Radix's available height (with a viewport fallback) and scrolls when there are many actions; avoid putting arbitrary form controls in the menu. Long shortcuts and labels should be tested at narrow widths and at high zoom. The inset and check/radio indicator use logical inline positioning, and the submenu chevron reverses in RTL direction.
 
 Govern spacing and presentation with `--pm-dropdown-menu-viewport-inset`, `--pm-dropdown-menu-shortcut-space`, `--pm-dropdown-menu-line-height`, and the existing `--pm-dropdown-menu-*` size, colour and z-index tokens. Override these on a scoped ancestor for local adaptation; component defaults keep the original shared primitives. `sideOffset` and `collisionPadding` remain Radix positioning inputs in pixels, not CSS visual tokens.
 

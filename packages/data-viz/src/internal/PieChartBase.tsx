@@ -15,10 +15,7 @@ import {
 } from "./CompositionLegend";
 import { hasPlottableCompositionData } from "./data";
 import { EChart } from "./EChart";
-import {
-  DEFAULT_CHART_HEIGHT,
-  normalizedChartHeight,
-} from "./layout";
+import { DEFAULT_CHART_HEIGHT, normalizedChartHeight } from "./layout";
 import { pieOption } from "./options";
 import { DataVizSemanticFrame } from "./SemanticFrame";
 import { useDataVizSemanticSurface } from "./semantic";
@@ -61,10 +58,7 @@ export function PieChartBase<T extends ChartRow>(
     ],
   );
   const { locale, t } = useUiI18n();
-  const height = normalizedChartHeight(
-    props.height,
-    DEFAULT_CHART_HEIGHT,
-  );
+  const height = normalizedChartHeight(props.height, DEFAULT_CHART_HEIGHT);
   const externalLegend = shouldUseExternalCompositionLegend(props.legend)
     ? props.legend
     : null;
@@ -138,19 +132,21 @@ export function PieChartBase<T extends ChartRow>(
     );
 
     content = externalLegend ? (
-      <div
-        className="pm-data-viz-composition-layout"
-        data-position={externalLegend.position ?? "right"}
-      >
-        <div className="pm-data-viz-composition-chart">{chart}</div>
-        <CompositionLegend
-          data={props.data}
-          categoryField={props.categoryField}
-          valueField={props.valueField}
-          toneField={props.toneField}
-          valueFormat={props.valueFormat}
-          legend={externalLegend}
-        />
+      <div className="pm-data-viz-composition-viewport">
+        <div
+          className="pm-data-viz-composition-layout"
+          data-position={externalLegend.position ?? "right"}
+        >
+          <div className="pm-data-viz-composition-chart">{chart}</div>
+          <CompositionLegend
+            data={props.data}
+            categoryField={props.categoryField}
+            valueField={props.valueField}
+            toneField={props.toneField}
+            valueFormat={props.valueFormat}
+            legend={externalLegend}
+          />
+        </div>
       </div>
     ) : (
       chart

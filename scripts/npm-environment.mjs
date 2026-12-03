@@ -14,7 +14,10 @@ export function npmEnvironment(source = process.env) {
   const env = { ...source };
   for (const key of Object.keys(env)) {
     if (!/^npm_config_/i.test(key)) continue;
-    const name = key.slice("npm_config_".length).toLowerCase().replaceAll("_", "-");
+    const name = key
+      .slice("npm_config_".length)
+      .toLowerCase()
+      .replaceAll("_", "-");
     if (pnpmOnlyOptions.has(name)) delete env[key];
   }
   return env;

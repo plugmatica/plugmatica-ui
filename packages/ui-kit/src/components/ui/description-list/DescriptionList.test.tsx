@@ -53,12 +53,18 @@ describe("DescriptionList Component", () => {
 // Mounted interaction/semantics acceptance requires Vitest and jsdom.
 describe("DescriptionList RTL and status semantics", () => {
   it("preserves semantic term/value nodes with a screen-reader status", () => {
-    const { container } = render(<DescriptionList items={[{ label: "Account", value: "Active", status: "success" }]} />);
+    const { container } = render(
+      <DescriptionList
+        items={[{ label: "Account", value: "Active", status: "success" }]}
+      />,
+    );
     const dl = container.querySelector("dl");
     expect(dl).toBeInTheDocument();
     expect(dl?.querySelectorAll("dt")).toHaveLength(1);
     expect(dl?.querySelectorAll("dd")).toHaveLength(1);
-    expect(dl?.querySelector(".pm-description-list-status-dot")).toHaveAttribute("aria-hidden", "true");
+    expect(
+      dl?.querySelector(".pm-description-list-status-dot"),
+    ).toHaveAttribute("aria-hidden", "true");
     expect(dl?.querySelector(".sr-only")).toHaveTextContent(/success/i);
   });
 
@@ -66,7 +72,11 @@ describe("DescriptionList RTL and status semantics", () => {
     const { container } = render(
       <DescriptionList
         columns={2}
-        style={{ "--pm-description-list-label-padding-inline-end": "27px" } as React.CSSProperties}
+        style={
+          {
+            "--pm-description-list-label-padding-inline-end": "27px",
+          } as React.CSSProperties
+        }
         items={[{ label: "Issuer", value: "active" }]}
       />,
     );

@@ -131,7 +131,9 @@ export function Panel(forwardedProps: PanelProps) {
     </ButtonPrimitive>
   ) : null;
   const spatialContent = resolveSpatialContent(scope, payload, {
-    "top.center": hasRenderableNode(title) ? <h2 className="pm-panel-title">{title}</h2> : null,
+    "top.center": hasRenderableNode(title) ? (
+      <h2 className="pm-panel-title">{title}</h2>
+    ) : null,
     "top.right": composeContent(actions, toggle),
     "middle.center": open ? children : null,
     "bottom.center": open ? footer : null,
@@ -150,11 +152,13 @@ export function Panel(forwardedProps: PanelProps) {
           scope={scope}
           content={spatialContent}
           middleCenterClassName="pm-panel-body"
-          afterTop={error ? (
-            <div role="alert" className="pm-panel-operation-error">
-              {error.message}
-            </div>
-          ) : null}
+          afterTop={
+            error ? (
+              <div role="alert" className="pm-panel-operation-error">
+                {error.message}
+              </div>
+            ) : null
+          }
         />
       </PanelPrimitive>
     </ExtensionOwnerProvider>

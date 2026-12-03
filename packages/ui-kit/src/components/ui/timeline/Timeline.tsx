@@ -9,7 +9,11 @@ import { useUiI18n } from "../../../i18n";
 export type TimelineOrientation = "vertical" | "horizontal";
 export type TimelineLayout = "left" | "alternate";
 export type TimelineStatus =
-  "default" | "success" | "warning" | "error" | "info";
+  | "default"
+  | "success"
+  | "warning"
+  | "error"
+  | "info";
 export type TimelineMarkerSize = "sm" | "md" | "lg";
 export type TimelineLineStyle = "solid" | "dashed" | "dotted";
 
@@ -126,7 +130,8 @@ const TimelineItem: React.FC<{
   };
 
   const isLeft = layout === "alternate" ? index % 2 === 0 : true;
-  const leading = layout === "alternate" && (orientation === "horizontal" ? isLeft : !isLeft);
+  const leading =
+    layout === "alternate" && (orientation === "horizontal" ? isLeft : !isLeft);
   // useId prevents collisions when different timelines reuse the same event ID.
   const contentId = React.useId();
 
@@ -240,9 +245,7 @@ const TimelineItem: React.FC<{
       </div>
 
       <div className="pm-timeline-right">
-        {!leading && (
-          <div className="pm-timeline-content">{itemContent}</div>
-        )}
+        {!leading && <div className="pm-timeline-content">{itemContent}</div>}
       </div>
     </div>
   );
@@ -271,7 +274,10 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
     );
     const parentRef = React.useRef<HTMLDivElement>(null);
     const direction = useInheritedDirection(parentRef, undefined, true);
-    const getItemKey = React.useCallback((index: number) => sortedEvents[index].id, [sortedEvents]);
+    const getItemKey = React.useCallback(
+      (index: number) => sortedEvents[index].id,
+      [sortedEvents],
+    );
 
     const virtualizer = useVirtualizer({
       count: sortedEvents.length,
@@ -311,8 +317,15 @@ export const Timeline = React.forwardRef<HTMLDivElement, TimelineProps>(
           className={cn("pm-timeline", className)}
         >
           {Object.entries(groups).map(([groupName, groupEvents]) => (
-            <div key={groupName} className="pm-timeline-group"
-              style={orientation === "horizontal" ? { gridColumn: `span ${groupEvents.length}` } : undefined}>
+            <div
+              key={groupName}
+              className="pm-timeline-group"
+              style={
+                orientation === "horizontal"
+                  ? { gridColumn: `span ${groupEvents.length}` }
+                  : undefined
+              }
+            >
               <div className="pm-timeline-group-header">
                 <div className="pm-timeline-group-title">{groupName}</div>
               </div>

@@ -1,5 +1,12 @@
 import * as React from "react";
-import { Card, Grid, Text, type GridCols } from "@plugmatica/ui-kit";
+import {
+  Card,
+  Grid,
+  Select,
+  Stack,
+  Text,
+  type GridCols,
+} from "@plugmatica/ui-kit";
 
 const options: GridCols[] = [1, 2, 3, 4];
 const teamCards = [
@@ -15,29 +22,38 @@ export default function GridBasicDemo() {
   const gridId = React.useId();
 
   return (
-    <section className="grid gap-3" aria-label="Fixed-column Grid example">
-      <label htmlFor={controlId} className="flex flex-wrap items-center gap-2 text-sm">
-        Fixed columns
-        <select
-          id={controlId}
-          value={columns}
-          onChange={(event) => setColumns(Number(event.currentTarget.value) as GridCols)}
-          aria-controls={gridId}
-          className="rounded border bg-background px-2 py-1"
-        >
-          {options.map((count) => (
-            <option key={count} value={count}>{count} {count === 1 ? "column" : "columns"}</option>
-          ))}
-        </select>
-      </label>
-      <Text color="muted">Fixed columns follow the count you choose. For container-aware sizing, use the adaptive example.</Text>
-      <Grid id={gridId} cols={columns} gap="md" aria-label={`${columns}-column team metrics`}>
+    <Stack gap="md" role="region" aria-label="Fixed-column Grid example">
+      <Stack align="start" gap="xs">
+        <Text as="label" htmlFor={controlId} size="sm" weight="medium">
+          Fixed columns
+        </Text>
+        <Select
+          aria-label="Fixed columns"
+          triggerProps={{ id: controlId }}
+          value={String(columns)}
+          options={options.map((count) => ({
+            value: String(count),
+            label: `${count} ${count === 1 ? "column" : "columns"}`,
+          }))}
+          onValueChange={(value) => setColumns(Number(value) as GridCols)}
+        />
+      </Stack>
+      <Text color="muted">
+        Fixed columns follow the count you choose. For container-aware sizing,
+        use the adaptive example.
+      </Text>
+      <Grid
+        id={gridId}
+        cols={columns}
+        gap="md"
+        aria-label={`${columns}-column team metrics`}
+      >
         {teamCards.map((card) => (
-          <Card key={card.title} title={card.title} className="min-w-0 p-3">
+          <Card key={card.title} title={card.title} density="compact">
             <Text>{card.detail}</Text>
           </Card>
         ))}
       </Grid>
-    </section>
+    </Stack>
   );
 }

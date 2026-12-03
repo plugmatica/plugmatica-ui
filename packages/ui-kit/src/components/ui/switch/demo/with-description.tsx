@@ -1,36 +1,50 @@
 import * as React from "react";
-import { Switch } from "@plugmatica/ui-kit";
+import { useForm } from "react-hook-form";
+import {
+  Button,
+  Form,
+  FormFieldWrapper,
+  Stack,
+  Switch,
+  Typography,
+} from "@plugmatica/ui-kit";
 
-const App = () => {
-  const [email, setEmail] = React.useState(true);
+type Values = { email: boolean };
+
+export default function App() {
+  const form = useForm<Values>({ defaultValues: { email: true } });
   const [submitted, setSubmitted] = React.useState<string | null>(null);
 
   return (
-    <form
-      className="flex flex-col items-start gap-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        // Local preview only: a real app would persist this form setting.
+    <Form
+      form={form}
+      onSubmit={({ email }) => {
         setSubmitted(email ? "Weekly digest selected" : "Weekly digest paused");
       }}
     >
-      <Switch
-        label="Email notifications"
-        description="Send a weekly digest of activity in your workspace."
-        checked={email}
-        onCheckedChange={(checked) => {
-          setEmail(checked);
-          setSubmitted(null);
-        }}
-      />
-      <button type="submit" className="pm-btn" data-variant="outlined" data-size="sm">
-        Preview saved setting
-      </button>
-      <p className="text-sm text-muted-foreground" role="status">
-        {submitted ?? "Choose a setting, then preview the form submission."}
-      </p>
-    </form>
+      <Stack gap="md" align="start">
+        <FormFieldWrapper<Values, "email"> name="email">
+          {({ field }) => (
+            <Switch
+              ref={field.ref}
+              label="Email notifications"
+              description="Send a weekly digest of activity in your workspace."
+              checked={field.value}
+              onBlur={field.onBlur}
+              onCheckedChange={(checked) => {
+                field.onChange(checked);
+                setSubmitted(null);
+              }}
+            />
+          )}
+        </FormFieldWrapper>
+        <Button type="submit" variant="outlined" size="sm">
+          Preview saved setting
+        </Button>
+        <Typography.Text as="p" size="sm" color="muted" role="status">
+          {submitted ?? "Choose a setting, then preview the form submission."}
+        </Typography.Text>
+      </Stack>
+    </Form>
   );
-};
-
-export default App;
+}

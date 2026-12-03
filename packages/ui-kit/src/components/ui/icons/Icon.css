@@ -1,0 +1,23 @@
+@layer components {
+  .pm-icon[data-tone="default"] {
+    color: hsl(var(--pm-foreground));
+  }
+  .pm-icon[data-tone="muted"] {
+    color: hsl(var(--pm-muted-foreground));
+  }
+  .pm-icon[data-tone="primary"] {
+    color: hsl(var(--pm-primary-text));
+  }
+  .pm-icon[data-tone="success"] {
+    color: hsl(var(--pm-success-text));
+  }
+  .pm-icon[data-tone="warning"] {
+    color: hsl(var(--pm-warning-text));
+  }
+  .pm-icon[data-tone="danger"] {
+    color: hsl(var(--pm-danger-text));
+  }
+  .pm-icon[data-tone="info"] {
+    color: hsl(var(--pm-info-text));
+  }
+}

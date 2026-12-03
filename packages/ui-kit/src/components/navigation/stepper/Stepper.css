@@ -88,7 +88,8 @@
     flex: 0 0 var(--pm-stepper-icon-size-md);
     align-items: center;
     justify-content: center;
-    border: var(--pm-stepper-indicator-border-width) solid var(--pm-stepper-connector-color);
+    border: var(--pm-stepper-indicator-border-width) solid
+      var(--pm-stepper-connector-color);
     border-radius: var(--pm-radius-pill);
     background: var(--pm-stepper-pending-bg);
     color: var(--pm-stepper-pending-fg);
@@ -162,7 +163,7 @@
   .pm-stepper[data-direction="vertical"] .pm-stepper-connector {
     top: calc(var(--pm-stepper-icon-size-md) + var(--pm-space-1));
     bottom: calc(var(--pm-space-2) * -1);
-    left: var(--pm-stepper-conn-left-vertical);
+    inset-inline-start: var(--pm-stepper-conn-left-vertical);
     width: var(--pm-stepper-connector-width);
   }
 
@@ -191,8 +192,12 @@
   }
 
   /* Do not recolor completed/error status rings with the generic action hover. */
-  .pm-stepper-item[data-status="pending"] button.pm-stepper-control:hover .pm-stepper-icon-container,
-  .pm-stepper-item[data-status="pending"] button.pm-stepper-control:focus-visible .pm-stepper-icon-container {
+  .pm-stepper-item[data-status="pending"]
+    button.pm-stepper-control:hover
+    .pm-stepper-icon-container,
+  .pm-stepper-item[data-status="pending"]
+    button.pm-stepper-control:focus-visible
+    .pm-stepper-icon-container {
     border-color: var(--pm-stepper-active-bg);
   }
 
@@ -216,7 +221,7 @@
 
   .pm-stepper[data-size="sm"][data-direction="vertical"] .pm-stepper-connector {
     top: calc(var(--pm-stepper-icon-size-sm) + var(--pm-space-1));
-    left: var(--pm-stepper-conn-left-vertical-sm);
+    inset-inline-start: var(--pm-stepper-conn-left-vertical-sm);
   }
 
   .pm-stepper[data-size="lg"] .pm-stepper-icon-container {
@@ -235,9 +240,8 @@
 
   .pm-stepper[data-size="lg"][data-direction="vertical"] .pm-stepper-connector {
     top: calc(var(--pm-stepper-icon-size-lg) + var(--pm-space-1));
-    left: var(--pm-stepper-conn-left-vertical-lg);
+    inset-inline-start: var(--pm-stepper-conn-left-vertical-lg);
   }
-
 
   /* In RTL the next step is physically to the left. Preserve the LTR offsets. */
   .pm-stepper:dir(rtl)[data-direction="horizontal"] .pm-stepper-connector {
@@ -245,12 +249,14 @@
     left: calc(-50% + var(--pm-stepper-conn-offset-md));
   }
 
-  .pm-stepper:dir(rtl)[data-size="sm"][data-direction="horizontal"] .pm-stepper-connector {
+  .pm-stepper:dir(rtl)[data-size="sm"][data-direction="horizontal"]
+    .pm-stepper-connector {
     right: calc(50% + var(--pm-stepper-conn-offset-sm));
     left: calc(-50% + var(--pm-stepper-conn-offset-sm));
   }
 
-  .pm-stepper:dir(rtl)[data-size="lg"][data-direction="horizontal"] .pm-stepper-connector {
+  .pm-stepper:dir(rtl)[data-size="lg"][data-direction="horizontal"]
+    .pm-stepper-connector {
     right: calc(50% + var(--pm-stepper-conn-offset-lg));
     left: calc(-50% + var(--pm-stepper-conn-offset-lg));
   }
@@ -298,11 +304,13 @@
       left: auto;
     }
 
-    .pm-stepper:dir(rtl)[data-size="sm"][data-direction="horizontal"] .pm-stepper-connector {
+    .pm-stepper:dir(rtl)[data-size="sm"][data-direction="horizontal"]
+      .pm-stepper-connector {
       right: var(--pm-stepper-conn-left-vertical-sm);
     }
 
-    .pm-stepper:dir(rtl)[data-size="lg"][data-direction="horizontal"] .pm-stepper-connector {
+    .pm-stepper:dir(rtl)[data-size="lg"][data-direction="horizontal"]
+      .pm-stepper-connector {
       right: var(--pm-stepper-conn-left-vertical-lg);
     }
   }

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { PieChart } from "@plugmatica/data-viz";
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography } from "@plugmatica/ui-kit";
 
 type View = "ready" | "loading" | "empty" | "error";
 const options: { value: View; title: string }[] = [
@@ -21,8 +21,14 @@ const nonPositive = [
 export default function PieChartStatesDemo() {
   const [view, setView] = React.useState<View>("ready");
   return (
-    <section aria-label="PieChart lifecycle states">
-      <div role="group" aria-label="Select pie chart state" style={{ display: "flex", flexWrap: "wrap", gap: "var(--pm-space-2)" }}>
+    <Stack gap="md" role="region" aria-label="PieChart lifecycle states">
+      <Stack
+        direction="row"
+        wrap
+        gap="sm"
+        role="group"
+        aria-label="Select pie chart state"
+      >
         {options.map(({ value, title }) => (
           <Button
             key={value}
@@ -36,8 +42,10 @@ export default function PieChartStatesDemo() {
             {title}
           </Button>
         ))}
-      </div>
-      <p role="status">Visible state: {view}</p>
+      </Stack>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Visible state: {view}
+      </Typography.Text>
       <PieChart
         label="Completion mix"
         description="Non-positive values never create phantom slices; the same chart provides accessible loading, empty and error states."
@@ -48,9 +56,11 @@ export default function PieChartStatesDemo() {
         loading={view === "loading"}
         loadingMessage="Checking report data…"
         emptyMessage="No positive category totals in this period."
-        errorMessage={view === "error" ? "Report data is unavailable." : undefined}
+        errorMessage={
+          view === "error" ? "Report data is unavailable." : undefined
+        }
         height={250}
       />
-    </section>
+    </Stack>
   );
 }

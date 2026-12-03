@@ -1,5 +1,10 @@
 import * as React from "react";
-import type { ControllerRenderProps, FieldPath, FieldValues, RegisterOptions } from "react-hook-form";
+import type {
+  ControllerRenderProps,
+  FieldPath,
+  FieldValues,
+  RegisterOptions,
+} from "react-hook-form";
 import type { SemanticExtensionProps } from "../../extensions";
 import { Cascader, type CascaderProps } from "../ui/cascader";
 import { Checkbox, type CheckboxProps } from "../ui/checkbox";
@@ -114,12 +119,13 @@ function renderFormField<
   );
 }
 
-
 /** Preserve the generic field-path contract of each named public Form control. */
 type BoundFormControl<TControlProps extends object> = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->(allProps: BaseWrapperProps<TFieldValues, TName> & TControlProps) => React.ReactElement;
+>(
+  allProps: BaseWrapperProps<TFieldValues, TName> & TControlProps,
+) => React.ReactElement;
 
 /**
  * Bind the standard React Hook Form value and interaction contract in one
@@ -138,7 +144,9 @@ function createBoundFormControl<TControlProps extends object>(
   const BoundControl = <
     TFieldValues extends FieldValues = FieldValues,
     TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-  >(allProps: BaseWrapperProps<TFieldValues, TName> & TControlProps) =>
+  >(
+    allProps: BaseWrapperProps<TFieldValues, TName> & TControlProps,
+  ) =>
     renderFormField<TFieldValues, TName, TControlProps>(
       allProps,
       (field, props) => {
@@ -178,21 +186,22 @@ function createBoundFormControl<TControlProps extends object>(
           });
         }
 
-        const valueProps = binding === "checked"
-          ? {
-              checked: field.value,
-              onCheckedChange: (checked: unknown) => {
-                field.onChange(checked);
-                forwarded.onCheckedChange?.(checked);
-              },
-            }
-          : {
-              value: field.value,
-              onValueChange: (value: unknown) => {
-                field.onChange(value);
-                forwarded.onValueChange?.(value);
-              },
-            };
+        const valueProps =
+          binding === "checked"
+            ? {
+                checked: field.value,
+                onCheckedChange: (checked: unknown) => {
+                  field.onChange(checked);
+                  forwarded.onCheckedChange?.(checked);
+                },
+              }
+            : {
+                value: field.value,
+                onValueChange: (value: unknown) => {
+                  field.onChange(value);
+                  forwarded.onValueChange?.(value);
+                },
+              };
         return React.createElement(Control, {
           ...props,
           ...valueProps,
@@ -205,16 +214,28 @@ function createBoundFormControl<TControlProps extends object>(
   return BoundControl;
 }
 
-export const FormInput = createBoundFormControl<InputProps>(Input, "native", "FormInput");
-export const FormTextArea = createBoundFormControl<TextareaProps>(Textarea, "native", "FormTextArea");
+export const FormInput = createBoundFormControl<InputProps>(
+  Input,
+  "native",
+  "FormInput",
+);
+export const FormTextArea = createBoundFormControl<TextareaProps>(
+  Textarea,
+  "native",
+  "FormTextArea",
+);
 export const FormInputNumber = createBoundFormControl<NumberInputProps>(
-  NumberInput, "value", "FormInputNumber", { blur: true, ref: true },
+  NumberInput,
+  "value",
+  "FormInputNumber",
+  { blur: true, ref: true },
 );
 
-export interface FormSelectProps extends Omit<
-  SelectProps,
-  "children" | "defaultValue" | "name" | "onValueChange" | "value"
-> {
+export interface FormSelectProps
+  extends Omit<
+    SelectProps,
+    "children" | "defaultValue" | "name" | "onValueChange" | "value"
+  > {
   options: readonly SelectOption[];
   onValueChange?: (value: string) => void;
 }
@@ -222,7 +243,9 @@ export interface FormSelectProps extends Omit<
 export const FormSelect = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->(allProps: BaseWrapperProps<TFieldValues, TName> & FormSelectProps) =>
+>(
+  allProps: BaseWrapperProps<TFieldValues, TName> & FormSelectProps,
+) =>
   renderFormField<TFieldValues, TName, FormSelectProps>(
     allProps,
     (field, props, required) => (
@@ -294,11 +317,15 @@ function FormSelectControl({
         "aria-required": required || undefined,
         "aria-invalid": Boolean(error) || undefined,
         "aria-describedby":
-          [...new Set([
-            hasDescription ? formDescriptionId : undefined,
-            error ? formMessageId : undefined,
-            ...((triggerProps?.["aria-describedby"] ?? "").split(/\s+/)),
-          ].filter(Boolean))].join(" ") || undefined,
+          [
+            ...new Set(
+              [
+                hasDescription ? formDescriptionId : undefined,
+                error ? formMessageId : undefined,
+                ...(triggerProps?.["aria-describedby"] ?? "").split(/\s+/),
+              ].filter(Boolean),
+            ),
+          ].join(" ") || undefined,
       }}
       onValueChange={(next) => {
         const resolved = next === emptyValue ? "" : next;
@@ -310,10 +337,16 @@ function FormSelectControl({
 }
 
 export const FormCheckbox = createBoundFormControl<CheckboxProps>(
-  Checkbox, "checked", "FormCheckbox", { blur: true, ref: true },
+  Checkbox,
+  "checked",
+  "FormCheckbox",
+  { blur: true, ref: true },
 );
 export const FormSwitch = createBoundFormControl<SwitchProps>(
-  Switch, "checked", "FormSwitch", { blur: true, ref: true },
+  Switch,
+  "checked",
+  "FormSwitch",
+  { blur: true, ref: true },
 );
 
 export interface FormRadioProps {
@@ -323,105 +356,159 @@ export interface FormRadioProps {
 export const FormRadio = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->(allProps: BaseWrapperProps<TFieldValues, TName> &
-  FormRadioProps &
-  React.ComponentPropsWithoutRef<typeof RadioGroup>) =>
-  renderFormField<TFieldValues, TName, FormRadioProps &
-  React.ComponentPropsWithoutRef<typeof RadioGroup>>(
-    allProps,
-    (field, { options, onValueChange, onBlur, ...props }) => (
-      <RadioGroup
-        {...props}
-        value={field.value}
-        onValueChange={(value) => {
-          field.onChange(value);
-          onValueChange?.(value);
-        }}
-        onBlur={(event) => {
-          field.onBlur();
-          onBlur?.(event);
-        }}
-      >
-        {options.map((option) => (
-          <Radio
-            key={option.value}
-            value={option.value}
-            label={option.label}
-          />
-        ))}
-      </RadioGroup>
-    ),
-  );
+>(
+  allProps: BaseWrapperProps<TFieldValues, TName> &
+    FormRadioProps &
+    React.ComponentPropsWithoutRef<typeof RadioGroup>,
+) =>
+  renderFormField<
+    TFieldValues,
+    TName,
+    FormRadioProps & React.ComponentPropsWithoutRef<typeof RadioGroup>
+  >(allProps, (field, { options, onValueChange, onBlur, ...props }) => (
+    <RadioGroup
+      {...props}
+      value={field.value}
+      onValueChange={(value) => {
+        field.onChange(value);
+        onValueChange?.(value);
+      }}
+      onBlur={(event) => {
+        field.onBlur();
+        onBlur?.(event);
+      }}
+    >
+      {options.map((option) => (
+        <Radio key={option.value} value={option.value} label={option.label} />
+      ))}
+    </RadioGroup>
+  ));
 
 export const FormSlider = createBoundFormControl<SliderProps>(
-  Slider, "value", "FormSlider", { blur: true },
+  Slider,
+  "value",
+  "FormSlider",
+  { blur: true },
 );
-export const FormRate = createBoundFormControl<RateProps>(Rate, "value", "FormRate");
+export const FormRate = createBoundFormControl<RateProps>(
+  Rate,
+  "value",
+  "FormRate",
+);
 export const FormColorPicker = createBoundFormControl<ColorPickerProps>(
-  ColorPicker, "value", "FormColorPicker",
+  ColorPicker,
+  "value",
+  "FormColorPicker",
 );
 export const FormMentions = createBoundFormControl<MentionsProps>(
-  Mentions, "value", "FormMentions", { blur: true, ref: true },
+  Mentions,
+  "value",
+  "FormMentions",
+  { blur: true, ref: true },
 );
 export const FormTreeSelect = createBoundFormControl<TreeSelectProps>(
-  TreeSelect, "value", "FormTreeSelect", { ref: true },
+  TreeSelect,
+  "value",
+  "FormTreeSelect",
+  { ref: true },
 );
 export const FormCascader = createBoundFormControl<CascaderProps>(
-  Cascader, "value", "FormCascader", { ref: true },
+  Cascader,
+  "value",
+  "FormCascader",
+  { ref: true },
 );
 export const FormTransfer = createBoundFormControl<TransferProps>(
-  Transfer, "value", "FormTransfer", { ref: true },
+  Transfer,
+  "value",
+  "FormTransfer",
+  { ref: true },
 );
 export const FormUpload = createBoundFormControl<UploadProps>(
-  Upload, "value", "FormUpload", { ref: true },
+  Upload,
+  "value",
+  "FormUpload",
+  { ref: true },
 );
 
 export const FormDatePicker = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->(allProps: BaseWrapperProps<TFieldValues, TName> & Omit<DatePickerProps, "onClear"> & {
-  /** Date objects by default; opt into YYYY-MM-DD strings for calendar-date DTOs. */
-  valueFormat?: "date" | "date-only";
-  /** Clear through the same authorized field.change operation as selection. */
-  clearable?: boolean;
-}) =>
-  renderFormField<TFieldValues, TName, Omit<DatePickerProps, "onClear"> & {
-  /** Date objects by default; opt into YYYY-MM-DD strings for calendar-date DTOs. */
-  valueFormat?: "date" | "date-only";
-  /** Clear through the same authorized field.change operation as selection. */
-  clearable?: boolean;
-}>(
-    allProps,
-    (field, controlProps) => {
-      const { valueFormat = "date", clearable = false, ...props } = controlProps;
-      return (
-        <DatePicker
-          {...props}
-          value={valueFormat === "date-only" ? dateOnlyToDate(field.value) : field.value}
-          onValueChange={(date) => {
-            field.onChange(valueFormat === "date-only" ? dateOnlyFromDate(date) : date);
-            props.onValueChange?.(date);
-          }}
-          onClear={clearable ? () => field.onChange(valueFormat === "date-only" ? "" : undefined) : undefined}
-          onBlur={(event) => { field.onBlur(); props.onBlur?.(event); }}
-          ref={field.ref}
-        />
-      );
+>(
+  allProps: BaseWrapperProps<TFieldValues, TName> &
+    Omit<DatePickerProps, "onClear"> & {
+      /** Date objects by default; opt into YYYY-MM-DD strings for calendar-date DTOs. */
+      valueFormat?: "date" | "date-only";
+      /** Clear through the same authorized field.change operation as selection. */
+      clearable?: boolean;
     },
-  );
+) =>
+  renderFormField<
+    TFieldValues,
+    TName,
+    Omit<DatePickerProps, "onClear"> & {
+      /** Date objects by default; opt into YYYY-MM-DD strings for calendar-date DTOs. */
+      valueFormat?: "date" | "date-only";
+      /** Clear through the same authorized field.change operation as selection. */
+      clearable?: boolean;
+    }
+  >(allProps, (field, controlProps) => {
+    const { valueFormat = "date", clearable = false, ...props } = controlProps;
+    return (
+      <DatePicker
+        {...props}
+        value={
+          valueFormat === "date-only"
+            ? dateOnlyToDate(field.value)
+            : field.value
+        }
+        onValueChange={(date) => {
+          field.onChange(
+            valueFormat === "date-only" ? dateOnlyFromDate(date) : date,
+          );
+          props.onValueChange?.(date);
+        }}
+        onClear={
+          clearable
+            ? () => field.onChange(valueFormat === "date-only" ? "" : undefined)
+            : undefined
+        }
+        onBlur={(event) => {
+          field.onBlur();
+          props.onBlur?.(event);
+        }}
+        ref={field.ref}
+      />
+    );
+  });
 
 export const FormRangePicker = createBoundFormControl<RangePickerProps>(
-  RangePicker, "value", "FormRangePicker", { ref: true },
+  RangePicker,
+  "value",
+  "FormRangePicker",
+  { ref: true },
 );
 export const FormDateTimePicker = createBoundFormControl<DateTimePickerProps>(
-  DateTimePicker, "value", "FormDateTimePicker", { ref: true },
+  DateTimePicker,
+  "value",
+  "FormDateTimePicker",
+  { ref: true },
 );
 export const FormTimePicker = createBoundFormControl<TimePickerProps>(
-  TimePicker, "value", "FormTimePicker", { ref: true },
+  TimePicker,
+  "value",
+  "FormTimePicker",
+  { ref: true },
 );
 export const FormTimeRangePicker = createBoundFormControl<TimeRangePickerProps>(
-  TimeRangePicker, "value", "FormTimeRangePicker", { ref: true },
+  TimeRangePicker,
+  "value",
+  "FormTimeRangePicker",
+  { ref: true },
 );
 export const FormNumberRange = createBoundFormControl<NumberRangeProps>(
-  NumberRange, "value", "FormNumberRange", { ref: true },
+  NumberRange,
+  "value",
+  "FormNumberRange",
+  { ref: true },
 );

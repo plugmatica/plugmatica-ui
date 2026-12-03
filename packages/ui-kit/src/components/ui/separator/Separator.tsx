@@ -49,17 +49,17 @@ export interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
  * ```tsx
  * <Separator />
  *
- * <div className="flex gap-4">
- *   <span>Left</span>
+ * <Stack direction="row" gap="lg">
+ *   <Typography.Text>Left</Typography.Text>
  *   <Separator orientation="vertical" />
- *   <span>Right</span>
- * </div>
+ *   <Typography.Text>Right</Typography.Text>
+ * </Stack>
  *
- * <div className="flex items-center gap-2">
+ * <Stack direction="row" align="center" gap="sm">
  *   <Button>One</Button>
- *   <Separator orientation="vertical" stretch={false} className="h-8" />
+ *   <Separator orientation="vertical" stretch={false} />
  *   <Button>Two</Button>
- * </div>
+ * </Stack>
  * ```
  *
  * @public

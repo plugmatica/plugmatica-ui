@@ -20,7 +20,7 @@ sidebar_position: 1
 - **Value:** The default `max` is `100`. Numeric values are clamped into `[0, max]`; invalid or nonpositive `max` values fall back to `100`. Omission of `value` activates the indeterminate visual state; `value={0}` is determinate (not loading).
 - **Semantic intent:** `color="primary" | "success" | "warning" | "destructive"` controls the indicator colour, not the reported numeric progress.
 - **Geometry:** `thickness` sets the linear track height or circular SVG stroke; `size` is the circular diameter. Numbers are in CSS pixels, strings accept CSS lengths. The existing defaults are unchanged.
-- **Text:** `label` provides the visible text and the accessible name unless a caller supplies one. `showValue` displays a rounded percentage only when a numeric `value` is present; on a circular indicator a custom `label` occupies the centre instead of `showValue`. A numeric `label={0}` is valid.
+- **Text:** `label` provides the visible text and the accessible name unless a caller supplies one. `showValue` displays a rounded percentage only when a numeric `value` is present; on a circular indicator a custom `label` occupies the centre instead of `showValue`. A numeric `label={0}` is valid. For linear progress, `valuePosition="end"` aligns the percentage beside the track (useful in table cells); `above` remains the default. A visible operation label still sits above the track, and circular/indeterminate rendering is unchanged.
 - **Accessibility:** Both styles use `role="progressbar"`, `aria-valuemin`, `aria-valuemax` and `aria-valuenow` for determinate values. Indeterminate progress omits `aria-valuenow`; reduced-motion preferences stop looping animations and preserve a visible static segment. Use a separate status message for important phase/completion announcements rather than making every incremental percentage an aggressive live region.
 
 ### Accessibility
@@ -41,3 +41,5 @@ The component consumes the existing governed `--pm-progress-*` tokens for track 
 ### API reference
 
 <!-- AUTO_PROPS -->
+
+Circular progress retains its requested diameter in a flex row, rather than shrinking into an ellipse. Allow accompanying text to wrap or place the row in a wrapping Stack.

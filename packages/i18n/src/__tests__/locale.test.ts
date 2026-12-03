@@ -13,12 +13,11 @@ describe("locale fallback", () => {
   });
 });
 
-
 describe("locale preference resolution", () => {
   it("considers every preferred language before the runtime default", () => {
-    expect(
-      resolveLocale(["es-MX", "fr-CA"], ["en-GB", "fr", "de-DE"]),
-    ).toBe("fr");
+    expect(resolveLocale(["es-MX", "fr-CA"], ["en-GB", "fr", "de-DE"])).toBe(
+      "fr",
+    );
     expect(
       resolveLocale([null, "bad_locale!", "de-DE"], ["en-GB", "de-DE"]),
     ).toBe("de-DE");

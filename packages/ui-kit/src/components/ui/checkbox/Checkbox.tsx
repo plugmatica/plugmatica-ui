@@ -85,8 +85,11 @@ export const Checkbox = React.forwardRef<
       ? `pm-checkbox-description-${reactId}`
       : undefined;
     // Keep consumer-supplied ARIA relations alongside the generated field IDs.
-    const labelledBy = [labelId, externalLabelledBy].filter(Boolean).join(" ") || undefined;
-    const describedBy = [descriptionId, externalDescribedBy].filter(Boolean).join(" ") || undefined;
+    const labelledBy =
+      [labelId, externalLabelledBy].filter(Boolean).join(" ") || undefined;
+    const describedBy =
+      [descriptionId, externalDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
 
     const icon = indicator ?? <CheckIcon className="pm-checkbox-icon" />;
     const isDisabled = !!disabled;
@@ -115,7 +118,11 @@ export const Checkbox = React.forwardRef<
       return control;
     }
 
-    const align = hasLabel ? "label" : hasDescription ? "description" : undefined;
+    const align = hasLabel
+      ? "label"
+      : hasDescription
+        ? "description"
+        : undefined;
 
     // Field mode — checkbox + text, with aligned label/description
     return (

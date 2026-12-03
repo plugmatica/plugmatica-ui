@@ -48,7 +48,13 @@ describe("Textarea accessibility and runtime contracts", () => {
       <>
         <span id="external-help">Further guidance</span>
         <label htmlFor="note">Note</label>
-        <Textarea id="note" defaultValue="Hello" showCount maxLength={20} aria-describedby="external-help" />
+        <Textarea
+          id="note"
+          defaultValue="Hello"
+          showCount
+          maxLength={20}
+          aria-describedby="external-help"
+        />
       </>,
     );
     const field = screen.getByRole("textbox", { name: "Note" });
@@ -61,18 +67,39 @@ describe("Textarea accessibility and runtime contracts", () => {
       <>
         <span id="external-help">Further guidance</span>
         <label htmlFor="note">Note</label>
-        <Textarea id="note" defaultValue="Hello" showCount maxLength={20} aria-describedby="external-help" />
+        <Textarea
+          id="note"
+          defaultValue="Hello"
+          showCount
+          maxLength={20}
+          aria-describedby="external-help"
+        />
       </>,
     );
-    expect(field.getAttribute("aria-describedby")?.split(/\s+/)[1]).toBe(ids[1]);
+    expect(field.getAttribute("aria-describedby")?.split(/\s+/)[1]).toBe(
+      ids[1],
+    );
   });
 
   it("links the generated minimum-length alert after blur and removes it on recovery", () => {
     const App = () => {
       const [text, setText] = React.useState("abc");
-      return <Textarea value={text} onChange={(event) => setText(event.target.value)} minLength={8} aria-describedby="help" showCount />;
+      return (
+        <Textarea
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          minLength={8}
+          aria-describedby="help"
+          showCount
+        />
+      );
     };
-    render(<><p id="help">Help text</p><App /></>);
+    render(
+      <>
+        <p id="help">Help text</p>
+        <App />
+      </>,
+    );
     const field = screen.getByRole("textbox");
     expect(field).not.toHaveAttribute("aria-invalid", "true");
     fireEvent.blur(field);
@@ -87,11 +114,22 @@ describe("Textarea accessibility and runtime contracts", () => {
     fireEvent.change(field, { target: { value: "Long enough now" } });
     expect(field).not.toHaveAttribute("aria-invalid", "true");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(field.getAttribute("aria-describedby")?.split(/\s+/)).toHaveLength(2);
+    expect(field.getAttribute("aria-describedby")?.split(/\s+/)).toHaveLength(
+      2,
+    );
   });
 
   it("allows an explicitly supplied aria-invalid state and native disabled/readOnly props", () => {
-    render(<Textarea aria-label="Review" aria-invalid={false} invalid disabled readOnly name="review" />);
+    render(
+      <Textarea
+        aria-label="Review"
+        aria-invalid={false}
+        invalid
+        disabled
+        readOnly
+        name="review"
+      />,
+    );
     const field = screen.getByRole("textbox", { name: "Review" });
     expect(field).toHaveAttribute("aria-invalid", "false");
     expect(field).toBeDisabled();
@@ -102,7 +140,14 @@ describe("Textarea accessibility and runtime contracts", () => {
   it("preserves external onChange and onBlur callbacks and defaultValue editing", () => {
     const change = vi.fn();
     const blur = vi.fn();
-    render(<Textarea aria-label="Description" defaultValue="First" onChange={change} onBlur={blur} />);
+    render(
+      <Textarea
+        aria-label="Description"
+        defaultValue="First"
+        onChange={change}
+        onBlur={blur}
+      />,
+    );
     const field = screen.getByRole("textbox", { name: "Description" });
     expect(field).toHaveValue("First");
     fireEvent.change(field, { target: { value: "Second" } });
@@ -121,10 +166,33 @@ describe("Textarea accessibility and runtime contracts", () => {
   });
 
   it("does not collide counter/error references between two instances", () => {
-    render(<><Textarea aria-label="First" showCount minLength={5} defaultValue="aa" /><Textarea aria-label="Second" showCount minLength={5} defaultValue="bb" /></>);
+    render(
+      <>
+        <Textarea
+          aria-label="First"
+          showCount
+          minLength={5}
+          defaultValue="aa"
+        />
+        <Textarea
+          aria-label="Second"
+          showCount
+          minLength={5}
+          defaultValue="bb"
+        />
+      </>,
+    );
     for (const field of screen.getAllByRole("textbox")) fireEvent.blur(field);
-    const first = screen.getByRole("textbox", { name: "First" }).getAttribute("aria-describedby")?.split(/\s+/) ?? [];
-    const second = screen.getByRole("textbox", { name: "Second" }).getAttribute("aria-describedby")?.split(/\s+/) ?? [];
+    const first =
+      screen
+        .getByRole("textbox", { name: "First" })
+        .getAttribute("aria-describedby")
+        ?.split(/\s+/) ?? [];
+    const second =
+      screen
+        .getByRole("textbox", { name: "Second" })
+        .getAttribute("aria-describedby")
+        ?.split(/\s+/) ?? [];
     expect(first).toHaveLength(2);
     expect(second).toHaveLength(2);
     expect(first[0]).not.toBe(second[0]);
@@ -134,28 +202,66 @@ describe("Textarea accessibility and runtime contracts", () => {
   it("forwards the underlying native textarea ref", () => {
     const ref = React.createRef<HTMLTextAreaElement>();
     render(<Textarea ref={ref} aria-label="Ref target" />);
-    expect(ref.current).toBe(screen.getByRole("textbox", { name: "Ref target" }));
+    expect(ref.current).toBe(
+      screen.getByRole("textbox", { name: "Ref target" }),
+    );
   });
 });
-
 
 describe("Textarea auto-resize geometry lifecycle", () => {
   const style = { lineHeight: "20px", padding: "8px", border: "1px solid" };
   const heightProperty = "--_pm-textarea-auto-height";
 
   it("measures padding and borders, clamps to the row bounds, and shrinks on edits", () => {
-    const { rerender } = render(<Textarea value="Short" autoResize minRows={2} maxRows={4} style={style} />);
+    const { rerender } = render(
+      <Textarea
+        value="Short"
+        autoResize
+        minRows={2}
+        maxRows={4}
+        style={style}
+      />,
+    );
     const field = screen.getByRole("textbox") as HTMLTextAreaElement;
     let scrollHeight = 76;
-    Object.defineProperty(field, "scrollHeight", { configurable: true, get: () => scrollHeight });
-    rerender(<Textarea value="Three lines" autoResize minRows={2} maxRows={4} style={style} />);
+    Object.defineProperty(field, "scrollHeight", {
+      configurable: true,
+      get: () => scrollHeight,
+    });
+    rerender(
+      <Textarea
+        value="Three lines"
+        autoResize
+        minRows={2}
+        maxRows={4}
+        style={style}
+      />,
+    );
     expect(field.style.getPropertyValue(heightProperty)).toBe("78px");
     scrollHeight = 300;
-    rerender(<Textarea value="Many lines" autoResize minRows={2} maxRows={4} style={style} />);
+    rerender(
+      <Textarea
+        value="Many lines"
+        autoResize
+        minRows={2}
+        maxRows={4}
+        style={style}
+      />,
+    );
     expect(field.style.getPropertyValue(heightProperty)).toBe("98px");
-    expect(field.style.getPropertyValue("--_pm-textarea-auto-overflow")).toBe("");
+    expect(field.style.getPropertyValue("--_pm-textarea-auto-overflow")).toBe(
+      "",
+    );
     scrollHeight = 36;
-    rerender(<Textarea value="Short again" autoResize minRows={2} maxRows={4} style={style} />);
+    rerender(
+      <Textarea
+        value="Short again"
+        autoResize
+        minRows={2}
+        maxRows={4}
+        style={style}
+      />,
+    );
     expect(field.style.getPropertyValue(heightProperty)).toBe("58px");
   });
 
@@ -165,24 +271,38 @@ describe("Textarea auto-resize geometry lifecycle", () => {
     const disconnect = vi.fn();
     const observe = vi.fn();
     class Observer {
-      constructor(next: ResizeObserverCallback) { callback = next; }
+      constructor(next: ResizeObserverCallback) {
+        callback = next;
+      }
       observe = observe;
       disconnect = disconnect;
       unobserve() {}
     }
     const originalRect = HTMLElement.prototype.getBoundingClientRect;
-    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
-      return this.classList.contains("pm-textarea-wrapper")
-        ? { ...originalRect.call(this), width } as DOMRect
-        : originalRect.call(this);
-    });
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: HTMLElement) {
+        return this.classList.contains("pm-textarea-wrapper")
+          ? ({ ...originalRect.call(this), width } as DOMRect)
+          : originalRect.call(this);
+      });
     vi.stubGlobal("ResizeObserver", Observer);
     try {
-      const { unmount } = render(<Textarea defaultValue="Wrapped notes" autoResize minRows={1} style={style} />);
+      const { unmount } = render(
+        <Textarea
+          defaultValue="Wrapped notes"
+          autoResize
+          minRows={1}
+          style={style}
+        />,
+      );
       const field = screen.getByRole("textbox") as HTMLTextAreaElement;
       const wrapper = field.parentElement;
       expect(observe).toHaveBeenCalledWith(wrapper);
-      Object.defineProperty(field, "scrollHeight", { configurable: true, value: 96 });
+      Object.defineProperty(field, "scrollHeight", {
+        configurable: true,
+        value: 96,
+      });
       const before = field.style.getPropertyValue(heightProperty);
       const notify = () => callback?.([], {} as ResizeObserver);
       notify();
@@ -199,10 +319,22 @@ describe("Textarea auto-resize geometry lifecycle", () => {
   });
 
   it("removes only component-owned sizing when autoResize is turned off", () => {
-    const { rerender } = render(<Textarea defaultValue="Notes" autoResize style={{ ...style, height: 150 }} />);
+    const { rerender } = render(
+      <Textarea
+        defaultValue="Notes"
+        autoResize
+        style={{ ...style, height: 150 }}
+      />,
+    );
     const field = screen.getByRole("textbox") as HTMLTextAreaElement;
     expect(field.style.getPropertyValue(heightProperty)).not.toBe("");
-    rerender(<Textarea defaultValue="Notes" autoResize={false} style={{ ...style, height: 150 }} />);
+    rerender(
+      <Textarea
+        defaultValue="Notes"
+        autoResize={false}
+        style={{ ...style, height: 150 }}
+      />,
+    );
     expect(field).not.toHaveAttribute("data-auto-resize");
     expect(field.style.getPropertyValue(heightProperty)).toBe("");
     expect(field.style.height).toBe("150px");

@@ -1,3 +1,4 @@
+import { Stack } from "@plugmatica/ui-kit";
 import { Sparkline } from "@plugmatica/data-viz";
 
 const data = [
@@ -11,7 +12,7 @@ const data = [
 
 export default function BaselineSparklineDemo() {
   return (
-    <div style={{ width: 220 }}>
+    <Stack width={220}>
       <Sparkline
         data={data}
         label="On-time delivery against SLA"
@@ -21,6 +22,6 @@ export default function BaselineSparklineDemo() {
         baseline={97}
         tone="success"
       />
-    </div>
+    </Stack>
   );
 }

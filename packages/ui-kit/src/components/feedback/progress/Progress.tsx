@@ -29,6 +29,7 @@ const LinearProgress: React.FC<
   max = DEFAULT_MAX,
   color = "primary",
   showValue = false,
+  valuePosition = "above",
   label,
   thickness,
   className,
@@ -44,6 +45,19 @@ const LinearProgress: React.FC<
   const isIndeterminate = safeValue === undefined;
   const hasLabel = Boolean(label) || label === 0;
   const percentage = isIndeterminate ? 0 : progressPercent(safeValue, safeMax);
+  const showPercentage = showValue && !isIndeterminate;
+  const inlineValue = valuePosition === "end" && showPercentage;
+  const percentageText = showPercentage ? (
+    <div className="pm-progress-value-text">{Math.round(percentage)}%</div>
+  ) : null;
+  const track = (
+    <div className="pm-progress-track" aria-hidden="true">
+      <div
+        className="pm-progress-indicator"
+        style={{ width: isIndeterminate ? "100%" : `${percentage}%` }}
+      />
+    </div>
+  );
 
   return (
     <div
@@ -72,26 +86,24 @@ const LinearProgress: React.FC<
       }
       {...props}
     >
-      {hasLabel || (showValue && !isIndeterminate) ? (
+      {hasLabel || (showPercentage && !inlineValue) ? (
         <div className="pm-progress-header">
           {hasLabel ? (
             <div id={labelId} className="pm-progress-label">
               {label}
             </div>
           ) : null}
-          {showValue && !isIndeterminate ? (
-            <div className="pm-progress-value-text">
-              {Math.round(percentage)}%
-            </div>
-          ) : null}
+          {!inlineValue && percentageText}
         </div>
       ) : null}
-      <div className="pm-progress-track" aria-hidden="true">
-        <div
-          className="pm-progress-indicator"
-          style={{ width: isIndeterminate ? "100%" : `${percentage}%` }}
-        />
-      </div>
+      {inlineValue ? (
+        <div className="pm-progress-value-row">
+          {track}
+          {percentageText}
+        </div>
+      ) : (
+        track
+      )}
     </div>
   );
 };
@@ -189,11 +201,13 @@ const CircularProgress: React.FC<
 
 /** A progress indicator used to display the completion status of a process. */
 export const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
-  ({ type = "linear", ...props }, ref) => {
+  ({ type = "linear", valuePosition, ...props }, ref) => {
     if (type === "circular") {
       return <CircularProgress {...props} ref={ref} />;
     }
-    return <LinearProgress {...props} ref={ref} />;
+    return (
+      <LinearProgress {...props} valuePosition={valuePosition} ref={ref} />
+    );
   },
 );
 

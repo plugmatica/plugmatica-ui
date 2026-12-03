@@ -1,4 +1,4 @@
-import { TreeSelect } from "@plugmatica/ui-kit";
+import { TreeSelect, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const treeData = [
@@ -16,18 +16,20 @@ const treeData = [
 export default function DefaultTreeSelectDemo() {
   const [lastChange, setLastChange] = React.useState("No change yet");
   return (
-    <div className="max-w-xs space-y-3">
+    <Stack width={320} gap="md">
       <TreeSelect
         aria-label="Shipping location"
         treeData={treeData}
         defaultValue="central-hub"
         onValueChange={setLastChange}
       />
-      <p className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted">
         Uncontrolled default: Central hub. Open the popup to see its expanded
         parent branch and selected row.
-      </p>
-      <p role="status" className="text-sm">Last selected key: {lastChange}</p>
-    </div>
+      </Typography.Text>
+      <Typography.Text as="p" size="sm" role="status">
+        Last selected key: {lastChange}
+      </Typography.Text>
+    </Stack>
   );
 }

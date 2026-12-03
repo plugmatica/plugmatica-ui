@@ -16,10 +16,10 @@
     "verify:identity": "node scripts/verify-ui-identity.mjs",
     "verify:protocol": "node packages/semantic-contracts/scripts/protocol.mjs --check",
     "verify:docs": "node scripts/audit-public-component-docs.mjs --package ui-kit && node scripts/audit-public-component-docs.mjs --package data-viz",
-    "verify": "pnpm run verify:source && pnpm run verify:identity && pnpm run verify:design && pnpm run verify:public-api && pnpm run build && pnpm run verify:protocol && pnpm run typecheck && pnpm run test && pnpm run verify:contents && pnpm --filter @plugmatica/ui-kit verify:contents && pnpm --filter @plugmatica/data-viz verify:package",
+    "verify": "pnpm run verify:source && pnpm run verify:identity && pnpm run verify:design && pnpm run verify:public-api && pnpm run build && pnpm run verify:protocol && pnpm run typecheck && pnpm run test && pnpm run verify:contents && pnpm run verify:css-isolation && pnpm --filter @plugmatica/ui-kit verify:contents && pnpm --filter @plugmatica/data-viz verify:package",
     "acceptance:ui:standalone": "node scripts/verify-registry-consumer.mjs",
-    "storybook:css": "pnpm --dir packages/ui-kit exec tailwindcss -i ../../.storybook/workshop.entry.css -o ../../.storybook/.generated/ui.css && node .storybook/verify-css.mjs",
-    "storybook:css:watch": "pnpm --dir packages/ui-kit exec tailwindcss -i ../../.storybook/workshop.entry.css -o ../../.storybook/.generated/ui.css --watch=always",
+    "storybook:css": "node .storybook/compile-css.mjs",
+    "storybook:css:watch": "node .storybook/compile-css.mjs --watch",
     "storybook:prepare": "node packages/semantic-contracts/scripts/protocol.mjs && node -e \"require('node:fs').mkdirSync('.storybook/.generated', {recursive:true})\" && pnpm run storybook:catalogue && pnpm run storybook:css",
     "storybook": "pnpm run storybook:prepare && concurrently -k -n css,storybook \"pnpm run storybook:css:watch\" \"storybook dev --host 127.0.0.1 --port 6006 --no-open\"",
     "storybook:build": "pnpm run storybook:prepare && pnpm run storybook:build:static",
@@ -37,7 +37,9 @@
     "verify:public-api": "node scripts/public-api/verify.mjs && node --test scripts/public-api/*.test.mjs",
     "api:baseline:update": "node scripts/public-api/verify.mjs --update",
     "acceptance:ui:packed": "node scripts/verify-registry-consumer.mjs --packed",
-    "security:check": "node scripts/verify-security.mjs"
+    "security:check": "node scripts/verify-security.mjs",
+    "verify:css-isolation": "node scripts/verify-css-isolation.mjs",
+    "acceptance:ui:catalogue": "node scripts/verify-registry-consumer.mjs --packed --catalogue"
   },
   "devDependencies": {
     "@plugmatica/data-viz": "workspace:*",

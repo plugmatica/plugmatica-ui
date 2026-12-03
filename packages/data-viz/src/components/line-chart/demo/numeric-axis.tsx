@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { LineChart } from "@plugmatica/data-viz";
 
@@ -13,28 +14,39 @@ const points: Measurement[] = [
 export default function NumericAxisLineChartDemo() {
   const [includeZero, setIncludeZero] = React.useState(false);
   return (
-    <section aria-label="Continuous numeric time-independent scale">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={includeZero}
-          onChange={(event) => setIncludeZero(event.currentTarget.checked)}
-        />
-        Include zero on the response-time axis
-      </label>
-      <p role="status">
+    <Stack
+      gap="md"
+      role="region"
+      aria-label="Continuous numeric time-independent scale"
+    >
+      <Checkbox
+        label="Include zero on the response-time axis"
+        checked={includeZero}
+        onCheckedChange={(checked) => setIncludeZero(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         Five source rows: one missing X coordinate is excluded and one missing Y
-        reading remains a gap. {includeZero ? "Y starts at zero." : "Y is automatically scaled."}
-      </p>
+        reading remains a gap.{" "}
+        {includeZero ? "Y starts at zero." : "Y is automatically scaled."}
+      </Typography.Text>
       <LineChart
         label="Response latency by elapsed minute"
         description="Numerical X coordinates preserve uneven intervals; invalid X is discarded while a missing latency does not become zero."
         data={points}
-        x={{ field: "elapsed", scale: "number", label: "Minutes elapsed", min: 0 }}
-        y={{ label: "Latency (ms)", includeZero, format: { type: "duration", unit: "millisecond" } }}
+        x={{
+          field: "elapsed",
+          scale: "number",
+          label: "Minutes elapsed",
+          min: 0,
+        }}
+        y={{
+          label: "Latency (ms)",
+          includeZero,
+          format: { type: "duration", unit: "millisecond" },
+        }}
         series={[{ field: "responseMs", label: "Response latency" }]}
         height={260}
       />
-    </section>
+    </Stack>
   );
 }

@@ -222,7 +222,9 @@ describe("Data Viz beta component contract", () => {
         emptyMessage="No customer history yet."
       />,
     );
-    expect(view.getByRole("status").textContent).toBe("No customer history yet.");
+    expect(view.getByRole("status").textContent).toBe(
+      "No customer history yet.",
+    );
 
     view.rerender(
       <LineChart
@@ -235,7 +237,10 @@ describe("Data Viz beta component contract", () => {
     expect(view.getByRole("status").textContent).toBe("Refreshing…");
 
     view.rerender(
-      <LineChart {...chartProps("Customers")} errorMessage="Report unavailable." />,
+      <LineChart
+        {...chartProps("Customers")}
+        errorMessage="Report unavailable."
+      />,
     );
     expect(view.getByRole("alert").textContent).toBe("Report unavailable.");
   });

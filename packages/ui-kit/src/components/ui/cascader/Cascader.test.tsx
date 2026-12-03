@@ -95,12 +95,17 @@ describe("Cascader", () => {
   });
 });
 
-
 describe("Cascader RTL portal and selection regressions", () => {
   it("carries an embedded RTL direction into the portal and reverses drill-down keys", async () => {
     const user = userEvent.setup();
-    render(<div dir="rtl"><Cascader options={options} defaultValue={["zhejiang", "hangzhou"]} /></div>);
-    await user.click(screen.getByRole("button", { name: /Zhejiang \/ Hangzhou/i }));
+    render(
+      <div dir="rtl">
+        <Cascader options={options} defaultValue={["zhejiang", "hangzhou"]} />
+      </div>,
+    );
+    await user.click(
+      screen.getByRole("button", { name: /Zhejiang \/ Hangzhou/i }),
+    );
     const province = screen.getByRole("option", { name: "Zhejiang" });
     expect(province.closest("[dir]")).toHaveAttribute("dir", "rtl");
     expect(province).toHaveAttribute("aria-selected", "true");
@@ -114,10 +119,18 @@ describe("Cascader RTL portal and selection regressions", () => {
   it("keeps transient keyboard focus separate from the committed aria-selected path", async () => {
     const user = userEvent.setup();
     render(<Cascader options={options} value={["zhejiang", "hangzhou"]} />);
-    await user.click(screen.getByRole("button", { name: /Zhejiang \/ Hangzhou/i }));
+    await user.click(
+      screen.getByRole("button", { name: /Zhejiang \/ Hangzhou/i }),
+    );
     await user.keyboard("{ArrowRight}{ArrowDown}");
     expect(screen.getByRole("option", { name: "Ningbo" })).toHaveFocus();
-    expect(screen.getByRole("option", { name: "Ningbo" })).toHaveAttribute("aria-selected", "false");
-    expect(screen.getByRole("option", { name: "Hangzhou" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("option", { name: "Ningbo" })).toHaveAttribute(
+      "aria-selected",
+      "false",
+    );
+    expect(screen.getByRole("option", { name: "Hangzhou" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
   });
 });

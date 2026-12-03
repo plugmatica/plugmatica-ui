@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { AreaChart } from "@plugmatica/data-viz";
 const data = [
@@ -9,30 +10,31 @@ const data = [
 export default function StackedAreaChartDemo() {
   const [stacked, setStacked] = React.useState(true);
   return (
-    <section aria-label="Storage mix chart configuration">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={stacked}
-          onChange={(event) => setStacked(event.currentTarget.checked)}
-        />
-        Stack additive storage categories
-      </label>
-      <p role="status">{stacked ? "Cumulative totals" : "Overlapping, individually scaled series"}</p>
-      <AreaChart
-      label="Storage mix over time"
-      description="Cumulative stacked area across storage regimes."
-      data={data}
-      stacked={stacked}
-      x={{ field: "month", label: "Month" }}
-      y={{ label: "Thousands of cases", min: 0 }}
-      legend={{ position: "bottom" }}
-      series={[
-        { field: "chilled", label: "Chilled" },
-        { field: "frozen", label: "Frozen" },
-        { field: "ambient", label: "Ambient" },
-      ]}
+    <Stack gap="md" role="region" aria-label="Storage mix chart configuration">
+      <Checkbox
+        label="Stack additive storage categories"
+        checked={stacked}
+        onCheckedChange={(checked) => setStacked(checked === true)}
       />
-    </section>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {stacked
+          ? "Cumulative totals"
+          : "Overlapping, individually scaled series"}
+      </Typography.Text>
+      <AreaChart
+        label="Storage mix over time"
+        description="Cumulative stacked area across storage regimes."
+        data={data}
+        stacked={stacked}
+        x={{ field: "month", label: "Month" }}
+        y={{ label: "Thousands of cases", min: 0 }}
+        legend={{ position: "bottom" }}
+        series={[
+          { field: "chilled", label: "Chilled" },
+          { field: "frozen", label: "Frozen" },
+          { field: "ambient", label: "Ambient" },
+        ]}
+      />
+    </Stack>
   );
 }

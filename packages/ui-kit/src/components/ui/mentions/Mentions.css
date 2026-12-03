@@ -14,7 +14,6 @@
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
-  box-sizing: border-box;
   max-height: var(--pm-mentions-popover-max-height);
   overflow-y: auto;
   padding: var(--pm-mentions-popover-padding-y) 0;
@@ -36,7 +35,7 @@
   color: inherit;
   cursor: pointer;
   font-size: var(--pm-text-sm);
-  overflow-wrap: anywhere;
+  line-height: var(--pm-leading-base);
   overflow-wrap: anywhere;
   transition: background-color var(--pm-dur-1) var(--pm-ease-standard);
 }

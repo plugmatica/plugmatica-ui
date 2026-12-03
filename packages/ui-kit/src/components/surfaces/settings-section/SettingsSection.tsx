@@ -18,9 +18,18 @@ import {
 } from "../../../foundations/lib/content";
 import { useUiI18n } from "../../../i18n";
 import { FormSubmissionContext } from "../../form/FormSubmissionContext";
-import { ExtensionErrorState, ExtensionLoadingState } from "../../extension-host";
-import { ActionButton, assertUniqueStableKeys } from "../../ui/button/ActionButton";
-import type { ActionDefinition, ActionHandler } from "../../ui/button/ActionDefinition";
+import {
+  ExtensionErrorState,
+  ExtensionLoadingState,
+} from "../../extension-host";
+import {
+  ActionButton,
+  assertUniqueStableKeys,
+} from "../../ui/button/ActionButton";
+import type {
+  ActionDefinition,
+  ActionHandler,
+} from "../../ui/button/ActionDefinition";
 import { CardPrimitive } from "../card/Card";
 
 /**
@@ -28,7 +37,10 @@ import { CardPrimitive } from "../card/Card";
  * `reset` keys receive translated labels and the section's operation policy.
  * Other keys require a label and dispatch to `onAction`.
  */
-export type SettingsSectionActionDefinition = Omit<ActionDefinition, "label" | "order"> & {
+export type SettingsSectionActionDefinition = Omit<
+  ActionDefinition,
+  "label" | "order"
+> & {
   label?: React.ReactNode;
 };
 
@@ -83,18 +95,28 @@ function isStructuredActions(
   actions: SettingsSectionProps["actions"],
   legacyEmptyArray: boolean,
 ): actions is readonly SettingsSectionActionDefinition[] {
-  return Array.isArray(actions) && (
+  return (
+    Array.isArray(actions) &&
     // Existing JSX action arrays can legitimately be empty while Save/Reset
     // callbacks still own the footer. Do not remove those buttons on rerender.
-    (actions.length === 0 && !legacyEmptyArray) ||
-    actions.some((item) => item !== null && typeof item === "object" && !React.isValidElement(item))
+    ((actions.length === 0 && !legacyEmptyArray) ||
+      actions.some(
+        (item) =>
+          item !== null &&
+          typeof item === "object" &&
+          !React.isValidElement(item),
+      ))
   );
 }
 
 /** Semantic settings container with standard save/reset extension operations. */
 export function SettingsSection(forwardedProps: SettingsSectionProps) {
-  const resolvedProps = forwardedProps as SettingsSectionProps & CompiledExtensionCarrier;
-  const runtime = resolveSemanticComponentRuntime(resolvedProps, "settings_section");
+  const resolvedProps = forwardedProps as SettingsSectionProps &
+    CompiledExtensionCarrier;
+  const runtime = resolveSemanticComponentRuntime(
+    resolvedProps,
+    "settings_section",
+  );
   const {
     __pmExtension: _compiledExtension,
     extension: _extension,
@@ -117,7 +139,9 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
   } = resolvedProps;
   const { t } = useUiI18n();
   const submission = React.useContext(FormSubmissionContext);
-  const [runningOperation, setRunningOperation] = React.useState<string | null>(null);
+  const [runningOperation, setRunningOperation] = React.useState<string | null>(
+    null,
+  );
   const runningRef = React.useRef(false);
   const [error, setError] = React.useState<Error | null>(null);
   const busy = runningOperation !== null || pending;
@@ -129,7 +153,10 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
     component: "SettingsSection",
   });
 
-  const perform = async (key: string, execute: () => unknown | Promise<unknown>) => {
+  const perform = async (
+    key: string,
+    execute: () => unknown | Promise<unknown>,
+  ) => {
     if (disabled || pending || runningRef.current) return;
     runningRef.current = true;
     setRunningOperation(key);
@@ -166,53 +193,93 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
   // or not the footer explicitly declares a save action.
   React.useEffect(() => {
     if (!submission || !onSave) return;
-    const submit = async () => { await run("save"); };
+    const submit = async () => {
+      await run("save");
+    };
     submission.submitHandler.current = submit;
     return () => {
       if (submission.submitHandler.current === submit)
         submission.submitHandler.current = null;
     };
   });
-  const payload = React.useMemo(() => ({ title, description }), [description, title]);
-  const itemsBeforeContent = resolveExtensionRegionContent(scope, "items.before", payload);
+  const payload = React.useMemo(
+    () => ({ title, description }),
+    [description, title],
+  );
+  const itemsBeforeContent = resolveExtensionRegionContent(
+    scope,
+    "items.before",
+    payload,
+  );
   const itemsContent = resolveExtensionRegionContent(scope, "items", payload);
-  const itemsAfterContent = resolveExtensionRegionContent(scope, "items.after", payload);
+  const itemsAfterContent = resolveExtensionRegionContent(
+    scope,
+    "items.after",
+    payload,
+  );
   const bodyContent = composeContent(
     error ? <div role="alert">{error.message}</div> : null,
     hasRenderableNode(itemsBeforeContent) ? (
-      <ResolvedExtensionRegion scope={scope} point="items.before" content={itemsBeforeContent} />
+      <ResolvedExtensionRegion
+        scope={scope}
+        point="items.before"
+        content={itemsBeforeContent}
+      />
     ) : null,
     children,
     hasRenderableNode(itemsContent) ? (
-      <ResolvedExtensionRegion scope={scope} point="items" content={itemsContent} />
+      <ResolvedExtensionRegion
+        scope={scope}
+        point="items"
+        content={itemsContent}
+      />
     ) : null,
     hasRenderableNode(itemsAfterContent) ? (
-      <ResolvedExtensionRegion scope={scope} point="items.after" content={itemsAfterContent} />
+      <ResolvedExtensionRegion
+        scope={scope}
+        point="items.after"
+        content={itemsAfterContent}
+      />
     ) : null,
   );
 
-  const structured = isStructuredActions(actions, Boolean((onSave || onReset) && !onAction));
+  const structured = isStructuredActions(
+    actions,
+    Boolean((onSave || onReset) && !onAction),
+  );
   const declaredActions: readonly SettingsSectionActionDefinition[] = structured
     ? actions
     : [
         ...(onReset ? [{ key: "reset" }] : []),
         ...(onSave ? [{ key: "save" }] : []),
       ];
-  assertUniqueStableKeys(declaredActions.map((action) => action.key), "SettingsSection");
+  assertUniqueStableKeys(
+    declaredActions.map((action) => action.key),
+    "SettingsSection",
+  );
   const resolvedActions = declaredActions.map((action): ActionDefinition => {
     const standard = action.key === "save" || action.key === "reset";
     if ((action.label === undefined || action.label === null) && !standard) {
-      throw new Error(`SettingsSection: action '${action.key}' requires a label.`);
+      throw new Error(
+        `SettingsSection: action '${action.key}' requires a label.`,
+      );
     }
     const operation = action.key === "save" || action.key === "reset";
     return {
       ...action,
-      label: action.label ?? (action.key === "save" ? t("actions.save") : t("actions.reset")),
-      variant: action.variant ?? (action.key === "reset" ? "outlined" : undefined),
+      label:
+        action.label ??
+        (action.key === "save" ? t("actions.save") : t("actions.reset")),
+      variant:
+        action.variant ?? (action.key === "reset" ? "outlined" : undefined),
       color: action.color ?? (action.key === "save" ? "primary" : undefined),
       loading: action.loading || runningOperation === action.key,
-      disabled: action.disabled || disabled || busy ||
-        (operation && (dirty === false || (action.key === "save" ? !onSave : !onReset))) ||
+      disabled:
+        action.disabled ||
+        disabled ||
+        busy ||
+        (operation &&
+          (dirty === false || (action.key === "save" ? !onSave : !onReset))) ||
         (!operation && !onAction),
     };
   });
@@ -220,12 +287,20 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
   // Existing JSX and renderUi-based contributions remain available in their
   // original position before implicit Reset/Save. The ordered API places its
   // complex-content escape hatch after the declared buttons.
-  const oldActions: React.ReactNode = structured ? null : (actions as React.ReactNode);
+  const oldActions: React.ReactNode = structured
+    ? null
+    : (actions as React.ReactNode);
   const legacyContribution = scope.render("actions", payload);
-  const legacyFooter = composeContent(oldActions, legacyContribution, actionContent);
+  const legacyFooter = composeContent(
+    oldActions,
+    legacyContribution,
+    actionContent,
+  );
   const legacyAnchor = "__pm_settings_section_legacy_slot__";
   if (declaredActions.some((action) => action.key === legacyAnchor)) {
-    throw new Error("SettingsSection: action key is reserved for internal footer content.");
+    throw new Error(
+      "SettingsSection: action key is reserved for internal footer content.",
+    );
   }
   const ownerItems = [
     ...(!structured && hasRenderableNode(legacyFooter)
@@ -234,35 +309,47 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
     ...resolvedActions.map((action, index) => ({
       key: action.key,
       order: (index + (structured ? 1 : 2)) * 1000,
-      value: action.hidden ? null : (
-        <ActionButton key={action.key} definition={action} onAction={dispatch} />
-      ) as React.ReactNode,
+      value: action.hidden
+        ? null
+        : ((
+            <ActionButton
+              key={action.key}
+              definition={action}
+              onAction={dispatch}
+            />
+          ) as React.ReactNode),
     })),
-    ...(structured && hasRenderableNode(composeContent(legacyContribution, actionContent))
-      ? [{
-          key: legacyAnchor,
-          order: (resolvedActions.length + 1) * 1000,
-          value: composeContent(legacyContribution, actionContent),
-        }]
+    ...(structured &&
+    hasRenderableNode(composeContent(legacyContribution, actionContent))
+      ? [
+          {
+            key: legacyAnchor,
+            order: (resolvedActions.length + 1) * 1000,
+            value: composeContent(legacyContribution, actionContent),
+          },
+        ]
       : []),
   ];
   const toExtensionItem = React.useCallback(
-    (entry: import("../../../extensions/types").UiResolvedContribution<SettingsSectionActionContribution>) => ({
+    (
+      entry: import("../../../extensions/types").UiResolvedContribution<SettingsSectionActionContribution>,
+    ) => ({
       key: entry.contribution?.key || entry.extensionKey,
       order: entry.contribution?.order ?? entry.order,
       placement: entry.contribution?.placement,
       // Existing renderUi-only contribution contracts can resolve a different
       // payload shape. They continue through scope.render, not a broken action.
-      value: typeof entry.contribution?.render === "function"
-        ? entry.contribution.render()
-        : null,
+      value:
+        typeof entry.contribution?.render === "function"
+          ? entry.contribution.render()
+          : null,
     }),
     [],
   );
   // Do not change the legacy surface's contribution resolution contract. Only
   // explicit ordered mode opts in to resolved, placeable action descriptors.
   const collectionScope = React.useMemo(
-    () => structured ? scope : { ...scope, enabled: false },
+    () => (structured ? scope : { ...scope, enabled: false }),
     [scope, structured],
   );
   const collection = useExtensionCollection({
@@ -277,13 +364,22 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
   );
   const visibleItems = collection.items.map((item) => ({
     ...item,
-    value: item.source === "owner" && item.key === legacyAnchor && resolvedContributionExists
-      ? (structured ? actionContent : composeContent(oldActions, actionContent))
-      : item.value,
+    value:
+      item.source === "owner" &&
+      item.key === legacyAnchor &&
+      resolvedContributionExists
+        ? structured
+          ? actionContent
+          : composeContent(oldActions, actionContent)
+        : item.value,
   }));
-  const hasVisibleOwner = ownerItems.some((item) => hasRenderableNode(item.value));
-  const hasFooter = (structured && collection.loading && hasVisibleOwner) ||
-    Boolean(collection.error) || visibleItems.some((item) => hasRenderableNode(item.value));
+  const hasVisibleOwner = ownerItems.some((item) =>
+    hasRenderableNode(item.value),
+  );
+  const hasFooter =
+    (structured && collection.loading && hasVisibleOwner) ||
+    Boolean(collection.error) ||
+    visibleItems.some((item) => hasRenderableNode(item.value));
 
   return (
     <ExtensionOwnerProvider owner={scope.owner}>
@@ -295,15 +391,23 @@ export function SettingsSection(forwardedProps: SettingsSectionProps) {
         <CardPrimitive
           title={hasRenderableNode(title) ? <h2>{title}</h2> : undefined}
           description={description}
-          footer={hasFooter ? (
-            <>
-              {structured && collection.loading ? <ExtensionLoadingState /> : null}
-              {collection.error ? <ExtensionErrorState error={collection.error} /> : null}
-              {visibleItems.map((item) => (
-                <React.Fragment key={`${item.source}:${item.key}`}>{item.value}</React.Fragment>
-              ))}
-            </>
-          ) : undefined}
+          footer={
+            hasFooter ? (
+              <>
+                {structured && collection.loading ? (
+                  <ExtensionLoadingState />
+                ) : null}
+                {collection.error ? (
+                  <ExtensionErrorState error={collection.error} />
+                ) : null}
+                {visibleItems.map((item) => (
+                  <React.Fragment key={`${item.source}:${item.key}`}>
+                    {item.value}
+                  </React.Fragment>
+                ))}
+              </>
+            ) : undefined
+          }
         >
           {bodyContent}
         </CardPrimitive>

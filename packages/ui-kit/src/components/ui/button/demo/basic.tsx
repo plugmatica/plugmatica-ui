@@ -2,35 +2,60 @@ import {
   Button,
   type ButtonColor,
   type ButtonVariant,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 const colors: ButtonColor[] = [
-  "default", "primary", "secondary", "destructive", "success", "warning", "info",
+  "default",
+  "primary",
+  "secondary",
+  "destructive",
+  "success",
+  "warning",
+  "info",
 ];
 const variants: ButtonVariant[] = [
-  "solid", "outlined", "dashed", "filled", "text", "link",
+  "solid",
+  "outlined",
+  "dashed",
+  "filled",
+  "text",
+  "link",
 ];
 
 export default function ButtonBasicDemo() {
-  const [chosen, setChosen] = useState("Choose a variant to inspect its intent");
+  const [chosen, setChosen] = useState(
+    "Choose a variant to inspect its intent",
+  );
   return (
-    <div className="flex flex-col gap-6">
+    <Stack gap="xl">
       {colors.map((color) => (
-        <div key={color} className="flex flex-col gap-3">
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+        <Stack key={color} gap="md">
+          <Typography.Text as="h4" size="sm" weight="semibold" color="muted">
             Color: {color}
-          </h4>
-          <div className="flex flex-wrap items-center gap-3">
+          </Typography.Text>
+          <Stack direction="row" align="center" wrap gap="md">
             {variants.map((variant) => (
-              <Button key={variant} color={color} variant={variant} size="sm" onClick={() => setChosen(`${color} / ${variant} selected (local demo)`)}>
+              <Button
+                key={variant}
+                color={color}
+                variant={variant}
+                size="sm"
+                onClick={() =>
+                  setChosen(`${color} / ${variant} selected (local demo)`)
+                }
+              >
                 {variant.charAt(0).toUpperCase() + variant.slice(1)}
               </Button>
             ))}
-          </div>
-        </div>
+          </Stack>
+        </Stack>
       ))}
-      <p role="status" aria-live="polite">{chosen}</p>
-    </div>
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
+        {chosen}
+      </Typography.Text>
+    </Stack>
   );
 }

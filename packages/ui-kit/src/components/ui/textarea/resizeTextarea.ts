@@ -26,11 +26,15 @@ export function resizeTextarea(
     const borders = px(style.borderTopWidth) + px(style.borderBottomWidth);
     const chrome = px(style.paddingTop) + px(style.paddingBottom) + borders;
     const minimum = Math.max(1, minRows) * lineHeight + chrome;
-    const maximum = maxRows === undefined
-      ? Infinity
-      : Math.max(minimum, Math.max(1, maxRows) * lineHeight + chrome);
+    const maximum =
+      maxRows === undefined
+        ? Infinity
+        : Math.max(minimum, Math.max(1, maxRows) * lineHeight + chrome);
     // scrollHeight includes padding but excludes the borders of a border-box.
-    const height = Math.min(Math.max(Math.ceil(textarea.scrollHeight + borders), minimum), maximum);
+    const height = Math.min(
+      Math.max(Math.ceil(textarea.scrollHeight + borders), minimum),
+      maximum,
+    );
     textarea.style.setProperty(heightProperty, `${height}px`);
   } finally {
     textarea.style.removeProperty(overflowProperty);

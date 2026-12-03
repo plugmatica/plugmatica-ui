@@ -1,4 +1,4 @@
-import { Timeline, Button } from "@plugmatica/ui-kit";
+import { Stack, Typography, Timeline, Button } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { subDays, subHours } from "date-fns";
 
@@ -36,15 +36,22 @@ const events = [
 const App: React.FC = () => {
   const [reverse, setReverse] = React.useState(false);
   return (
-    <div className="p-4">
-      <Button size="sm" variant="outlined" onClick={() => setReverse((value) => !value)}>
-        {reverse ? "Show newest first" : "Show oldest first"}
-      </Button>
-      <p role="status" className="text-sm text-muted-foreground my-3">
-        {reverse ? "Oldest-first" : "Newest-first"} order, grouped by event category.
-      </p>
+    <Stack gap="sm" padding="lg">
+      <Stack direction="row" wrap>
+        <Button
+          size="sm"
+          variant="outlined"
+          onClick={() => setReverse((value) => !value)}
+        >
+          {reverse ? "Show newest first" : "Show oldest first"}
+        </Button>
+      </Stack>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {reverse ? "Oldest-first" : "Newest-first"} order, grouped by event
+        category.
+      </Typography.Text>
       <Timeline events={events} groupBy="group" reverse={reverse} />
-    </div>
+    </Stack>
   );
 };
 

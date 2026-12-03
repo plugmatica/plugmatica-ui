@@ -74,16 +74,27 @@ describe("TreeSelect", () => {
   });
   it("reveals a selected descendant and moves popup focus into its tree", async () => {
     const user = userEvent.setup();
-    render(<TreeSelect treeData={treeData} value="2" aria-label="Choose folder" />);
+    render(
+      <TreeSelect treeData={treeData} value="2" aria-label="Choose folder" />,
+    );
     await user.click(screen.getByRole("button", { name: "Choose folder" }));
-    expect(screen.getByRole("treeitem", { name: "Group" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("treeitem", { name: "Group" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
     expect(screen.getByRole("treeitem", { name: "Node 2" })).toHaveFocus();
     await user.keyboard("{ArrowUp}");
     expect(screen.getByRole("treeitem", { name: "Node 1" })).toHaveFocus();
   });
 
   it("renders a numeric zero node title as a selected value", () => {
-    render(<TreeSelect treeData={[{ key: "zero", title: 0 }]} value="zero" placeholder="Select" />);
+    render(
+      <TreeSelect
+        treeData={[{ key: "zero", title: 0 }]}
+        value="zero"
+        placeholder="Select"
+      />,
+    );
     expect(screen.getByRole("button", { name: "0" })).toBeInTheDocument();
     expect(screen.queryByText("Select")).toBeNull();
   });
@@ -91,13 +102,42 @@ describe("TreeSelect", () => {
   it("keeps native aria-labelledby and a disabled nested item out of selection", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
-    render(<TreeSelect treeData={[{ key: "parent", title: "Parent", children: [
-      { key: "disabled", title: "Disabled", disabled: true },
-    ] }]} onValueChange={onChange} />);
+    render(
+      <TreeSelect
+        treeData={[
+          {
+            key: "parent",
+            title: "Parent",
+            children: [{ key: "disabled", title: "Disabled", disabled: true }],
+          },
+        ]}
+        onValueChange={onChange}
+      />,
+    );
     await user.click(screen.getByRole("button"));
     await user.click(screen.getByRole("treeitem", { name: "Parent" }));
     await user.click(screen.getByRole("treeitem", { name: "Disabled" }));
     expect(onChange).not.toHaveBeenCalled();
   });
+});
 
+describe("TreeSelect inherited direction", () => {
+  it("propagates RTL through the popup and reverses expand navigation", async () => {
+    const user = userEvent.setup();
+    render(
+      <div dir="rtl">
+        <TreeSelect treeData={treeData} aria-label="Choose RTL folder" />
+      </div>,
+    );
+    await user.click(screen.getByRole("button", { name: "Choose RTL folder" }));
+    const group = screen.getByRole("treeitem", { name: "Group" });
+    expect(group.closest(".pm-tree-select-content")).toHaveAttribute(
+      "dir",
+      "rtl",
+    );
+    group.focus();
+    await user.keyboard("{ArrowLeft}");
+    expect(group).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("treeitem", { name: "Node 1" })).toBeVisible();
+  });
 });

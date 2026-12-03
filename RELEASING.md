@@ -7,16 +7,15 @@ and pull request verification do not publish packages.
 
 ## Release contract
 
-The coordinated release targets version `0.1.1` for all five public packages
-and the npm `beta` dist-tag. The private workspace remains at `0.0.0`. Data Viz
-and Semantic Contracts have no direct implementation changes in this release;
-they are included because the existing candidate and publication workflow
-qualifies all five packages together. The protocol artifact and source revision
-are unchanged. The dist-tag is not a SemVer prerelease suffix. The workflow
-never explicitly promotes a beta to `latest`, but npm may also assign `latest`
-when a package is first created. UI Kit now requires i18n `^0.1.1` for Tabs
-overflow labels; all other public dependency ranges are unchanged. Consumers
-should pin the exact approved package versions.
+The coordinated release targets version `0.1.2` for all five public packages
+and the npm `beta` dist-tag. The private workspace remains at `0.0.0`. This
+release completes the standalone component and demo migration, including UI
+Kit, Data Viz and Graph corrections. Semantic Contracts and i18n participate
+in the coordinated release; the protocol artifact and source revision are
+unchanged. The dist-tag is not a SemVer prerelease suffix. The workflow never
+explicitly promotes a beta to `latest`, but npm may also assign `latest` when
+a package is first created. Public dependency and peer ranges are unchanged.
+Consumers should pin the exact approved package versions.
 
 Packages are published in dependency order:
 
@@ -34,17 +33,24 @@ Using the pinned toolchain, from a clean Git checkout:
 pnpm install --frozen-lockfile
 pnpm release:check
 pnpm verify:geometry
+pnpm acceptance:ui:catalogue
 ```
 
-The browser geometry check must pass locally on the same release revision
-before maintainer approval. It is intentionally separate from the hosted CI
-release job until its browser environment is qualified. See
-[geometry verification](scripts/geometry/README.md).
+Both browser checks must pass locally on the same release revision before
+maintainer approval. They are intentionally separate from the hosted CI
+release job until its browser environment is qualified. Geometry exercises
+representative DOM fixtures; catalogue acceptance mounts every canonical React
+demo from the independently installed archives with both public stylesheets
+and light/dark themes. Neither replaces manual visual/keyboard acceptance.
+See [geometry verification](scripts/geometry/README.md) and
+[catalogue verification](scripts/catalogue/README.md).
 
 The automated release gate verifies package builds, tests, public API and Storybook,
-committed protocol integrity and projection consistency, production dependency
-security and licences, and installation of the packed packages in an isolated
-consumer. CI also scans
+committed protocol integrity and projection consistency, the pinned Tailwind
+CLI's source-isolation probes, production dependency security and licences, and
+installation of the packed packages in an isolated consumer. Packed acceptance
+also typechecks and builds the entire canonical catalogue in two independent
+stylesheets, without workspace aliases or a consumer Tailwind compiler. CI also scans
 Git history for secrets. The licence policy is defined in
 [`release/dependency-licence-policy.json`](release/dependency-licence-policy.json).
 A source-only check or an unexecuted required gate does not constitute release
@@ -69,6 +75,27 @@ all version collisions before any write, then publishes the archives in dependen
 order. A successful `npm publish` proceeds directly to the next package; there
 is no registry polling between writes. Failed writes are never automatically
 retried.
+
+## Local candidate handoff (no publication)
+
+For MCP and other downstream application testing, build and qualify a clean
+candidate revision, retaining its exact archives outside this repository:
+
+```sh
+pnpm build
+RELEASE_CANDIDATE_DIR="$HOME/plugmatica-ui-local-candidate" pnpm acceptance:ui:catalogue
+```
+
+Use a new empty output directory on each attempt. Only use archives whose
+consumer qualification succeeds; the directory retains the SHA-512 candidate
+manifest, five npm tarballs and the installed/build/browser evidence. Install
+these exact local archives in the downstream application's test branch, with
+local overrides for transitive Plugmatica dependencies if needed. Confirm the
+lockfile resolves those archives, not the already published versions. Do not
+publish a local test candidate or commit local file paths into the application's
+normal release manifests. Version changes and npm publication are separate
+approved steps. The `0.1.2` manifests identify the coordinated candidate;
+npm versions already published cannot be overwritten.
 
 ## Registry acceptance
 

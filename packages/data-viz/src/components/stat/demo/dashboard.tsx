@@ -1,5 +1,5 @@
 import { ColumnChart, DonutChart, LineChart, Stat } from "@plugmatica/data-viz";
-import { Card, Grid } from "@plugmatica/ui-kit";
+import { Card, Grid, Stack } from "@plugmatica/ui-kit";
 
 const trend = [
   { month: "Jan", cases: 82000 },
@@ -21,7 +21,7 @@ const status = [
 
 export default function DataVizDashboardDemo() {
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <Stack gap="lg">
       <Grid layout="auto-fit" minItemWidth="13rem" gap="lg">
         <Stat
           label="Cases today"
@@ -44,7 +44,7 @@ export default function DataVizDashboardDemo() {
           supportingText="Against 97% SLA"
           status={{ label: "Near target", tone: "warning" }}
           meta="Target 97%"
-          tone="success"
+          tone="warning"
           variant="panel"
           accent
         />
@@ -109,6 +109,6 @@ export default function DataVizDashboardDemo() {
           />
         </Card>
       </Grid>
-    </div>
+    </Stack>
   );
 }

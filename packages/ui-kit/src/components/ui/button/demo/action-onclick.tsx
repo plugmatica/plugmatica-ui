@@ -1,4 +1,4 @@
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function ButtonActionOnClickDemo() {
@@ -8,13 +8,13 @@ export default function ButtonActionOnClickDemo() {
   const increment = () => setCount((value) => value + 1);
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <Stack align="start" gap="sm">
       <Button type="button" action={increment} onClick={increment}>
         Run shared handler
       </Button>
-      <p role="status" aria-live="polite">
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
         Shared handler invoked {count} {count === 1 ? "time" : "times"}.
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

@@ -1,24 +1,25 @@
-import { Button } from "@plugmatica/ui-kit";
-import { Pencil, Settings, Trash2 } from "lucide-react";
+import { Button, Stack, Typography, Icon } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function ButtonIconOnlyDemo() {
-  const [action, setAction] = useState("Use Tab to focus each named icon button");
+  const [action, setAction] = useState(
+    "Use Tab to focus each named icon button",
+  );
   return (
-    <div className="flex flex-col items-start gap-2">
-      <div className="flex flex-wrap items-center gap-3">
+    <Stack align="start" gap="sm">
+      <Stack direction="row" align="center" wrap gap="md">
         <Button
           size="md"
           shape="circle"
           variant="text"
-          leading={<Settings aria-hidden="true" />}
+          leading={<Icon name="Settings" />}
           aria-label="Open settings"
           onClick={() => setAction("Settings requested (local demo)")}
         />
         <Button
           size="md"
           variant="outlined"
-          leading={<Pencil aria-hidden="true" />}
+          leading={<Icon name="Pencil" />}
           aria-label="Edit item"
           onClick={() => setAction("Edit requested (local demo)")}
         />
@@ -26,13 +27,17 @@ export default function ButtonIconOnlyDemo() {
           size="md"
           shape="circle"
           variant="solid"
-          leading={<Trash2 aria-hidden="true" />}
+          leading={<Icon name="Trash2" />}
           aria-label="Request item deletion"
           color="destructive"
-          onClick={() => setAction("Deletion confirmation requested; nothing was deleted")}
+          onClick={() =>
+            setAction("Deletion confirmation requested; nothing was deleted")
+          }
         />
-      </div>
-      <p role="status" aria-live="polite">{action}</p>
-    </div>
+      </Stack>
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
+        {action}
+      </Typography.Text>
+    </Stack>
   );
 }
