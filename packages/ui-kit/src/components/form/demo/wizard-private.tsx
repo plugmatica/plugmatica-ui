@@ -1,11 +1,13 @@
-import { Form } from "@plugmatica/ui-kit";
+import { Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { DemoExtensionHost } from "../../../demo-support/DemoExtensionHost";
 
 const runtime = {
   renderUi: ({ point }: { point: string }) =>
-    point === "footer.actions" ? <span>Contributed audit notice</span> : null,
+    point === "footer.actions" ? (
+      <Typography.Text as="span">Contributed audit notice</Typography.Text>
+    ) : null,
 };
 
 export default function WizardSemanticContributionDemo() {
@@ -13,13 +15,13 @@ export default function WizardSemanticContributionDemo() {
   const [saved, setSaved] = React.useState("");
 
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack shrink gap="md">
+      <Typography.Text as="p">
         A semantic wizard always exposes its standard extension topology. The
         docs host contributes the audit notice below; implementation-only flows
         should use presentational primitives instead of hiding a semantic
         wizard.
-      </p>
+      </Typography.Text>
       <Form form={form} onSubmit={(values) => setSaved(values.note)}>
         <DemoExtensionHost surface="wizard" runtime={runtime}>
           <Form.Wizard extension="notes.wizard">
@@ -29,7 +31,9 @@ export default function WizardSemanticContributionDemo() {
           </Form.Wizard>
         </DemoExtensionHost>
       </Form>
-      <p role="status">{saved ? `Saved note: ${saved}` : "No note saved."}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {saved ? `Saved note: ${saved}` : "No note saved."}
+      </Typography.Text>
+    </Stack>
   );
 }

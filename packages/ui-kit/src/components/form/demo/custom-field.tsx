@@ -1,4 +1,11 @@
-import { Button, Form, FormFieldWrapper, Input } from "@plugmatica/ui-kit";
+import {
+  Button,
+  Form,
+  FormFieldWrapper,
+  Input,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 
@@ -9,12 +16,12 @@ export default function CustomFormFieldDemo() {
   const [saved, setSaved] = React.useState("");
 
   return (
-    <div className="max-w-xl space-y-3">
-      <p className="text-sm text-muted-foreground">
+    <Stack width={576} shrink gap="md">
+      <Typography.Text as="p" size="sm" color="muted">
         Bind a custom Input through the public FormFieldWrapper. The wrapper
         owns its label, description, error message and React Hook Form state.
         Submit an invalid reference first to see its validation message.
-      </p>
+      </Typography.Text>
       <Form form={form} onSubmit={(values) => setSaved(values.reference)}>
         <Form.Fields>
           <FormFieldWrapper<Values, "reference">
@@ -24,16 +31,29 @@ export default function CustomFormFieldDemo() {
             required
             rules={{
               validate: (value) =>
-                /^INV-\d{4}$/.test(value) || "Enter a reference such as INV-1234.",
+                /^INV-\d{4}$/.test(value) ||
+                "Enter a reference such as INV-1234.",
             }}
-            render={({ field }) => <Input {...field} placeholder="INV-1234" />}
+            render={({ field }) => (
+              <Input
+                ref={field.ref}
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                disabled={field.disabled}
+                placeholder="INV-1234"
+              />
+            )}
           />
         </Form.Fields>
         <Form.Actions>
           <Button type="submit">Validate reference</Button>
         </Form.Actions>
       </Form>
-      <p role="status">{saved ? `Validated ${saved}` : "No validated reference yet."}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {saved ? `Validated ${saved}` : "No validated reference yet."}
+      </Typography.Text>
+    </Stack>
   );
 }

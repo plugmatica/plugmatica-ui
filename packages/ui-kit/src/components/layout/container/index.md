@@ -16,29 +16,27 @@ sidebar_position: 1
 ### Usage
 
 ```tsx
-import { Container } from "@plugmatica/ui-kit";
+import { Container, Stack, Typography } from "@plugmatica/ui-kit";
 
 export function AccountSummary() {
   return (
-    <main>
-      <Container size="lg" padding="md">
-        <h1>Account overview</h1>
-        <p>
-          The container centers this content while retaining the main landmark.
-        </p>
-      </Container>
-    </main>
+    <Container size="lg" padding="md">
+      <Stack gap="sm">
+        <Typography.Text as="h1" size="xl" weight="semibold">Account overview</Typography.Text>
+        <Typography.Text as="p">The container centers this content.</Typography.Text>
+      </Stack>
+    </Container>
   );
 }
 ```
 
 ### Width and padding contract
 
-| Prop                 | Defaults | Effect                                                                                                                                                        |
-| -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `size`               | `lg`     | `sm` (36rem), `md` (48rem), `lg` (56rem), `xl` (72rem), or `full` (no maximum). These limits include gutters because Container uses `box-sizing: border-box`. |
-| `padding`            | `md`     | **Vertical block padding only:** `none`, `sm`, `md`, or `lg`.                                                                                                 |
-| `className`, `style` | —        | Standard native `div` overrides, forwarded together with refs and ordinary HTML attributes.                                                                   |
+| Prop                 | Defaults | Effect                                                                                                                                                                                                    |
+| -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `size`               | `lg`     | `sm` (36rem), `md` (48rem), `lg` (56rem), `xl` (72rem), or `full` (no maximum). These limits include gutters because Container uses `box-sizing: border-box`. It can shrink within a flex or grid region. |
+| `padding`            | `md`     | **Vertical block padding only:** `none`, `sm`, `md`, or `lg`.                                                                                                                                             |
+| `className`, `style` | —        | Standard native `div` overrides, forwarded together with refs and ordinary HTML attributes.                                                                                                               |
 
 Horizontal gutters are independent of the `padding` prop. They use `--pm-container-padding-x` by default (currently 20px) and `--pm-container-padding-x-compact` at viewport widths up to 48rem (currently 12px). Vertical presets use `--pm-container-padding-y-{sm,md,lg}`; `sm` and `md` currently both resolve to 16px, but have distinct component tokens. `none` uses zero vertical padding. The current width caps and gutters are defaults, not hardcoded dimensions in the component; token overrides can change them.
 
@@ -46,7 +44,7 @@ If the surrounding preview pane is narrower than several width caps, those sizes
 
 ### Examples
 
-{{ src: "layout/container/demo/basic" title: "Centered content composition" description: "Use the default centered Container around a real article and a keyboard-operable disclosure, without replacing semantic landmarks." }}
+{{ src: "layout/container/demo/basic" title: "Centered content composition" description: "Compose centered content with public Card, Stack, Typography and a keyboard-operable Collapsible." }}
 {{ src: "layout/container/demo/sizes" title: "Responsive width limits" description: "Select among all five width caps and observe the measured rendered width within the available documentation pane." }}
 {{ src: "layout/container/demo/padding" title: "Vertical padding presets" description: "Change each vertical padding preset live, and see why horizontal gutters are independent of the padding prop." }}
 

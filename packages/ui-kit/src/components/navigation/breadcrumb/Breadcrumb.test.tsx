@@ -23,17 +23,18 @@ describe("Breadcrumb Component", () => {
     expect(container.querySelector(".pm-breadcrumb-home-icon")).toBeTruthy();
   });
 
-
   it("preserves native fragment links while upgrading ordinary same-origin links", async () => {
     const user = userEvent.setup();
     const navigate = vi.fn();
     render(
       <UiNavigationProvider navigate={navigate}>
-        <Breadcrumb items={[
-          { label: "On this page", href: "#details" },
-          { label: "Reports", href: "/reports?year=2026" },
-          { label: "Current", isCurrent: true },
-        ]} />
+        <Breadcrumb
+          items={[
+            { label: "On this page", href: "#details" },
+            { label: "Reports", href: "/reports?year=2026" },
+            { label: "Current", isCurrent: true },
+          ]}
+        />
       </UiNavigationProvider>,
     );
     await user.click(screen.getByRole("link", { name: "On this page" }));
@@ -48,11 +49,21 @@ describe("Breadcrumb Component", () => {
       { label: "Overview", isCurrent: true },
     ];
     const { rerender } = render(<Breadcrumb items={short} />);
-    expect(screen.getByRole("navigation")).toHaveAttribute("data-breadcrumb-short");
-    expect(screen.getByRole("link", { name: "Developer MCP" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation")).toHaveAttribute(
+      "data-breadcrumb-short",
+    );
+    expect(
+      screen.getByRole("link", { name: "Developer MCP" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    rerender(<Breadcrumb items={[short[0], { label: "Tools", href: "/tools" }, short[1]]} />);
-    expect(screen.getByRole("navigation")).not.toHaveAttribute("data-breadcrumb-short");
+    rerender(
+      <Breadcrumb
+        items={[short[0], { label: "Tools", href: "/tools" }, short[1]]}
+      />,
+    );
+    expect(screen.getByRole("navigation")).not.toHaveAttribute(
+      "data-breadcrumb-short",
+    );
   });
 
   it("renders custom separator", () => {

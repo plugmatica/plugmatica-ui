@@ -70,6 +70,13 @@ export interface TypographyTextProps extends React.HTMLAttributes<HTMLElement> {
    */
   leading?: TypographyTextLeading;
 
+  /** Apply italic emphasis. */
+  italic?: boolean;
+  /** Underline text. */
+  underline?: boolean;
+  /** Text alignment; start/end follow the writing direction. */
+  align?: "start" | "center" | "end" | "left" | "right";
+
   /**
    * Truncate overflowing text with ellipsis.
    *
@@ -96,6 +103,9 @@ export const Text = React.forwardRef<HTMLElement, TypographyTextProps>(
       weight = "regular",
       color = "default",
       leading = "base",
+      italic = false,
+      underline = false,
+      align,
       truncate = false,
       nowrap = false,
       ...props
@@ -111,6 +121,9 @@ export const Text = React.forwardRef<HTMLElement, TypographyTextProps>(
         data-weight={weight}
         data-color={color}
         data-leading={leading}
+        data-italic={italic ? "" : undefined}
+        data-underline={underline ? "" : undefined}
+        data-text-align={align}
         data-truncate={truncate ? "" : undefined}
         data-nowrap={nowrap ? "" : undefined}
         className={cn("pm-typography-text", className)}

@@ -1,4 +1,4 @@
-import { DonutChart } from "../DonutChart";
+import { DonutChart } from "@plugmatica/data-viz";
 
 const data = [
   { status: "Healthy", count: 9, tone: "success" },
@@ -18,7 +18,11 @@ export default function Demo() {
       valueFormat={{ type: "integer" }}
       label="Plugin health"
       description="Plugin health distribution with a total in the donut centre and counts in the legend."
-      center={{ value: data.reduce((sum, row) => sum + row.count, 0), label: "Total", format: { type: "integer" } }}
+      center={{
+        value: data.reduce((sum, row) => sum + row.count, 0),
+        label: "Total",
+        format: { type: "integer" },
+      }}
       legend={{ position: "right", values: "value", interactive: false }}
       labels="none"
       height={240}

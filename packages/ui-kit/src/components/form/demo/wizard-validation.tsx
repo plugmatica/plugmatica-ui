@@ -1,4 +1,4 @@
-import { Form } from "@plugmatica/ui-kit";
+import { Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 type Values = { name: string; email: string };
@@ -8,12 +8,12 @@ export default function WizardValidationDemo() {
   const [attempts, setAttempts] = React.useState(0);
   const [saved, setSaved] = React.useState<Values | null>(null);
   return (
-    <div className="space-y-4">
-      <p>
+    <Stack shrink gap="md">
+      <Typography.Text as="p">
         Try Next with an empty Name. Enter advances the active step. The first
         valid Finish simulates a failed request; retry preserves the draft and
         succeeds.
-      </p>
+      </Typography.Text>
       <Form
         form={form}
         onSubmit={async (values) => {
@@ -54,11 +54,11 @@ export default function WizardValidationDemo() {
           </Form.Step>
         </Form.Wizard>
       </Form>
-      <p role="status">
+      <Typography.Text as="p" role="status">
         {saved
           ? `Created ${saved.name} (${saved.email}).`
           : `Completed requests: ${attempts}`}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

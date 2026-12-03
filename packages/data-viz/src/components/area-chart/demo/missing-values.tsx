@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { AreaChart } from "@plugmatica/data-viz";
 
@@ -12,18 +13,17 @@ const readings = [
 export default function AreaMissingValuesDemo() {
   const [connectMissing, setConnectMissing] = React.useState(false);
   return (
-    <section aria-label="Area chart missing-value policy">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={connectMissing}
-          onChange={(event) => setConnectMissing(event.currentTarget.checked)}
-        />
-        Connect observations across missing days
-      </label>
-      <p role="status">
-        {connectMissing ? "Gap connected (not an observed zero)" : "Missing Wednesday remains a gap"}
-      </p>
+    <Stack gap="md" role="region" aria-label="Area chart missing-value policy">
+      <Checkbox
+        label="Connect observations across missing days"
+        checked={connectMissing}
+        onCheckedChange={(checked) => setConnectMissing(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {connectMissing
+          ? "Gap connected (not an observed zero)"
+          : "Missing Wednesday remains a gap"}
+      </Typography.Text>
       <AreaChart
         label="Daily energy output"
         description="The null observation on Wednesday represents missing telemetry, not a zero measurement."
@@ -34,6 +34,6 @@ export default function AreaMissingValuesDemo() {
         connectMissing={connectMissing}
         height={260}
       />
-    </section>
+    </Stack>
   );
 }

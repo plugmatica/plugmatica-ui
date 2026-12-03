@@ -143,21 +143,27 @@ describe("automatic UI-kit extensibility", () => {
   it("keeps field-name and compiled-action anchors distinct in ordered Form collections", async () => {
     const extensionRuntime: UiExtensionRuntime = {
       ...runtime(() => undefined),
-      resolveUi: async <TContribution,>(
-        { point }: UiExtensionResolveRequest,
-      ): Promise<UiResolvedContribution<TContribution>[]> =>
+      resolveUi: async <TContribution,>({
+        point,
+      }: UiExtensionResolveRequest): Promise<
+        UiResolvedContribution<TContribution>[]
+      > =>
         point === "fields" || point === "actions"
-          ? [{
-              id: `extra-${point}`,
-              extensionKey: `extra.${point}`,
-              sourcePluginIdentifier: "test.extender",
-              order: 0,
-              contribution: {
-                key: `extra-${point}`,
-                placement: { after: point === "fields" ? "name" : "save" },
-                render: () => <span data-testid={`extra-${point}`}>Added</span>,
+          ? ([
+              {
+                id: `extra-${point}`,
+                extensionKey: `extra.${point}`,
+                sourcePluginIdentifier: "test.extender",
+                order: 0,
+                contribution: {
+                  key: `extra-${point}`,
+                  placement: { after: point === "fields" ? "name" : "save" },
+                  render: () => (
+                    <span data-testid={`extra-${point}`}>Added</span>
+                  ),
+                },
               },
-            }] as UiResolvedContribution<TContribution>[]
+            ] as UiResolvedContribution<TContribution>[])
           : [],
     };
     const { container } = render(

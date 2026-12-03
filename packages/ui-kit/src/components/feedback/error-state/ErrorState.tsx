@@ -14,12 +14,12 @@ import { Icons } from "../../ui/icons/index";
 import { EmptyState, type EmptyStateProps } from "../empty-state/EmptyState";
 
 /** The known Retry action can omit its label; every other action needs one. */
-export type ErrorStateActionDefinition = ActionDefinition | (
-  Omit<ActionDefinition, "key" | "label"> & {
-    key: "retry";
-    label?: React.ReactNode;
-  }
-);
+export type ErrorStateActionDefinition =
+  | ActionDefinition
+  | (Omit<ActionDefinition, "key" | "label"> & {
+      key: "retry";
+      label?: React.ReactNode;
+    });
 
 /** @deprecated Use `actions={[{ key: "retry" }]}`. */
 export type ErrorStateRetryAction = Omit<ActionDefinition, "key" | "label"> & {
@@ -29,10 +29,8 @@ export type ErrorStateRetryAction = Omit<ActionDefinition, "key" | "label"> & {
   label?: React.ReactNode;
 };
 
-export interface ErrorStateProps extends Omit<
-  EmptyStateProps,
-  "variant" | "title" | "actions"
-> {
+export interface ErrorStateProps
+  extends Omit<EmptyStateProps, "variant" | "title" | "actions"> {
   /** Optional custom title. Defaults to "Something went wrong". */
   title?: React.ReactNode;
   /**
@@ -65,33 +63,46 @@ export const ErrorState = React.forwardRef<HTMLDivElement, ErrorStateProps>(
     ref,
   ) => {
     const { t } = useUiI18n();
-    if (actions !== undefined && (retryAction !== undefined || primaryAction !== undefined || secondaryAction !== undefined)) {
-      throw new Error("ErrorState: actions cannot be combined with retryAction, primaryAction or secondaryAction.");
+    if (
+      actions !== undefined &&
+      (retryAction !== undefined ||
+        primaryAction !== undefined ||
+        secondaryAction !== undefined)
+    ) {
+      throw new Error(
+        "ErrorState: actions cannot be combined with retryAction, primaryAction or secondaryAction.",
+      );
     }
 
     // Resolve only the known semantic key; custom keys require their own label.
     // Legacy actions follow the same single rendering path as the new collection.
-    const legacyPrimary: ActionDefinition | undefined = primaryAction ?? (
-      retryAction
+    const legacyPrimary: ActionDefinition | undefined =
+      primaryAction ??
+      (retryAction
         ? {
             ...retryAction,
             key: retryAction.key ?? "retry",
             label: retryAction.label ?? t("actions.retry"),
           }
-        : undefined
-    );
+        : undefined);
     const legacyActions: readonly ActionDefinition[] = [
       ...(legacyPrimary ? [legacyPrimary] : []),
-      ...(secondaryAction ? [{ ...secondaryAction, variant: "outlined" as const }] : []),
+      ...(secondaryAction
+        ? [{ ...secondaryAction, variant: "outlined" as const }]
+        : []),
     ];
-    const resolvedActions: readonly ActionDefinition[] = actions === undefined
-      ? legacyActions
-      : actions.map((action): ActionDefinition => ({
-          ...action,
-          label: action.key === "retry"
-            ? action.label ?? t("actions.retry")
-            : (action as ActionDefinition).label,
-        }));
+    const resolvedActions: readonly ActionDefinition[] =
+      actions === undefined
+        ? legacyActions
+        : actions.map(
+            (action): ActionDefinition => ({
+              ...action,
+              label:
+                action.key === "retry"
+                  ? (action.label ?? t("actions.retry"))
+                  : (action as ActionDefinition).label,
+            }),
+          );
 
     return (
       <EmptyState

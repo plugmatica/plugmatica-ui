@@ -24,8 +24,7 @@ export type PageItemContribution = {
 };
 
 export interface PageProps
-  extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, "children">,
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "children">,
     SemanticExtensionProps {
   /** Content rendered inside the page. */
   children?: React.ReactNode;

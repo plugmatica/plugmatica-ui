@@ -14,10 +14,8 @@ export interface TreeDataNode {
   disabled?: boolean;
 }
 
-export interface TreeProps extends Pick<
-  React.AriaAttributes,
-  "aria-label" | "aria-labelledby"
-> {
+export interface TreeProps
+  extends Pick<React.AriaAttributes, "aria-label" | "aria-labelledby"> {
   /** Additional CSS class names applied to the tree root. */
   className?: string;
   /** Hierarchical node data rendered by the tree control. */
@@ -176,8 +174,7 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
       () =>
         (selectedKeysProp ?? defaultSelectedKeys).find((key) =>
           visibleKeys.has(key),
-        ) ??
-        visibleNodes[0]?.node.key,
+        ) ?? visibleNodes[0]?.node.key,
     );
 
     React.useEffect(() => {
@@ -249,9 +246,8 @@ export const Tree = React.forwardRef<HTMLDivElement, TreeProps>(
         const isExpanded = expandedKeys.includes(node.key);
         const isSelectable = !hasChildren || allowParentSelection;
         // ARIA tree horizontal directions mirror in right-to-left layouts.
-        const explicitDirection = event.currentTarget.closest<HTMLElement>(
-          "[dir]",
-        )?.dir;
+        const explicitDirection =
+          event.currentTarget.closest<HTMLElement>("[dir]")?.dir;
         const isRtl =
           (explicitDirection ??
             event.currentTarget.ownerDocument.defaultView?.getComputedStyle(

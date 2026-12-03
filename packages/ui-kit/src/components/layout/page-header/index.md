@@ -60,3 +60,7 @@ For repeated runtime instances, use `instanceKey` and `extensionContext`; do not
 - `actionContent` should keep native form labels and keyboard semantics when used for complex owner controls.
 - Ensure contributed actions preserve a predictable keyboard and reading order.
 - Keep descriptions concise and useful; do not duplicate the title.
+
+PageHeader fills the available inline size, even inside a start-aligned Stack. Long action labels wrap within the available action area, preserving each Button size and density. Use a public Stack with `width` to constrain a preview and Slider to change that width.
+
+For compact header filters, prefer a Select with descriptive option labels (such as “All customers”) and an accessible trigger name. A separately labelled field is valid `actionContent`, but its larger box is centered as a whole, not its input alone.

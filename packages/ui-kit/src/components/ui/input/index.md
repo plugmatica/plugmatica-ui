@@ -11,6 +11,8 @@ Inputs allow users to enter and edit text in forms and data entry flows.
 
 Use `value` plus `onChange` for a controlled field or `defaultValue` for native uncontrolled editing. `invalid` sets `aria-invalid="true"`; an explicitly supplied `aria-invalid` takes precedence. Specialised PasswordInput, SearchInput, OtpInput and NumberInput have separate public value and interaction contracts below.
 
+Use `Typography.Text as="label"` with `htmlFor` for visible labels, and a `Stack` for field spacing. Public icon-only `Button` actions and `Icon` affixes fit the reserved adornment slots without utility classes.
+
 ### When to use
 
 - To collect short-form text such as names, emails, or IDs
@@ -32,7 +34,7 @@ They share the same tokens, sizing, focus behavior, and accessibility guarantees
 
 #### PasswordInput — visibility without altering the value
 
-`PasswordInput` accepts all native `Input` text-field props except `type` and `endAction`, which it owns. The reveal control is a real `type="button"`, so it never submits an enclosing form. It changes only the native input `type` (`password` / `text`): the value, validation, `onChange`, focusability and forwarded ref remain intact. Use a visible `<label htmlFor="…">` and an appropriate `autoComplete` value (`current-password` or `new-password`); never display a real secret in demo text or logs.
+`PasswordInput` accepts all native `Input` text-field props except `type` and `endAction`, which it owns. The reveal control is a real `type="button"`, so it never submits an enclosing form. It changes only the native input `type` (`password` / `text`): the value, validation, `onChange`, focusability and forwarded ref remain intact. Use a visible `Typography.Text as="label" htmlFor="…"` and an appropriate `autoComplete` value (`current-password` or `new-password`); never display a real secret in demo text or logs.
 
 The toggle's accessible name is localized to **Show password** / **Hide password**; `aria-pressed` also tracks visibility. Supply `toggleLabel` for a custom _stable_ label (for example, "Password visibility"), with `aria-pressed` expressing the current state. Disabled inputs disable the reveal button; read-only inputs still allow revealing an existing value. The icon's 18px size maps to `--pm-indicator-5`, while input chrome uses the shared `--pm-input-*` foundation tokens.
 

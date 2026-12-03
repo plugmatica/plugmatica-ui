@@ -1,30 +1,43 @@
-import { ScrollArea } from "@plugmatica/ui-kit";
+import {
+  Card,
+  ScrollArea,
+  Separator,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
-const App: React.FC = () => {
+export default function ShadowScrollAreaDemo() {
   return (
-    <ScrollArea
-      showShadow
-      className="h-48 w-64 rounded-md border border-border"
-    >
-      <div className="p-4">
-        <h4 className="mb-4 text-sm font-medium leading-none text-primary">
-          Shadow Overlay Example
-        </h4>
-        <p className="text-sm text-muted-foreground mb-4">
-          Scroll to see the shadow overlays appear/disappear at the boundaries.
-        </p>
-        {Array.from({ length: 20 }).map((_, i) => (
-          <div
-            key={i}
-            className="py-2 border-b border-border/50 last:border-0 text-sm"
-          >
-            List Item {i + 1}
-          </div>
-        ))}
-      </div>
-    </ScrollArea>
+    <Stack align="start">
+      <Card
+        title="Shadow Overlay Example"
+        description="Scroll to see the shadow overlays appear or disappear at the boundaries."
+        variant="outline"
+        density="compact"
+      >
+        <ScrollArea
+          showShadow
+          width={256}
+          height={192}
+          viewportProps={{
+            tabIndex: 0,
+            role: "region",
+            "aria-label": "Scrollable list with shadows",
+          }}
+        >
+          <Stack gap="sm" paddingBlock="sm">
+            {Array.from({ length: 20 }, (_, index) => (
+              <React.Fragment key={index}>
+                <Typography.Text size="sm">
+                  List Item {index + 1}
+                </Typography.Text>
+                {index !== 19 && <Separator decorative />}
+              </React.Fragment>
+            ))}
+          </Stack>
+        </ScrollArea>
+      </Card>
+    </Stack>
   );
-};
-
-export default App;
+}

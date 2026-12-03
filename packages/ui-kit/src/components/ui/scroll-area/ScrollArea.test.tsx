@@ -14,29 +14,63 @@ describe("ScrollArea", () => {
     expect(screen.getByText("Scroll Content")).toBeInTheDocument();
   });
 
+  it("supports bounded dimensions and names the actual keyboard-scrollable viewport", () => {
+    const { container, rerender } = render(
+      <ScrollArea
+        width={256}
+        height={192}
+        viewportProps={{ tabIndex: 0, role: "region", "aria-label": "Events" }}
+      >
+        Events content
+      </ScrollArea>,
+    );
+    const root = container.querySelector(".pm-scroll-area");
+    const viewport = screen.getByRole("region", { name: "Events" });
+    expect(root).toHaveStyle({ width: "256px", height: "192px" });
+    expect(root).not.toHaveAttribute("width");
+    expect(root).not.toHaveAttribute("viewportProps");
+    expect(viewport).toHaveClass("pm-scroll-area-viewport");
+    expect(viewport).toHaveAttribute("tabindex", "0");
+    viewport.focus();
+    expect(viewport).toHaveFocus();
+    rerender(
+      <ScrollArea width="100%" height={192} style={{ height: 240 }}>
+        Events content
+      </ScrollArea>,
+    );
+    expect(root).toHaveStyle({ width: "100%", height: "240px" });
+    rerender(<ScrollArea>Events content</ScrollArea>);
+    expect((root as HTMLElement).style.width).toBe("");
+    expect((root as HTMLElement).style.height).toBe("");
+  });
+
   it("handles orientation prop correctly", () => {
     const { rerender } = render(
       <ScrollArea orientation="vertical">
         <div>Content</div>
       </ScrollArea>,
     );
-    // Add more specific tests for orientation if possible
-    // Here we just check it doesn't crash and renders children
-    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(
+      screen.getByText("Content").closest(".pm-scroll-area"),
+    ).toHaveAttribute("data-orientation", "vertical");
 
     rerender(
       <ScrollArea orientation="horizontal">
         <div>Content</div>
       </ScrollArea>,
     );
-    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(
+      screen.getByText("Content").closest(".pm-scroll-area"),
+    ).toHaveAttribute("data-orientation", "horizontal");
 
     rerender(
       <ScrollArea orientation="both">
         <div>Content</div>
       </ScrollArea>,
     );
-    expect(screen.getByText("Content")).toBeInTheDocument();
+    expect(
+      screen.getByText("Content").closest(".pm-scroll-area"),
+    ).toHaveAttribute("data-orientation", "both");
   });
 
   it("handles visibility prop correctly", () => {
@@ -58,7 +92,10 @@ describe("ScrollArea", () => {
   it("normalizes negative RTL scroll offset, overscroll and threshold noise", () => {
     const sample = (direction: "ltr" | "rtl", scrollLeft: number) =>
       getHorizontalShadowVisibility({
-        direction, scrollLeft, scrollWidth: 600, clientWidth: 200,
+        direction,
+        scrollLeft,
+        scrollWidth: 600,
+        clientWidth: 200,
       });
     expect(sample("rtl", 0)).toEqual({ left: true, right: false });
     expect(sample("rtl", -400)).toEqual({ left: false, right: true });

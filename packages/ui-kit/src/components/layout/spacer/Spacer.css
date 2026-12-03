@@ -10,7 +10,7 @@
 
   .pm-spacer {
     @apply block;
-    /* A spacing step is fixed under flex pressure; `flex-1` explicitly opts into growth. */
+    /* A spacing step is fixed under flex pressure. */
     flex-shrink: 0;
   }
 

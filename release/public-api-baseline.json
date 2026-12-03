@@ -1,9 +1,1194 @@
 {
   "schemaVersion": 2,
   "generator": "plugmatica-source-surface-v2",
-  "surfaceDigest": "95a3846b09906f7a1fa3fc4015968471d9b7132cf477b35cdce1e5650aafbfa8",
-  "acceptedChange": null,
+  "surfaceDigest": "54e03760bd0190359f8edc07fedc10a7b9c5bdb51a2ef25e6a821ce314de26db",
+  "acceptedChange": {
+    "id": "standalone-demo-batch-14-2",
+    "fingerprint": "ea3383346a43d562fcceb1203a4906c2ef184bf5c22a44f2434f0b4537fee57a",
+    "breaking": true
+  },
   "npm": {
+    "@plugmatica/data-viz": {
+      "entryPoints": {
+        ".": {
+          "source": "src/index.ts",
+          "symbols": {
+            "AreaChart": {
+              "fingerprint": "6336b743bb82cc024b39a743d4f962303af884f2d165641c71ea64eca4ee6f0f",
+              "kind": "FunctionDeclaration",
+              "signature": "export function AreaChart<T extends ChartRow>({stacked,...props}:AreaChartProps<T>);",
+              "source": "packages/data-viz/src/components/area-chart/AreaChart.tsx"
+            },
+            "AreaChartProps": {
+              "fingerprint": "78ea434ac92b567bb0ffb19e84fcba39b12d1a32bf0ee30660e555f1857caa5f",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type AreaChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{stacked?:boolean;connectMissing?:boolean;};",
+              "source": "packages/data-viz/src/components/area-chart/AreaChart.tsx"
+            },
+            "BarChart": {
+              "fingerprint": "387e68df062a412b3baa3ed57b5e4f1a67455e568b3d1136cbb0fe82d0e66ee3",
+              "kind": "FunctionDeclaration",
+              "signature": "export function BarChart<T extends ChartRow>(props:BarChartProps<T>);",
+              "source": "packages/data-viz/src/components/bar-chart/BarChart.tsx"
+            },
+            "BarChartProps": {
+              "fingerprint": "46e747c037fb6e47f7c0c0c038c573f17a86776a255477e3d14a3dcedc176c3a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type BarChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{mode?:ChartBarMode;};",
+              "source": "packages/data-viz/src/components/bar-chart/BarChart.tsx"
+            },
+            "CartesianChartCommonProps": {
+              "fingerprint": "e11d50808b4310c743a08c66aaece59b42e7981ba28fe77b3b9eab87cff2bf62",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface CartesianChartCommonProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;x:ChartDimension<T>;y?:ChartValueAxis;series:readonly ChartSeries<T>[];legend?:ChartLegend;gridLines?:ChartGridLines;referenceLines?:readonly ChartReferenceLine[];referenceBands?:readonly ChartReferenceBand[];height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartAxisSide": {
+              "fingerprint": "dc7346585bd611d4aa6805ffdc3c43fb8180d918eea9160293dbcb485e4b4f42",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartAxisSide=\"primary\"|\"secondary\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartBarMode": {
+              "fingerprint": "c57c2aef5b83057cb321cb28834e3a33290da7af138b275aee400cfff2044439",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartBarMode=\"grouped\"|\"stacked\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartDateDisplay": {
+              "fingerprint": "771721afa0243448c7d290acd2ad3559115070d4e2ab383b3790d4cc0bdd79d4",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartDateDisplay=\"date-short\"|\"date-medium\"|\"day-month-short\"|\"month-short\"|\"month-year\"|\"year\"|\"time-short\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartDimension": {
+              "fingerprint": "2fbb18daacde68fc667ec0cc76600b9fab31525673a4be668277342307975ea1",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartDimension<T extends ChartRow>{field:FieldOf<T>;label?:string;scale?:ChartScale;format?:DataVizValueFormat;dateDisplay?:ChartDateDisplay;timeTicks?:ChartTimeTicks;labelRotation?:number;min?:number|string|Date;max?:number|string|Date;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartGridLines": {
+              "fingerprint": "826ee35d2bd189248694820356e42c18030d48347114b6acf0c37831acdcd7af",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartGridLines=\"none\"|\"value\"|\"category\"|\"both\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartLegend": {
+              "fingerprint": "9af5a15af5ac4e5d504bb83220f0dbecb0f04214af4f3c368e6129227e4c43db",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartLegend=boolean|ChartLegendOptions;",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartLegendOptions": {
+              "fingerprint": "59769b611b970e10bf7b12c6fbe4c0eeb969401fa509acddc9f01c8193454dfa",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartLegendOptions{position?:ChartLegendPosition;values?:\"none\"|\"value\"|\"percent\";interactive?:boolean;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartLegendPosition": {
+              "fingerprint": "92d0845c8491b9d1ccbdd5cc2f241acfef527d21fa7c4fdbb036aaa363c38cfa",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartLegendPosition=\"top\"|\"bottom\"|\"left\"|\"right\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartReferenceBand": {
+              "fingerprint": "733c51668fd96fdef0ca0c4afea3c717edb83efacd3e9df68475e3a0e30c3e69",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartReferenceBand{from:number;to:number;label?:string;intent?:ChartReferenceIntent;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartReferenceIntent": {
+              "fingerprint": "78e1af27ad3a91fc595e45563bcdadbec6c6c1df9d762d515724702a85544638",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartReferenceIntent=\"neutral\"|\"target\"|\"success\"|\"warning\"|\"danger\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartReferenceLine": {
+              "fingerprint": "3e2ff942b0e06d2823bfda9dd702ec2c6ac678c4b2b51fbea00f53066ceac031",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartReferenceLine{value:number;label?:string;intent?:ChartReferenceIntent;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartRow": {
+              "fingerprint": "7167876ece9e16f3c0d192fc8a0ac99826493329b8930d0b82790bc5548b2d06",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartRow=object;",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartScale": {
+              "fingerprint": "de8766af76abe68ee2162ac2c5daa8e69b5100cf630113173d32447541f6f4a9",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartScale=\"category\"|\"time\"|\"number\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartSeries": {
+              "fingerprint": "69df0fab4e0f82fccf17479aefbd65ba68e262b100f83124a0e0d44aaa61586a",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartSeries<T extends ChartRow>{field:NumericFieldOf<T>;label:string;format?:DataVizValueFormat;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartTimeTicks": {
+              "fingerprint": "1cb620cec033aa7d5e5f599ae68d3b8f5ebdea0e5d6705709f37a6f0a6258429",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ChartTimeTicks=\"auto\"|\"data\"|\"scale\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ChartValueAxis": {
+              "fingerprint": "fe4631583b7d7e35a2dc175129e22c0e47de8a2c6f7ca98e43cacc02ed7bfd65",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ChartValueAxis{label?:string;min?:number;max?:number;includeZero?:boolean;tickCount?:number;format?:DataVizValueFormat;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ColumnChart": {
+              "fingerprint": "194711b5dc64726f68ae30ca60677c7228a935b66f140813d7c669f51a80aa4a",
+              "kind": "FunctionDeclaration",
+              "signature": "export function ColumnChart<T extends ChartRow>(props:ColumnChartProps<T>);",
+              "source": "packages/data-viz/src/components/column-chart/ColumnChart.tsx"
+            },
+            "ColumnChartProps": {
+              "fingerprint": "6bfa1d28e38e6c51ffa2f1062751993f33c7336631cf2751bdaa9a3ed5c25189",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ColumnChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{mode?:ChartBarMode;};",
+              "source": "packages/data-viz/src/components/column-chart/ColumnChart.tsx"
+            },
+            "ComboChart": {
+              "fingerprint": "e2698c24727acf4278118fc792c00a9c7f8b4c5f07d3c02963221db3e3832986",
+              "kind": "FunctionDeclaration",
+              "signature": "export function ComboChart<T extends ChartRow>(forwardedProps:ComboChartProps<T>);",
+              "source": "packages/data-viz/src/components/combo-chart/ComboChart.tsx"
+            },
+            "ComboChartProps": {
+              "fingerprint": "218ac9a508541d921e1d150ec329626f0aeda245c9a20883ed9f6c15d8162732",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ComboChartProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;x:ChartDimension<T>;y?:ChartValueAxis;secondaryY?:ChartValueAxis;series:readonly ComboChartSeries<T>[];columnMode?:ChartBarMode;legend?:ChartLegend;gridLines?:ChartGridLines;referenceLines?:readonly ComboChartReferenceLine[];referenceBands?:readonly ComboChartReferenceBand[];height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
+              "source": "packages/data-viz/src/components/combo-chart/ComboChart.tsx"
+            },
+            "ComboChartReferenceBand": {
+              "fingerprint": "9750d1a5ddf67cffcc0c6b21bc9c74984ab8934084fe4b56f1ae2f74e9da18ab",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ComboChartReferenceBand extends ChartReferenceBand{axis?:ChartAxisSide;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ComboChartReferenceLine": {
+              "fingerprint": "5613f38497206c97a8a94fc3d09cb7b3b61721ba0cbf5d06113f1c8f25813888",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ComboChartReferenceLine extends ChartReferenceLine{axis?:ChartAxisSide;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "ComboChartSeries": {
+              "fingerprint": "7d6ca7eb959e86ab0bc30f1eb30755eb60fb1485a76c26f47d3a319398b41c7e",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface ComboChartSeries<T extends ChartRow>extends ChartSeries<T>{type:\"line\"|\"column\";axis?:ChartAxisSide;connectMissing?:boolean;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "CompositionChartProps": {
+              "fingerprint": "a0b1041a1e670436c965084f865ce5c3aee0bb8c288eac1762f2460752435ee9",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface CompositionChartProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;categoryField:FieldOf<T>;valueField:NumericFieldOf<T>;toneField?:FieldOf<T>;valueFormat?:DataVizValueFormat;legend?:ChartLegend;labels?:CompositionLabelMode;height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "CompositionLabelMode": {
+              "fingerprint": "5a2e12c87c874db2dab3dd730be22f97b960981a926d912db6c13082f48153c3",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type CompositionLabelMode=\"none\"|\"category\"|\"value\"|\"percent\"|\"category-and-percent\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "DataVizNumberNotation": {
+              "fingerprint": "b62891dc3ee9a2e8d8d17fc34877f05fc0f67e376c0668877988adf46acb194d",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DataVizNumberNotation=\"standard\"|\"compact\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "DataVizTone": {
+              "fingerprint": "114c9004bce5b69229f08cf162da14f2c04f869530459a09801414a2c23fa9e2",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DataVizTone=\"neutral\"|\"primary\"|\"success\"|\"info\"|\"warning\"|\"danger\";",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "DataVizValueFormat": {
+              "fingerprint": "10ad6c492b898deccd1049e5adb35eb7a3c88849d7921d259d906cce3461ef64",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DataVizValueFormat={type:\"number\";notation?:DataVizNumberNotation;minimumFractionDigits?:number;maximumFractionDigits?:number;}|{type:\"integer\";notation?:DataVizNumberNotation;}|{type:\"percent\";input?:\"percent\"|\"fraction\";maximumFractionDigits?:number;}|{type:\"currency\";currency:string;notation?:DataVizNumberNotation;maximumFractionDigits?:number;}|{type:\"duration\";unit:\"millisecond\"|\"second\"|\"minute\"|\"hour\";};",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "DonutCenterSummary": {
+              "fingerprint": "9d1c9036832c23a80b76e0d93d84c0d4ca0c29b22b304385dbbef3131eff8e75",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface DonutCenterSummary{value:string|number;label?:string;format?:DataVizValueFormat;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "DonutChart": {
+              "fingerprint": "37243484f89f42841c53bdea12f56a5f92a3819d7296ba13f1263091b0f7a54b",
+              "kind": "FunctionDeclaration",
+              "signature": "export function DonutChart<T extends ChartRow>(props:DonutChartProps<T>);",
+              "source": "packages/data-viz/src/components/donut-chart/DonutChart.tsx"
+            },
+            "DonutChartProps": {
+              "fingerprint": "facd440e490027eab5d6d66a3e3a4a6526264a73eb21e6c0bec3c80c997e1c6b",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DonutChartProps<T extends ChartRow>=CompositionChartProps<T>&{center?:DonutCenterSummary;};",
+              "source": "packages/data-viz/src/components/donut-chart/DonutChart.tsx"
+            },
+            "FieldOf": {
+              "fingerprint": "47153082cb2d328ef5f9005accb6a9f3d1019aa2402eeccdf23bfd63368b65b7",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type FieldOf<T extends ChartRow>=Extract<keyof T,string>;",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "LineChart": {
+              "fingerprint": "1fc9807f20df0fcce1ea11d525ff0728eb32b95a55fc3b5d269dc5af43771850",
+              "kind": "FunctionDeclaration",
+              "signature": "export function LineChart<T extends ChartRow>(props:LineChartProps<T>);",
+              "source": "packages/data-viz/src/components/line-chart/LineChart.tsx"
+            },
+            "LineChartProps": {
+              "fingerprint": "2d8628e7e689a07707d28484ccd73db110d52026b2a25a43fe61bbb24d19cd1c",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type LineChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{connectMissing?:boolean;};",
+              "source": "packages/data-viz/src/components/line-chart/LineChart.tsx"
+            },
+            "NumericChartDimension": {
+              "fingerprint": "51389718843b02ac3b4d646f836f3a20799755780c1bdab1d06136e458285d34",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface NumericChartDimension<T extends ChartRow>extends Omit<ChartDimension<T>,\"field\"|\"scale\"|\"dateDisplay\"|\"timeTicks\"|\"min\"|\"max\">{field:NumericFieldOf<T>;scale:\"number\";min?:number;max?:number;}",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "NumericFieldOf": {
+              "fingerprint": "57cd23fe5ac10a772ad5fa0ff1cd940c51d99624f2b1c7464ff576ae02755d38",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type NumericFieldOf<T extends ChartRow>=Extract<{[K in keyof T]-?:NonNullable<T[K]>extends number?K:never;}[keyof T],string>;",
+              "source": "packages/data-viz/src/types.ts"
+            },
+            "PieChart": {
+              "fingerprint": "74a742ade2cc090d89c6f95621ab9acc111da98c24bb667aca3ace715e83da26",
+              "kind": "FunctionDeclaration",
+              "signature": "export function PieChart<T extends ChartRow>(props:PieChartProps<T>);",
+              "source": "packages/data-viz/src/components/pie-chart/PieChart.tsx"
+            },
+            "PieChartProps": {
+              "fingerprint": "4296d8e0640803f9e248dc47659f7cb260a8fb3382ccb5ad39f49fd98261a45f",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type PieChartProps<T extends ChartRow>=CompositionChartProps<T>;",
+              "source": "packages/data-viz/src/components/pie-chart/PieChart.tsx"
+            },
+            "ScatterChart": {
+              "fingerprint": "3605becd9cc8842edcbadcc43734795433fc5c5677cf34dbf139096fae527611",
+              "kind": "FunctionDeclaration",
+              "signature": "export function ScatterChart<T extends ChartRow>(props:ScatterChartProps<T>);",
+              "source": "packages/data-viz/src/components/scatter-chart/ScatterChart.tsx"
+            },
+            "ScatterChartProps": {
+              "fingerprint": "53e0f35bd105dc13a6e467914be2a0fc2532fd6146846fead25dff041cc962e6",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScatterChartProps<T extends ChartRow>=Omit<CartesianChartCommonProps<T>,\"x\">&{x:NumericChartDimension<T>;};",
+              "source": "packages/data-viz/src/components/scatter-chart/ScatterChart.tsx"
+            },
+            "Sparkline": {
+              "fingerprint": "ad4f964bcf6f96d1d5848ec7585c6ccb7e1b0394c47a03e2bc250a9166b9977f",
+              "kind": "FunctionDeclaration",
+              "signature": "export function Sparkline<T extends ChartRow>(forwardedProps:SparklineProps<T>);",
+              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
+            },
+            "SparklineProps": {
+              "fingerprint": "e948d658962871a6413879fc6bcdfe0768dd2a114a8d63ae432390a17a56781c",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface SparklineProps<T extends ChartRow>extends SemanticExtensionProps,Omit<React.HTMLAttributes<HTMLDivElement>,\"children\">{data:readonly T[];label:string;description?:string;xField:FieldOf<T>;yField:NumericFieldOf<T>;variant?:SparklineVariant;connectMissing?:boolean;size?:SparklineSize;tone?:DataVizTone;baseline?:number;showEndPoint?:boolean;height?:number;}",
+              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
+            },
+            "SparklineSize": {
+              "fingerprint": "9bda90ffb7627317ee78e87fa2753e73d215bfc919fec63555a792904770c89e",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type SparklineSize=\"sm\"|\"md\";",
+              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
+            },
+            "SparklineVariant": {
+              "fingerprint": "6b2997ff268a23023977b64c5bcc029d1410bdf9aa8f9f2ecc071f0182fa8220",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type SparklineVariant=\"line\"|\"area\";",
+              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
+            },
+            "Stat": {
+              "fingerprint": "38a702c83cfda6d7fe216ddf7c070c896f48d290348346e55935932d92e7ebf4",
+              "kind": "FirstStatement",
+              "signature": "export const Stat;",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatAction": {
+              "fingerprint": "7084f68a43f48af25d13634cb0fe146fc28a382ff1b08369d8067f1afb2101f6",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatAction{label:string;onSelect:()=>void;disabled?:boolean;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatIconAlign": {
+              "fingerprint": "e8691d5f3b84b6169abf1a9ffe883a479082b4409b1a5551ab055ff09bf6b397",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatIconAlign=\"top\"|\"center\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatIconLayout": {
+              "fingerprint": "c2ca3af061189188bc1bb27838667de9bf8330b9a686bc789ccd46fc457f6a6b",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatIconLayout=\"inline\"|\"leading\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatProgress": {
+              "fingerprint": "794c79b9add169148af8558bb84a2b4fa1df93ad7b1398a08966edfdc5a78511",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatProgress{value:number;max?:number;label?:string;tone?:DataVizTone;showValue?:boolean;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatProps": {
+              "fingerprint": "568e92d90a34bc157d0c3baa1c4a056a1ac6be535c18b69e380ddb32846a10c8",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatProps extends SemanticExtensionProps,Omit<React.HTMLAttributes<HTMLDivElement>,\"children\">{icon?:React.ReactNode;iconLayout?:StatIconLayout;iconAlign?:StatIconAlign;label:string;value:string|number;format?:DataVizValueFormat;valueDisplay?:StatValueDisplay;supportingText?:string;trend?:StatTrend;status?:StatStatus;meta?:React.ReactNode;progress?:StatProgress;sparkline?:StatSparkline;footer?:React.ReactNode;action?:StatAction;tone?:DataVizTone;size?:StatSize;variant?:StatVariant;accent?:boolean;loading?:boolean;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatSize": {
+              "fingerprint": "a16e2a0aaacb5d1e2ab95665b6a31e080123948ab23dac66e1c0e2dff6ae22ec",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatSize=\"sm\"|\"md\"|\"lg\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatSparkline": {
+              "fingerprint": "7d04f74e90227d9e5c170a82ccb7372cf80a42924986d36c3d0f490ba9e9c457",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatSparkline{values:readonly(number|null)[];label:string;description?:string;variant?:SparklineVariant;connectMissing?:boolean;placement?:\"below\"|\"inline\";size?:SparklineSize;tone?:DataVizTone;baseline?:number;showEndPoint?:boolean;height?:number;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatStatus": {
+              "fingerprint": "5bdd6b565b2d0e48f4c0ecdb5d09030f50bc0be3b62bec48070914edf39e326e",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatStatus{label:string;tone?:DataVizTone;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatTrend": {
+              "fingerprint": "19377ef62b3debbfff13ddf19abded442fd51fbd2cc3607d01e170c3d7c3eb79",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface StatTrend{value:string|number;format?:DataVizValueFormat;direction?:StatTrendDirection;tone?:DataVizTone;label?:string;}",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatTrendDirection": {
+              "fingerprint": "b0c06e76a1eb0f05b76d1f478e7977d167bb2bb6c5dae9fecb5d9d0a425d3821",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatTrendDirection=\"up\"|\"down\"|\"flat\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatValueDisplay": {
+              "fingerprint": "45ec18cdeee711cd5036de092a8f6d976f2ef63b02209ca36e9d6194ef0bd819",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatValueDisplay=\"auto\"|\"full\"|\"compact\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            },
+            "StatVariant": {
+              "fingerprint": "510700101aaf5efd678c4bf8a2029a4e7ccbcc2db26ea7e088a9aff3e0b01a8f",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type StatVariant=\"plain\"|\"panel\"|\"soft\";",
+              "source": "packages/data-viz/src/components/stat/Stat.tsx"
+            }
+          }
+        }
+      },
+      "version": "0.1.1"
+    },
+    "@plugmatica/graph": {
+      "entryPoints": {
+        ".": {
+          "source": "src/index.ts",
+          "symbols": {
+            "BackgroundVariant": {
+              "fingerprint": "6c4131493bf316194616b8f667f6116866fec83a1dafdabcaccbb9fd268ca42e",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#BackgroundVariant",
+              "source": "packages/graph/src/index.ts"
+            },
+            "BaseEdge": {
+              "fingerprint": "3ec9e13be59c7b2ff81e4801a09d8325db90c9ca56906bc88507726b889e7c79",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#BaseEdge",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Connection": {
+              "fingerprint": "83eb78130f623bf26411f78c5371f4d3ce68db8f25bb31d461df6ae0a5b5a7f2",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Connection",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Edge": {
+              "fingerprint": "99069fd3ce39dca566fb943a713ab61c1755a1322ad06962a9b2d0924836fa61",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Edge",
+              "source": "packages/graph/src/index.ts"
+            },
+            "EdgeChange": {
+              "fingerprint": "c780a70a0e796e26660052fec046f95332ad36584505f4f56e28a926ee927ea7",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#EdgeChange",
+              "source": "packages/graph/src/index.ts"
+            },
+            "EdgeLabelRenderer": {
+              "fingerprint": "66dfcf090a765d491d7d7cea03affbbb3c36bb994099695f9dfcad335ceeb0e0",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#EdgeLabelRenderer",
+              "source": "packages/graph/src/index.ts"
+            },
+            "EdgeProps": {
+              "fingerprint": "ef2edf30d728deecdf9658fca054474767a872c0a570486be50d050cc9181323",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#EdgeProps",
+              "source": "packages/graph/src/index.ts"
+            },
+            "EdgeTypes": {
+              "fingerprint": "aab00619813ec874548c40de75f1d608e905eda7465b9965318cb4f4ec5f83b8",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#EdgeTypes",
+              "source": "packages/graph/src/index.ts"
+            },
+            "GraphCanvas": {
+              "fingerprint": "13736b10c6f95e72d445d3775a03f6c0aa6507b0875a152f2481219b3ae9c0c6",
+              "kind": "FunctionDeclaration",
+              "signature": "export function GraphCanvas<NodeType extends Node=Node,EdgeType extends Edge=Edge>({ariaLabel,showControls=true,controlLabels,controlActions,showMiniMap,miniMapAriaLabel,showBackground=true,children,className,nodes,edges,invalidEdgeIds,emptyState,onContainerKeyDownCapture,statusMessage,containerRef,containerTabIndex,...props}:GraphCanvasProps<NodeType,EdgeType>);",
+              "source": "packages/graph/src/GraphCanvas.tsx"
+            },
+            "GraphCanvasProps": {
+              "fingerprint": "901e4d50335deea331cb045977be2b6039f957eb1726e77cbd2dcee479d7c8df",
+              "kind": "InterfaceDeclaration",
+              "signature": "export interface GraphCanvasProps<NodeType extends Node=Node,EdgeType extends Edge=Edge>extends ReactFlowProps<NodeType,EdgeType>{ariaLabel:string;showControls?:boolean;controlLabels?:GraphControlLabels;controlActions?:React.ReactNode;showMiniMap?:boolean;miniMapAriaLabel?:string;showBackground?:boolean;children?:React.ReactNode;className?:string;invalidEdgeIds?:ReadonlySet<string>;emptyState?:React.ReactNode;onContainerKeyDownCapture?:React.KeyboardEventHandler<HTMLDivElement>;statusMessage?:string|null;containerRef?:React.Ref<HTMLDivElement>;containerTabIndex?:number;}",
+              "source": "packages/graph/src/GraphCanvas.tsx"
+            },
+            "GraphControlLabels": {
+              "fingerprint": "1771ee1f89c93b0ab1ae3bd0daab3c16635454e51dc43414f58e84ed993a66e5",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphControlLabels={toolbar?:string;zoomOut?:string;zoomIn?:string;fitView?:string;};",
+              "source": "packages/graph/src/GraphCanvas.tsx"
+            },
+            "GraphEdgeOverlay": {
+              "fingerprint": "baf7c9ae474afbc5212c87ab16f6c6c8d3fffb080c9ff643f4e2d9879a6f357c",
+              "kind": "FunctionDeclaration",
+              "signature": "export function GraphEdgeOverlay({x,y,label,children,ariaLabel,}:GraphEdgeOverlayProps);",
+              "source": "packages/graph/src/GraphEdgeOverlay.tsx"
+            },
+            "GraphEdgeOverlayProps": {
+              "fingerprint": "f1210cccb56b9cf6bdee59c8550411187a7fbfa543c6e6ccf9bab0291e8ac0dc",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphEdgeOverlayProps={x:number;y:number;label?:React.ReactNode;children?:React.ReactNode;ariaLabel?:string;};",
+              "source": "packages/graph/src/GraphEdgeOverlay.tsx"
+            },
+            "GraphNodeDensity": {
+              "fingerprint": "72c062325c65503a98aa94afb6a3cd5eb28c5c7677da0d6b7fe1de47521a8dd9",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphNodeDensity=\"comfortable\"|\"compact\";",
+              "source": "packages/graph/src/GraphNodeShell.tsx"
+            },
+            "GraphNodePort": {
+              "fingerprint": "bfe6bbc8e81f54e46a86308db02d9e70446dd49dbc896567ae545165d12e21ae",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphNodePort={id:string;label:string;ariaLabel?:string;tone?:GraphNodeTone;};",
+              "source": "packages/graph/src/GraphNodeShell.tsx"
+            },
+            "GraphNodeShell": {
+              "fingerprint": "4e72499d99fd80fb87c2537be7df4191d94128349852d7d37899b8aa372f3602",
+              "kind": "FunctionDeclaration",
+              "signature": "export function GraphNodeShell({title,subtitle,badge,icon,tone=\"neutral\",density=\"comfortable\",selected,invalid,readOnly,inputs=[],outputs=[],onOutputAction,outputActionLabel,actions,children,}:GraphNodeShellProps);",
+              "source": "packages/graph/src/GraphNodeShell.tsx"
+            },
+            "GraphNodeShellProps": {
+              "fingerprint": "8e36f0702491904c5b649c89ee20c804d465f4000cbc39970a702de3653c8a89",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphNodeShellProps={title:string;subtitle?:string;badge?:string;icon?:React.ReactNode;tone?:GraphNodeTone;density?:GraphNodeDensity;selected?:boolean;invalid?:boolean;readOnly?:boolean;inputs?:GraphNodePort[];outputs?:GraphNodePort[];onOutputAction?:(port:GraphNodePort)=>void;outputActionLabel?:(port:GraphNodePort)=>string;actions?:React.ReactNode;children?:React.ReactNode;};",
+              "source": "packages/graph/src/GraphNodeShell.tsx"
+            },
+            "GraphNodeTone": {
+              "fingerprint": "5862bbab943e9eac9444613cbfa38a0ac0ac3444717cd66c7cf65f31845ab07a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphNodeTone=\"neutral\"|\"accent\"|\"success\"|\"warning\"|\"danger\";",
+              "source": "packages/graph/src/GraphNodeShell.tsx"
+            },
+            "GraphWorkspace": {
+              "fingerprint": "eb23d3c9f172179157ee7c8bf7986495ae58af1194e3421fa8a3f8ca1e3e9caf",
+              "kind": "FunctionDeclaration",
+              "signature": "export function GraphWorkspace({paletteHeader,paletteToolbar,palette,canvasHeader,canvas,canvasNotice,canvasFooter,inspectorHeader,inspector,ariaLabel,paletteLabel=\"Nodes\",inspectorLabel=\"Inspector\",closeLabel=\"Close\",paletteToggleLabel=paletteLabel,inspectorToggleLabel=inspectorLabel,paletteCollapsible=false,inspectorCollapsible=false,paletteOpen,defaultPaletteOpen=true,onPaletteOpenChange,inspectorOpen,defaultInspectorOpen=true,onInspectorOpenChange,showCollapsedRailControls=true,compactBreakpoint=960,}:GraphWorkspaceProps);",
+              "source": "packages/graph/src/GraphWorkspace.tsx"
+            },
+            "GraphWorkspaceProps": {
+              "fingerprint": "f7a15a9002d4ee925f14a12b9285315fd2a35b9ab242846b379d8186e4c19d7e",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type GraphWorkspaceProps={paletteHeader?:React.ReactNode;paletteToolbar?:React.ReactNode;palette:React.ReactNode;canvasHeader?:React.ReactNode;canvas:React.ReactNode;canvasNotice?:React.ReactNode;canvasFooter?:React.ReactNode;inspectorHeader?:React.ReactNode;inspector:React.ReactNode;ariaLabel?:string;paletteLabel?:string;inspectorLabel?:string;closeLabel?:string;paletteToggleLabel?:string;inspectorToggleLabel?:string;paletteCollapsible?:boolean;inspectorCollapsible?:boolean;paletteOpen?:boolean;defaultPaletteOpen?:boolean;onPaletteOpenChange?:(open:boolean)=>void;inspectorOpen?:boolean;defaultInspectorOpen?:boolean;onInspectorOpenChange?:(open:boolean)=>void;showCollapsedRailControls?:boolean;compactBreakpoint?:number;};",
+              "source": "packages/graph/src/GraphWorkspace.tsx"
+            },
+            "MarkerType": {
+              "fingerprint": "a8bbdc771aeb096c54a8ba0ce1b5e50e4d456388d2f524e80e458bf54a18803c",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#MarkerType",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Node": {
+              "fingerprint": "80f2f738b86070193229e0b498f6e92cb2bede28b3833ea6d42c989c2e342a03",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Node",
+              "source": "packages/graph/src/index.ts"
+            },
+            "NodeChange": {
+              "fingerprint": "81c3fcf1c8c563101ae5ed3ad5cbbf7b120349022ca7a44ef9b995e52911d779",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#NodeChange",
+              "source": "packages/graph/src/index.ts"
+            },
+            "NodeMouseHandler": {
+              "fingerprint": "38f367cc259e2f60dfaa32cb68b06c1d01253bce32d6eed2e36c150ce3bb43bf",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#NodeMouseHandler",
+              "source": "packages/graph/src/index.ts"
+            },
+            "NodeProps": {
+              "fingerprint": "252c954350238d4c489f583d9688ef0c52a3e835b3af010d8ac09504f9f31b60",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#NodeProps",
+              "source": "packages/graph/src/index.ts"
+            },
+            "NodeTypes": {
+              "fingerprint": "873ce96115bae1779cc78332dd9d2b313f08926237908c72b3429099a179fb7a",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#NodeTypes",
+              "source": "packages/graph/src/index.ts"
+            },
+            "OnConnect": {
+              "fingerprint": "ed2d7a1d133f448411d278844ec9b3ed253302bdf13392a4f3b2e49d8b5eff10",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#OnConnect",
+              "source": "packages/graph/src/index.ts"
+            },
+            "OnEdgesChange": {
+              "fingerprint": "7a0dcb5691e0003db98b9294c833073be9e0d43eee289881a4934976c2ccbf85",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#OnEdgesChange",
+              "source": "packages/graph/src/index.ts"
+            },
+            "OnNodesChange": {
+              "fingerprint": "fe7e7b70571bd264504f8e7c54e3e2f159c76fd4b86de24952e8581c62ca8230",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#OnNodesChange",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Panel": {
+              "fingerprint": "6b0943db639a40d3ebfb7a500bc9b8ef985f6978578d8576845393300630efb1",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Panel",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Position": {
+              "fingerprint": "290fd25b80c04db01a36473fb66f5cd18abd48dccb44942d0cb668d3b63e3edb",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Position",
+              "source": "packages/graph/src/index.ts"
+            },
+            "ReactFlowInstance": {
+              "fingerprint": "792188bcb9671ccb37cbebe640678eee9b392ceeebdfc7c03525f23127e52e75",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#ReactFlowInstance",
+              "source": "packages/graph/src/index.ts"
+            },
+            "ReactFlowProvider": {
+              "fingerprint": "e9f2ab8e5e2a0cf40bf26a9cf88b6158f668b884b49a66ffc8a586add27c1a31",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#ReactFlowProvider",
+              "source": "packages/graph/src/index.ts"
+            },
+            "Viewport": {
+              "fingerprint": "d66ad50e0cf2246a65cb2644695cd01a1592bf454f6dba9bf1cf043c947ad5df",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#Viewport",
+              "source": "packages/graph/src/index.ts"
+            },
+            "XYPosition": {
+              "fingerprint": "4ddb84875b0c1868bfa68c823f83c1b5991434a67ecb4a29f9bf57145d10e872",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#XYPosition",
+              "source": "packages/graph/src/index.ts"
+            },
+            "addEdge": {
+              "fingerprint": "c6084c17e566089f15c28e2f78db181ba0e80f00f00c369f337566af5835dba1",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#addEdge",
+              "source": "packages/graph/src/index.ts"
+            },
+            "applyEdgeChanges": {
+              "fingerprint": "f2937227588f48d2699a5dd90d900c21ea7c19ce7f58787c95bac320ad821562",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#applyEdgeChanges",
+              "source": "packages/graph/src/index.ts"
+            },
+            "applyNodeChanges": {
+              "fingerprint": "6a253181f027e1a82084f9010bff4cee399d933e3233827af9fe8a0d6831bccf",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#applyNodeChanges",
+              "source": "packages/graph/src/index.ts"
+            },
+            "getSmoothStepPath": {
+              "fingerprint": "552205041783e5afe80de29f0bfeb6ed604fd0d015a3e2063d200e6934676708",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#getSmoothStepPath",
+              "source": "packages/graph/src/index.ts"
+            },
+            "useReactFlow": {
+              "fingerprint": "37ca859bfc8b90ab889eae2dd5e2d4a54ed7a0ad601496545559d4843e9f7ae1",
+              "kind": "external-reexport",
+              "signature": "@xyflow/react#useReactFlow",
+              "source": "packages/graph/src/index.ts"
+            }
+          }
+        }
+      },
+      "version": "0.1.1"
+    },
+    "@plugmatica/i18n": {
+      "entryPoints": {
+        ".": {
+          "source": "src/index.ts",
+          "symbols": {
+            "DEFAULT_LOCALE": {
+              "fingerprint": "6cc49cb5402786e4748665c8dd8e487b715f159fd95038ab0f3eb2e6efb5c073",
+              "kind": "FirstStatement",
+              "signature": "export const DEFAULT_LOCALE;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "DeclaredMessageMap": {
+              "fingerprint": "aadd7189bf989d6da69cb36f03aa38e4d7c979ae1cdb069d702d682619758061",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DeclaredMessageMap=Record<string,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "EmbeddedI18nCatalogs": {
+              "fingerprint": "f0c630921027b6872568c4b7d0b01c53b16679a6df97815e9c41b43b93cf6e61",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type EmbeddedI18nCatalogs=Record<string,Record<string,MessageDictionary>>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "HttpI18nBundleLoaderOptions": {
+              "fingerprint": "2ed5fe1901f689d86d1f60b1606ec55f41ce61bd570fde5b4d0ef52e61e273ff",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type HttpI18nBundleLoaderOptions={basePath?:string;fetcher?:typeof fetch;headers?:()=>HeadersInit;};",
+              "source": "packages/i18n/src/client.ts"
+            },
+            "I18nBundleLoader": {
+              "fingerprint": "16afa411ac3492eae141549c0d49574b62701a9a01078e99a8db4f7b2ebd3246",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleLoader=(request:I18nBundleRequest)=>Promise<I18nBundleResponse>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nBundleRequest": {
+              "fingerprint": "2c051b222098cdda3d64f06d706e6867882f9c68a284b5c7a819df3d08d1a074",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleRequest={locale:string;namespaces:string[];signal?:AbortSignal;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nBundleResponse": {
+              "fingerprint": "0bece9091d32741e7293ce3e21e528a9446a81376331a1005c6046bbd42b03f3",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleResponse={locale:string;fallbackChain:string[];revision:string;namespaces:Record<string,I18nNamespaceBundle>;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nContext": {
+              "fingerprint": "c1ab27665c8bde57f3383835e871e90bef8d37675225fcc75277dd284ea073c8",
+              "kind": "FirstStatement",
+              "signature": "export const I18nContext;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "I18nContextValue": {
+              "fingerprint": "2f90f81623c92e2f7214649c286614a539867d90c7f117d893408d0d8488a144",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nContextValue={registry:RuntimeI18nRegistryLike;locale:string;defaultLocale:string;revision:number;setLocale:(locale:string)=>Promise<void>;ensureNamespaces:(namespaces:string[],signal?:AbortSignal)=>Promise<void>;createScopedApi:(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions)=>ScopedI18nApi;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnostic": {
+              "fingerprint": "206404d55666916ccc6d13adb3321161751e18d1e011f1ce21223fb40a9faf67",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnostic={code:I18nDiagnosticCode;level:\"debug\"|\"info\"|\"warning\"|\"error\";message:string;locale:string;namespace?:string;key?:string;durationMs?:number;details?:Record<string,unknown>;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnosticCode": {
+              "fingerprint": "27e37f566aa25ae0d30da55577931a3602f64bb745efee75b243e0f428d6d02a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnosticCode=\"i18n_bundle_load_started\"|\"i18n_bundle_load_completed\"|\"i18n_bundle_load_failed\"|\"i18n_missing_message\"|\"i18n_format_failed\"|\"i18n_namespace_forbidden\"|\"i18n_locale_changed\";",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnosticSink": {
+              "fingerprint": "ff6ab977234b7361df67a56bd18b84ba1dff75eab83f4797bf8e5c237208e5be",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnosticSink=(diagnostic:I18nDiagnostic)=>void;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nListener": {
+              "fingerprint": "e6767fef1c863f671001642e3463989677836d886a2413748f588e5208571bf1",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nListener=()=>void;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nNamespaceBundle": {
+              "fingerprint": "ef440423df5e46db7752fc2ad04c0bb6f7b82bcf1abc148819c7676634e8afd1",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nNamespaceBundle={messages:MessageDictionary;revision:string|null;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nProvider": {
+              "fingerprint": "57bb1aafbd3be2ca8a8ac784162a2ca7eaed661cc64870f903f47e0552a5be8d",
+              "kind": "FunctionDeclaration",
+              "signature": "export function I18nProvider({registry,children}:I18nProviderProps);",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "I18nProviderProps": {
+              "fingerprint": "603ae9b622af9784be01fa209039c1009e0c94786222fc3191ff9c2a84410e7e",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nProviderProps={registry:RuntimeI18nRegistryLike;children:React.ReactNode;};",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "I18nRegistryContext": {
+              "fingerprint": "6cd5ea9077b827eea51f77d4636d88a6681bb6117e2bf8ae827c9d1adb80d2da",
+              "kind": "FirstStatement",
+              "signature": "export const I18nRegistryContext;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "I18nRegistryOptions": {
+              "fingerprint": "df5f1f43949447a7d23132146bd95343c927499cdb1960844ca23e83dffef722",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nRegistryOptions={locale:string;defaultLocale:string;supportedLocales:string[];embeddedCatalogs?:EmbeddedI18nCatalogs;loader?:I18nBundleLoader;eagerNamespaces?:string[];diagnosticSink?:I18nDiagnosticSink;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "MessageDictionary": {
+              "fingerprint": "eee91b371b1334dbd86f8c07abc1feda442bf23d41a41e53adabaa519e9260f6",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type MessageDictionary=Record<string,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RESERVED_I18N_NAMESPACES": {
+              "fingerprint": "d645a69003e750aee91342419f3e531a39a0ca54ea834add99df64fc87a45e69",
+              "kind": "FirstStatement",
+              "signature": "export const RESERVED_I18N_NAMESPACES;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ReservedI18nNamespace": {
+              "fingerprint": "e338b6b3450b0bf1fea74af4f4c00b0490697cdefdda14e170f375d47b33cfe2",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ReservedI18nNamespace=(typeof RESERVED_I18N_NAMESPACES)[number];",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RuntimeI18nConfiguration": {
+              "fingerprint": "2a2581975b4faf07863659529a42a288945120feb787ed4f019c884c3dbdf68a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type RuntimeI18nConfiguration={locale:string;defaultLocale:string;supportedLocales:string[];loader:I18nBundleLoader;eagerNamespaces?:string[];runtimeRevision?:string;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RuntimeI18nRegistry": {
+              "fingerprint": "44673db52255da7e71d481590b6b171c72d3c0a87288c580a0f295d01fd5e45b",
+              "kind": "ClassDeclaration",
+              "signature": "export class RuntimeI18nRegistry{constructor(options:I18nRegistryOptions);;get locale():string;;get defaultLocale():string;;get revision():number;;get bundleRevision():string;;subscribe;;async initialize(signal?:AbortSignal):Promise<void>;;async applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;;async setLocale(locale:string):Promise<void>;;isNamespaceLoaded(namespace:string):boolean;;async ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;;createScopedApi(namespace:string,allowedNamespaces:readonly string[]=[]):ScopedI18nApi;;translate(currentNamespace:string,reference:string,values?:TranslationValues,allowedNamespaces:readonly string[]=[]):string;}",
+              "source": "packages/i18n/src/registry.ts"
+            },
+            "RuntimeI18nRegistryLike": {
+              "fingerprint": "1dcd995a8c7f401ade774a5e5c4b44fa2d2fc38d1a6ff17109d079b02b79f49b",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type RuntimeI18nRegistryLike={readonly locale:string;readonly defaultLocale:string;readonly revision:number;setLocale(locale:string):Promise<void>;applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;createScopedApi(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions):ScopedI18nApi;subscribe(listener:I18nListener):()=>void;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_CATALOG_VERSIONS": {
+              "fingerprint": "9ec4a318af5a796b945fefb35ba592e81fe9f1dd447c3d4855e32cdb479c15ee",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_CATALOG_VERSIONS:Record<ReservedI18nNamespace,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_DEFAULT_LOCALE": {
+              "fingerprint": "a40ac68eb2bca4cee93547d389a9f641b0f64608f107317eed8190b6c454e207",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_DEFAULT_LOCALE;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_NAMESPACES": {
+              "fingerprint": "08ee6b2b7edfeae4b5ba8923845bb20a2bb40aef659d6e6b0c637b33a62abe12",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_NAMESPACES;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nApi": {
+              "fingerprint": "8b3f8e9d6471297f9a9eb7637fd633e92f1294fe885818c0b4fcfb744192604e",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nApi={readonly locale:string;readonly defaultLocale:string;readonly namespace:string;readonly revision:number;t:(reference:string,values?:TranslationValues)=>string;readonly format:ScopedI18nFormatApi;formatDate:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;formatNumber:(value:number,options?:Intl.NumberFormatOptions)=>string;formatCurrency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;currencyName:(currency:string)=>string;ensureReady:(signal?:AbortSignal)=>Promise<void>;isReady:()=>boolean;subscribe:(listener:I18nListener)=>()=>void;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nFormatApi": {
+              "fingerprint": "86b5d38c34c5370084269d825dc45a899769dd92246cba5954762a0ae2a73192",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nFormatApi={date:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;dateTime:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;number:(value:number,options?:Intl.NumberFormatOptions)=>string;currency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;percent:(value:number,options?:Intl.NumberFormatOptions)=>string;bytes:(value:number,options?:Intl.NumberFormatOptions)=>string;relativeTime:(value:string|number|Date,options?:Intl.RelativeTimeFormatOptions&{now?:string|number|Date;})=>string;list:(values:readonly string[],options?:Intl.ListFormatOptions)=>string;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nGate": {
+              "fingerprint": "2fe6ab3f170cbb167867c5a2e4abbe994e67f74a47184aeca5966d0b68678c6e",
+              "kind": "FunctionDeclaration",
+              "signature": "export function ScopedI18nGate({api,children,fallback=null,errorFallback,}:{api:ScopedI18nApi;children:React.ReactNode;fallback?:React.ReactNode;errorFallback?:(error:Error)=>React.ReactNode;});",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "ScopedI18nOptions": {
+              "fingerprint": "422ce7b3826910c4dfefb74c7c2e45648567ef6489eac6f76f3c4e540a3e7dbd",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nOptions={loadOwnNamespace?:boolean;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SharedI18nNamespace": {
+              "fingerprint": "e374859cc33d36684295ebd4877790c4e51dc8438dbec020b3444c1b7ad8ff27",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type SharedI18nNamespace=(typeof SHARED_I18N_NAMESPACES)[number];",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "TranslationReference": {
+              "fingerprint": "4384c5c6337368fdcfed54b6df208fbb5a0878771399fb6aa5831b275eacda6c",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type TranslationReference={namespace:string;key:string;explicit:boolean;shared:boolean;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "TranslationValues": {
+              "fingerprint": "6f7b9185dee601f0cffb74d2f12d637f32801c539ae902f7b51d77aad2b7da29",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type TranslationValues=Record<string,unknown>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "browserLocales": {
+              "fingerprint": "9511007d04c789b4505d7e302e32ccf8fa104e0d09e37a0f5d9aa589a9375bdc",
+              "kind": "FunctionDeclaration",
+              "signature": "export function browserLocales():string[];",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "canAccessNamespace": {
+              "fingerprint": "961c59c267179150ac2dd9fc851d6228488cd01ee35fb5a1c6117a8263e92995",
+              "kind": "FunctionDeclaration",
+              "signature": "export function canAccessNamespace(currentNamespace:string,requestedNamespace:string,allowedNamespaces:readonly string[]):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "clearMessageFormatCache": {
+              "fingerprint": "9f0978bf47c0fdcc7e3f009fe01b68daa1a9cd66681dcec0500e3f9108b87160",
+              "kind": "FunctionDeclaration",
+              "signature": "export function clearMessageFormatCache():void;",
+              "source": "packages/i18n/src/formatter.ts"
+            },
+            "createFallbackScopedI18n": {
+              "fingerprint": "51fda13f180aad5d57d929062b0ea6789716a7deeb7d32fb0eee269ec425561b",
+              "kind": "FunctionDeclaration",
+              "signature": "export function createFallbackScopedI18n(namespace:string,locale=\"en-GB\"):ScopedI18nApi;",
+              "source": "packages/i18n/src/fallback.ts"
+            },
+            "createHttpI18nBundleLoader": {
+              "fingerprint": "8104a36780be707f6c6d6a6d8659335ce9b4d57e770cb0cbe2f8188139777be0",
+              "kind": "FunctionDeclaration",
+              "signature": "export function createHttpI18nBundleLoader({basePath=\"/api/i18n/bundles\",fetcher=fetch,headers,}:HttpI18nBundleLoaderOptions={}):I18nBundleLoader;",
+              "source": "packages/i18n/src/client.ts"
+            },
+            "declareMessages": {
+              "fingerprint": "6709904ce1adec8c7e251cdd6b3ae6162835a701ed3721a797afee480742c520",
+              "kind": "FunctionDeclaration",
+              "signature": "export function declareMessages<const T extends DeclaredMessageMap>(messages:T):T;",
+              "source": "packages/i18n/src/catalog.ts"
+            },
+            "formatIcuMessage": {
+              "fingerprint": "d8e723061094062ed8519788bcf6dfeb2a990ea571c0a5d972597aafab8da2e3",
+              "kind": "FunctionDeclaration",
+              "signature": "export function formatIcuMessage(message:string,locale:string,values?:TranslationValues):string;",
+              "source": "packages/i18n/src/formatter.ts"
+            },
+            "isReservedI18nNamespace": {
+              "fingerprint": "800c12c637992ec0d85a5e8119ee5b2fdf4a5439939f317c5270c8ae0f7c668e",
+              "kind": "FunctionDeclaration",
+              "signature": "export function isReservedI18nNamespace(namespace:string):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "isSharedI18nNamespace": {
+              "fingerprint": "3e4d7d9be93d7094db29979da7d2e78ab74f49e619c444fe74d25d1516d889eb",
+              "kind": "FunctionDeclaration",
+              "signature": "export function isSharedI18nNamespace(namespace:string):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "localeChain": {
+              "fingerprint": "01ae004be72c6d4143702f1a91cad2cac1b47c50c80ddcb8437c96963f4e67bd",
+              "kind": "FunctionDeclaration",
+              "signature": "export function localeChain(locale?:string|null,defaultLocale=DEFAULT_LOCALE):string[];",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "normalizeLocale": {
+              "fingerprint": "14dc9ba7d901a6076a73c820ddd5f1fc1458dcc45a6eae69ee049bcc923c3e81",
+              "kind": "FunctionDeclaration",
+              "signature": "export function normalizeLocale(locale?:string|null):string|null;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "resolveLocale": {
+              "fingerprint": "75b210ebeb0220d00b91e18658ed75bf370849b5f0c8e030e3aef9251fa526fd",
+              "kind": "FunctionDeclaration",
+              "signature": "export function resolveLocale(candidates:Array<string|null|undefined>,supportedLocales:readonly string[],defaultLocale=DEFAULT_LOCALE):string;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "resolveTranslationReference": {
+              "fingerprint": "120dee8b43f64d060abe4c06027b86618a76e8ef509111bf75bcb4a3627f7131",
+              "kind": "FunctionDeclaration",
+              "signature": "export function resolveTranslationReference(reference:string,currentNamespace:string):TranslationReference;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "useI18n": {
+              "fingerprint": "d1962cc52b24090a8aeec3c977adfd75afcb0052d4f0a57e3975d633795d7131",
+              "kind": "FunctionDeclaration",
+              "signature": "export function useI18n(namespace=\"common\",allowedNamespaces:readonly string[]=[]):ScopedI18nApi;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "useI18nContext": {
+              "fingerprint": "7914625557900e469d1ae8d841a0cfab0d46cf74d333ec521225fa8e122ea6d1",
+              "kind": "FunctionDeclaration",
+              "signature": "export function useI18nContext():I18nContextValue;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "useI18nRegistry": {
+              "fingerprint": "7ac5d9b50b62e11daeb473166b94d8666bcd8f423e83782a9a8892f00ff02423",
+              "kind": "FunctionDeclaration",
+              "signature": "export function useI18nRegistry():RuntimeI18nRegistryLike;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "useScopedI18n": {
+              "fingerprint": "5745c54a31d87bd6841d451dde4040a8aba1067b0071fe91fa6963a66db6a004",
+              "kind": "FunctionDeclaration",
+              "signature": "export function useScopedI18n(api:ScopedI18nApi):ScopedI18nApi;",
+              "source": "packages/i18n/src/react.tsx"
+            },
+            "validateLocalTranslationKey": {
+              "fingerprint": "e3493fe48e51330269157f9e9dec31561aab5125fb53f57bff7cabbdf921c1c5",
+              "kind": "FunctionDeclaration",
+              "signature": "export function validateLocalTranslationKey(key:string):void;",
+              "source": "packages/i18n/src/reference.ts"
+            }
+          }
+        },
+        "./core": {
+          "source": "src/core.ts",
+          "symbols": {
+            "DEFAULT_LOCALE": {
+              "fingerprint": "6cc49cb5402786e4748665c8dd8e487b715f159fd95038ab0f3eb2e6efb5c073",
+              "kind": "FirstStatement",
+              "signature": "export const DEFAULT_LOCALE;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "DeclaredMessageMap": {
+              "fingerprint": "aadd7189bf989d6da69cb36f03aa38e4d7c979ae1cdb069d702d682619758061",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type DeclaredMessageMap=Record<string,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "EmbeddedI18nCatalogs": {
+              "fingerprint": "f0c630921027b6872568c4b7d0b01c53b16679a6df97815e9c41b43b93cf6e61",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type EmbeddedI18nCatalogs=Record<string,Record<string,MessageDictionary>>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nBundleLoader": {
+              "fingerprint": "16afa411ac3492eae141549c0d49574b62701a9a01078e99a8db4f7b2ebd3246",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleLoader=(request:I18nBundleRequest)=>Promise<I18nBundleResponse>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nBundleRequest": {
+              "fingerprint": "2c051b222098cdda3d64f06d706e6867882f9c68a284b5c7a819df3d08d1a074",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleRequest={locale:string;namespaces:string[];signal?:AbortSignal;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nBundleResponse": {
+              "fingerprint": "0bece9091d32741e7293ce3e21e528a9446a81376331a1005c6046bbd42b03f3",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nBundleResponse={locale:string;fallbackChain:string[];revision:string;namespaces:Record<string,I18nNamespaceBundle>;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nContextValue": {
+              "fingerprint": "2f90f81623c92e2f7214649c286614a539867d90c7f117d893408d0d8488a144",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nContextValue={registry:RuntimeI18nRegistryLike;locale:string;defaultLocale:string;revision:number;setLocale:(locale:string)=>Promise<void>;ensureNamespaces:(namespaces:string[],signal?:AbortSignal)=>Promise<void>;createScopedApi:(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions)=>ScopedI18nApi;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnostic": {
+              "fingerprint": "206404d55666916ccc6d13adb3321161751e18d1e011f1ce21223fb40a9faf67",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnostic={code:I18nDiagnosticCode;level:\"debug\"|\"info\"|\"warning\"|\"error\";message:string;locale:string;namespace?:string;key?:string;durationMs?:number;details?:Record<string,unknown>;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnosticCode": {
+              "fingerprint": "27e37f566aa25ae0d30da55577931a3602f64bb745efee75b243e0f428d6d02a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnosticCode=\"i18n_bundle_load_started\"|\"i18n_bundle_load_completed\"|\"i18n_bundle_load_failed\"|\"i18n_missing_message\"|\"i18n_format_failed\"|\"i18n_namespace_forbidden\"|\"i18n_locale_changed\";",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nDiagnosticSink": {
+              "fingerprint": "ff6ab977234b7361df67a56bd18b84ba1dff75eab83f4797bf8e5c237208e5be",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nDiagnosticSink=(diagnostic:I18nDiagnostic)=>void;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nListener": {
+              "fingerprint": "e6767fef1c863f671001642e3463989677836d886a2413748f588e5208571bf1",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nListener=()=>void;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nNamespaceBundle": {
+              "fingerprint": "ef440423df5e46db7752fc2ad04c0bb6f7b82bcf1abc148819c7676634e8afd1",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nNamespaceBundle={messages:MessageDictionary;revision:string|null;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "I18nRegistryOptions": {
+              "fingerprint": "df5f1f43949447a7d23132146bd95343c927499cdb1960844ca23e83dffef722",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type I18nRegistryOptions={locale:string;defaultLocale:string;supportedLocales:string[];embeddedCatalogs?:EmbeddedI18nCatalogs;loader?:I18nBundleLoader;eagerNamespaces?:string[];diagnosticSink?:I18nDiagnosticSink;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "MessageDictionary": {
+              "fingerprint": "eee91b371b1334dbd86f8c07abc1feda442bf23d41a41e53adabaa519e9260f6",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type MessageDictionary=Record<string,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RESERVED_I18N_NAMESPACES": {
+              "fingerprint": "d645a69003e750aee91342419f3e531a39a0ca54ea834add99df64fc87a45e69",
+              "kind": "FirstStatement",
+              "signature": "export const RESERVED_I18N_NAMESPACES;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ReservedI18nNamespace": {
+              "fingerprint": "e338b6b3450b0bf1fea74af4f4c00b0490697cdefdda14e170f375d47b33cfe2",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ReservedI18nNamespace=(typeof RESERVED_I18N_NAMESPACES)[number];",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RuntimeI18nConfiguration": {
+              "fingerprint": "2a2581975b4faf07863659529a42a288945120feb787ed4f019c884c3dbdf68a",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type RuntimeI18nConfiguration={locale:string;defaultLocale:string;supportedLocales:string[];loader:I18nBundleLoader;eagerNamespaces?:string[];runtimeRevision?:string;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "RuntimeI18nRegistryLike": {
+              "fingerprint": "1dcd995a8c7f401ade774a5e5c4b44fa2d2fc38d1a6ff17109d079b02b79f49b",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type RuntimeI18nRegistryLike={readonly locale:string;readonly defaultLocale:string;readonly revision:number;setLocale(locale:string):Promise<void>;applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;createScopedApi(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions):ScopedI18nApi;subscribe(listener:I18nListener):()=>void;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_CATALOG_VERSIONS": {
+              "fingerprint": "9ec4a318af5a796b945fefb35ba592e81fe9f1dd447c3d4855e32cdb479c15ee",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_CATALOG_VERSIONS:Record<ReservedI18nNamespace,string>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_DEFAULT_LOCALE": {
+              "fingerprint": "a40ac68eb2bca4cee93547d389a9f641b0f64608f107317eed8190b6c454e207",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_DEFAULT_LOCALE;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SHARED_I18N_NAMESPACES": {
+              "fingerprint": "08ee6b2b7edfeae4b5ba8923845bb20a2bb40aef659d6e6b0c637b33a62abe12",
+              "kind": "FirstStatement",
+              "signature": "export const SHARED_I18N_NAMESPACES;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nApi": {
+              "fingerprint": "8b3f8e9d6471297f9a9eb7637fd633e92f1294fe885818c0b4fcfb744192604e",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nApi={readonly locale:string;readonly defaultLocale:string;readonly namespace:string;readonly revision:number;t:(reference:string,values?:TranslationValues)=>string;readonly format:ScopedI18nFormatApi;formatDate:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;formatNumber:(value:number,options?:Intl.NumberFormatOptions)=>string;formatCurrency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;currencyName:(currency:string)=>string;ensureReady:(signal?:AbortSignal)=>Promise<void>;isReady:()=>boolean;subscribe:(listener:I18nListener)=>()=>void;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nFormatApi": {
+              "fingerprint": "86b5d38c34c5370084269d825dc45a899769dd92246cba5954762a0ae2a73192",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nFormatApi={date:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;dateTime:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;number:(value:number,options?:Intl.NumberFormatOptions)=>string;currency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;percent:(value:number,options?:Intl.NumberFormatOptions)=>string;bytes:(value:number,options?:Intl.NumberFormatOptions)=>string;relativeTime:(value:string|number|Date,options?:Intl.RelativeTimeFormatOptions&{now?:string|number|Date;})=>string;list:(values:readonly string[],options?:Intl.ListFormatOptions)=>string;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "ScopedI18nOptions": {
+              "fingerprint": "422ce7b3826910c4dfefb74c7c2e45648567ef6489eac6f76f3c4e540a3e7dbd",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type ScopedI18nOptions={loadOwnNamespace?:boolean;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "SharedI18nNamespace": {
+              "fingerprint": "e374859cc33d36684295ebd4877790c4e51dc8438dbec020b3444c1b7ad8ff27",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type SharedI18nNamespace=(typeof SHARED_I18N_NAMESPACES)[number];",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "TranslationReference": {
+              "fingerprint": "4384c5c6337368fdcfed54b6df208fbb5a0878771399fb6aa5831b275eacda6c",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type TranslationReference={namespace:string;key:string;explicit:boolean;shared:boolean;};",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "TranslationValues": {
+              "fingerprint": "6f7b9185dee601f0cffb74d2f12d637f32801c539ae902f7b51d77aad2b7da29",
+              "kind": "TypeAliasDeclaration",
+              "signature": "export type TranslationValues=Record<string,unknown>;",
+              "source": "packages/i18n/src/types.ts"
+            },
+            "browserLocales": {
+              "fingerprint": "9511007d04c789b4505d7e302e32ccf8fa104e0d09e37a0f5d9aa589a9375bdc",
+              "kind": "FunctionDeclaration",
+              "signature": "export function browserLocales():string[];",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "canAccessNamespace": {
+              "fingerprint": "961c59c267179150ac2dd9fc851d6228488cd01ee35fb5a1c6117a8263e92995",
+              "kind": "FunctionDeclaration",
+              "signature": "export function canAccessNamespace(currentNamespace:string,requestedNamespace:string,allowedNamespaces:readonly string[]):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "declareMessages": {
+              "fingerprint": "6709904ce1adec8c7e251cdd6b3ae6162835a701ed3721a797afee480742c520",
+              "kind": "FunctionDeclaration",
+              "signature": "export function declareMessages<const T extends DeclaredMessageMap>(messages:T):T;",
+              "source": "packages/i18n/src/catalog.ts"
+            },
+            "isReservedI18nNamespace": {
+              "fingerprint": "800c12c637992ec0d85a5e8119ee5b2fdf4a5439939f317c5270c8ae0f7c668e",
+              "kind": "FunctionDeclaration",
+              "signature": "export function isReservedI18nNamespace(namespace:string):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "isSharedI18nNamespace": {
+              "fingerprint": "3e4d7d9be93d7094db29979da7d2e78ab74f49e619c444fe74d25d1516d889eb",
+              "kind": "FunctionDeclaration",
+              "signature": "export function isSharedI18nNamespace(namespace:string):boolean;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "localeChain": {
+              "fingerprint": "01ae004be72c6d4143702f1a91cad2cac1b47c50c80ddcb8437c96963f4e67bd",
+              "kind": "FunctionDeclaration",
+              "signature": "export function localeChain(locale?:string|null,defaultLocale=DEFAULT_LOCALE):string[];",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "normalizeLocale": {
+              "fingerprint": "14dc9ba7d901a6076a73c820ddd5f1fc1458dcc45a6eae69ee049bcc923c3e81",
+              "kind": "FunctionDeclaration",
+              "signature": "export function normalizeLocale(locale?:string|null):string|null;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "resolveLocale": {
+              "fingerprint": "75b210ebeb0220d00b91e18658ed75bf370849b5f0c8e030e3aef9251fa526fd",
+              "kind": "FunctionDeclaration",
+              "signature": "export function resolveLocale(candidates:Array<string|null|undefined>,supportedLocales:readonly string[],defaultLocale=DEFAULT_LOCALE):string;",
+              "source": "packages/i18n/src/locale.ts"
+            },
+            "resolveTranslationReference": {
+              "fingerprint": "120dee8b43f64d060abe4c06027b86618a76e8ef509111bf75bcb4a3627f7131",
+              "kind": "FunctionDeclaration",
+              "signature": "export function resolveTranslationReference(reference:string,currentNamespace:string):TranslationReference;",
+              "source": "packages/i18n/src/reference.ts"
+            },
+            "validateLocalTranslationKey": {
+              "fingerprint": "e3493fe48e51330269157f9e9dec31561aab5125fb53f57bff7cabbdf921c1c5",
+              "kind": "FunctionDeclaration",
+              "signature": "export function validateLocalTranslationKey(key:string):void;",
+              "source": "packages/i18n/src/reference.ts"
+            }
+          }
+        }
+      },
+      "version": "0.1.1"
+    },
     "@plugmatica/semantic-contracts": {
       "entryPoints": {
         ".": {
@@ -560,555 +1745,6 @@
       },
       "version": "0.1.1"
     },
-    "@plugmatica/i18n": {
-      "entryPoints": {
-        ".": {
-          "source": "src/index.ts",
-          "symbols": {
-            "DEFAULT_LOCALE": {
-              "fingerprint": "6cc49cb5402786e4748665c8dd8e487b715f159fd95038ab0f3eb2e6efb5c073",
-              "kind": "FirstStatement",
-              "signature": "export const DEFAULT_LOCALE;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "DeclaredMessageMap": {
-              "fingerprint": "aadd7189bf989d6da69cb36f03aa38e4d7c979ae1cdb069d702d682619758061",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DeclaredMessageMap=Record<string,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "EmbeddedI18nCatalogs": {
-              "fingerprint": "f0c630921027b6872568c4b7d0b01c53b16679a6df97815e9c41b43b93cf6e61",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type EmbeddedI18nCatalogs=Record<string,Record<string,MessageDictionary>>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "HttpI18nBundleLoaderOptions": {
-              "fingerprint": "2ed5fe1901f689d86d1f60b1606ec55f41ce61bd570fde5b4d0ef52e61e273ff",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type HttpI18nBundleLoaderOptions={basePath?:string;fetcher?:typeof fetch;headers?:()=>HeadersInit;};",
-              "source": "packages/i18n/src/client.ts"
-            },
-            "I18nBundleLoader": {
-              "fingerprint": "16afa411ac3492eae141549c0d49574b62701a9a01078e99a8db4f7b2ebd3246",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleLoader=(request:I18nBundleRequest)=>Promise<I18nBundleResponse>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nBundleRequest": {
-              "fingerprint": "2c051b222098cdda3d64f06d706e6867882f9c68a284b5c7a819df3d08d1a074",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleRequest={locale:string;namespaces:string[];signal?:AbortSignal;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nBundleResponse": {
-              "fingerprint": "0bece9091d32741e7293ce3e21e528a9446a81376331a1005c6046bbd42b03f3",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleResponse={locale:string;fallbackChain:string[];revision:string;namespaces:Record<string,I18nNamespaceBundle>;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nContext": {
-              "fingerprint": "c1ab27665c8bde57f3383835e871e90bef8d37675225fcc75277dd284ea073c8",
-              "kind": "FirstStatement",
-              "signature": "export const I18nContext;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "I18nContextValue": {
-              "fingerprint": "2f90f81623c92e2f7214649c286614a539867d90c7f117d893408d0d8488a144",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nContextValue={registry:RuntimeI18nRegistryLike;locale:string;defaultLocale:string;revision:number;setLocale:(locale:string)=>Promise<void>;ensureNamespaces:(namespaces:string[],signal?:AbortSignal)=>Promise<void>;createScopedApi:(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions)=>ScopedI18nApi;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnostic": {
-              "fingerprint": "206404d55666916ccc6d13adb3321161751e18d1e011f1ce21223fb40a9faf67",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnostic={code:I18nDiagnosticCode;level:\"debug\"|\"info\"|\"warning\"|\"error\";message:string;locale:string;namespace?:string;key?:string;durationMs?:number;details?:Record<string,unknown>;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnosticCode": {
-              "fingerprint": "27e37f566aa25ae0d30da55577931a3602f64bb745efee75b243e0f428d6d02a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnosticCode=\"i18n_bundle_load_started\"|\"i18n_bundle_load_completed\"|\"i18n_bundle_load_failed\"|\"i18n_missing_message\"|\"i18n_format_failed\"|\"i18n_namespace_forbidden\"|\"i18n_locale_changed\";",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnosticSink": {
-              "fingerprint": "ff6ab977234b7361df67a56bd18b84ba1dff75eab83f4797bf8e5c237208e5be",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnosticSink=(diagnostic:I18nDiagnostic)=>void;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nListener": {
-              "fingerprint": "e6767fef1c863f671001642e3463989677836d886a2413748f588e5208571bf1",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nListener=()=>void;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nNamespaceBundle": {
-              "fingerprint": "ef440423df5e46db7752fc2ad04c0bb6f7b82bcf1abc148819c7676634e8afd1",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nNamespaceBundle={messages:MessageDictionary;revision:string|null;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nProvider": {
-              "fingerprint": "57bb1aafbd3be2ca8a8ac784162a2ca7eaed661cc64870f903f47e0552a5be8d",
-              "kind": "FunctionDeclaration",
-              "signature": "export function I18nProvider({registry,children}:I18nProviderProps);",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "I18nProviderProps": {
-              "fingerprint": "603ae9b622af9784be01fa209039c1009e0c94786222fc3191ff9c2a84410e7e",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nProviderProps={registry:RuntimeI18nRegistryLike;children:React.ReactNode;};",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "I18nRegistryContext": {
-              "fingerprint": "6cd5ea9077b827eea51f77d4636d88a6681bb6117e2bf8ae827c9d1adb80d2da",
-              "kind": "FirstStatement",
-              "signature": "export const I18nRegistryContext;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "I18nRegistryOptions": {
-              "fingerprint": "df5f1f43949447a7d23132146bd95343c927499cdb1960844ca23e83dffef722",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nRegistryOptions={locale:string;defaultLocale:string;supportedLocales:string[];embeddedCatalogs?:EmbeddedI18nCatalogs;loader?:I18nBundleLoader;eagerNamespaces?:string[];diagnosticSink?:I18nDiagnosticSink;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "MessageDictionary": {
-              "fingerprint": "eee91b371b1334dbd86f8c07abc1feda442bf23d41a41e53adabaa519e9260f6",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type MessageDictionary=Record<string,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RESERVED_I18N_NAMESPACES": {
-              "fingerprint": "d645a69003e750aee91342419f3e531a39a0ca54ea834add99df64fc87a45e69",
-              "kind": "FirstStatement",
-              "signature": "export const RESERVED_I18N_NAMESPACES;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ReservedI18nNamespace": {
-              "fingerprint": "e338b6b3450b0bf1fea74af4f4c00b0490697cdefdda14e170f375d47b33cfe2",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ReservedI18nNamespace=(typeof RESERVED_I18N_NAMESPACES)[number];",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RuntimeI18nConfiguration": {
-              "fingerprint": "2a2581975b4faf07863659529a42a288945120feb787ed4f019c884c3dbdf68a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type RuntimeI18nConfiguration={locale:string;defaultLocale:string;supportedLocales:string[];loader:I18nBundleLoader;eagerNamespaces?:string[];runtimeRevision?:string;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RuntimeI18nRegistry": {
-              "fingerprint": "44673db52255da7e71d481590b6b171c72d3c0a87288c580a0f295d01fd5e45b",
-              "kind": "ClassDeclaration",
-              "signature": "export class RuntimeI18nRegistry{constructor(options:I18nRegistryOptions);;get locale():string;;get defaultLocale():string;;get revision():number;;get bundleRevision():string;;subscribe;;async initialize(signal?:AbortSignal):Promise<void>;;async applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;;async setLocale(locale:string):Promise<void>;;isNamespaceLoaded(namespace:string):boolean;;async ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;;createScopedApi(namespace:string,allowedNamespaces:readonly string[]=[]):ScopedI18nApi;;translate(currentNamespace:string,reference:string,values?:TranslationValues,allowedNamespaces:readonly string[]=[]):string;}",
-              "source": "packages/i18n/src/registry.ts"
-            },
-            "RuntimeI18nRegistryLike": {
-              "fingerprint": "1dcd995a8c7f401ade774a5e5c4b44fa2d2fc38d1a6ff17109d079b02b79f49b",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type RuntimeI18nRegistryLike={readonly locale:string;readonly defaultLocale:string;readonly revision:number;setLocale(locale:string):Promise<void>;applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;createScopedApi(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions):ScopedI18nApi;subscribe(listener:I18nListener):()=>void;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_CATALOG_VERSIONS": {
-              "fingerprint": "9ec4a318af5a796b945fefb35ba592e81fe9f1dd447c3d4855e32cdb479c15ee",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_CATALOG_VERSIONS:Record<ReservedI18nNamespace,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_DEFAULT_LOCALE": {
-              "fingerprint": "a40ac68eb2bca4cee93547d389a9f641b0f64608f107317eed8190b6c454e207",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_DEFAULT_LOCALE;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_NAMESPACES": {
-              "fingerprint": "08ee6b2b7edfeae4b5ba8923845bb20a2bb40aef659d6e6b0c637b33a62abe12",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_NAMESPACES;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nApi": {
-              "fingerprint": "8b3f8e9d6471297f9a9eb7637fd633e92f1294fe885818c0b4fcfb744192604e",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nApi={readonly locale:string;readonly defaultLocale:string;readonly namespace:string;readonly revision:number;t:(reference:string,values?:TranslationValues)=>string;readonly format:ScopedI18nFormatApi;formatDate:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;formatNumber:(value:number,options?:Intl.NumberFormatOptions)=>string;formatCurrency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;currencyName:(currency:string)=>string;ensureReady:(signal?:AbortSignal)=>Promise<void>;isReady:()=>boolean;subscribe:(listener:I18nListener)=>()=>void;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nFormatApi": {
-              "fingerprint": "86b5d38c34c5370084269d825dc45a899769dd92246cba5954762a0ae2a73192",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nFormatApi={date:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;dateTime:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;number:(value:number,options?:Intl.NumberFormatOptions)=>string;currency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;percent:(value:number,options?:Intl.NumberFormatOptions)=>string;bytes:(value:number,options?:Intl.NumberFormatOptions)=>string;relativeTime:(value:string|number|Date,options?:Intl.RelativeTimeFormatOptions&{now?:string|number|Date;})=>string;list:(values:readonly string[],options?:Intl.ListFormatOptions)=>string;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nGate": {
-              "fingerprint": "2fe6ab3f170cbb167867c5a2e4abbe994e67f74a47184aeca5966d0b68678c6e",
-              "kind": "FunctionDeclaration",
-              "signature": "export function ScopedI18nGate({api,children,fallback=null,errorFallback,}:{api:ScopedI18nApi;children:React.ReactNode;fallback?:React.ReactNode;errorFallback?:(error:Error)=>React.ReactNode;});",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "ScopedI18nOptions": {
-              "fingerprint": "422ce7b3826910c4dfefb74c7c2e45648567ef6489eac6f76f3c4e540a3e7dbd",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nOptions={loadOwnNamespace?:boolean;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SharedI18nNamespace": {
-              "fingerprint": "e374859cc33d36684295ebd4877790c4e51dc8438dbec020b3444c1b7ad8ff27",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type SharedI18nNamespace=(typeof SHARED_I18N_NAMESPACES)[number];",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "TranslationReference": {
-              "fingerprint": "4384c5c6337368fdcfed54b6df208fbb5a0878771399fb6aa5831b275eacda6c",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type TranslationReference={namespace:string;key:string;explicit:boolean;shared:boolean;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "TranslationValues": {
-              "fingerprint": "6f7b9185dee601f0cffb74d2f12d637f32801c539ae902f7b51d77aad2b7da29",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type TranslationValues=Record<string,unknown>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "browserLocales": {
-              "fingerprint": "9511007d04c789b4505d7e302e32ccf8fa104e0d09e37a0f5d9aa589a9375bdc",
-              "kind": "FunctionDeclaration",
-              "signature": "export function browserLocales():string[];",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "canAccessNamespace": {
-              "fingerprint": "961c59c267179150ac2dd9fc851d6228488cd01ee35fb5a1c6117a8263e92995",
-              "kind": "FunctionDeclaration",
-              "signature": "export function canAccessNamespace(currentNamespace:string,requestedNamespace:string,allowedNamespaces:readonly string[]):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "clearMessageFormatCache": {
-              "fingerprint": "9f0978bf47c0fdcc7e3f009fe01b68daa1a9cd66681dcec0500e3f9108b87160",
-              "kind": "FunctionDeclaration",
-              "signature": "export function clearMessageFormatCache():void;",
-              "source": "packages/i18n/src/formatter.ts"
-            },
-            "createFallbackScopedI18n": {
-              "fingerprint": "51fda13f180aad5d57d929062b0ea6789716a7deeb7d32fb0eee269ec425561b",
-              "kind": "FunctionDeclaration",
-              "signature": "export function createFallbackScopedI18n(namespace:string,locale=\"en-GB\"):ScopedI18nApi;",
-              "source": "packages/i18n/src/fallback.ts"
-            },
-            "createHttpI18nBundleLoader": {
-              "fingerprint": "8104a36780be707f6c6d6a6d8659335ce9b4d57e770cb0cbe2f8188139777be0",
-              "kind": "FunctionDeclaration",
-              "signature": "export function createHttpI18nBundleLoader({basePath=\"/api/i18n/bundles\",fetcher=fetch,headers,}:HttpI18nBundleLoaderOptions={}):I18nBundleLoader;",
-              "source": "packages/i18n/src/client.ts"
-            },
-            "declareMessages": {
-              "fingerprint": "6709904ce1adec8c7e251cdd6b3ae6162835a701ed3721a797afee480742c520",
-              "kind": "FunctionDeclaration",
-              "signature": "export function declareMessages<const T extends DeclaredMessageMap>(messages:T):T;",
-              "source": "packages/i18n/src/catalog.ts"
-            },
-            "formatIcuMessage": {
-              "fingerprint": "d8e723061094062ed8519788bcf6dfeb2a990ea571c0a5d972597aafab8da2e3",
-              "kind": "FunctionDeclaration",
-              "signature": "export function formatIcuMessage(message:string,locale:string,values?:TranslationValues):string;",
-              "source": "packages/i18n/src/formatter.ts"
-            },
-            "isReservedI18nNamespace": {
-              "fingerprint": "800c12c637992ec0d85a5e8119ee5b2fdf4a5439939f317c5270c8ae0f7c668e",
-              "kind": "FunctionDeclaration",
-              "signature": "export function isReservedI18nNamespace(namespace:string):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "isSharedI18nNamespace": {
-              "fingerprint": "3e4d7d9be93d7094db29979da7d2e78ab74f49e619c444fe74d25d1516d889eb",
-              "kind": "FunctionDeclaration",
-              "signature": "export function isSharedI18nNamespace(namespace:string):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "localeChain": {
-              "fingerprint": "01ae004be72c6d4143702f1a91cad2cac1b47c50c80ddcb8437c96963f4e67bd",
-              "kind": "FunctionDeclaration",
-              "signature": "export function localeChain(locale?:string|null,defaultLocale=DEFAULT_LOCALE):string[];",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "normalizeLocale": {
-              "fingerprint": "14dc9ba7d901a6076a73c820ddd5f1fc1458dcc45a6eae69ee049bcc923c3e81",
-              "kind": "FunctionDeclaration",
-              "signature": "export function normalizeLocale(locale?:string|null):string|null;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "resolveLocale": {
-              "fingerprint": "75b210ebeb0220d00b91e18658ed75bf370849b5f0c8e030e3aef9251fa526fd",
-              "kind": "FunctionDeclaration",
-              "signature": "export function resolveLocale(candidates:Array<string|null|undefined>,supportedLocales:readonly string[],defaultLocale=DEFAULT_LOCALE):string;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "resolveTranslationReference": {
-              "fingerprint": "120dee8b43f64d060abe4c06027b86618a76e8ef509111bf75bcb4a3627f7131",
-              "kind": "FunctionDeclaration",
-              "signature": "export function resolveTranslationReference(reference:string,currentNamespace:string):TranslationReference;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "useI18n": {
-              "fingerprint": "d1962cc52b24090a8aeec3c977adfd75afcb0052d4f0a57e3975d633795d7131",
-              "kind": "FunctionDeclaration",
-              "signature": "export function useI18n(namespace=\"common\",allowedNamespaces:readonly string[]=[]):ScopedI18nApi;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "useI18nContext": {
-              "fingerprint": "7914625557900e469d1ae8d841a0cfab0d46cf74d333ec521225fa8e122ea6d1",
-              "kind": "FunctionDeclaration",
-              "signature": "export function useI18nContext():I18nContextValue;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "useI18nRegistry": {
-              "fingerprint": "7ac5d9b50b62e11daeb473166b94d8666bcd8f423e83782a9a8892f00ff02423",
-              "kind": "FunctionDeclaration",
-              "signature": "export function useI18nRegistry():RuntimeI18nRegistryLike;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "useScopedI18n": {
-              "fingerprint": "5745c54a31d87bd6841d451dde4040a8aba1067b0071fe91fa6963a66db6a004",
-              "kind": "FunctionDeclaration",
-              "signature": "export function useScopedI18n(api:ScopedI18nApi):ScopedI18nApi;",
-              "source": "packages/i18n/src/react.tsx"
-            },
-            "validateLocalTranslationKey": {
-              "fingerprint": "e3493fe48e51330269157f9e9dec31561aab5125fb53f57bff7cabbdf921c1c5",
-              "kind": "FunctionDeclaration",
-              "signature": "export function validateLocalTranslationKey(key:string):void;",
-              "source": "packages/i18n/src/reference.ts"
-            }
-          }
-        },
-        "./core": {
-          "source": "src/core.ts",
-          "symbols": {
-            "DEFAULT_LOCALE": {
-              "fingerprint": "6cc49cb5402786e4748665c8dd8e487b715f159fd95038ab0f3eb2e6efb5c073",
-              "kind": "FirstStatement",
-              "signature": "export const DEFAULT_LOCALE;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "DeclaredMessageMap": {
-              "fingerprint": "aadd7189bf989d6da69cb36f03aa38e4d7c979ae1cdb069d702d682619758061",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DeclaredMessageMap=Record<string,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "EmbeddedI18nCatalogs": {
-              "fingerprint": "f0c630921027b6872568c4b7d0b01c53b16679a6df97815e9c41b43b93cf6e61",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type EmbeddedI18nCatalogs=Record<string,Record<string,MessageDictionary>>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nBundleLoader": {
-              "fingerprint": "16afa411ac3492eae141549c0d49574b62701a9a01078e99a8db4f7b2ebd3246",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleLoader=(request:I18nBundleRequest)=>Promise<I18nBundleResponse>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nBundleRequest": {
-              "fingerprint": "2c051b222098cdda3d64f06d706e6867882f9c68a284b5c7a819df3d08d1a074",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleRequest={locale:string;namespaces:string[];signal?:AbortSignal;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nBundleResponse": {
-              "fingerprint": "0bece9091d32741e7293ce3e21e528a9446a81376331a1005c6046bbd42b03f3",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nBundleResponse={locale:string;fallbackChain:string[];revision:string;namespaces:Record<string,I18nNamespaceBundle>;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nContextValue": {
-              "fingerprint": "2f90f81623c92e2f7214649c286614a539867d90c7f117d893408d0d8488a144",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nContextValue={registry:RuntimeI18nRegistryLike;locale:string;defaultLocale:string;revision:number;setLocale:(locale:string)=>Promise<void>;ensureNamespaces:(namespaces:string[],signal?:AbortSignal)=>Promise<void>;createScopedApi:(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions)=>ScopedI18nApi;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnostic": {
-              "fingerprint": "206404d55666916ccc6d13adb3321161751e18d1e011f1ce21223fb40a9faf67",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnostic={code:I18nDiagnosticCode;level:\"debug\"|\"info\"|\"warning\"|\"error\";message:string;locale:string;namespace?:string;key?:string;durationMs?:number;details?:Record<string,unknown>;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnosticCode": {
-              "fingerprint": "27e37f566aa25ae0d30da55577931a3602f64bb745efee75b243e0f428d6d02a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnosticCode=\"i18n_bundle_load_started\"|\"i18n_bundle_load_completed\"|\"i18n_bundle_load_failed\"|\"i18n_missing_message\"|\"i18n_format_failed\"|\"i18n_namespace_forbidden\"|\"i18n_locale_changed\";",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nDiagnosticSink": {
-              "fingerprint": "ff6ab977234b7361df67a56bd18b84ba1dff75eab83f4797bf8e5c237208e5be",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nDiagnosticSink=(diagnostic:I18nDiagnostic)=>void;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nListener": {
-              "fingerprint": "e6767fef1c863f671001642e3463989677836d886a2413748f588e5208571bf1",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nListener=()=>void;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nNamespaceBundle": {
-              "fingerprint": "ef440423df5e46db7752fc2ad04c0bb6f7b82bcf1abc148819c7676634e8afd1",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nNamespaceBundle={messages:MessageDictionary;revision:string|null;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "I18nRegistryOptions": {
-              "fingerprint": "df5f1f43949447a7d23132146bd95343c927499cdb1960844ca23e83dffef722",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type I18nRegistryOptions={locale:string;defaultLocale:string;supportedLocales:string[];embeddedCatalogs?:EmbeddedI18nCatalogs;loader?:I18nBundleLoader;eagerNamespaces?:string[];diagnosticSink?:I18nDiagnosticSink;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "MessageDictionary": {
-              "fingerprint": "eee91b371b1334dbd86f8c07abc1feda442bf23d41a41e53adabaa519e9260f6",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type MessageDictionary=Record<string,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RESERVED_I18N_NAMESPACES": {
-              "fingerprint": "d645a69003e750aee91342419f3e531a39a0ca54ea834add99df64fc87a45e69",
-              "kind": "FirstStatement",
-              "signature": "export const RESERVED_I18N_NAMESPACES;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ReservedI18nNamespace": {
-              "fingerprint": "e338b6b3450b0bf1fea74af4f4c00b0490697cdefdda14e170f375d47b33cfe2",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ReservedI18nNamespace=(typeof RESERVED_I18N_NAMESPACES)[number];",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RuntimeI18nConfiguration": {
-              "fingerprint": "2a2581975b4faf07863659529a42a288945120feb787ed4f019c884c3dbdf68a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type RuntimeI18nConfiguration={locale:string;defaultLocale:string;supportedLocales:string[];loader:I18nBundleLoader;eagerNamespaces?:string[];runtimeRevision?:string;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "RuntimeI18nRegistryLike": {
-              "fingerprint": "1dcd995a8c7f401ade774a5e5c4b44fa2d2fc38d1a6ff17109d079b02b79f49b",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type RuntimeI18nRegistryLike={readonly locale:string;readonly defaultLocale:string;readonly revision:number;setLocale(locale:string):Promise<void>;applyRuntimeConfig(configuration:RuntimeI18nConfiguration,signal?:AbortSignal):Promise<void>;ensureNamespaces(namespaces:string[],signal?:AbortSignal):Promise<void>;createScopedApi(namespace:string,allowedNamespaces?:readonly string[],options?:ScopedI18nOptions):ScopedI18nApi;subscribe(listener:I18nListener):()=>void;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_CATALOG_VERSIONS": {
-              "fingerprint": "9ec4a318af5a796b945fefb35ba592e81fe9f1dd447c3d4855e32cdb479c15ee",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_CATALOG_VERSIONS:Record<ReservedI18nNamespace,string>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_DEFAULT_LOCALE": {
-              "fingerprint": "a40ac68eb2bca4cee93547d389a9f641b0f64608f107317eed8190b6c454e207",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_DEFAULT_LOCALE;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SHARED_I18N_NAMESPACES": {
-              "fingerprint": "08ee6b2b7edfeae4b5ba8923845bb20a2bb40aef659d6e6b0c637b33a62abe12",
-              "kind": "FirstStatement",
-              "signature": "export const SHARED_I18N_NAMESPACES;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nApi": {
-              "fingerprint": "8b3f8e9d6471297f9a9eb7637fd633e92f1294fe885818c0b4fcfb744192604e",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nApi={readonly locale:string;readonly defaultLocale:string;readonly namespace:string;readonly revision:number;t:(reference:string,values?:TranslationValues)=>string;readonly format:ScopedI18nFormatApi;formatDate:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;formatNumber:(value:number,options?:Intl.NumberFormatOptions)=>string;formatCurrency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;currencyName:(currency:string)=>string;ensureReady:(signal?:AbortSignal)=>Promise<void>;isReady:()=>boolean;subscribe:(listener:I18nListener)=>()=>void;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nFormatApi": {
-              "fingerprint": "86b5d38c34c5370084269d825dc45a899769dd92246cba5954762a0ae2a73192",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nFormatApi={date:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;dateTime:(value:string|number|Date,options?:Intl.DateTimeFormatOptions)=>string;number:(value:number,options?:Intl.NumberFormatOptions)=>string;currency:(value:number,currency:string,options?:Intl.NumberFormatOptions)=>string;percent:(value:number,options?:Intl.NumberFormatOptions)=>string;bytes:(value:number,options?:Intl.NumberFormatOptions)=>string;relativeTime:(value:string|number|Date,options?:Intl.RelativeTimeFormatOptions&{now?:string|number|Date;})=>string;list:(values:readonly string[],options?:Intl.ListFormatOptions)=>string;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "ScopedI18nOptions": {
-              "fingerprint": "422ce7b3826910c4dfefb74c7c2e45648567ef6489eac6f76f3c4e540a3e7dbd",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScopedI18nOptions={loadOwnNamespace?:boolean;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "SharedI18nNamespace": {
-              "fingerprint": "e374859cc33d36684295ebd4877790c4e51dc8438dbec020b3444c1b7ad8ff27",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type SharedI18nNamespace=(typeof SHARED_I18N_NAMESPACES)[number];",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "TranslationReference": {
-              "fingerprint": "4384c5c6337368fdcfed54b6df208fbb5a0878771399fb6aa5831b275eacda6c",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type TranslationReference={namespace:string;key:string;explicit:boolean;shared:boolean;};",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "TranslationValues": {
-              "fingerprint": "6f7b9185dee601f0cffb74d2f12d637f32801c539ae902f7b51d77aad2b7da29",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type TranslationValues=Record<string,unknown>;",
-              "source": "packages/i18n/src/types.ts"
-            },
-            "browserLocales": {
-              "fingerprint": "9511007d04c789b4505d7e302e32ccf8fa104e0d09e37a0f5d9aa589a9375bdc",
-              "kind": "FunctionDeclaration",
-              "signature": "export function browserLocales():string[];",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "canAccessNamespace": {
-              "fingerprint": "961c59c267179150ac2dd9fc851d6228488cd01ee35fb5a1c6117a8263e92995",
-              "kind": "FunctionDeclaration",
-              "signature": "export function canAccessNamespace(currentNamespace:string,requestedNamespace:string,allowedNamespaces:readonly string[]):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "declareMessages": {
-              "fingerprint": "6709904ce1adec8c7e251cdd6b3ae6162835a701ed3721a797afee480742c520",
-              "kind": "FunctionDeclaration",
-              "signature": "export function declareMessages<const T extends DeclaredMessageMap>(messages:T):T;",
-              "source": "packages/i18n/src/catalog.ts"
-            },
-            "isReservedI18nNamespace": {
-              "fingerprint": "800c12c637992ec0d85a5e8119ee5b2fdf4a5439939f317c5270c8ae0f7c668e",
-              "kind": "FunctionDeclaration",
-              "signature": "export function isReservedI18nNamespace(namespace:string):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "isSharedI18nNamespace": {
-              "fingerprint": "3e4d7d9be93d7094db29979da7d2e78ab74f49e619c444fe74d25d1516d889eb",
-              "kind": "FunctionDeclaration",
-              "signature": "export function isSharedI18nNamespace(namespace:string):boolean;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "localeChain": {
-              "fingerprint": "01ae004be72c6d4143702f1a91cad2cac1b47c50c80ddcb8437c96963f4e67bd",
-              "kind": "FunctionDeclaration",
-              "signature": "export function localeChain(locale?:string|null,defaultLocale=DEFAULT_LOCALE):string[];",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "normalizeLocale": {
-              "fingerprint": "14dc9ba7d901a6076a73c820ddd5f1fc1458dcc45a6eae69ee049bcc923c3e81",
-              "kind": "FunctionDeclaration",
-              "signature": "export function normalizeLocale(locale?:string|null):string|null;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "resolveLocale": {
-              "fingerprint": "75b210ebeb0220d00b91e18658ed75bf370849b5f0c8e030e3aef9251fa526fd",
-              "kind": "FunctionDeclaration",
-              "signature": "export function resolveLocale(candidates:Array<string|null|undefined>,supportedLocales:readonly string[],defaultLocale=DEFAULT_LOCALE):string;",
-              "source": "packages/i18n/src/locale.ts"
-            },
-            "resolveTranslationReference": {
-              "fingerprint": "120dee8b43f64d060abe4c06027b86618a76e8ef509111bf75bcb4a3627f7131",
-              "kind": "FunctionDeclaration",
-              "signature": "export function resolveTranslationReference(reference:string,currentNamespace:string):TranslationReference;",
-              "source": "packages/i18n/src/reference.ts"
-            },
-            "validateLocalTranslationKey": {
-              "fingerprint": "e3493fe48e51330269157f9e9dec31561aab5125fb53f57bff7cabbdf921c1c5",
-              "kind": "FunctionDeclaration",
-              "signature": "export function validateLocalTranslationKey(key:string):void;",
-              "source": "packages/i18n/src/reference.ts"
-            }
-          }
-        }
-      },
-      "version": "0.1.1"
-    },
     "@plugmatica/ui-kit": {
       "entryPoints": {
         ".": {
@@ -1127,9 +1763,9 @@
               "source": "packages/ui-kit/src/components/surfaces/accordion/Accordion.tsx"
             },
             "AccordionProps": {
-              "fingerprint": "f515a4224b59b3cbb9167197cdb09164b3405f6494881da46c992252a212f9b3",
+              "fingerprint": "5664e09e3ab55f1c1bf5d2e3f7768560181671dcc87ff6bd10d23d6772158b35",
               "kind": "TypeAliasDeclaration",
-              "signature": "export type AccordionProps=(AccordionPrimitive.AccordionSingleProps|AccordionPrimitive.AccordionMultipleProps)&{items:AccordionItem[];itemClassName?:string;triggerClassName?:string;contentClassName?:string;};",
+              "signature": "export type AccordionProps=(AccordionPrimitive.AccordionSingleProps|AccordionPrimitive.AccordionMultipleProps)&{items:AccordionItem[];chevronPosition?:\"start\"|\"end\";itemClassName?:string;triggerClassName?:string;contentClassName?:string;};",
               "source": "packages/ui-kit/src/components/surfaces/accordion/Accordion.tsx"
             },
             "ActionDefinition": {
@@ -1685,9 +2321,9 @@
               "source": "packages/ui-kit/src/components/data-display/DataTable/DataTable.tsx"
             },
             "DataTableProps": {
-              "fingerprint": "59b1e09585564f2020dffc6d10b7d06fbb527493c7c2402f5afb4c0d02094b7e",
+              "fingerprint": "67c6159b635d46941b38a1e5691a08db69e61e5dbca1c10f6472d971eee06c38",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface DataTableProps<TData>extends Partial<Omit<TableOptions<TData>,\"getCoreRowModel\">>,SemanticExtensionProps{data:TData[];columns:ColumnDef<TData,any>[];className?:string;tableClassName?:string;virtualized?:boolean;showSelection?:boolean;enableColumnReordering?:boolean;enableColumnResizing?:boolean;columnLayout?:DataTableColumnLayout;gridLines?:DataTableGridLines;density?:DataTableDensity;loading?:boolean;loadingState?:React.ReactNode;emptyState?:React.ReactNode;filteredEmptyState?:React.ReactNode;error?:Error|null;errorState?:React.ReactNode|((error:Error)=>React.ReactNode);searchPlaceholder?:string;hideToolbar?:boolean;hidePagination?:boolean;enableFilterRow?:boolean;onRefresh?:()=>unknown|Promise<unknown>;onExport?:(rows:readonly TData[])=>unknown|Promise<unknown>;onRowSelect?:(row:TData,selected:boolean)=>unknown|Promise<unknown>;facetedFilters?:readonly DataTableFacetedFilterDefinition[];renderCustomToolbar?:(table:Table<TData>,actions:DataTableActions<TData>)=>React.ReactNode;viewMode?:DataTableViewMode;defaultViewMode?:DataTableViewMode;onViewModeChange?:(viewMode:DataTableViewMode)=>void;renderGridView?:(context:DataTableGridViewContext<TData>)=>React.ReactNode;rowActions?:readonly DataTableRowAction<TData>[];onRowActionError?:DataTableRowActionErrorHandler<TData>;renderRowActions?:(row:TData,actions:DataTableActions<TData>)=>React.ReactNode;rowActionsHeader?:React.ReactNode;rowActionsMode?:DataTableRowActionsMode;enableAdvancedFiltering?:boolean;}",
+              "signature": "export interface DataTableProps<TData>extends Partial<Omit<TableOptions<TData>,\"getCoreRowModel\">>,SemanticExtensionProps{data:TData[];columns:ColumnDef<TData,any>[];className?:string;tableClassName?:string;virtualized?:boolean;showSelection?:boolean;enableColumnReordering?:boolean;enableColumnResizing?:boolean;columnLayout?:DataTableColumnLayout;gridLines?:DataTableGridLines;density?:DataTableDensity;loading?:boolean;loadingState?:React.ReactNode;emptyState?:React.ReactNode;filteredEmptyState?:React.ReactNode;error?:Error|null;errorState?:React.ReactNode|((error:Error)=>React.ReactNode);searchPlaceholder?:string;hideToolbar?:boolean;hidePagination?:boolean;enableFilterRow?:boolean;onRefresh?:()=>unknown|Promise<unknown>;onExport?:(rows:readonly TData[])=>unknown|Promise<unknown>;onRowSelect?:(row:TData,selected:boolean)=>unknown|Promise<unknown>;facetedFilters?:readonly DataTableFacetedFilterDefinition[];renderCustomToolbar?:(table:Table<TData>,actions:DataTableActions<TData>)=>React.ReactNode;viewMode?:DataTableViewMode;defaultViewMode?:DataTableViewMode;onViewModeChange?:(viewMode:DataTableViewMode)=>void;renderGridView?:(context:DataTableGridViewContext<TData>)=>React.ReactNode;rowActions?:readonly DataTableRowAction<TData>[];onRowActionError?:DataTableRowActionErrorHandler<TData>;renderRowActions?:(row:TData,actions:DataTableActions<TData>)=>React.ReactNode;rowActionsHeader?:React.ReactNode;rowActionsMode?:DataTableRowActionsMode;maxInlineActions?:number;enableAdvancedFiltering?:boolean;}",
               "source": "packages/ui-kit/src/components/data-display/DataTable/DataTable.tsx"
             },
             "DataTableRowAction": {
@@ -2351,9 +2987,9 @@
               "source": "packages/ui-kit/src/components/layout/stack/Stack.tsx"
             },
             "Icon": {
-              "fingerprint": "6cae8773e53f7b525c7698f1917cc756f571985a4432c29d0d457d63af7bce98",
+              "fingerprint": "9bb59a28d625b2aeef1ae2e60b202852e81207068d21cd5f4a91c4081c651645",
               "kind": "FunctionDeclaration",
-              "signature": "export function Icon({name,fallbackIcon=\"Circle\",renderFallback,decorative=true,className,size,...props}:IconProps);",
+              "signature": "export function Icon({name,fallbackIcon=\"Circle\",renderFallback,decorative=true,className,size=16,tone,...props}:IconProps);",
               "source": "packages/ui-kit/src/components/ui/icons/Icon.tsx"
             },
             "IconName": {
@@ -2363,9 +2999,9 @@
               "source": "packages/ui-kit/src/components/ui/icons/Icon.tsx"
             },
             "IconProps": {
-              "fingerprint": "57433e5841bed91fb8a3a5784cec51ef346b654fa039c7be35da8ab2b875566d",
+              "fingerprint": "83f7d7192e1148b97850c97c1a49b3d09658d3526cc0a11cce1457e1c082a6d7",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface IconProps extends Omit<LucideProps,\"name\"|\"ref\">{name?:IconName|null;fallbackIcon?:IconName|null;renderFallback?:()=>ReactNode;decorative?:boolean;}",
+              "signature": "export interface IconProps extends Omit<LucideProps,\"name\"|\"ref\">{name?:IconName|null;fallbackIcon?:IconName|null;renderFallback?:()=>ReactNode;decorative?:boolean;tone?:\"default\"|\"muted\"|\"primary\"|\"success\"|\"warning\"|\"danger\"|\"info\";}",
               "source": "packages/ui-kit/src/components/ui/icons/Icon.tsx"
             },
             "Icons": {
@@ -2393,9 +3029,9 @@
               "source": "packages/ui-kit/src/components/ui/kbd/Kbd.tsx"
             },
             "KbdProps": {
-              "fingerprint": "37274dd071196631acb7e611c15e3de4c99494e0ef9bf296b2bd95cbe760b28a",
+              "fingerprint": "eb3a63ece36c34a56a927675d3f263b730b86a42f3644d1ecb4f8f62ddf95f12",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface KbdProps extends React.HTMLAttributes<HTMLElement>{variant?:KbdVariant;size?:KbdSize;autoParse?:boolean;separator?:string;}",
+              "signature": "export interface KbdProps extends React.HTMLAttributes<HTMLElement>{variant?:KbdVariant;size?:KbdSize;autoParse?:boolean;separator?:string;keys?:readonly string[];wrap?:boolean;}",
               "source": "packages/ui-kit/src/components/ui/kbd/types.ts"
             },
             "KbdSize": {
@@ -2603,9 +3239,9 @@
               "source": "packages/ui-kit/src/components/navigation/pagination/Pagination.tsx"
             },
             "PaginationProps": {
-              "fingerprint": "782449a25855bd5c866d1d7b8f84a0b0ec8a97090e2bce08eee1ef3ae403d3c6",
+              "fingerprint": "68d752edceb9ac703104d8b7241e01fc35562aea41601490ef602406de45c633",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface PaginationProps extends React.ComponentPropsWithoutRef<\"nav\">{total?:number;page?:number;pageSize?:number;onPageChange?:(page:number)=>void;hideOnSinglePage?:boolean;}",
+              "signature": "export interface PaginationProps extends React.ComponentPropsWithoutRef<\"nav\">{total?:number;page?:number;pageSize?:number;onPageChange?:(page:number)=>void;hideOnSinglePage?:boolean;pageCount?:number;showWhenEmpty?:boolean;variant?:\"numbered\"|\"compact\";showFirstLast?:boolean;showPageStatus?:boolean;pageSizeOptions?:readonly number[];onPageSizeChange?:(pageSize:number)=>void;}",
               "source": "packages/ui-kit/src/components/navigation/pagination/Pagination.tsx"
             },
             "Panel": {
@@ -2675,9 +3311,9 @@
               "source": "packages/ui-kit/src/components/feedback/progress/types.ts"
             },
             "ProgressProps": {
-              "fingerprint": "91c6703239a66e5478c54281890c62c95cee6936acfbe305bae5660bac35fc63",
+              "fingerprint": "aaa511da1b96431c3df6b2e33346ba70cbb9e84154fec5b3f259a343fd0c797a",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement>{value?:number;max?:number;color?:ProgressColor;showValue?:boolean;label?:React.ReactNode;type?:\"linear\"|\"circular\";thickness?:string|number;size?:string|number;}",
+              "signature": "export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement>{value?:number;max?:number;color?:ProgressColor;showValue?:boolean;valuePosition?:\"above\"|\"end\";label?:React.ReactNode;type?:\"linear\"|\"circular\";thickness?:string|number;size?:string|number;}",
               "source": "packages/ui-kit/src/components/feedback/progress/types.ts"
             },
             "Radio": {
@@ -2771,9 +3407,9 @@
               "source": "packages/ui-kit/src/components/ui/scroll-area/ScrollArea.tsx"
             },
             "ScrollAreaProps": {
-              "fingerprint": "4f37d972e6de90db76cda92788a9706ec6e57df0b5b7dd5feab53ecd83b1d8e3",
+              "fingerprint": "b6cf1ff6c8882caabdd7661406dbc6aa18ab1f23b90e3454e93577924e672c9f",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>{orientation?:\"vertical\"|\"horizontal\"|\"both\";visibility?:\"auto\"|\"hidden\";showShadow?:boolean;}",
+              "signature": "export interface ScrollAreaProps extends React.ComponentPropsWithoutRef<typeof ScrollAreaPrimitive.Root>{orientation?:\"vertical\"|\"horizontal\"|\"both\";visibility?:\"auto\"|\"hidden\";showShadow?:boolean;width?:React.CSSProperties[\"width\"];height?:React.CSSProperties[\"height\"];viewportProps?:Pick<React.HTMLAttributes<HTMLDivElement>,\"tabIndex\"|\"role\"|\"aria-label\"|\"aria-labelledby\"|\"aria-describedby\">;}",
               "source": "packages/ui-kit/src/components/ui/scroll-area/ScrollArea.tsx"
             },
             "SearchInput": {
@@ -3221,15 +3857,15 @@
               "source": "packages/ui-kit/src/components/layout/sidebar/SidebarRoot.tsx"
             },
             "SidebarProvider": {
-              "fingerprint": "37a6ce3d42ee81beeee272fcc54d9305f4528c22694501ca55490d706d5baa32",
+              "fingerprint": "bdb070a35e5b454def69fc5a23fce30aaa056caf352efbe878e1cae5cb726383",
               "kind": "FunctionDeclaration",
-              "signature": "export function SidebarProvider({defaultOpen=true,open:openProp,onOpenChange:setOpenProp,keyboardShortcut=true,onKeyDown,className,children,...props}:SidebarProviderProps);",
+              "signature": "export function SidebarProvider({height,style,defaultOpen=true,open:openProp,onOpenChange:setOpenProp,keyboardShortcut=true,onKeyDown,className,children,...props}:SidebarProviderProps);",
               "source": "packages/ui-kit/src/components/layout/sidebar/SidebarProvider.tsx"
             },
             "SidebarProviderProps": {
-              "fingerprint": "585640df9dcbb3fa32d0091c1624cbc8b33c86a4412560e3415184c3766e568e",
+              "fingerprint": "429b9ee5ff9f1b36145577ffdddc7cb04e343e857dde8c00fa2741c0c23f8d14",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface SidebarProviderProps extends React.ComponentProps<\"div\">{defaultOpen?:boolean;open?:boolean;onOpenChange?:(open:boolean)=>void;keyboardShortcut?:boolean;}",
+              "signature": "export interface SidebarProviderProps extends React.ComponentProps<\"div\">{height?:React.CSSProperties[\"height\"];defaultOpen?:boolean;open?:boolean;onOpenChange?:(open:boolean)=>void;keyboardShortcut?:boolean;}",
               "source": "packages/ui-kit/src/components/layout/sidebar/SidebarProvider.tsx"
             },
             "SidebarRailProps": {
@@ -3293,9 +3929,9 @@
               "source": "packages/ui-kit/src/components/ui/skeleton/Skeleton.tsx"
             },
             "SkeletonProps": {
-              "fingerprint": "08bd971b57641daf27b11d15d946b6b281a4661086c53718f469253e6b11f763",
+              "fingerprint": "a431e503e8f6db825e5be5177141245b441cf381839808973d8776ec702865ac",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement>{}",
+              "signature": "export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement>{width?:React.CSSProperties[\"width\"];height?:React.CSSProperties[\"height\"];}",
               "source": "packages/ui-kit/src/components/ui/skeleton/Skeleton.tsx"
             },
             "SkeletonText": {
@@ -3395,9 +4031,9 @@
               "source": "packages/ui-kit/src/components/layout/stack/Stack.tsx"
             },
             "StackProps": {
-              "fingerprint": "6ad0a928585a9564aa2cec3517c6dc71c1662e9ef2c144691d71c3a63899c4e6",
+              "fingerprint": "fd6f15bc8061652166aa793b75401c8118d29b48fbbf3fdd3f6439a8e85c9ae3",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface StackProps extends React.HTMLAttributes<HTMLDivElement>{direction?:StackDirection;gap?:StackGap;align?:StackAlign;justify?:StackJustify;wrap?:boolean;fullWidth?:boolean;grow?:boolean;shrink?:boolean;padding?:StackGap;paddingBlock?:StackGap;indent?:StackGap;}",
+              "signature": "export interface StackProps extends React.HTMLAttributes<HTMLDivElement>{direction?:StackDirection;gap?:StackGap;align?:StackAlign;justify?:StackJustify;wrap?:boolean;fullWidth?:boolean;width?:React.CSSProperties[\"width\"];height?:React.CSSProperties[\"height\"];grow?:boolean;shrink?:boolean;padding?:StackGap;paddingBlock?:StackGap;indent?:StackGap;}",
               "source": "packages/ui-kit/src/components/layout/stack/Stack.tsx"
             },
             "StepItem": {
@@ -3749,9 +4385,9 @@
               "source": "packages/ui-kit/src/components/ui/typography/Typography.tsx"
             },
             "TypographyTextProps": {
-              "fingerprint": "f4ab16e716aa88d20c6be80089936a18a2418d4f653435216a377764b888b805",
+              "fingerprint": "65039b8cabb2246a9e6d75662369da5dee7ac0ad17518ebbc86929b919954188",
               "kind": "InterfaceDeclaration",
-              "signature": "export interface TypographyTextProps extends React.HTMLAttributes<HTMLElement>{htmlFor?:string;as?:TypographyTextElement;size?:TypographyTextSize;weight?:TypographyTextWeight;color?:TypographyTextColor;leading?:TypographyTextLeading;truncate?:boolean;nowrap?:boolean;}",
+              "signature": "export interface TypographyTextProps extends React.HTMLAttributes<HTMLElement>{htmlFor?:string;as?:TypographyTextElement;size?:TypographyTextSize;weight?:TypographyTextWeight;color?:TypographyTextColor;leading?:TypographyTextLeading;italic?:boolean;underline?:boolean;align?:\"start\"|\"center\"|\"end\"|\"left\"|\"right\";truncate?:boolean;nowrap?:boolean;}",
               "source": "packages/ui-kit/src/components/ui/typography/Typography.tsx"
             },
             "TypographyTextSize": {
@@ -4225,620 +4861,6 @@
               "kind": "FunctionDeclaration",
               "signature": "export function useSemanticExtension(options:{surface:StandardExtensionSurfaceName;extensionKey?:string|null;component?:string;instanceKey?:string;extensionContext?:unknown;metadata?:Record<string,unknown>;operations?:readonly string[];}):SemanticExtensionScope;",
               "source": "packages/ui-kit/src/extensions/useSemanticExtension.tsx"
-            }
-          }
-        }
-      },
-      "version": "0.1.1"
-    },
-    "@plugmatica/data-viz": {
-      "entryPoints": {
-        ".": {
-          "source": "src/index.ts",
-          "symbols": {
-            "AreaChart": {
-              "fingerprint": "6336b743bb82cc024b39a743d4f962303af884f2d165641c71ea64eca4ee6f0f",
-              "kind": "FunctionDeclaration",
-              "signature": "export function AreaChart<T extends ChartRow>({stacked,...props}:AreaChartProps<T>);",
-              "source": "packages/data-viz/src/components/area-chart/AreaChart.tsx"
-            },
-            "AreaChartProps": {
-              "fingerprint": "78ea434ac92b567bb0ffb19e84fcba39b12d1a32bf0ee30660e555f1857caa5f",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type AreaChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{stacked?:boolean;connectMissing?:boolean;};",
-              "source": "packages/data-viz/src/components/area-chart/AreaChart.tsx"
-            },
-            "BarChart": {
-              "fingerprint": "387e68df062a412b3baa3ed57b5e4f1a67455e568b3d1136cbb0fe82d0e66ee3",
-              "kind": "FunctionDeclaration",
-              "signature": "export function BarChart<T extends ChartRow>(props:BarChartProps<T>);",
-              "source": "packages/data-viz/src/components/bar-chart/BarChart.tsx"
-            },
-            "BarChartProps": {
-              "fingerprint": "46e747c037fb6e47f7c0c0c038c573f17a86776a255477e3d14a3dcedc176c3a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type BarChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{mode?:ChartBarMode;};",
-              "source": "packages/data-viz/src/components/bar-chart/BarChart.tsx"
-            },
-            "CartesianChartCommonProps": {
-              "fingerprint": "e11d50808b4310c743a08c66aaece59b42e7981ba28fe77b3b9eab87cff2bf62",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface CartesianChartCommonProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;x:ChartDimension<T>;y?:ChartValueAxis;series:readonly ChartSeries<T>[];legend?:ChartLegend;gridLines?:ChartGridLines;referenceLines?:readonly ChartReferenceLine[];referenceBands?:readonly ChartReferenceBand[];height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartAxisSide": {
-              "fingerprint": "dc7346585bd611d4aa6805ffdc3c43fb8180d918eea9160293dbcb485e4b4f42",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartAxisSide=\"primary\"|\"secondary\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartBarMode": {
-              "fingerprint": "c57c2aef5b83057cb321cb28834e3a33290da7af138b275aee400cfff2044439",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartBarMode=\"grouped\"|\"stacked\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartDateDisplay": {
-              "fingerprint": "771721afa0243448c7d290acd2ad3559115070d4e2ab383b3790d4cc0bdd79d4",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartDateDisplay=\"date-short\"|\"date-medium\"|\"day-month-short\"|\"month-short\"|\"month-year\"|\"year\"|\"time-short\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartDimension": {
-              "fingerprint": "2fbb18daacde68fc667ec0cc76600b9fab31525673a4be668277342307975ea1",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartDimension<T extends ChartRow>{field:FieldOf<T>;label?:string;scale?:ChartScale;format?:DataVizValueFormat;dateDisplay?:ChartDateDisplay;timeTicks?:ChartTimeTicks;labelRotation?:number;min?:number|string|Date;max?:number|string|Date;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartGridLines": {
-              "fingerprint": "826ee35d2bd189248694820356e42c18030d48347114b6acf0c37831acdcd7af",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartGridLines=\"none\"|\"value\"|\"category\"|\"both\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartLegend": {
-              "fingerprint": "9af5a15af5ac4e5d504bb83220f0dbecb0f04214af4f3c368e6129227e4c43db",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartLegend=boolean|ChartLegendOptions;",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartLegendOptions": {
-              "fingerprint": "59769b611b970e10bf7b12c6fbe4c0eeb969401fa509acddc9f01c8193454dfa",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartLegendOptions{position?:ChartLegendPosition;values?:\"none\"|\"value\"|\"percent\";interactive?:boolean;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartLegendPosition": {
-              "fingerprint": "92d0845c8491b9d1ccbdd5cc2f241acfef527d21fa7c4fdbb036aaa363c38cfa",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartLegendPosition=\"top\"|\"bottom\"|\"left\"|\"right\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartReferenceBand": {
-              "fingerprint": "733c51668fd96fdef0ca0c4afea3c717edb83efacd3e9df68475e3a0e30c3e69",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartReferenceBand{from:number;to:number;label?:string;intent?:ChartReferenceIntent;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartReferenceIntent": {
-              "fingerprint": "78e1af27ad3a91fc595e45563bcdadbec6c6c1df9d762d515724702a85544638",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartReferenceIntent=\"neutral\"|\"target\"|\"success\"|\"warning\"|\"danger\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartReferenceLine": {
-              "fingerprint": "3e2ff942b0e06d2823bfda9dd702ec2c6ac678c4b2b51fbea00f53066ceac031",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartReferenceLine{value:number;label?:string;intent?:ChartReferenceIntent;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartRow": {
-              "fingerprint": "7167876ece9e16f3c0d192fc8a0ac99826493329b8930d0b82790bc5548b2d06",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartRow=object;",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartScale": {
-              "fingerprint": "de8766af76abe68ee2162ac2c5daa8e69b5100cf630113173d32447541f6f4a9",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartScale=\"category\"|\"time\"|\"number\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartSeries": {
-              "fingerprint": "69df0fab4e0f82fccf17479aefbd65ba68e262b100f83124a0e0d44aaa61586a",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartSeries<T extends ChartRow>{field:NumericFieldOf<T>;label:string;format?:DataVizValueFormat;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartTimeTicks": {
-              "fingerprint": "1cb620cec033aa7d5e5f599ae68d3b8f5ebdea0e5d6705709f37a6f0a6258429",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ChartTimeTicks=\"auto\"|\"data\"|\"scale\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ChartValueAxis": {
-              "fingerprint": "fe4631583b7d7e35a2dc175129e22c0e47de8a2c6f7ca98e43cacc02ed7bfd65",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ChartValueAxis{label?:string;min?:number;max?:number;includeZero?:boolean;tickCount?:number;format?:DataVizValueFormat;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ColumnChart": {
-              "fingerprint": "194711b5dc64726f68ae30ca60677c7228a935b66f140813d7c669f51a80aa4a",
-              "kind": "FunctionDeclaration",
-              "signature": "export function ColumnChart<T extends ChartRow>(props:ColumnChartProps<T>);",
-              "source": "packages/data-viz/src/components/column-chart/ColumnChart.tsx"
-            },
-            "ColumnChartProps": {
-              "fingerprint": "6bfa1d28e38e6c51ffa2f1062751993f33c7336631cf2751bdaa9a3ed5c25189",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ColumnChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{mode?:ChartBarMode;};",
-              "source": "packages/data-viz/src/components/column-chart/ColumnChart.tsx"
-            },
-            "ComboChart": {
-              "fingerprint": "e2698c24727acf4278118fc792c00a9c7f8b4c5f07d3c02963221db3e3832986",
-              "kind": "FunctionDeclaration",
-              "signature": "export function ComboChart<T extends ChartRow>(forwardedProps:ComboChartProps<T>);",
-              "source": "packages/data-viz/src/components/combo-chart/ComboChart.tsx"
-            },
-            "ComboChartProps": {
-              "fingerprint": "218ac9a508541d921e1d150ec329626f0aeda245c9a20883ed9f6c15d8162732",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ComboChartProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;x:ChartDimension<T>;y?:ChartValueAxis;secondaryY?:ChartValueAxis;series:readonly ComboChartSeries<T>[];columnMode?:ChartBarMode;legend?:ChartLegend;gridLines?:ChartGridLines;referenceLines?:readonly ComboChartReferenceLine[];referenceBands?:readonly ComboChartReferenceBand[];height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
-              "source": "packages/data-viz/src/components/combo-chart/ComboChart.tsx"
-            },
-            "ComboChartReferenceBand": {
-              "fingerprint": "9750d1a5ddf67cffcc0c6b21bc9c74984ab8934084fe4b56f1ae2f74e9da18ab",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ComboChartReferenceBand extends ChartReferenceBand{axis?:ChartAxisSide;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ComboChartReferenceLine": {
-              "fingerprint": "5613f38497206c97a8a94fc3d09cb7b3b61721ba0cbf5d06113f1c8f25813888",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ComboChartReferenceLine extends ChartReferenceLine{axis?:ChartAxisSide;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "ComboChartSeries": {
-              "fingerprint": "7d6ca7eb959e86ab0bc30f1eb30755eb60fb1485a76c26f47d3a319398b41c7e",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface ComboChartSeries<T extends ChartRow>extends ChartSeries<T>{type:\"line\"|\"column\";axis?:ChartAxisSide;connectMissing?:boolean;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "CompositionChartProps": {
-              "fingerprint": "a0b1041a1e670436c965084f865ce5c3aee0bb8c288eac1762f2460752435ee9",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface CompositionChartProps<T extends ChartRow>extends SemanticExtensionProps{data:readonly T[];label:string;description:string;categoryField:FieldOf<T>;valueField:NumericFieldOf<T>;toneField?:FieldOf<T>;valueFormat?:DataVizValueFormat;legend?:ChartLegend;labels?:CompositionLabelMode;height?:number;loading?:boolean;loadingMessage?:string;errorMessage?:string;emptyMessage?:string;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "CompositionLabelMode": {
-              "fingerprint": "5a2e12c87c874db2dab3dd730be22f97b960981a926d912db6c13082f48153c3",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type CompositionLabelMode=\"none\"|\"category\"|\"value\"|\"percent\"|\"category-and-percent\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "DataVizNumberNotation": {
-              "fingerprint": "b62891dc3ee9a2e8d8d17fc34877f05fc0f67e376c0668877988adf46acb194d",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DataVizNumberNotation=\"standard\"|\"compact\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "DataVizTone": {
-              "fingerprint": "114c9004bce5b69229f08cf162da14f2c04f869530459a09801414a2c23fa9e2",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DataVizTone=\"neutral\"|\"primary\"|\"success\"|\"info\"|\"warning\"|\"danger\";",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "DataVizValueFormat": {
-              "fingerprint": "10ad6c492b898deccd1049e5adb35eb7a3c88849d7921d259d906cce3461ef64",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DataVizValueFormat={type:\"number\";notation?:DataVizNumberNotation;minimumFractionDigits?:number;maximumFractionDigits?:number;}|{type:\"integer\";notation?:DataVizNumberNotation;}|{type:\"percent\";input?:\"percent\"|\"fraction\";maximumFractionDigits?:number;}|{type:\"currency\";currency:string;notation?:DataVizNumberNotation;maximumFractionDigits?:number;}|{type:\"duration\";unit:\"millisecond\"|\"second\"|\"minute\"|\"hour\";};",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "DonutCenterSummary": {
-              "fingerprint": "9d1c9036832c23a80b76e0d93d84c0d4ca0c29b22b304385dbbef3131eff8e75",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface DonutCenterSummary{value:string|number;label?:string;format?:DataVizValueFormat;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "DonutChart": {
-              "fingerprint": "37243484f89f42841c53bdea12f56a5f92a3819d7296ba13f1263091b0f7a54b",
-              "kind": "FunctionDeclaration",
-              "signature": "export function DonutChart<T extends ChartRow>(props:DonutChartProps<T>);",
-              "source": "packages/data-viz/src/components/donut-chart/DonutChart.tsx"
-            },
-            "DonutChartProps": {
-              "fingerprint": "facd440e490027eab5d6d66a3e3a4a6526264a73eb21e6c0bec3c80c997e1c6b",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type DonutChartProps<T extends ChartRow>=CompositionChartProps<T>&{center?:DonutCenterSummary;};",
-              "source": "packages/data-viz/src/components/donut-chart/DonutChart.tsx"
-            },
-            "FieldOf": {
-              "fingerprint": "47153082cb2d328ef5f9005accb6a9f3d1019aa2402eeccdf23bfd63368b65b7",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type FieldOf<T extends ChartRow>=Extract<keyof T,string>;",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "LineChart": {
-              "fingerprint": "1fc9807f20df0fcce1ea11d525ff0728eb32b95a55fc3b5d269dc5af43771850",
-              "kind": "FunctionDeclaration",
-              "signature": "export function LineChart<T extends ChartRow>(props:LineChartProps<T>);",
-              "source": "packages/data-viz/src/components/line-chart/LineChart.tsx"
-            },
-            "LineChartProps": {
-              "fingerprint": "2d8628e7e689a07707d28484ccd73db110d52026b2a25a43fe61bbb24d19cd1c",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type LineChartProps<T extends ChartRow>=CartesianChartCommonProps<T>&{connectMissing?:boolean;};",
-              "source": "packages/data-viz/src/components/line-chart/LineChart.tsx"
-            },
-            "NumericChartDimension": {
-              "fingerprint": "51389718843b02ac3b4d646f836f3a20799755780c1bdab1d06136e458285d34",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface NumericChartDimension<T extends ChartRow>extends Omit<ChartDimension<T>,\"field\"|\"scale\"|\"dateDisplay\"|\"timeTicks\"|\"min\"|\"max\">{field:NumericFieldOf<T>;scale:\"number\";min?:number;max?:number;}",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "NumericFieldOf": {
-              "fingerprint": "57cd23fe5ac10a772ad5fa0ff1cd940c51d99624f2b1c7464ff576ae02755d38",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type NumericFieldOf<T extends ChartRow>=Extract<{[K in keyof T]-?:NonNullable<T[K]>extends number?K:never;}[keyof T],string>;",
-              "source": "packages/data-viz/src/types.ts"
-            },
-            "PieChart": {
-              "fingerprint": "74a742ade2cc090d89c6f95621ab9acc111da98c24bb667aca3ace715e83da26",
-              "kind": "FunctionDeclaration",
-              "signature": "export function PieChart<T extends ChartRow>(props:PieChartProps<T>);",
-              "source": "packages/data-viz/src/components/pie-chart/PieChart.tsx"
-            },
-            "PieChartProps": {
-              "fingerprint": "4296d8e0640803f9e248dc47659f7cb260a8fb3382ccb5ad39f49fd98261a45f",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type PieChartProps<T extends ChartRow>=CompositionChartProps<T>;",
-              "source": "packages/data-viz/src/components/pie-chart/PieChart.tsx"
-            },
-            "ScatterChart": {
-              "fingerprint": "3605becd9cc8842edcbadcc43734795433fc5c5677cf34dbf139096fae527611",
-              "kind": "FunctionDeclaration",
-              "signature": "export function ScatterChart<T extends ChartRow>(props:ScatterChartProps<T>);",
-              "source": "packages/data-viz/src/components/scatter-chart/ScatterChart.tsx"
-            },
-            "ScatterChartProps": {
-              "fingerprint": "53e0f35bd105dc13a6e467914be2a0fc2532fd6146846fead25dff041cc962e6",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type ScatterChartProps<T extends ChartRow>=Omit<CartesianChartCommonProps<T>,\"x\">&{x:NumericChartDimension<T>;};",
-              "source": "packages/data-viz/src/components/scatter-chart/ScatterChart.tsx"
-            },
-            "Sparkline": {
-              "fingerprint": "ad4f964bcf6f96d1d5848ec7585c6ccb7e1b0394c47a03e2bc250a9166b9977f",
-              "kind": "FunctionDeclaration",
-              "signature": "export function Sparkline<T extends ChartRow>(forwardedProps:SparklineProps<T>);",
-              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
-            },
-            "SparklineProps": {
-              "fingerprint": "14d54470294affb06bcb86ce95840a7537e7b4589d5cd7d725fdeb318256b6b4",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface SparklineProps<T extends ChartRow>extends SemanticExtensionProps,Omit<React.HTMLAttributes<HTMLDivElement>,\"children\">{data:readonly T[];label:string;description?:string;xField:FieldOf<T>;yField:NumericFieldOf<T>;variant?:SparklineVariant;tone?:DataVizTone;baseline?:number;showEndPoint?:boolean;height?:number;}",
-              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
-            },
-            "SparklineVariant": {
-              "fingerprint": "6b2997ff268a23023977b64c5bcc029d1410bdf9aa8f9f2ecc071f0182fa8220",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type SparklineVariant=\"line\"|\"area\";",
-              "source": "packages/data-viz/src/components/sparkline/Sparkline.tsx"
-            },
-            "Stat": {
-              "fingerprint": "38a702c83cfda6d7fe216ddf7c070c896f48d290348346e55935932d92e7ebf4",
-              "kind": "FirstStatement",
-              "signature": "export const Stat;",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatIconAlign": {
-              "fingerprint": "e8691d5f3b84b6169abf1a9ffe883a479082b4409b1a5551ab055ff09bf6b397",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatIconAlign=\"top\"|\"center\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatIconLayout": {
-              "fingerprint": "c2ca3af061189188bc1bb27838667de9bf8330b9a686bc789ccd46fc457f6a6b",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatIconLayout=\"inline\"|\"leading\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatProgress": {
-              "fingerprint": "794c79b9add169148af8558bb84a2b4fa1df93ad7b1398a08966edfdc5a78511",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface StatProgress{value:number;max?:number;label?:string;tone?:DataVizTone;showValue?:boolean;}",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatProps": {
-              "fingerprint": "484b97df28727d2e698e9adbe3969d0fa29693a6a87f63232f68b60af192edda",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface StatProps extends SemanticExtensionProps,Omit<React.HTMLAttributes<HTMLDivElement>,\"children\">{icon?:React.ReactNode;iconLayout?:StatIconLayout;iconAlign?:StatIconAlign;label:string;value:string|number;format?:DataVizValueFormat;valueDisplay?:StatValueDisplay;supportingText?:string;trend?:StatTrend;status?:StatStatus;meta?:React.ReactNode;progress?:StatProgress;footer?:React.ReactNode;tone?:DataVizTone;size?:StatSize;variant?:StatVariant;accent?:boolean;loading?:boolean;}",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatSize": {
-              "fingerprint": "a16e2a0aaacb5d1e2ab95665b6a31e080123948ab23dac66e1c0e2dff6ae22ec",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatSize=\"sm\"|\"md\"|\"lg\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatStatus": {
-              "fingerprint": "5bdd6b565b2d0e48f4c0ecdb5d09030f50bc0be3b62bec48070914edf39e326e",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface StatStatus{label:string;tone?:DataVizTone;}",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatTrend": {
-              "fingerprint": "19377ef62b3debbfff13ddf19abded442fd51fbd2cc3607d01e170c3d7c3eb79",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface StatTrend{value:string|number;format?:DataVizValueFormat;direction?:StatTrendDirection;tone?:DataVizTone;label?:string;}",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatTrendDirection": {
-              "fingerprint": "b0c06e76a1eb0f05b76d1f478e7977d167bb2bb6c5dae9fecb5d9d0a425d3821",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatTrendDirection=\"up\"|\"down\"|\"flat\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatValueDisplay": {
-              "fingerprint": "45ec18cdeee711cd5036de092a8f6d976f2ef63b02209ca36e9d6194ef0bd819",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatValueDisplay=\"auto\"|\"full\"|\"compact\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            },
-            "StatVariant": {
-              "fingerprint": "510700101aaf5efd678c4bf8a2029a4e7ccbcc2db26ea7e088a9aff3e0b01a8f",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type StatVariant=\"plain\"|\"panel\"|\"soft\";",
-              "source": "packages/data-viz/src/components/stat/Stat.tsx"
-            }
-          }
-        }
-      },
-      "version": "0.1.1"
-    },
-    "@plugmatica/graph": {
-      "entryPoints": {
-        ".": {
-          "source": "src/index.ts",
-          "symbols": {
-            "BackgroundVariant": {
-              "fingerprint": "6c4131493bf316194616b8f667f6116866fec83a1dafdabcaccbb9fd268ca42e",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#BackgroundVariant",
-              "source": "packages/graph/src/index.ts"
-            },
-            "BaseEdge": {
-              "fingerprint": "3ec9e13be59c7b2ff81e4801a09d8325db90c9ca56906bc88507726b889e7c79",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#BaseEdge",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Connection": {
-              "fingerprint": "83eb78130f623bf26411f78c5371f4d3ce68db8f25bb31d461df6ae0a5b5a7f2",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Connection",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Edge": {
-              "fingerprint": "99069fd3ce39dca566fb943a713ab61c1755a1322ad06962a9b2d0924836fa61",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Edge",
-              "source": "packages/graph/src/index.ts"
-            },
-            "EdgeChange": {
-              "fingerprint": "c780a70a0e796e26660052fec046f95332ad36584505f4f56e28a926ee927ea7",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#EdgeChange",
-              "source": "packages/graph/src/index.ts"
-            },
-            "EdgeLabelRenderer": {
-              "fingerprint": "66dfcf090a765d491d7d7cea03affbbb3c36bb994099695f9dfcad335ceeb0e0",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#EdgeLabelRenderer",
-              "source": "packages/graph/src/index.ts"
-            },
-            "EdgeProps": {
-              "fingerprint": "ef2edf30d728deecdf9658fca054474767a872c0a570486be50d050cc9181323",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#EdgeProps",
-              "source": "packages/graph/src/index.ts"
-            },
-            "EdgeTypes": {
-              "fingerprint": "aab00619813ec874548c40de75f1d608e905eda7465b9965318cb4f4ec5f83b8",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#EdgeTypes",
-              "source": "packages/graph/src/index.ts"
-            },
-            "GraphCanvas": {
-              "fingerprint": "13736b10c6f95e72d445d3775a03f6c0aa6507b0875a152f2481219b3ae9c0c6",
-              "kind": "FunctionDeclaration",
-              "signature": "export function GraphCanvas<NodeType extends Node=Node,EdgeType extends Edge=Edge>({ariaLabel,showControls=true,controlLabels,controlActions,showMiniMap,miniMapAriaLabel,showBackground=true,children,className,nodes,edges,invalidEdgeIds,emptyState,onContainerKeyDownCapture,statusMessage,containerRef,containerTabIndex,...props}:GraphCanvasProps<NodeType,EdgeType>);",
-              "source": "packages/graph/src/GraphCanvas.tsx"
-            },
-            "GraphCanvasProps": {
-              "fingerprint": "901e4d50335deea331cb045977be2b6039f957eb1726e77cbd2dcee479d7c8df",
-              "kind": "InterfaceDeclaration",
-              "signature": "export interface GraphCanvasProps<NodeType extends Node=Node,EdgeType extends Edge=Edge>extends ReactFlowProps<NodeType,EdgeType>{ariaLabel:string;showControls?:boolean;controlLabels?:GraphControlLabels;controlActions?:React.ReactNode;showMiniMap?:boolean;miniMapAriaLabel?:string;showBackground?:boolean;children?:React.ReactNode;className?:string;invalidEdgeIds?:ReadonlySet<string>;emptyState?:React.ReactNode;onContainerKeyDownCapture?:React.KeyboardEventHandler<HTMLDivElement>;statusMessage?:string|null;containerRef?:React.Ref<HTMLDivElement>;containerTabIndex?:number;}",
-              "source": "packages/graph/src/GraphCanvas.tsx"
-            },
-            "GraphControlLabels": {
-              "fingerprint": "1771ee1f89c93b0ab1ae3bd0daab3c16635454e51dc43414f58e84ed993a66e5",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphControlLabels={toolbar?:string;zoomOut?:string;zoomIn?:string;fitView?:string;};",
-              "source": "packages/graph/src/GraphCanvas.tsx"
-            },
-            "GraphEdgeOverlay": {
-              "fingerprint": "baf7c9ae474afbc5212c87ab16f6c6c8d3fffb080c9ff643f4e2d9879a6f357c",
-              "kind": "FunctionDeclaration",
-              "signature": "export function GraphEdgeOverlay({x,y,label,children,ariaLabel,}:GraphEdgeOverlayProps);",
-              "source": "packages/graph/src/GraphEdgeOverlay.tsx"
-            },
-            "GraphEdgeOverlayProps": {
-              "fingerprint": "f1210cccb56b9cf6bdee59c8550411187a7fbfa543c6e6ccf9bab0291e8ac0dc",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphEdgeOverlayProps={x:number;y:number;label?:React.ReactNode;children?:React.ReactNode;ariaLabel?:string;};",
-              "source": "packages/graph/src/GraphEdgeOverlay.tsx"
-            },
-            "GraphNodeDensity": {
-              "fingerprint": "72c062325c65503a98aa94afb6a3cd5eb28c5c7677da0d6b7fe1de47521a8dd9",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphNodeDensity=\"comfortable\"|\"compact\";",
-              "source": "packages/graph/src/GraphNodeShell.tsx"
-            },
-            "GraphNodePort": {
-              "fingerprint": "bfe6bbc8e81f54e46a86308db02d9e70446dd49dbc896567ae545165d12e21ae",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphNodePort={id:string;label:string;ariaLabel?:string;tone?:GraphNodeTone;};",
-              "source": "packages/graph/src/GraphNodeShell.tsx"
-            },
-            "GraphNodeShell": {
-              "fingerprint": "4e72499d99fd80fb87c2537be7df4191d94128349852d7d37899b8aa372f3602",
-              "kind": "FunctionDeclaration",
-              "signature": "export function GraphNodeShell({title,subtitle,badge,icon,tone=\"neutral\",density=\"comfortable\",selected,invalid,readOnly,inputs=[],outputs=[],onOutputAction,outputActionLabel,actions,children,}:GraphNodeShellProps);",
-              "source": "packages/graph/src/GraphNodeShell.tsx"
-            },
-            "GraphNodeShellProps": {
-              "fingerprint": "8e36f0702491904c5b649c89ee20c804d465f4000cbc39970a702de3653c8a89",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphNodeShellProps={title:string;subtitle?:string;badge?:string;icon?:React.ReactNode;tone?:GraphNodeTone;density?:GraphNodeDensity;selected?:boolean;invalid?:boolean;readOnly?:boolean;inputs?:GraphNodePort[];outputs?:GraphNodePort[];onOutputAction?:(port:GraphNodePort)=>void;outputActionLabel?:(port:GraphNodePort)=>string;actions?:React.ReactNode;children?:React.ReactNode;};",
-              "source": "packages/graph/src/GraphNodeShell.tsx"
-            },
-            "GraphNodeTone": {
-              "fingerprint": "5862bbab943e9eac9444613cbfa38a0ac0ac3444717cd66c7cf65f31845ab07a",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphNodeTone=\"neutral\"|\"accent\"|\"success\"|\"warning\"|\"danger\";",
-              "source": "packages/graph/src/GraphNodeShell.tsx"
-            },
-            "GraphWorkspace": {
-              "fingerprint": "eb23d3c9f172179157ee7c8bf7986495ae58af1194e3421fa8a3f8ca1e3e9caf",
-              "kind": "FunctionDeclaration",
-              "signature": "export function GraphWorkspace({paletteHeader,paletteToolbar,palette,canvasHeader,canvas,canvasNotice,canvasFooter,inspectorHeader,inspector,ariaLabel,paletteLabel=\"Nodes\",inspectorLabel=\"Inspector\",closeLabel=\"Close\",paletteToggleLabel=paletteLabel,inspectorToggleLabel=inspectorLabel,paletteCollapsible=false,inspectorCollapsible=false,paletteOpen,defaultPaletteOpen=true,onPaletteOpenChange,inspectorOpen,defaultInspectorOpen=true,onInspectorOpenChange,showCollapsedRailControls=true,compactBreakpoint=960,}:GraphWorkspaceProps);",
-              "source": "packages/graph/src/GraphWorkspace.tsx"
-            },
-            "GraphWorkspaceProps": {
-              "fingerprint": "f7a15a9002d4ee925f14a12b9285315fd2a35b9ab242846b379d8186e4c19d7e",
-              "kind": "TypeAliasDeclaration",
-              "signature": "export type GraphWorkspaceProps={paletteHeader?:React.ReactNode;paletteToolbar?:React.ReactNode;palette:React.ReactNode;canvasHeader?:React.ReactNode;canvas:React.ReactNode;canvasNotice?:React.ReactNode;canvasFooter?:React.ReactNode;inspectorHeader?:React.ReactNode;inspector:React.ReactNode;ariaLabel?:string;paletteLabel?:string;inspectorLabel?:string;closeLabel?:string;paletteToggleLabel?:string;inspectorToggleLabel?:string;paletteCollapsible?:boolean;inspectorCollapsible?:boolean;paletteOpen?:boolean;defaultPaletteOpen?:boolean;onPaletteOpenChange?:(open:boolean)=>void;inspectorOpen?:boolean;defaultInspectorOpen?:boolean;onInspectorOpenChange?:(open:boolean)=>void;showCollapsedRailControls?:boolean;compactBreakpoint?:number;};",
-              "source": "packages/graph/src/GraphWorkspace.tsx"
-            },
-            "MarkerType": {
-              "fingerprint": "a8bbdc771aeb096c54a8ba0ce1b5e50e4d456388d2f524e80e458bf54a18803c",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#MarkerType",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Node": {
-              "fingerprint": "80f2f738b86070193229e0b498f6e92cb2bede28b3833ea6d42c989c2e342a03",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Node",
-              "source": "packages/graph/src/index.ts"
-            },
-            "NodeChange": {
-              "fingerprint": "81c3fcf1c8c563101ae5ed3ad5cbbf7b120349022ca7a44ef9b995e52911d779",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#NodeChange",
-              "source": "packages/graph/src/index.ts"
-            },
-            "NodeMouseHandler": {
-              "fingerprint": "38f367cc259e2f60dfaa32cb68b06c1d01253bce32d6eed2e36c150ce3bb43bf",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#NodeMouseHandler",
-              "source": "packages/graph/src/index.ts"
-            },
-            "NodeProps": {
-              "fingerprint": "252c954350238d4c489f583d9688ef0c52a3e835b3af010d8ac09504f9f31b60",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#NodeProps",
-              "source": "packages/graph/src/index.ts"
-            },
-            "NodeTypes": {
-              "fingerprint": "873ce96115bae1779cc78332dd9d2b313f08926237908c72b3429099a179fb7a",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#NodeTypes",
-              "source": "packages/graph/src/index.ts"
-            },
-            "OnConnect": {
-              "fingerprint": "ed2d7a1d133f448411d278844ec9b3ed253302bdf13392a4f3b2e49d8b5eff10",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#OnConnect",
-              "source": "packages/graph/src/index.ts"
-            },
-            "OnEdgesChange": {
-              "fingerprint": "7a0dcb5691e0003db98b9294c833073be9e0d43eee289881a4934976c2ccbf85",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#OnEdgesChange",
-              "source": "packages/graph/src/index.ts"
-            },
-            "OnNodesChange": {
-              "fingerprint": "fe7e7b70571bd264504f8e7c54e3e2f159c76fd4b86de24952e8581c62ca8230",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#OnNodesChange",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Panel": {
-              "fingerprint": "6b0943db639a40d3ebfb7a500bc9b8ef985f6978578d8576845393300630efb1",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Panel",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Position": {
-              "fingerprint": "290fd25b80c04db01a36473fb66f5cd18abd48dccb44942d0cb668d3b63e3edb",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Position",
-              "source": "packages/graph/src/index.ts"
-            },
-            "ReactFlowInstance": {
-              "fingerprint": "792188bcb9671ccb37cbebe640678eee9b392ceeebdfc7c03525f23127e52e75",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#ReactFlowInstance",
-              "source": "packages/graph/src/index.ts"
-            },
-            "ReactFlowProvider": {
-              "fingerprint": "e9f2ab8e5e2a0cf40bf26a9cf88b6158f668b884b49a66ffc8a586add27c1a31",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#ReactFlowProvider",
-              "source": "packages/graph/src/index.ts"
-            },
-            "Viewport": {
-              "fingerprint": "d66ad50e0cf2246a65cb2644695cd01a1592bf454f6dba9bf1cf043c947ad5df",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#Viewport",
-              "source": "packages/graph/src/index.ts"
-            },
-            "XYPosition": {
-              "fingerprint": "4ddb84875b0c1868bfa68c823f83c1b5991434a67ecb4a29f9bf57145d10e872",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#XYPosition",
-              "source": "packages/graph/src/index.ts"
-            },
-            "addEdge": {
-              "fingerprint": "c6084c17e566089f15c28e2f78db181ba0e80f00f00c369f337566af5835dba1",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#addEdge",
-              "source": "packages/graph/src/index.ts"
-            },
-            "applyEdgeChanges": {
-              "fingerprint": "f2937227588f48d2699a5dd90d900c21ea7c19ce7f58787c95bac320ad821562",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#applyEdgeChanges",
-              "source": "packages/graph/src/index.ts"
-            },
-            "applyNodeChanges": {
-              "fingerprint": "6a253181f027e1a82084f9010bff4cee399d933e3233827af9fe8a0d6831bccf",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#applyNodeChanges",
-              "source": "packages/graph/src/index.ts"
-            },
-            "getSmoothStepPath": {
-              "fingerprint": "552205041783e5afe80de29f0bfeb6ed604fd0d015a3e2063d200e6934676708",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#getSmoothStepPath",
-              "source": "packages/graph/src/index.ts"
-            },
-            "useReactFlow": {
-              "fingerprint": "37ca859bfc8b90ab889eae2dd5e2d4a54ed7a0ad601496545559d4843e9f7ae1",
-              "kind": "external-reexport",
-              "signature": "@xyflow/react#useReactFlow",
-              "source": "packages/graph/src/index.ts"
             }
           }
         }

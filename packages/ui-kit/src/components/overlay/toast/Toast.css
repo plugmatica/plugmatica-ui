@@ -8,6 +8,8 @@
     width: calc(100% - (var(--pm-toast-viewport-offset) * 2));
     max-height: calc(100dvh - (var(--pm-toast-viewport-offset) * 2));
     flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
     gap: var(--pm-toast-viewport-gap);
     margin: 0;
     padding: 0;
@@ -19,7 +21,9 @@
     position: relative;
     box-sizing: border-box;
     display: grid;
+    flex: none;
     width: 100%;
+    font-family: var(--pm-font-sans);
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     column-gap: var(--pm-toast-column-gap);
@@ -157,13 +161,55 @@
     margin-block-start: var(--pm-toast-actions-block-gap);
   }
 
-  .pm-toast-actions > .pm-btn {
-    box-sizing: border-box;
+  .pm-toast-actions > * {
+    min-inline-size: 0;
     max-inline-size: 100%;
+  }
+
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+    [data-icon-only]
+  ) {
     height: auto;
-    min-height: var(--pm-control-height-sm);
+    min-height: var(--pm-btn-height-md);
+    padding-block: var(--pm-space-1);
+    white-space: normal;
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="sm"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="md"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="lg"] {
+    min-height: var(--pm-btn-height-compact-lg);
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn)
+    .pm-btn-content,
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
+    min-inline-size: 0;
+  }
+  :is(.pm-toast-actions > .pm-btn, .pm-toast-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
     white-space: normal;
     overflow-wrap: anywhere;
+    line-height: var(--pm-leading-base);
   }
 
   .pm-toast-close {

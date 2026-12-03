@@ -84,7 +84,6 @@ describe("NavMenu", () => {
     expect(navigate).toHaveBeenCalledWith("/customers?active=1");
   });
 
-
   it("does not upgrade native downloads or same-document anchors through the host", async () => {
     const user = userEvent.setup();
     const navigate = vi.fn();
@@ -93,21 +92,38 @@ describe("NavMenu", () => {
       <UiNavigationProvider navigate={navigate}>
         <NavMenu
           items={[
-            { id: "download", label: "Download CSV", href: "/exports/users.csv", download: "users.csv" },
+            {
+              id: "download",
+              label: "Download CSV",
+              href: "/exports/users.csv",
+              download: "users.csv",
+            },
             { id: "fragment", label: "Jump to history", href: "#history" },
           ]}
           onItemSelect={onItemSelect}
         />
-        <NavMenuItem label="Composed download" href="/exports/users.csv" download="users.csv" />
+        <NavMenuItem
+          label="Composed download"
+          href="/exports/users.csv"
+          download="users.csv"
+        />
         <NavMenuItem label="Composed fragment" href="#history" />
       </UiNavigationProvider>,
     );
-    for (const name of ["Download CSV", "Jump to history", "Composed download", "Composed fragment"]) {
+    for (const name of [
+      "Download CSV",
+      "Jump to history",
+      "Composed download",
+      "Composed fragment",
+    ]) {
       await user.click(screen.getByRole("link", { name }));
     }
     expect(navigate).not.toHaveBeenCalled();
     expect(onItemSelect).toHaveBeenCalledTimes(2);
-    expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute("download", "users.csv");
+    expect(screen.getByRole("link", { name: "Download CSV" })).toHaveAttribute(
+      "download",
+      "users.csv",
+    );
   });
 
   it("supports recursive hierarchy in the props-first item model", async () => {
@@ -352,14 +368,20 @@ describe("NavMenu", () => {
       <NavMenu
         items={[
           { id: "inbox", label: "Inbox", badge: 0, onClick: vi.fn() },
-          { id: "teams", label: "Teams", badge: 0, children: [
-            { id: "members", label: "Members", href: "/members" },
-          ] },
+          {
+            id: "teams",
+            label: "Teams",
+            badge: 0,
+            children: [{ id: "members", label: "Members", href: "/members" }],
+          },
         ]}
       />,
     );
     expect(screen.getAllByText("0")).toHaveLength(2);
-    expect(screen.getByRole("button", { name: /Teams/ })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("button", { name: /Teams/ })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     expect(container.querySelectorAll(".pm-nav-item-arrow")).toHaveLength(0);
   });
 
@@ -379,8 +401,12 @@ describe("NavMenu", () => {
     await user.click(screen.getByRole("button", { name: "Help" }));
     expect(onItemSelect).toHaveBeenCalledTimes(1);
     expect(onFooterItemSelect).toHaveBeenCalledTimes(1);
-    expect(onFooterItemSelect).toHaveBeenCalledWith(expect.objectContaining({ id: "help" }));
-    expect(screen.getByRole("button", { name: "Help" }).closest("ul")).toHaveAttribute("data-slot", "nav-menu-footer");
+    expect(onFooterItemSelect).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "help" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Help" }).closest("ul"),
+    ).toHaveAttribute("data-slot", "nav-menu-footer");
   });
 
   it("keeps disabled links out of navigation and the normal tab order", async () => {
@@ -388,17 +414,32 @@ describe("NavMenu", () => {
     const navigate = vi.fn();
     render(
       <UiNavigationProvider navigate={navigate}>
-        <NavMenu items={[
-          { id: "disabled", label: "Disabled", href: "/disabled", disabled: true },
-          { id: "enabled", label: "Enabled", href: "/enabled", isActive: true },
-        ]} />
+        <NavMenu
+          items={[
+            {
+              id: "disabled",
+              label: "Disabled",
+              href: "/disabled",
+              disabled: true,
+            },
+            {
+              id: "enabled",
+              label: "Enabled",
+              href: "/enabled",
+              isActive: true,
+            },
+          ]}
+        />
       </UiNavigationProvider>,
     );
     const disabledLink = screen.getByText("Disabled").closest("a");
     expect(disabledLink).toHaveAttribute("aria-disabled", "true");
     expect(disabledLink).toHaveAttribute("tabindex", "-1");
     expect(disabledLink).not.toHaveAttribute("href");
-    expect(screen.getByRole("link", { name: "Enabled" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Enabled" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     await user.tab();
     expect(screen.getByRole("link", { name: "Enabled" })).toHaveFocus();
     expect(navigate).not.toHaveBeenCalled();
@@ -407,11 +448,15 @@ describe("NavMenu", () => {
   it("opens a full-mode nested group with Enter and makes descendants reachable", async () => {
     const user = userEvent.setup();
     render(
-      <NavMenu items={[{
-        id: "projects", label: "Projects", children: [
-          { id: "tasks", label: "Tasks", href: "/tasks" },
-        ],
-      }]} />,
+      <NavMenu
+        items={[
+          {
+            id: "projects",
+            label: "Projects",
+            children: [{ id: "tasks", label: "Tasks", href: "/tasks" }],
+          },
+        ]}
+      />,
     );
     const trigger = screen.getByRole("button", { name: "Projects" });
     await user.tab();
@@ -424,5 +469,4 @@ describe("NavMenu", () => {
     await user.keyboard(" ");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
-
 });

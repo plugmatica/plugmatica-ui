@@ -1,20 +1,20 @@
 import * as React from "react";
-import { Switch } from "@plugmatica/ui-kit";
+import { Stack, Switch, Typography } from "@plugmatica/ui-kit";
 
 const App = () => {
   const [enabled, setEnabled] = React.useState(true);
 
   return (
-    <div className="flex flex-col gap-2">
+    <Stack gap="sm">
       <Switch
         label="Show activity summaries"
         checked={enabled}
         onCheckedChange={setEnabled}
       />
-      <p className="text-sm text-muted-foreground" role="status">
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         Activity summaries are {enabled ? "on" : "off"} in this preview.
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 };
 

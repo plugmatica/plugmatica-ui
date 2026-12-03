@@ -8,10 +8,17 @@ export default function ControlledDialogDemo() {
 
   return (
     <Stack gap="sm" align="start">
-      <Button onClick={() => { setPreview(false); setOpen(true); }}>
+      <Button
+        onClick={() => {
+          setPreview(false);
+          setOpen(true);
+        }}
+      >
         Open controlled dialog
       </Button>
-      <Typography.Text color="muted" role="status">{outcome}</Typography.Text>
+      <Typography.Text color="muted" role="status">
+        {outcome}
+      </Typography.Text>
       <Dialog
         extension="dialog-demo.controlled"
         open={open}
@@ -34,7 +41,9 @@ export default function ControlledDialogDemo() {
         }}
       >
         <Stack gap="sm" align="stretch">
-          <Typography.Text color="muted">Preview does not dismiss the dialog.</Typography.Text>
+          <Typography.Text color="muted">
+            Preview does not dismiss the dialog.
+          </Typography.Text>
           {preview && (
             <Typography.Text role="status">
               Draft preview ready: 3 changes will be reviewed (sample data).

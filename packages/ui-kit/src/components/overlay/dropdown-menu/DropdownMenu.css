@@ -3,11 +3,13 @@
     box-sizing: border-box;
     min-width: min(
       var(--pm-dropdown-menu-min-width),
-      calc(100vw - var(--pm-dropdown-menu-viewport-inset))
+      var(--radix-dropdown-menu-content-available-width, 100vw),
+      calc(100vw - 2 * var(--pm-dropdown-menu-viewport-inset))
     );
     max-width: min(
       var(--pm-dropdown-menu-max-width),
-      calc(100vw - var(--pm-dropdown-menu-viewport-inset))
+      var(--radix-dropdown-menu-content-available-width, 100vw),
+      calc(100vw - 2 * var(--pm-dropdown-menu-viewport-inset))
     );
     /* Radix reports collision-aware available height for this portaled layer. */
     max-height: min(
@@ -22,12 +24,15 @@
     border-radius: var(--pm-dropdown-menu-radius);
     background: var(--pm-dropdown-menu-bg);
     color: var(--pm-dropdown-menu-fg);
+    font-family: var(--pm-font-sans);
+    overflow-wrap: anywhere;
     box-shadow: var(--pm-dropdown-menu-shadow);
     z-index: var(--pm-dropdown-menu-z);
     transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   }
 
   .pm-dropdown-menu-item {
+    box-sizing: border-box;
     display: flex;
     min-height: var(--pm-dropdown-menu-item-height);
     min-width: 0;
@@ -42,6 +47,12 @@
     color: inherit;
     font-size: var(--pm-dropdown-menu-font-size);
     line-height: var(--pm-dropdown-menu-line-height);
+  }
+
+  .pm-dropdown-menu-item > svg {
+    width: var(--pm-dropdown-menu-icon-size);
+    height: var(--pm-dropdown-menu-icon-size);
+    flex-shrink: 0;
   }
 
   .pm-dropdown-menu-item[data-inset="true"],
@@ -95,6 +106,7 @@
     color: var(--pm-dropdown-menu-label-fg);
     font-size: var(--pm-dropdown-menu-label-font-size);
     font-weight: var(--pm-dropdown-menu-label-font-weight);
+    line-height: var(--pm-dropdown-menu-line-height);
   }
 
   .pm-dropdown-menu-separator {
@@ -121,6 +133,7 @@
   }
 
   .pm-dropdown-menu-shortcut {
+    min-inline-size: 0;
     margin-inline-start: auto;
     padding-inline-start: var(--pm-dropdown-menu-shortcut-space);
     color: var(--pm-dropdown-menu-shortcut-fg);

@@ -10,9 +10,15 @@ export default function CalloutAlignmentDemo() {
       <Callout
         size="sm"
         icon={<Icon name="Radio" size={16} />}
-        description={checked ? "Local example checked." : "Local example ready for review."}
+        description={
+          checked ? "Local example checked." : "Local example ready for review."
+        }
         actions={
-          <Button size="sm" variant="text" onClick={() => setChecked((value) => !value)}>
+          <Button
+            size="sm"
+            variant="text"
+            onClick={() => setChecked((value) => !value)}
+          >
             {checked ? "Reset check" : "Check example"}
           </Button>
         }

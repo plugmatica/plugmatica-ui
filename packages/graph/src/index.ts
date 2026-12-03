@@ -10,7 +10,10 @@ export {
   type GraphNodeShellProps,
   type GraphNodeTone,
 } from "./GraphNodeShell";
-export { GraphEdgeOverlay, type GraphEdgeOverlayProps } from "./GraphEdgeOverlay";
+export {
+  GraphEdgeOverlay,
+  type GraphEdgeOverlayProps,
+} from "./GraphEdgeOverlay";
 export { GraphWorkspace, type GraphWorkspaceProps } from "./GraphWorkspace";
 
 export {

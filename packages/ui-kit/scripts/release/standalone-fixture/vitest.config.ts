@@ -6,6 +6,15 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     passWithNoTests: false,
-    server: { deps: { inline: ["@plugmatica/ui-kit", "@plugmatica/i18n", "@plugmatica/data-viz", "@plugmatica/graph"] } },
+    server: {
+      deps: {
+        inline: [
+          "@plugmatica/ui-kit",
+          "@plugmatica/i18n",
+          "@plugmatica/data-viz",
+          "@plugmatica/graph",
+        ],
+      },
+    },
   },
 });

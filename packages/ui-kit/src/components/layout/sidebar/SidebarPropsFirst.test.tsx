@@ -16,6 +16,30 @@ function renderSidebar(ui: React.ReactElement) {
 }
 
 describe("Sidebar Props-First API", () => {
+  it("supports bounded embedded shells and keeps explicit consumer style overrides", () => {
+    const { container, rerender } = render(
+      <SidebarProvider height={400}>
+        <SidebarInset>Workspace</SidebarInset>
+      </SidebarProvider>,
+    );
+    const wrapper = container.querySelector('[data-slot="sidebar-wrapper"]');
+    expect(wrapper).toHaveStyle({ height: "400px" });
+    expect(wrapper).toHaveAttribute("data-bounded");
+    rerender(
+      <SidebarProvider height={400} style={{ height: "320px" }}>
+        <SidebarInset>Workspace</SidebarInset>
+      </SidebarProvider>,
+    );
+    expect(wrapper).toHaveStyle({ height: "320px" });
+    rerender(
+      <SidebarProvider>
+        <SidebarInset>Workspace</SidebarInset>
+      </SidebarProvider>,
+    );
+    expect(wrapper).not.toHaveAttribute("data-bounded");
+    expect((wrapper as HTMLElement).style.height).toBe("");
+  });
+
   it("renders header from props", () => {
     renderSidebar(
       <SidebarProvider>
@@ -439,6 +463,38 @@ describe("Sidebar Props-First API", () => {
   });
 });
 describe("component interaction regressions", () => {
+  it("makes the shortcut scope focusable and ignores repeat, other modifiers and editable controls", () => {
+    const change = vi.fn();
+    const { container, rerender } = render(
+      <SidebarProvider onOpenChange={change}>
+        <input aria-label="Editable field" />
+      </SidebarProvider>,
+    );
+    const wrapper = container.querySelector<HTMLElement>(
+      '[data-slot="sidebar-wrapper"]',
+    )!;
+    expect(wrapper.tabIndex).toBe(0);
+    expect(wrapper).toHaveAttribute("aria-keyshortcuts", "Control+B Meta+B");
+    wrapper.focus();
+    fireEvent.keyDown(wrapper, { key: "b", ctrlKey: true });
+    expect(change).toHaveBeenLastCalledWith(false);
+    fireEvent.keyDown(wrapper, { key: "b", ctrlKey: true, repeat: true });
+    fireEvent.keyDown(wrapper, { key: "b", ctrlKey: true, shiftKey: true });
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Editable field" }), {
+      key: "b",
+      ctrlKey: true,
+    });
+    expect(change).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(wrapper, { key: "b", metaKey: true });
+    expect(change).toHaveBeenLastCalledWith(true);
+    rerender(
+      <SidebarProvider keyboardShortcut={false} onOpenChange={change} />,
+    );
+    expect(wrapper).not.toHaveAttribute("tabindex");
+    fireEvent.keyDown(wrapper, { key: "b", ctrlKey: true });
+    expect(change).toHaveBeenCalledTimes(2);
+  });
+
   it("updates an uncontrolled sidebar with an observer and scopes shortcuts", async () => {
     const change = vi.fn();
     const { container } = render(

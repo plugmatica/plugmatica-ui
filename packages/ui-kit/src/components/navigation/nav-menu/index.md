@@ -96,3 +96,5 @@ The flyout width is limited by the viewport gutter token `--pm-nav-flyout-viewpo
 - Active destinations expose `aria-current="page"`.
 - Full-mode collapsible parents expose `aria-expanded` and `aria-controls`; closed descendants are inert and cannot remain keyboard-focusable off screen. Icon-mode parents use the Popover trigger/focus contract and expose their child navigation in an anchored flyout.
 - Navigation lists intentionally retain normal document/link keyboard behaviour rather than implementing ARIA `menu` arrow-key semantics. `DropdownMenu` owns command-menu behaviour.
+
+Nested navigation uses logical inline-start margin and padding in both the component stylesheet and host-list reset. Closed disclosure arrows mirror in RTL; open arrows point down in either direction. The examples use public Stack landmarks, Cards and Grid rather than manually styling a nav wrapper.

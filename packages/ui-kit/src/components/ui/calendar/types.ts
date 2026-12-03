@@ -12,10 +12,8 @@ export interface CalendarEvent {
   [key: string]: unknown;
 }
 
-export interface CalendarProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "onSelect"
-> {
+export interface CalendarProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
   /** Additional CSS class names applied to the calendar root. */
   className?: string;
   /** Active date used to anchor the visible calendar range. */

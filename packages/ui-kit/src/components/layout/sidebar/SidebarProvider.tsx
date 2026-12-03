@@ -51,6 +51,8 @@ function useIsMobile(breakpoint = 768): boolean {
 }
 
 export interface SidebarProviderProps extends React.ComponentProps<"div"> {
+  /** Bound an embedded shell to a CSS height (numbers are CSS pixels). Omit for natural sizing. */
+  height?: React.CSSProperties["height"];
   /** Initial open state used when the sidebar provider is uncontrolled. */
   defaultOpen?: boolean;
   /** Controlled open state for the sidebar provider. */
@@ -67,6 +69,8 @@ export interface SidebarProviderProps extends React.ComponentProps<"div"> {
  * @public
  */
 export function SidebarProvider({
+  height,
+  style,
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
@@ -106,13 +110,18 @@ export function SidebarProvider({
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
-    const target = event.target as HTMLElement;
+    const target = event.target;
     if (
       keyboardShortcut &&
       !event.defaultPrevented &&
       !event.altKey &&
+      !event.shiftKey &&
+      !event.repeat &&
+      target instanceof Element &&
       target.closest('[data-slot="sidebar-wrapper"]') === event.currentTarget &&
-      !target.closest('input, textarea, select, [contenteditable="true"]') &&
+      !target.closest(
+        'input, textarea, select, [role="textbox"], [contenteditable]:not([contenteditable="false"])',
+      ) &&
       event.key.toLowerCase() === SIDEBAR_KEYBOARD_SHORTCUT &&
       (event.metaKey || event.ctrlKey)
     ) {
@@ -141,7 +150,11 @@ export function SidebarProvider({
       <div
         data-slot="sidebar-wrapper"
         className={cn("pm-sidebar-wrapper", className)}
+        tabIndex={keyboardShortcut ? 0 : undefined}
+        aria-keyshortcuts={keyboardShortcut ? "Control+B Meta+B" : undefined}
         {...props}
+        data-bounded={height != null ? "" : undefined}
+        style={height == null ? style : { height, ...style }}
         onKeyDown={handleKeyDown}
       >
         {children}

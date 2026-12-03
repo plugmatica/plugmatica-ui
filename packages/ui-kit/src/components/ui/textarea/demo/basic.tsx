@@ -1,44 +1,55 @@
 import * as React from "react";
-import { Textarea } from "@plugmatica/ui-kit";
+import { useForm } from "react-hook-form";
+import { Button, Form, Stack, Textarea, Typography } from "@plugmatica/ui-kit";
 
-const App = () => {
+export default function App() {
   const fieldId = React.useId();
-  const [message, setMessage] = React.useState("");
+  const form = useForm<{ message: string }>({ defaultValues: { message: "" } });
+  const message = form.watch("message");
   const [preview, setPreview] = React.useState("");
-
   return (
-    <form
-      className="flex max-w-md flex-col gap-3"
-      onSubmit={(event) => {
-        event.preventDefault();
-        setPreview(message.trim());
-      }}
-    >
-      <label htmlFor={fieldId} className="text-sm font-medium text-foreground">
-        Message
-      </label>
-      <Textarea
-        id={fieldId}
-        name="message"
-        value={message}
-        onChange={(event) => {
-          setMessage(event.target.value);
-          setPreview("");
-        }}
-        placeholder="Write a message for your team…"
-        required
-        rows={3}
-      />
-      <button type="submit" className="self-start rounded-md border px-3 py-2 text-sm">
-        Preview message
-      </button>
-      {preview && (
-        <p role="status" className="whitespace-pre-wrap text-sm text-foreground">
-          Local preview: {preview}
-        </p>
-      )}
-    </form>
+    <Stack width={448}>
+      <Form
+        form={form}
+        onSubmit={(values) => setPreview(values.message.trim())}
+      >
+        <Stack gap="md">
+          <Typography.Text
+            as="label"
+            htmlFor={fieldId}
+            size="sm"
+            weight="medium"
+          >
+            Message
+          </Typography.Text>
+          <Textarea
+            id={fieldId}
+            name="message"
+            value={message}
+            onChange={(event) => {
+              form.setValue("message", event.target.value);
+              setPreview("");
+            }}
+            placeholder="Write a message for your team…"
+            required
+            rows={3}
+          />
+          <Stack direction="row">
+            <Button type="submit" variant="outlined">
+              Preview message
+            </Button>
+          </Stack>
+          {preview && (
+            <Stack role="status" gap="none">
+              {`Local preview: ${preview}`.split("\n").map((line, index) => (
+                <Typography.Text key={index} as="p" size="sm">
+                  {line || "\u00a0"}
+                </Typography.Text>
+              ))}
+            </Stack>
+          )}
+        </Stack>
+      </Form>
+    </Stack>
   );
-};
-
-export default App;
+}

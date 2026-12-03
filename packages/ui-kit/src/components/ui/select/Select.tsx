@@ -5,6 +5,7 @@
  */
 
 import * as SelectPrimitive from "@radix-ui/react-select";
+import { Command as CommandPrimitive } from "cmdk";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
@@ -15,7 +16,6 @@ import {
   CommandEmpty,
   CommandGroup,
   CommandInput,
-  CommandItem,
   CommandList,
 } from "../command";
 import { Spinner } from "../spinner";
@@ -42,9 +42,8 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectTriggerProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Trigger
-> {
+export interface SelectTriggerProps
+  extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> {
   /**
    * Placeholder text/content shown when no value is selected.
    */
@@ -84,9 +83,8 @@ export const SelectTrigger = React.forwardRef<
 
 SelectTrigger.displayName = "SelectTrigger";
 
-export interface SelectContentProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Content
-> {}
+export interface SelectContentProps
+  extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content> {}
 
 export const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
@@ -135,9 +133,8 @@ SelectContent.displayName = "SelectContent";
 export const SelectGroup = SelectPrimitive.Group;
 export const SelectValue = SelectPrimitive.Value;
 
-export interface SelectLabelProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Label
-> {}
+export interface SelectLabelProps
+  extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Label> {}
 
 export const SelectLabel = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Label>,
@@ -153,9 +150,8 @@ export const SelectLabel = React.forwardRef<
 
 SelectLabel.displayName = "SelectLabel";
 
-export interface SelectItemProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Item
-> {}
+export interface SelectItemProps
+  extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item> {}
 
 export const SelectItem = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Item>,
@@ -180,9 +176,8 @@ export const SelectItem = React.forwardRef<
 
 SelectItem.displayName = "SelectItem";
 
-export interface SelectSeparatorProps extends React.ComponentPropsWithoutRef<
-  typeof SelectPrimitive.Separator
-> {}
+export interface SelectSeparatorProps
+  extends React.ComponentPropsWithoutRef<typeof SelectPrimitive.Separator> {}
 
 export const SelectSeparator = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Separator>,
@@ -565,7 +560,7 @@ function SearchableSelect({
             {visibleOptions.length > 0 ? (
               <CommandGroup>
                 {visibleOptions.map((option) => (
-                  <CommandItem
+                  <CommandPrimitive.Item
                     key={option.value}
                     value={option.value}
                     disabled={option.disabled}
@@ -573,17 +568,15 @@ function SearchableSelect({
                     onSelect={() => {
                       if (!option.disabled) selectValue(option.value);
                     }}
-                    leading={
-                      <span
-                        className="pm-select-search-indicator"
-                        aria-hidden="true"
-                      >
-                        {option.value === resolvedValue ? (
-                          <CheckIcon className="pm-select-search-check" />
-                        ) : null}
-                      </span>
-                    }
                   >
+                    <span
+                      className="pm-select-search-indicator"
+                      aria-hidden="true"
+                    >
+                      {option.value === resolvedValue ? (
+                        <CheckIcon className="pm-select-search-check" />
+                      ) : null}
+                    </span>
                     <span className="pm-select-search-option">
                       <span className="pm-select-search-option-label">
                         {option.label}
@@ -594,7 +587,7 @@ function SearchableSelect({
                         </span>
                       ) : null}
                     </span>
-                  </CommandItem>
+                  </CommandPrimitive.Item>
                 ))}
               </CommandGroup>
             ) : null}

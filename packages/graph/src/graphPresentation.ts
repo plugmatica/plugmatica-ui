@@ -10,7 +10,9 @@ export function shouldShowGraphMiniMap(
 }
 
 /** Decorate only invalid edges and preserve all consumer-owned edge fields. */
-export function decorateGraphEdges<T extends { id: string; className?: string }>(
+export function decorateGraphEdges<
+  T extends { id: string; className?: string },
+>(
   edges: T[] | undefined,
   invalidEdgeIds: ReadonlySet<string> | undefined,
 ): T[] | undefined {
@@ -19,7 +21,10 @@ export function decorateGraphEdges<T extends { id: string; className?: string }>
     if (!invalidEdgeIds.has(edge.id)) return edge;
     const classes = edge.className?.split(/\s+/).filter(Boolean) ?? [];
     if (classes.includes("pm-graph-edge--invalid")) return edge;
-    return { ...edge, className: [...classes, "pm-graph-edge--invalid"].join(" ") };
+    return {
+      ...edge,
+      className: [...classes, "pm-graph-edge--invalid"].join(" "),
+    };
   });
 }
 
@@ -31,5 +36,7 @@ export function graphEdgeOverlayTransform(x: number, y: number): string | null {
 
 /** Zero is a meaningful branch label; no empty decorative Typography node. */
 export function hasGraphEdgeLabel(value: unknown): boolean {
-  return value !== null && value !== undefined && value !== false && value !== "";
+  return (
+    value !== null && value !== undefined && value !== false && value !== ""
+  );
 }

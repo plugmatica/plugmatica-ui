@@ -1,11 +1,9 @@
 import {
+  Stack,
+  Typography,
   DataTable,
   type DataTableGridLines,
   Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
 } from "@plugmatica/ui-kit";
 import type { ColumnDef } from "@tanstack/react-table";
 import * as React from "react";
@@ -41,25 +39,20 @@ const App: React.FC = () => {
   const [gridLines, setGridLines] = React.useState<DataTableGridLines>("both");
 
   return (
-    <div className="w-full space-y-4">
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-medium">Grid lines:</span>
-        <Select
-          value={gridLines}
-          onValueChange={(value) => setGridLines(value as DataTableGridLines)}
-        >
-          <SelectTrigger className="w-[190px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {options.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+    <Stack gap="lg" fullWidth>
+      <Stack direction="row" align="center" gap="sm">
+        <Typography.Text size="sm" weight="medium">
+          Grid lines:
+        </Typography.Text>
+        <Stack width={190} shrink>
+          <Select
+            aria-label="Grid lines"
+            value={gridLines}
+            onValueChange={(value) => setGridLines(value as DataTableGridLines)}
+            options={options}
+          />
+        </Stack>
+      </Stack>
 
       <DataTable
         columns={columns}
@@ -67,7 +60,7 @@ const App: React.FC = () => {
         gridLines={gridLines}
         hidePagination
       />
-    </div>
+    </Stack>
   );
 };
 

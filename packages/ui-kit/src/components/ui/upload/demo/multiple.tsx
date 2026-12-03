@@ -1,11 +1,18 @@
-import { Upload, Button, type UploadFile, type UploadRejection } from "@plugmatica/ui-kit";
+import {
+  Upload,
+  Button,
+  type UploadFile,
+  type UploadRejection,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 export default function MultipleUploadDemo() {
   const [files, setFiles] = React.useState<UploadFile[]>([]);
   const [rejections, setRejections] = React.useState<UploadRejection[]>([]);
   return (
-    <div className="max-w-sm space-y-3">
+    <Stack width={384} shrink gap="md">
       <Upload
         multiple
         value={files}
@@ -13,13 +20,27 @@ export default function MultipleUploadDemo() {
         onReject={setRejections}
         maxCount={3}
       />
-      <p role="status" className="text-sm">{files.length} of 3 slots used</p>
+      <Typography.Text as="p" size="sm" role="status">
+        {files.length} of 3 slots used
+      </Typography.Text>
       {rejections.length > 0 && (
-        <p role="alert" className="text-sm">{rejections.map((r) => r.message).join("; ")}</p>
+        <Typography.Text as="p" size="sm" color="danger" role="alert">
+          {rejections.map((r) => r.message).join("; ")}
+        </Typography.Text>
       )}
-      <Button size="sm" variant="outlined" disabled={files.length === 0} onClick={() => { setFiles([]); setRejections([]); }}>
-        Clear all
-      </Button>
-    </div>
+      <Stack direction="row" wrap>
+        <Button
+          size="sm"
+          variant="outlined"
+          disabled={files.length === 0}
+          onClick={() => {
+            setFiles([]);
+            setRejections([]);
+          }}
+        >
+          Clear all
+        </Button>
+      </Stack>
+    </Stack>
   );
 }

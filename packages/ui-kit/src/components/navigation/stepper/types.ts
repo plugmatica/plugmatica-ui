@@ -19,10 +19,8 @@ export interface StepItem {
   disabled?: boolean;
 }
 
-export interface StepperProps extends Omit<
-  React.OlHTMLAttributes<HTMLOListElement>,
-  "onChange"
-> {
+export interface StepperProps
+  extends Omit<React.OlHTMLAttributes<HTMLOListElement>, "onChange"> {
   /** Items rendered by the stepper. */
   items: StepItem[];
   /** Active step index. */

@@ -78,10 +78,11 @@ export type ToolbarItem =
   | ToolbarMultipleGroup
   | ToolbarSeparatorItem;
 
-export interface ToolbarProps extends Omit<
-  React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root>,
-  "children"
-> {
+export interface ToolbarProps
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root>,
+    "children"
+  > {
   /** Structured toolbar controls. Prefer this over custom children. */
   items?: ToolbarItem[];
   /** Executes `action` items through the standard Plugmatica action lifecycle. */

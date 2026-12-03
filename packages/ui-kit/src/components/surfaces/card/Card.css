@@ -138,7 +138,8 @@
   .pm-card[data-dividers="header"] > .pm-card-header,
   .pm-card[data-dividers="both"] > .pm-card-header {
     padding-bottom: var(--pm-card-section-gap);
-    border-bottom: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+    border-bottom: var(--pm-card-divider-width) solid
+      var(--pm-card-divider-color);
   }
 
   .pm-card[data-dividers="footer"] > .pm-card-footer,
@@ -163,7 +164,7 @@
     grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
     align-items: start;
     min-width: 0;
-    column-gap: var(--pm-card-spatial-column-gap);
+    column-gap: 0;
   }
 
   .pm-card-spatial-row-top,
@@ -186,6 +187,18 @@
   .pm-card-zone {
     min-width: 0;
     overflow-wrap: anywhere;
+  }
+
+  /* Empty extension tracks are structural, not visual gutters. Space only
+   * actual neighbours so a centre-only body can be truly full bleed. */
+  .pm-card-spatial-row
+    > .pm-card-zone[data-pm-extension-point$=".left"]:has(~ .pm-card-zone) {
+    margin-inline-end: var(--pm-card-spatial-column-gap);
+  }
+  .pm-card-spatial-row
+    > .pm-card-zone[data-pm-extension-point$=".center"]
+    ~ .pm-card-zone[data-pm-extension-point$=".right"] {
+    margin-inline-start: var(--pm-card-spatial-column-gap);
   }
 
   /* Middle regions retain their independent insets so contentInset="none"
@@ -241,23 +254,48 @@
   /* Dividers belong to the rendered semantic row, not to individual zones.
    * This guarantees one continuous rule even when left/center/right regions
    * are sparse (for example top.left + top.right with no top.center). */
-  .pm-card[data-dividers="header"] .pm-card-spatial-row-top,
-  .pm-card[data-dividers="both"] .pm-card-spatial-row-top {
-    border-bottom: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
+  .pm-card[data-dividers="header"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-top,
+  .pm-card[data-dividers="both"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-top {
+    border-bottom: var(--pm-card-divider-width) solid
+      var(--pm-card-divider-color);
   }
 
-  .pm-card[data-dividers="footer"] .pm-card-spatial-row-bottom,
-  .pm-card[data-dividers="both"] .pm-card-spatial-row-bottom {
+  .pm-card[data-dividers="footer"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-bottom,
+  .pm-card[data-dividers="both"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-bottom {
     border-top: var(--pm-card-divider-width) solid var(--pm-card-divider-color);
   }
 
-  .pm-card[data-dividers="header"] .pm-card-spatial-row-top:last-child,
-  .pm-card[data-dividers="both"] .pm-card-spatial-row-top:last-child {
+  .pm-card[data-dividers="header"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-top:last-child,
+  .pm-card[data-dividers="both"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-top:last-child {
     padding-bottom: calc(var(--pm-card-section-gap) / 2);
   }
 
-  .pm-card[data-dividers="footer"] .pm-card-spatial-row-bottom:first-child,
-  .pm-card[data-dividers="both"] .pm-card-spatial-row-bottom:first-child {
+  .pm-card[data-dividers="footer"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-bottom:first-child,
+  .pm-card[data-dividers="both"]
+    > .pm-card-content
+    > .pm-card-spatial-grid
+    > .pm-card-spatial-row-bottom:first-child {
     padding-top: calc(var(--pm-card-section-gap) / 2);
   }
 }

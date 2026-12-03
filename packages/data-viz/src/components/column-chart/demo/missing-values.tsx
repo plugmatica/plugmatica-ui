@@ -1,3 +1,4 @@
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { ColumnChart } from "@plugmatica/data-viz";
 
@@ -15,18 +16,20 @@ export default function MissingColumnValuesDemo() {
     deliveries: row.deliveries === null && assumeZero ? 0 : row.deliveries,
   }));
   return (
-    <section aria-label="Column chart with incomplete observations">
-      <label style={{ display: "inline-flex", alignItems: "center", gap: "var(--pm-space-2)" }}>
-        <input
-          type="checkbox"
-          checked={assumeZero}
-          onChange={(event) => setAssumeZero(event.currentTarget.checked)}
-        />
-        Simulate treating missing W3 as zero
-      </label>
-      <p role="status">
-        W2 is an observed zero. W3 is {assumeZero ? "a simulated zero" : "unobserved (null)"}.
-      </p>
+    <Stack
+      gap="md"
+      role="region"
+      aria-label="Column chart with incomplete observations"
+    >
+      <Checkbox
+        label="Simulate treating missing W3 as zero"
+        checked={assumeZero}
+        onCheckedChange={(checked) => setAssumeZero(checked === true)}
+      />
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        W2 is an observed zero. W3 is{" "}
+        {assumeZero ? "a simulated zero" : "unobserved (null)"}.
+      </Typography.Text>
       <ColumnChart
         label="Weekly delivery counts"
         description="The true missing observation is null, not a numeric zero; the toggle illustrates the distinction."
@@ -36,6 +39,6 @@ export default function MissingColumnValuesDemo() {
         series={[{ field: "deliveries", label: "Deliveries" }]}
         height={250}
       />
-    </section>
+    </Stack>
   );
 }

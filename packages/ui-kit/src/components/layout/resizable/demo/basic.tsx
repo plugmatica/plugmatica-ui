@@ -1,5 +1,8 @@
 import * as React from "react";
 import {
+  Card,
+  Stack,
+  Typography,
   ResizablePanelGroup,
   ResizablePanel,
   ResizableHandle,
@@ -7,26 +10,44 @@ import {
 
 /** A minimal split view; drag the separator or focus it and use arrow keys. */
 const App: React.FC = () => (
-  <div className="space-y-2">
-    <p className="text-sm text-muted-foreground">
+  <Stack gap="sm">
+    <Typography.Text as="p" size="sm" color="muted">
       Drag the divider, or focus it with Tab and press Left/Right Arrow.
-    </p>
-    <div className="h-[200px] w-full overflow-hidden rounded-lg border">
-      <ResizablePanelGroup direction="horizontal">
-        <ResizablePanel defaultSize="50%" minSize="20%">
-          <div className="flex h-full min-w-0 items-center justify-center bg-muted/50 p-4">
-            <span className="font-semibold">Files</span>
-          </div>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="Resize files and preview" />
-        <ResizablePanel defaultSize="50%" minSize="20%">
-          <div className="flex h-full min-w-0 items-center justify-center bg-muted/30 p-4">
-            <span className="font-semibold">Preview</span>
-          </div>
-        </ResizablePanel>
-      </ResizablePanelGroup>
-    </div>
-  </div>
+    </Typography.Text>
+    <Card variant="outline" contentInset="none">
+      <Stack gap="none" fullWidth height={200} shrink>
+        <ResizablePanelGroup direction="horizontal">
+          <ResizablePanel defaultSize="50%" minSize="20%">
+            <Stack
+              direction="row"
+              align="center"
+              justify="center"
+              grow
+              shrink
+              gap="sm"
+              padding="lg"
+            >
+              <Typography.Text weight="semibold">Files</Typography.Text>
+            </Stack>
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize files and preview" />
+          <ResizablePanel defaultSize="50%" minSize="20%">
+            <Stack
+              direction="row"
+              align="center"
+              justify="center"
+              grow
+              shrink
+              gap="sm"
+              padding="lg"
+            >
+              <Typography.Text weight="semibold">Preview</Typography.Text>
+            </Stack>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </Stack>
+    </Card>
+  </Stack>
 );
 
 export default App;

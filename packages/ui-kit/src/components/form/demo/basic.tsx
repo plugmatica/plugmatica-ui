@@ -1,4 +1,4 @@
-import { Button, Form } from "@plugmatica/ui-kit";
+import { Button, Card, Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 
@@ -14,7 +14,7 @@ export default function BasicFormDemo() {
   const [submitted, setSubmitted] = React.useState<ProfileValues | null>(null);
 
   return (
-    <div className="max-w-xl space-y-4">
+    <Stack width={576} shrink gap="md">
       <Form
         form={form}
         extension="profile"
@@ -46,10 +46,12 @@ export default function BasicFormDemo() {
       </Form>
 
       {submitted ? (
-        <pre role="status" className="rounded-md border p-3 text-xs">
-          {JSON.stringify(submitted, null, 2)}
-        </pre>
+        <Card variant="subtle" title="Submitted values">
+          <Typography.Text as="div" size="xs" role="status">
+            {JSON.stringify(submitted, null, 2)}
+          </Typography.Text>
+        </Card>
       ) : null}
-    </div>
+    </Stack>
   );
 }

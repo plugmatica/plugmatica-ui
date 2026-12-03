@@ -342,7 +342,6 @@ export const NumberInput = React.forwardRef<HTMLInputElement, NumberInputProps>(
         doStep(-1, step);
         return;
       }
-
     };
 
     const handleWheel = (e: React.WheelEvent<HTMLInputElement>) => {

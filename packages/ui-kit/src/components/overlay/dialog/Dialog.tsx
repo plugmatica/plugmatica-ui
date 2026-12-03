@@ -65,10 +65,12 @@ export type DialogActionContribution = {
   render(): React.ReactNode;
 };
 
-export interface DialogProps extends Omit<
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
-  "title" | "onAction"
->, SemanticExtensionProps {
+export interface DialogProps
+  extends Omit<
+      React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>,
+      "title" | "onAction"
+    >,
+    SemanticExtensionProps {
   /** Controlled open state; omit for an uncontrolled dialog with a trigger. */
   open?: boolean;
   /** Called for every permitted dismissal or open-state transition. */
@@ -94,7 +96,10 @@ export interface DialogProps extends Omit<
    */
   onAction?: ActionHandler;
   /** Called when an owner action rejects, after pending state is cleared. */
-  onActionError?: (error: Error, action: Readonly<DialogActionDefinition>) => void;
+  onActionError?: (
+    error: Error,
+    action: Readonly<DialogActionDefinition>,
+  ) => void;
   /**
    * Guard all dismissal paths and other footer actions during external work.
    * Async `onAction` promises also guard the dialog automatically.
@@ -160,7 +165,9 @@ export const Dialog = React.forwardRef<
   // parent onOpenChange callback is supplied.
   const [internalOpen, setInternalOpen] = React.useState(false);
   const executing = React.useRef(false);
-  const externallyPending = Boolean(busy || actions?.some((action) => action.loading));
+  const externallyPending = Boolean(
+    busy || actions?.some((action) => action.loading),
+  );
   const blocked = externallyPending || pendingKey !== null;
   const blockedRef = React.useRef(blocked);
   blockedRef.current = blocked;
@@ -181,7 +188,10 @@ export const Dialog = React.forwardRef<
     async (action, payload) => {
       if (blockedRef.current || executing.current) return;
       const definition = action as DialogActionDefinition;
-      if (definition.dismiss ?? (action.key === "cancel" || action.key === "close")) {
+      if (
+        definition.dismiss ??
+        (action.key === "cancel" || action.key === "close")
+      ) {
         changeOpen(false);
         return;
       }
@@ -203,12 +213,18 @@ export const Dialog = React.forwardRef<
   );
 
   const declaredActions = actions ?? [];
-  assertUniqueStableKeys(declaredActions.map((action) => action.key), "Dialog");
-  const defaults: Record<string, {
-    label: React.ReactNode;
-    variant?: ActionDefinition["variant"];
-    color?: ActionDefinition["color"];
-  }> = {
+  assertUniqueStableKeys(
+    declaredActions.map((action) => action.key),
+    "Dialog",
+  );
+  const defaults: Record<
+    string,
+    {
+      label: React.ReactNode;
+      variant?: ActionDefinition["variant"];
+      color?: ActionDefinition["color"];
+    }
+  > = {
     cancel: { label: t("actions.cancel"), variant: "text" },
     close: { label: t("actions.close"), variant: "text" },
     save: { label: t("actions.save"), color: "primary" },
@@ -232,18 +248,25 @@ export const Dialog = React.forwardRef<
     return {
       key: action.key,
       order: (index + 1) * 1000,
-      value: action.hidden ? null : (
-        <ActionButton
-          key={action.key}
-          definition={definition}
-          onAction={dispatch}
-        />
-      ) as React.ReactNode,
+      value: action.hidden
+        ? null
+        : ((
+            <ActionButton
+              key={action.key}
+              definition={definition}
+              onAction={dispatch}
+            />
+          ) as React.ReactNode),
     };
   });
-  const payload = React.useMemo(() => ({ title, description }), [title, description]);
+  const payload = React.useMemo(
+    () => ({ title, description }),
+    [title, description],
+  );
   const toExtensionItem = React.useCallback(
-    (entry: import("../../../extensions/types").UiResolvedContribution<DialogActionContribution>) => ({
+    (
+      entry: import("../../../extensions/types").UiResolvedContribution<DialogActionContribution>,
+    ) => ({
       key: entry.contribution.key || entry.extensionKey,
       order: entry.contribution.order ?? entry.order,
       placement: entry.contribution.placement,
@@ -262,27 +285,34 @@ export const Dialog = React.forwardRef<
   const resolvedCloseButtonLabel = closeButtonLabel ?? t("actions.close");
   const hasHeader = Boolean(title || description || headerActions);
   const hasBody = Boolean(children);
-  const hasActionFooter = actions !== undefined && (
-    collection.items.some((item) => item.value != null) ||
-    collection.loading || Boolean(collection.error)
-  );
-  const footerContent = footer !== undefined ? footer : hasActionFooter ? (
-    <>
-      {collection.loading ? <ExtensionLoadingState /> : null}
-      {collection.error ? <ExtensionErrorState error={collection.error} /> : null}
-      {collection.items.map((item) => (
-        <React.Fragment key={`${item.source}:${item.key}`}>
-          {item.value}
-        </React.Fragment>
-      ))}
-    </>
-  ) : null;
+  const hasActionFooter =
+    actions !== undefined &&
+    (collection.items.some((item) => item.value != null) ||
+      collection.loading ||
+      Boolean(collection.error));
+  const footerContent =
+    footer !== undefined ? (
+      footer
+    ) : hasActionFooter ? (
+      <>
+        {collection.loading ? <ExtensionLoadingState /> : null}
+        {collection.error ? (
+          <ExtensionErrorState error={collection.error} />
+        ) : null}
+        {collection.items.map((item) => (
+          <React.Fragment key={`${item.source}:${item.key}`}>
+            {item.value}
+          </React.Fragment>
+        ))}
+      </>
+    ) : null;
 
   // Radix otherwise points aria-describedby at an absent Description when the
   // optional description is omitted. A caller-provided ARIA reference wins.
-  const descriptionAriaProps = !description && props["aria-describedby"] === undefined
-    ? { "aria-describedby": undefined }
-    : {};
+  const descriptionAriaProps =
+    !description && props["aria-describedby"] === undefined
+      ? { "aria-describedby": undefined }
+      : {};
 
   const dialogContent = (
     <DialogPrimitive.Portal>
@@ -316,7 +346,10 @@ export const Dialog = React.forwardRef<
           }}
         >
           {!title && accessibleTitle ? (
-            <DialogPrimitive.Title className="sr-only" data-slot="dialog-title">
+            <DialogPrimitive.Title
+              className="pm-dialog-accessible-title"
+              data-slot="dialog-title"
+            >
               {accessibleTitle}
             </DialogPrimitive.Title>
           ) : null}
@@ -382,7 +415,9 @@ export const Dialog = React.forwardRef<
 
   return (
     <DialogPrimitive.Root open={open ?? internalOpen} onOpenChange={changeOpen}>
-      {trigger ? <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger> : null}
+      {trigger ? (
+        <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>
+      ) : null}
       {dialogContent}
     </DialogPrimitive.Root>
   );

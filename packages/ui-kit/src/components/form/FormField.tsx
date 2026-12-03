@@ -84,8 +84,7 @@ export const FormFieldWrapper = <
     ...rules,
     ...(required
       ? {
-          required:
-            requiredByRule ? configuredRequired : t("form.required"),
+          required: requiredByRule ? configuredRequired : t("form.required"),
         }
       : {}),
   };
@@ -101,15 +100,26 @@ export const FormFieldWrapper = <
   return (
     <ExtensionOwnerProvider owner={scope.owner}>
       <FormItem
+        className="pm-form-field-wrapped"
         name={String(props.name)}
         required={isRequired}
         hasLabel={Boolean(label)}
         hasDescription={Boolean(description)}
         {...scope.dataAttributes}
       >
-        <ExtensionRegion scope={scope} point="label.before" payload={payload} />
-        {label ? <FormLabel required={isRequired}>{label}</FormLabel> : null}
-        <ExtensionRegion scope={scope} point="label.after" payload={payload} />
+        <div className="pm-form-field-label-group">
+          <ExtensionRegion
+            scope={scope}
+            point="label.before"
+            payload={payload}
+          />
+          {label ? <FormLabel required={isRequired}>{label}</FormLabel> : null}
+          <ExtensionRegion
+            scope={scope}
+            point="label.after"
+            payload={payload}
+          />
+        </div>
 
         <Controller
           {...props}
@@ -173,7 +183,7 @@ export const FormFieldWrapper = <
             };
 
             return (
-              <>
+              <div className="pm-form-field-body">
                 <ExtensionRegion
                   scope={scope}
                   point="control.before"
@@ -215,7 +225,7 @@ export const FormFieldWrapper = <
                   point="message.after"
                   payload={{ ...payload, fieldState: renderProps.fieldState }}
                 />
-              </>
+              </div>
             );
           }}
         />
@@ -310,58 +320,75 @@ FormLabel.displayName = "FormLabel";
 export const FormControl = React.forwardRef<
   React.ElementRef<typeof Slot>,
   React.ComponentPropsWithoutRef<typeof Slot>
->(({ "aria-describedby": extraDescriptions, "aria-labelledby": extraLabels, children, ...props }, ref) => {
-  const {
-    error,
-    required,
-    hasLabel,
-    hasDescription,
-    formItemId,
-    formLabelId,
-    formDescriptionId,
-    formMessageId,
-  } = useFormField();
-  const childAria = React.isValidElement(children)
-    ? (children.props as React.AriaAttributes)
-    : null;
-  const mergeIds = (...values: (string | undefined)[]) =>
-    Array.from(new Set(values.flatMap((value) => value?.split(/\s+/) ?? []).filter(Boolean)))
-      .join(" ") || undefined;
-  const describedBy = mergeIds(
-    hasDescription ? formDescriptionId : undefined,
-    error ? formMessageId : undefined,
-    extraDescriptions,
-    childAria?.["aria-describedby"],
-  );
-  const labelledBy = mergeIds(
-    hasLabel ? formLabelId : undefined,
-    extraLabels,
-    childAria?.["aria-labelledby"],
-  );
-  // Radix Slot gives child props precedence. Merge child-owned ARIA IDs first
-  // so caller annotations never mask generated validation and help text.
-  const resolvedChild = React.isValidElement(children) &&
-    (childAria?.["aria-describedby"] || childAria?.["aria-labelledby"])
-    ? React.cloneElement(children as React.ReactElement<React.AriaAttributes>, {
-        "aria-describedby": describedBy,
-        "aria-labelledby": labelledBy,
-      })
-    : children;
+>(
+  (
+    {
+      "aria-describedby": extraDescriptions,
+      "aria-labelledby": extraLabels,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const {
+      error,
+      required,
+      hasLabel,
+      hasDescription,
+      formItemId,
+      formLabelId,
+      formDescriptionId,
+      formMessageId,
+    } = useFormField();
+    const childAria = React.isValidElement(children)
+      ? (children.props as React.AriaAttributes)
+      : null;
+    const mergeIds = (...values: (string | undefined)[]) =>
+      Array.from(
+        new Set(
+          values.flatMap((value) => value?.split(/\s+/) ?? []).filter(Boolean),
+        ),
+      ).join(" ") || undefined;
+    const describedBy = mergeIds(
+      hasDescription ? formDescriptionId : undefined,
+      error ? formMessageId : undefined,
+      extraDescriptions,
+      childAria?.["aria-describedby"],
+    );
+    const labelledBy = mergeIds(
+      hasLabel ? formLabelId : undefined,
+      extraLabels,
+      childAria?.["aria-labelledby"],
+    );
+    // Radix Slot gives child props precedence. Merge child-owned ARIA IDs first
+    // so caller annotations never mask generated validation and help text.
+    const resolvedChild =
+      React.isValidElement(children) &&
+      (childAria?.["aria-describedby"] || childAria?.["aria-labelledby"])
+        ? React.cloneElement(
+            children as React.ReactElement<React.AriaAttributes>,
+            {
+              "aria-describedby": describedBy,
+              "aria-labelledby": labelledBy,
+            },
+          )
+        : children;
 
-  return (
-    <Slot
-      ref={ref}
-      id={formItemId}
-      aria-labelledby={labelledBy}
-      aria-describedby={describedBy}
-      aria-invalid={Boolean(error)}
-      aria-required={required || undefined}
-      {...props}
-    >
-      {resolvedChild}
-    </Slot>
-  );
-});
+    return (
+      <Slot
+        ref={ref}
+        id={formItemId}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
+        aria-invalid={Boolean(error)}
+        aria-required={required || undefined}
+        {...props}
+      >
+        {resolvedChild}
+      </Slot>
+    );
+  },
+);
 FormControl.displayName = "FormControl";
 
 export const FormDescription = React.forwardRef<

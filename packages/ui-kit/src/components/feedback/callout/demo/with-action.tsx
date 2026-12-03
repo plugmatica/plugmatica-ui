@@ -1,4 +1,4 @@
-import { Button, Callout, Icons } from "@plugmatica/ui-kit";
+import { Button, Callout, Icons, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** Both actions update only this example's local state. No application is updated. */
@@ -8,16 +8,18 @@ export default function CalloutActionDemo() {
   const detailsId = React.useId();
 
   return (
-    <div style={{ display: "grid", gap: "var(--pm-space-2)" }}>
+    <Stack gap="sm">
       <Callout
         variant={applied ? "success" : "info"}
         icon={applied ? <Icons.Check /> : <Icons.Info />}
         title={applied ? "Sample update applied" : "Sample update available"}
-        description={applied
-          ? "The example version changed locally. Your app has not been updated."
-          : "Apply the sample version or read the local release notes."}
+        description={
+          applied
+            ? "The example version changed locally. Your app has not been updated."
+            : "Apply the sample version or read the local release notes."
+        }
         actions={
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--pm-space-2)" }}>
+          <Stack direction="row" wrap gap="sm">
             <Button size="sm" onClick={() => setApplied((value) => !value)}>
               {applied ? "Reset example" : "Apply sample update"}
             </Button>
@@ -30,13 +32,16 @@ export default function CalloutActionDemo() {
             >
               {showDetails ? "Hide release notes" : "Show release notes"}
             </Button>
-          </div>
+          </Stack>
         }
       />
-      <p id={detailsId} hidden={!showDetails}>
-        Local release notes: this sample version adds an example-only export option.
-      </p>
-      <p role="status">Sample version: {applied ? "updated" : "available"}.</p>
-    </div>
+      <Typography.Text as="p" id={detailsId} hidden={!showDetails} size="sm">
+        Local release notes: this sample version adds an example-only export
+        option.
+      </Typography.Text>
+      <Typography.Text as="p" role="status">
+        Sample version: {applied ? "updated" : "available"}.
+      </Typography.Text>
+    </Stack>
   );
 }

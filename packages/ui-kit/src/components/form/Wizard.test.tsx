@@ -13,8 +13,12 @@ describe("Form.Wizard stable step identity", () => {
       return (
         <Form form={form} onSubmit={() => undefined}>
           <Form.Wizard>
-            <Form.Step stepKey="duplicate" title="First">First</Form.Step>
-            <Form.Step stepKey="duplicate" title="Second">Second</Form.Step>
+            <Form.Step stepKey="duplicate" title="First">
+              First
+            </Form.Step>
+            <Form.Step stepKey="duplicate" title="Second">
+              Second
+            </Form.Step>
           </Form.Wizard>
         </Form>
       );
@@ -46,7 +50,11 @@ describe("Form.Wizard stable step identity", () => {
       return (
         <Form form={form} onSubmit={() => undefined}>
           <Form.Wizard onCurrentStepChange={onStep}>
-            <Form.Step stepKey="identity" title="Identity" validationFields={[]}>
+            <Form.Step
+              stepKey="identity"
+              title="Identity"
+              validationFields={[]}
+            >
               <span>Check your identity</span>
             </Form.Step>
             <Form.Step stepKey="review" title="Review" validationFields={[]}>
@@ -58,9 +66,13 @@ describe("Form.Wizard stable step identity", () => {
     }
     const user = userEvent.setup();
     render(<Harness />);
-    expect(screen.getByRole("group", { name: "Identity" })).toHaveTextContent("Check your identity");
+    expect(screen.getByRole("group", { name: "Identity" })).toHaveTextContent(
+      "Check your identity",
+    );
     await user.click(screen.getByRole("button", { name: "Next" }));
     expect(onStep).toHaveBeenCalledWith("review");
-    expect(await screen.findByRole("group", { name: "Review" })).toHaveTextContent("Review your entry");
+    expect(
+      await screen.findByRole("group", { name: "Review" }),
+    ).toHaveTextContent("Review your entry");
   });
 });

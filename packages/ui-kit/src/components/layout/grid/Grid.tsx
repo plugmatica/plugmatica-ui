@@ -25,9 +25,12 @@ export type GridPacking = "ordered" | "dense";
 export type GridBreakpoint = "sm" | "md" | "lg" | "xl";
 export type GridSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 export type GridResponsiveColumns =
-  GridCols | Partial<Record<GridBreakpoint, GridCols>>;
+  | GridCols
+  | Partial<Record<GridBreakpoint, GridCols>>;
 export type GridResponsiveSpan =
-  GridSpan | "full" | Partial<Record<GridBreakpoint, GridSpan | "full">>;
+  | GridSpan
+  | "full"
+  | Partial<Record<GridBreakpoint, GridSpan | "full">>;
 
 const GRID_BREAKPOINTS: ReadonlyArray<readonly [GridBreakpoint, number]> = [
   ["sm", 0],
@@ -88,11 +91,19 @@ function gridStyle(
   columns: GridResponsiveColumns | undefined,
   tracks: ReadonlyArray<number | "auto"> | undefined,
 ): GridStyle | undefined {
-  if (layout === "fixed" && tracks?.length && tracks.every(
-    (track) => track === "auto" || (Number.isFinite(track) && track > 0),
-  )) {
-    return { ...style, "--pm-grid-tracks": tracks.map((track) =>
-      track === "auto" ? "auto" : `minmax(0, ${track}fr)`).join(" ") };
+  if (
+    layout === "fixed" &&
+    tracks?.length &&
+    tracks.every(
+      (track) => track === "auto" || (Number.isFinite(track) && track > 0),
+    )
+  ) {
+    return {
+      ...style,
+      "--pm-grid-tracks": tracks
+        .map((track) => (track === "auto" ? "auto" : `minmax(0, ${track}fr)`))
+        .join(" "),
+    };
   }
   if (layout === "auto-fit" || layout === "balanced") {
     return {
@@ -588,7 +599,8 @@ function useFluidGridLayout(
 }
 
 export interface GridProps
-  extends React.HTMLAttributes<HTMLDivElement>, SemanticExtensionProps {
+  extends React.HTMLAttributes<HTMLDivElement>,
+    SemanticExtensionProps {
   /** Fixed column count. Ignored by adaptive layouts. */
   cols?: GridCols;
   /**
@@ -671,7 +683,12 @@ export const GridPrimitive = React.forwardRef<
     useFluidGridLayout(rootRef, layout as GridLayout, columns);
 
     const resolvedStyle = gridStyle(
-      style, layout as GridLayout, minItemWidth, maxItemWidth, columns, tracks,
+      style,
+      layout as GridLayout,
+      minItemWidth,
+      maxItemWidth,
+      columns,
+      tracks,
     );
 
     return (
@@ -679,7 +696,11 @@ export const GridPrimitive = React.forwardRef<
         ref={setRootRef}
         data-slot="grid"
         data-cols={cols}
-        data-tracks={layout === "fixed" && resolvedStyle?.["--pm-grid-tracks"] ? "" : undefined}
+        data-tracks={
+          layout === "fixed" && resolvedStyle?.["--pm-grid-tracks"]
+            ? ""
+            : undefined
+        }
         data-gap={gap}
         data-align={align}
         data-rows={autoRows}

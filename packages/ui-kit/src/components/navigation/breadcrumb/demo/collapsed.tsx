@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Breadcrumb, Button, Stack } from "@plugmatica/ui-kit";
+import { Typography, Breadcrumb, Button, Stack } from "@plugmatica/ui-kit";
 
 export default function BreadcrumbCollapsedDemo() {
   const [collapsed, setCollapsed] = React.useState(true);
@@ -32,11 +32,11 @@ export default function BreadcrumbCollapsedDemo() {
       >
         {collapsed ? "Reveal omitted levels" : "Collapse levels"}
       </Button>
-      <p className="text-sm text-muted-foreground" role="status">
+      <Typography.Text as="p" role="status" size="sm" color="muted">
         {collapsed
           ? "The ellipsis is an intentionally non-interactive placeholder; use the button to reveal the path."
           : "The complete path is restored. Narrow containers may still show responsive overflow. Collapse levels to restore the explicit placeholder."}
-      </p>
+      </Typography.Text>
     </Stack>
   );
 }

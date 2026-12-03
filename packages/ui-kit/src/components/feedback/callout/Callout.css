@@ -5,6 +5,7 @@
     --_pm-callout-icon: var(--pm-callout-neutral-icon);
 
     display: flex;
+    inline-size: 100%;
     min-width: 0;
     align-items: center;
     flex-wrap: wrap;
@@ -16,6 +17,7 @@
     border-radius: var(--pm-callout-radius);
     background: var(--_pm-callout-bg);
     color: var(--pm-callout-fg);
+    font-family: var(--pm-font-sans);
     line-height: var(--pm-leading-base);
   }
 
@@ -104,16 +106,66 @@
     }
   }
 
+  .pm-callout-actions > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  :is(
+    .pm-callout-actions > .pm-btn,
+    .pm-callout-actions > .pm-stack > .pm-btn
+  ):not([data-icon-only]) {
+    height: auto;
+    min-height: var(--pm-btn-height-md);
+    padding-block: var(--pm-space-1);
+    white-space: normal;
+  }
+  :is(
+      .pm-callout-actions > .pm-btn,
+      .pm-callout-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  :is(
+      .pm-callout-actions > .pm-btn,
+      .pm-callout-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  :is(
+      .pm-callout-actions > .pm-btn,
+      .pm-callout-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="sm"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  :is(
+      .pm-callout-actions > .pm-btn,
+      .pm-callout-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="md"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  :is(
+      .pm-callout-actions > .pm-btn,
+      .pm-callout-actions > .pm-stack > .pm-btn
+    ):not([data-icon-only])[data-density="compact"][data-size="lg"] {
+    min-height: var(--pm-btn-height-compact-lg);
+  }
+  :is(.pm-callout-actions > .pm-btn, .pm-callout-actions > .pm-stack > .pm-btn)
+    .pm-btn-content,
+  :is(.pm-callout-actions > .pm-btn, .pm-callout-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
+    min-inline-size: 0;
+  }
+  :is(.pm-callout-actions > .pm-btn, .pm-callout-actions > .pm-stack > .pm-btn)
+    .pm-btn-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: var(--pm-leading-base);
+  }
+
   @container pm-callout (max-width: 24rem) {
-    .pm-callout-actions > .pm-btn {
-      box-sizing: border-box;
+    .pm-callout-actions > .pm-btn:not([data-icon-only]) {
       width: 100%;
-      max-width: 100%;
-      height: auto;
-      min-height: var(--pm-control-height-sm);
-      justify-content: center;
-      white-space: normal;
-      text-align: center;
     }
   }
 }

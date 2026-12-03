@@ -1,52 +1,45 @@
-import { DataTable, cn } from "@plugmatica/ui-kit";
-import type * as React from "react";
+import {
+  Badge,
+  DataTable,
+  Progress,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
+import type { ColumnDef } from "@tanstack/react-table";
 
-const columns = [
+type Project = { id: string; name: string; progress: number; status: string };
+const columns: ColumnDef<Project>[] = [
   { header: "ID", accessorKey: "id" },
   { header: "Name", accessorKey: "name" },
   {
     header: "Progress",
     accessorKey: "progress",
-    cell: ({ getValue }: any) => {
-      const value = getValue();
+    cell: ({ row }) => {
+      const value = row.original.progress;
       return (
-        <div className="w-full flex items-center gap-2">
-          <div className="flex-1 bg-muted rounded-[9999px] h-2 relative overflow-hidden">
-            <div
-              className={cn(
-                "h-full rounded-[9999px] transition-all",
-                value > 80
-                  ? "bg-success"
-                  : value > 40
-                    ? "bg-primary"
-                    : "bg-destructive",
-              )}
-              style={{ width: `${value}%` }}
-            />
-          </div>
-          <span className="text-xs font-mono">{value}%</span>
-        </div>
+        <Progress
+          value={value}
+          showValue
+          valuePosition="end"
+          thickness={8}
+          color={
+            value > 80 ? "success" : value > 40 ? "primary" : "destructive"
+          }
+          aria-label={`${row.original.name} progress`}
+        />
       );
     },
   },
   {
     header: "Status",
     accessorKey: "status",
-    cell: ({ getValue }: any) => {
-      const status = getValue();
-      return (
-        <span
-          className={cn(
-            "px-2 py-0.5 rounded-[9999px] text-[10px] font-bold uppercase",
-            status === "Active"
-              ? "bg-success/20 text-success"
-              : "bg-muted text-muted-foreground",
-          )}
-        >
-          {status}
-        </span>
-      );
-    },
+    cell: ({ row }) => (
+      <Badge
+        variant={row.original.status === "Active" ? "success" : "secondary"}
+      >
+        {row.original.status}
+      </Badge>
+    ),
   },
 ];
 
@@ -57,19 +50,19 @@ const data = [
   { id: "4", name: "Project D", progress: 100, status: "Active" },
 ];
 
-const App: React.FC = () => (
-  <div className="w-full">
-    <p className="mb-2 text-sm text-muted-foreground">
+const App = () => (
+  <Stack gap="sm" fullWidth>
+    <Typography.Text as="p" size="sm" color="muted">
       DataTable with custom cell renderers for data visualization, plus
       reordering and resizing.
-    </p>
+    </Typography.Text>
     <DataTable
       columns={columns}
       data={data}
       enableColumnReordering
       enableColumnResizing
     />
-  </div>
+  </Stack>
 );
 
 export default App;

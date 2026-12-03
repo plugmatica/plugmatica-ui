@@ -50,7 +50,17 @@ describe("Toast Component", () => {
     expect(screen.getByText("Undo")).toBeInTheDocument();
   });
   it("preserves semantic variant and optional close state", () => {
-    render(<ToastProvider><Toast title="Critical" variant="destructive" closeButton={false} open={true} /><ToastViewport /></ToastProvider>);
+    render(
+      <ToastProvider>
+        <Toast
+          title="Critical"
+          variant="destructive"
+          closeButton={false}
+          open={true}
+        />
+        <ToastViewport />
+      </ToastProvider>,
+    );
     const root = screen.getByText("Critical").closest("[data-slot=toast]");
     expect(root).toHaveAttribute("data-variant", "destructive");
     expect(root).toHaveAttribute("data-has-close", "false");
@@ -58,19 +68,39 @@ describe("Toast Component", () => {
   });
 
   it("keeps the primary message and detailed content in separate layout rows", () => {
-    render(<ToastProvider><Toast title="Saved" description="Details" icon={<span data-testid="notice-icon" />} actions={<button>Review</button>} open={true}><span>Extra context</span></Toast><ToastViewport /></ToastProvider>);
+    render(
+      <ToastProvider>
+        <Toast
+          title="Saved"
+          description="Details"
+          icon={<span data-testid="notice-icon" />}
+          actions={<button>Review</button>}
+          open={true}
+        >
+          <span>Extra context</span>
+        </Toast>
+        <ToastViewport />
+      </ToastProvider>,
+    );
     const title = screen.getByText("Saved");
     const root = title.closest("[data-slot=toast]");
     expect(root).toHaveAttribute("data-has-details", "true");
     expect(title.closest(".pm-toast-primary")).not.toBeNull();
     const details = screen.getByText("Details").closest(".pm-toast-details");
     expect(details).toContainElement(screen.getByText("Extra context"));
-    expect(details).toContainElement(screen.getByRole("button", { name: "Review" }));
+    expect(details).toContainElement(
+      screen.getByRole("button", { name: "Review" }),
+    );
     expect(root?.querySelector(".pm-toast-close")).not.toBeNull();
   });
 
   it("uses the description as the primary row without an empty details row", () => {
-    render(<ToastProvider><Toast description="Saved" closeButton={false} open={true} /><ToastViewport /></ToastProvider>);
+    render(
+      <ToastProvider>
+        <Toast description="Saved" closeButton={false} open={true} />
+        <ToastViewport />
+      </ToastProvider>,
+    );
     const message = screen.getByText("Saved");
     const root = message.closest("[data-slot=toast]");
     expect(root).toHaveAttribute("data-has-details", "false");
@@ -82,14 +112,26 @@ describe("Toast Component", () => {
   it("high-level provider creates, exposes and dismisses notifications", async () => {
     function Controls() {
       const { toast, dismiss, toasts } = useToast();
-      return <>
-        <button onClick={() => toast({ id: "notice-a", title: "Saved", duration: 0 })}>Notify</button>
-        <button onClick={() => dismiss("notice-a")}>Dismiss</button>
-        <span data-testid="count">{toasts.length}</span>
-      </>;
+      return (
+        <>
+          <button
+            onClick={() =>
+              toast({ id: "notice-a", title: "Saved", duration: 0 })
+            }
+          >
+            Notify
+          </button>
+          <button onClick={() => dismiss("notice-a")}>Dismiss</button>
+          <span data-testid="count">{toasts.length}</span>
+        </>
+      );
     }
     const user = userEvent.setup();
-    render(<AppToastProvider><Controls /></AppToastProvider>);
+    render(
+      <AppToastProvider>
+        <Controls />
+      </AppToastProvider>,
+    );
     expect(screen.getByTestId("count")).toHaveTextContent("0");
     await user.click(screen.getByRole("button", { name: "Notify" }));
     expect(screen.getByText("Saved")).toBeInTheDocument();

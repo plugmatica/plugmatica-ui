@@ -58,3 +58,7 @@ See the Nav Menu component guide for a host integration example.
 - Responsive ellipses are buttons that open omitted ancestors using the UI Kit DropdownMenu keyboard interactions. Press Enter/Space to open, arrows to move and Escape to close; users can tab to the next control after closing.
 - An item with `isEllipsis: true` is a static omitted-level marker, not a button; it has an accessible collapsed-level label.
 - If the last item has an `href` and must represent the current page, explicitly set `isCurrent: true` so that it renders as non-linked text with `aria-current="page"`.
+
+The responsive examples constrain the path with the public `Stack.width` prop and render separators with Icon. They require no manual Breadcrumb width or icon CSS overrides.
+
+The current page is emphasized with semibold foreground text through `aria-current="page"`; non-current text-only ancestors remain muted. The path uses the same icon alignment and truncation rules.

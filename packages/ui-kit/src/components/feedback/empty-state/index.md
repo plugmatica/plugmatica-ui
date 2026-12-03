@@ -26,12 +26,12 @@ Button and forwards execution to a single `onAction`. No default action is added
 
 ```tsx
 import * as React from "react";
-import { EmptyState } from "@plugmatica/ui-kit";
+import { EmptyState, Stack, Typography } from "@plugmatica/ui-kit";
 
 export function CustomersEmptyState() {
   const [selection, setSelection] = React.useState("No action selected");
   return (
-    <>
+    <Stack gap="md">
       <EmptyState
         title="No customers"
         actions={[
@@ -43,14 +43,14 @@ export function CustomersEmptyState() {
           setSelection(`Demo action selected: ${action.key}`)
         }
       />
-      <p role="status">{selection}</p>
-    </>
+      <Typography.Text as="p" role="status">{selection}</Typography.Text>
+    </Stack>
   );
 }
 ```
 
 Array order controls both visual and keyboard order, including on narrow
-screens. Changing an action's position or label does not change its key.
+screens. Long action labels wrap within the surface without clipping or changing the normal Button size preset. Changing an action's position or label does not change its key.
 A hidden action does not render, but its key must still be unique. There is no
 `preset`, `primary`, or `additional` ordering category.
 

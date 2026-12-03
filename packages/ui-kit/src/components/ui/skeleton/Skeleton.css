@@ -2,6 +2,10 @@
   .pm-skeleton,
   [data-slot="skeleton"] {
     position: relative;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    width: 100%;
+    height: var(--pm-skeleton-text-height);
     overflow: hidden;
     border-radius: var(--pm-skeleton-radius);
     background-color: var(--pm-skeleton-bg);

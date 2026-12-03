@@ -40,7 +40,6 @@
 
   .pm-command-input-icon {
     @apply h-4 w-4 shrink-0 opacity-50;
-    margin-inline-end: var(--pm-space-2);
   }
 
   .pm-command-input {
@@ -110,52 +109,82 @@
     color: hsl(var(--pm-command-group-heading-fg));
   }
 
+  /* Command rows have their own content geometry; they are not action buttons. */
   .pm-command-item {
-    @apply relative flex cursor-default select-none items-center outline-none data-[disabled=true]:pointer-events-none;
-    min-width: 0;
-    padding: 0;
+    display: flex;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--pm-control-height-md);
+    align-items: center;
+    gap: var(--pm-space-2);
+    padding: var(--pm-space-2) var(--pm-control-padding-x-md);
     border-radius: var(--pm-command-item-radius);
+    color: hsl(var(--pm-command-fg));
+    font-family: var(--pm-font-sans);
+    font-size: var(--pm-text-sm);
+    font-weight: var(--pm-font-weight-normal);
+    line-height: var(--pm-leading-base);
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+  }
+
+  .pm-command-item[data-color="secondary"] {
+    color: hsl(var(--pm-secondary-foreground));
+  }
+  .pm-command-item[data-color="primary"] {
+    color: hsl(var(--pm-primary-text));
+  }
+  .pm-command-item[data-color="destructive"] {
+    color: hsl(var(--pm-destructive-text));
+  }
+  .pm-command-item[data-color="success"] {
+    color: hsl(var(--pm-success-text));
+  }
+  .pm-command-item[data-color="warning"] {
+    color: hsl(var(--pm-warning-text));
+  }
+  .pm-command-item[data-color="info"] {
+    color: hsl(var(--pm-info-text));
   }
 
   .pm-command-item[data-disabled="true"] {
     opacity: var(--pm-command-item-disabled-opacity);
+    cursor: not-allowed;
   }
 
-  /* cmdk `asChild` puts both classes on the same ButtonPrimitive element.
-     Keep the descendant form for older composed consumers, but style the
-     real asChild DOM as well (including keyboard selection and hover). */
-  .pm-command-item.pm-command-item-btn,
-  .pm-command-item .pm-command-item-btn {
-    @apply bg-transparent;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  /*
-     Selection Highlight Strategy:
-     Reflects the button's intended color when active.
-     We leverage the Button's own internal --btn-accent logic which defaults to Primary.
-  */
-
-  .pm-command-item.pm-command-item-btn:hover,
-  .pm-command-item:hover .pm-command-item-btn,
+  .pm-command-item:not([data-disabled="true"]):hover,
   .pm-command[data-interaction-mode="keyboard"]
-    .pm-command-item.pm-command-item-btn[data-selected="true"],
-  .pm-command[data-interaction-mode="keyboard"]
-    .pm-command-item[data-selected="true"]
-    .pm-command-item-btn {
-    background-color: hsl(var(--btn-accent) / 0.1);
-    /* Accent is a pale surface for secondary buttons. Use their semantic
-       foreground color rather than putting pale text on a pale highlight. */
-    color: hsl(var(--btn-main));
+    .pm-command-item:not([data-disabled="true"])[data-selected="true"] {
+    background-color: hsl(var(--pm-surface-hover));
   }
 
-  .pm-command-item.pm-command-item-btn .pm-btn-label,
-  .pm-command-item .pm-command-item-btn .pm-btn-label {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .pm-command-item:focus-visible {
+    box-shadow: inset var(--pm-control-focus-ring);
+  }
+
+  .pm-command-item-leading,
+  .pm-command-item-trailing {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+  }
+
+  .pm-command-item-leading > svg {
+    inline-size: var(--pm-control-icon-size);
+    block-size: var(--pm-control-icon-size);
+  }
+
+  .pm-command-item-trailing {
+    margin-inline-start: auto;
+  }
+
+  .pm-command-item-label {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .pm-command-separator {
@@ -177,7 +206,8 @@
     @apply mt-auto flex items-center border-t text-muted-foreground;
     flex-wrap: wrap;
     gap: var(--pm-command-footer-gap);
-    padding: var(--pm-command-footer-padding-y) var(--pm-command-footer-padding-x);
+    padding: var(--pm-command-footer-padding-y)
+      var(--pm-command-footer-padding-x);
     font-size: var(--pm-command-footer-font-size);
     line-height: var(--pm-command-footer-line-height);
     border-color: hsl(var(--pm-command-border));

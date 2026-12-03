@@ -45,3 +45,5 @@ The `variant` options are `neutral` (default), `info`, `success`, `warning` and 
 - The close button has a translated accessible name. Keyboard users can activate it with Enter or Space; the consumer controls dismissal and focus restoration if the surrounding workflow requires it.
 - If actions expand an associated details region, connect the trigger with `aria-controls` and keep `aria-expanded` synchronized with local state.
 - Test long content, localized text and both full and components-only CSS entrypoints inside real host layouts.
+
+Long action labels in direct Buttons or a public Stack wrap within the available notice width while retaining their Button size and density.

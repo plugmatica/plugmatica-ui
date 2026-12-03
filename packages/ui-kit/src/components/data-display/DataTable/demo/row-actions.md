@@ -1,1 +1,1 @@
-Both inline and menu presentations execute actual local action callbacks. Open an action to see feedback below the tables. No persistence or backend request occurs.
+Both inline and menu presentations execute actual local action callbacks. The inline table keeps two priority actions visible and moves the remaining visible actions into its overflow menu. Compare the order, per-row visibility, and disabled Delete action for active customers. Open an action to see feedback below the tables. No persistence or backend request occurs.

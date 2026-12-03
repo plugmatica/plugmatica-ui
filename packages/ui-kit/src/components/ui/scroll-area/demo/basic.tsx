@@ -1,20 +1,37 @@
-import { ScrollArea } from "@plugmatica/ui-kit";
+import {
+  Card,
+  ScrollArea,
+  Separator,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
-const App: React.FC = () => {
+export default function BasicScrollAreaDemo() {
   return (
-    <ScrollArea className="h-48 w-64 rounded-md border border-border">
-      <div className="p-4">
-        <h4 className="mb-4 text-sm font-medium leading-none">Tags</h4>
-        {Array.from({ length: 50 }).map((_, i, a) => (
-          <React.Fragment key={i}>
-            <div className="text-sm">v1.2.0-beta.{a.length - i}</div>
-            {i !== a.length - 1 && <hr className="my-2 border-border" />}
-          </React.Fragment>
-        ))}
-      </div>
-    </ScrollArea>
+    <Stack align="start">
+      <Card variant="outline" title="Tags" density="compact">
+        <ScrollArea
+          width={256}
+          height={192}
+          viewportProps={{
+            tabIndex: 0,
+            role: "region",
+            "aria-label": "Version tags",
+          }}
+        >
+          <Stack gap="sm">
+            {Array.from({ length: 50 }, (_, index) => (
+              <React.Fragment key={index}>
+                <Typography.Text size="sm">
+                  v1.2.0-beta.{50 - index}
+                </Typography.Text>
+                {index !== 49 && <Separator decorative />}
+              </React.Fragment>
+            ))}
+          </Stack>
+        </ScrollArea>
+      </Card>
+    </Stack>
   );
-};
-
-export default App;
+}

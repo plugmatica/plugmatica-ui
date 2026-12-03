@@ -7,21 +7,21 @@ SDK checkout or plugin compiler is needed for standalone UI development.
 
 ## Packages
 
-| Package | Purpose |
-| --- | --- |
-| [`@plugmatica/semantic-contracts`](packages/semantic-contracts/README.md) | Framework-independent extension identities and shared semantic contracts. |
-| [`@plugmatica/i18n`](packages/i18n/README.md) | ICU messages, locale resolution, catalogues and React bindings. |
-| [`@plugmatica/ui-kit`](packages/ui-kit/README.md) | Accessible controls, forms, tables, overlays, layouts and theme tokens. |
-| [`@plugmatica/data-viz`](packages/data-viz/README.md) | Metrics, sparklines and semantic charts with a lazy internal ECharts renderer. |
-| [`@plugmatica/graph`](packages/graph/README.md) | Reusable graph canvas, node and edge components with React Flow as a shared peer. |
+| Package                                                                   | Purpose                                                                           |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [`@plugmatica/semantic-contracts`](packages/semantic-contracts/README.md) | Framework-independent extension identities and shared semantic contracts.         |
+| [`@plugmatica/i18n`](packages/i18n/README.md)                             | ICU messages, locale resolution, catalogues and React bindings.                   |
+| [`@plugmatica/ui-kit`](packages/ui-kit/README.md)                         | Accessible controls, forms, tables, overlays, layouts and theme tokens.           |
+| [`@plugmatica/data-viz`](packages/data-viz/README.md)                     | Metrics, sparklines and semantic charts with a lazy internal ECharts renderer.    |
+| [`@plugmatica/graph`](packages/graph/README.md)                           | Reusable graph canvas, node and edge components with React Flow as a shared peer. |
 
-All five packages target the coordinated `0.1.1` release on the npm `beta`
+All five packages target the coordinated `0.1.2` release on the npm `beta`
 channel. Package versions are independent of the Plugmatica platform version.
 See npm for published availability; a target version is not evidence of
 publication. For a reproducible application, pin the selected exact versions
-and commit its dependency lockfile. UI Kit `0.1.1` requires i18n `^0.1.1` for
-its new Tabs navigation labels. See [the changelog](CHANGELOG.md#011--beta) for
-Stack alignment and fixed Sidebar migration notes.
+and commit its dependency lockfile. UI Kit retains its i18n `^0.1.1` peer range.
+See [the changelog](CHANGELOG.md#012--beta) for the standalone styling and
+component migration notes, including the restored column Stack default.
 
 ## Quick start
 
@@ -81,19 +81,21 @@ and generates its TypeScript projection during the build.
 Use the commands appropriate to the change, rather than running the entire
 release process on every edit:
 
-| Command (workspace root) | Purpose |
-| --- | --- |
-| `pnpm storybook` | Interactive component development. |
-| `pnpm test` / `pnpm typecheck` | Native package tests / TypeScript checks. Build dependencies first in a fresh checkout. |
-| `pnpm build` | Build all five packages in dependency order. |
-| `pnpm verify:source` | Source metadata, tooling regressions, protocol generation/check and component documentation. |
-| `pnpm verify` | Full installed package verification, including the source lane and build. |
-| `pnpm storybook:verify` | Workshop identity, static build and installed workshop checks. |
-| `pnpm security:check` | Production dependency advisory and licence policy checks. |
-| `pnpm verify:geometry` | Local Chromium geometry acceptance after building the packages. Required on the release revision. |
-| `pnpm release:check` | Full package/workshop, committed protocol integrity, security and packed consumer verification (no publication). |
-| `pnpm acceptance:ui:packed` | Release-only isolated test of all five npm archives after building them. |
-| `pnpm acceptance:ui:standalone` | Post-publication installation and verification of exact npm versions. |
+| Command (workspace root)        | Purpose                                                                                                          |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `pnpm storybook`                | Interactive component development.                                                                               |
+| `pnpm test` / `pnpm typecheck`  | Native package tests / TypeScript checks. Build dependencies first in a fresh checkout.                          |
+| `pnpm build`                    | Build all five packages in dependency order.                                                                     |
+| `pnpm verify:source`            | Source metadata, tooling regressions, protocol generation/check and component documentation.                     |
+| `pnpm verify`                   | Full installed package verification, including the source lane and build.                                        |
+| `pnpm storybook:verify`         | Workshop identity, static build and installed workshop checks.                                                   |
+| `pnpm security:check`           | Production dependency advisory and licence policy checks.                                                        |
+| `pnpm verify:css-isolation`     | Installed compiler probes for owner-only utility discovery and both public CSS contracts (included in `verify`). |
+| `pnpm verify:geometry`          | Local Chromium geometry acceptance after building the packages. Required on the release revision.                |
+| `pnpm release:check`            | Full package/workshop, committed protocol integrity, security and packed consumer verification (no publication). |
+| `pnpm acceptance:ui:packed`     | Isolated installation, tests and full catalogue builds from all five npm archives.                               |
+| `pnpm acceptance:ui:catalogue`  | Packed acceptance plus local Chromium mounts of every canonical demo in both CSS modes and themes.               |
+| `pnpm acceptance:ui:standalone` | Post-publication installation and verification of exact npm versions.                                            |
 
 For an uninstalled checkout, `node --run verify:source` runs the source lane
 using Node and npm (including dry-run and synthetic offline tarball tests).
@@ -148,19 +150,40 @@ Edit a component or demo for hot reload. Add the demo to its co-located
 catalogue with `pnpm storybook:catalogue` when changing metadata; restart the
 workshop if the index needs refreshing. Generated wrappers and CSS must not be
 edited or committed. Run `pnpm storybook:verify` to check the native workshop
-integration, typecheck and static build. The full workshop command prepares the
-source catalogue and CSS once.
+integration, typecheck and static build. The workshop compiles the real
+component-only public entrypoint by default, without Tailwind preflight or
+extra utility sources. The preview owns only its application shell typography
+and background; examples must not override component presentation. To compare
+the full stylesheet (including preflight), run:
+
+```bash
+UI_STORYBOOK_CSS=styles pnpm storybook
+```
+
+Use the same environment variable with `pnpm storybook:verify` to check that
+mode. Restart Storybook when switching modes. Its package aliases remain live
+source for HMR; the independent packed consumer checks the actual archives.
+Both published stylesheets generate utilities only from owner implementation
+files. Consumer applications may use their own styling system, but must not
+rely on accidental Tailwind classes from our demos or documentation.
 
 ### Public package verification
 
-Before publication, run both `pnpm release:check` and `pnpm verify:geometry`
-locally on the exact release revision. Geometry remains separate from hosted
-CI until the browser environment is qualified. `pnpm release:check` runs the
+Before publication, run `pnpm release:check`, `pnpm verify:geometry` and
+`pnpm acceptance:ui:catalogue` locally on the exact release revision. The two
+browser checks remain separate from hosted CI until its browser environment
+is qualified. `pnpm release:check` runs the
 complete package and workshop gates, committed protocol integrity and
 projection checks, production security checks, and `pnpm acceptance:ui:packed`. The last step uses npm to pack the
 already built five packages, verifies the publication inventory and archive
 integrity, and installs only those exact UI archives in an unrelated temporary
-React app. No SDK checkout, SDK repository access or SDK npm package is needed.
+React app. In packed mode the consumer additionally copies only the canonical
+example files and their designated host fixture, checks their public types and
+builds the catalogue in two independent stylesheet modes. The local catalogue
+browser command mounts each demo in both modes and light/dark themes, records
+real render errors and waits for chart canvases. It is a mounted smoke check,
+not exhaustive interaction or visual acceptance. No SDK checkout, SDK repository
+access or SDK npm package is needed.
 Maintainers separately review the canonical source and reproduce the artifacts
 when establishing or changing the protocol pin; local checksums alone do not
 prove SDK origin. The consumer and default package archives are temporary and are
@@ -177,7 +200,7 @@ acceptance additionally verifies npm signatures/available provenance attestation
 The controlled GitHub workflow publishes the tested archives in dependency
 order, then compares registry metadata and installed integrity to the candidate
 in one separate acceptance job. Only acceptance waits for registry propagation.
-See [RELEASING.md](RELEASING.md) for the release contract and verification
+See [RELEASING.md](RELEASING.md) for local candidate handoff, the release contract and verification
 requirements. Neither acceptance mode is a normal build prerequisite.
 
 The test suites do not certify physical pointer behaviour, pixel rendering,

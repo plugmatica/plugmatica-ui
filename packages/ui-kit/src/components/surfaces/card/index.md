@@ -16,7 +16,7 @@ Cards provide a structured way to present information, often including a header,
 
 ### API model
 
-Card is prop-based first. Use `title`, `description`, `actions`, and `footer` for the standard structure. Use `density` for compact plugin panels or roomier feature panels, and `dividers` when header/footer regions need stronger separation. When embedded content needs to own its spacing (tables, charts, popover panels), set `contentInset="none"` and use `contentClassName` for body-specific layout without changing the card chrome.
+Card is prop-based first. Use `title`, `description`, `actions`, and `footer` for the standard structure. Use `density` for compact plugin panels or roomier feature panels, and `dividers` when header/footer regions need stronger separation. When embedded content needs to own its spacing (tables, charts, popover panels), set `contentInset="none"` and compose `Grid`, `Stack` or another content component inside Card without changing the card chrome. `contentClassName` remains an advanced consumer escape hatch, not a requirement for ordinary examples. Empty extension regions reserve no horizontal gutter; each Card owns only its own row dividers, including when nested inside another Card.
 
 ### Theming contract
 

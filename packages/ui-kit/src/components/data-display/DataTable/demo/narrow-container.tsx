@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, DataTable } from "@plugmatica/ui-kit";
 
 const rows = [
   {
@@ -16,13 +16,13 @@ const columns = [
 
 export default function DataTableNarrowContainerDemo() {
   return (
-    <div className="max-w-sm rounded-md border p-2">
+    <Stack gap="sm" padding="sm" width={384}>
       <DataTable
         data={rows}
         columns={columns}
         getRowId={(row) => row.id}
         hidePagination
       />
-    </div>
+    </Stack>
   );
 }

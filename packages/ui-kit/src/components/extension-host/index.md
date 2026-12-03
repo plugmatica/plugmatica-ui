@@ -17,8 +17,7 @@ Use these components inside a host-owned extension surface when injecting forms,
 
 ### Example
 
-The preview below is a **local simulation**, not a running plugin or persistent backend. Its ordinary `Button` and `Input` imports come from `@plugmatica/ui-kit`; host primitives come from `@plugmatica/ui-kit/host`.
-
+The preview below is a **local simulation**, not a running plugin or persistent backend. Its ordinary `Button` and `Input` imports come from `@plugmatica/ui-kit`; host primitives come from `@plugmatica/ui-kit/host`. Use the public Stack and Typography for local content, set required on the actual control, and let the host action strip wrap long action labels. The slot owns spacing between its heading and content.
 
 {{ src: "extension-host/demo/field-host" title: "Accessible extension field and host actions" description: "Associate a label with its input, preview local values, and toggle an explicitly simulated loading state." }}
 

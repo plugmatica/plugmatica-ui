@@ -1,9 +1,9 @@
-import { Badge } from "@plugmatica/ui-kit";
+import { Badge, Stack, Typography } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const App: React.FC = () => (
-  <>
-    <div className="flex flex-wrap items-center gap-3">
+  <Stack gap="lg">
+    <Stack direction="row" wrap align="center" gap="md">
       <Badge>Default</Badge>
       <Badge variant="secondary">Secondary</Badge>
       <Badge variant="success">Success</Badge>
@@ -11,21 +11,25 @@ const App: React.FC = () => (
       <Badge variant="info">Info</Badge>
       <Badge variant="destructive">Destructive</Badge>
       <Badge variant="outline">Outline</Badge>
-    </div>
+    </Stack>
 
-    <div className="flex flex-wrap items-center gap-3 mt-4">
+    <Stack direction="row" wrap align="center" gap="md">
       <Badge size="sm">Small</Badge>
       <Badge size="md">Medium</Badge>
       <Badge size="lg">Large</Badge>
-    </div>
+    </Stack>
 
-    <div className="flex flex-wrap items-center gap-3 mt-4">
-      <span className="text-sm text-muted-foreground">Single-digit count:</span>
+    <Stack direction="row" wrap align="center" gap="md">
+      <Typography.Text size="sm" color="muted">
+        Single-digit count:
+      </Typography.Text>
       <Badge variant="destructive">3</Badge>
-      <span className="text-sm text-muted-foreground">Multi-digit count:</span>
+      <Typography.Text size="sm" color="muted">
+        Multi-digit count:
+      </Typography.Text>
       <Badge variant="destructive">12</Badge>
-    </div>
-  </>
+    </Stack>
+  </Stack>
 );
 
 export default App;

@@ -30,7 +30,12 @@ export type StackAlign = "start" | "center" | "end" | "stretch" | "baseline";
  * @public
  */
 export type StackJustify =
-  "start" | "center" | "end" | "between" | "around" | "evenly";
+  | "start"
+  | "center"
+  | "end"
+  | "between"
+  | "around"
+  | "evenly";
 
 /**
  * Props for {@link Stack}.
@@ -63,10 +68,10 @@ export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
   gap?: StackGap;
 
   /**
-   * Cross-axis alignment. Both directions default to start, so children keep
-   * their own width or height. Use "stretch" to fill the cross axis.
+   * Cross-axis alignment. Columns stretch by default; rows start-align.
+   * Set "start" on a column to keep children content-sized.
    *
-   * @defaultValue "start"
+   * @defaultValue direction === "column" ? "stretch" : "start"
    */
   align?: StackAlign;
 
@@ -86,6 +91,10 @@ export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
 
   /** Fill available inline space without a plugin-owned width rule. */
   fullWidth?: boolean;
+  /** Set an explicit responsive width (numbers are CSS pixels); capped by available space. */
+  width?: React.CSSProperties["width"];
+  /** Set an explicit block height (numbers are CSS pixels) for bounded layouts. */
+  height?: React.CSSProperties["height"];
   /** Grow into remaining flex space and allow content to shrink. */
   grow?: boolean;
   /** Allow long content to shrink below its intrinsic inline size. */
@@ -116,10 +125,13 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
     {
       direction = "column",
       gap = "md",
-      align = "start",
+      align,
       justify = "start",
       wrap = false,
       fullWidth = false,
+      width,
+      height,
+      style,
       grow = false,
       shrink = false,
       padding,
@@ -136,7 +148,7 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
         ref={ref}
         data-direction={direction}
         data-gap={gap}
-        data-align={align}
+        data-align={align ?? (direction === "column" ? "stretch" : "start")}
         data-justify={justify}
         data-wrap={wrap ? "wrap" : "nowrap"}
         data-full-width={fullWidth ? "" : undefined}
@@ -146,6 +158,9 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
         data-padding-block={paddingBlock}
         data-indent={indent}
         className={cn("pm-stack", className)}
+        style={
+          width == null && height == null ? style : { width, height, ...style }
+        }
         {...props}
       >
         {children}

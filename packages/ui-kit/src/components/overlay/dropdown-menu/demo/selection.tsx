@@ -1,8 +1,16 @@
 import * as React from "react";
 import {
-  Button, DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent,
-  DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem,
-  DropdownMenuSeparator, DropdownMenuTrigger, Stack, Typography,
+  Button,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
 
 export default function DropdownMenuSelectionDemo() {
@@ -24,13 +32,18 @@ export default function DropdownMenuSelectionDemo() {
           <DropdownMenuSeparator />
           <DropdownMenuLabel>Density</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={density} onValueChange={setDensity}>
-            <DropdownMenuRadioItem value="compact">Compact</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="comfortable">Comfortable</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="compact">
+              Compact
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="comfortable">
+              Comfortable
+            </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
       <Typography.Text color="muted" role="status">
-        {showArchived ? "Including" : "Excluding"} archived samples · {density} view selected
+        {showArchived ? "Including" : "Excluding"} archived samples · {density}{" "}
+        view selected
       </Typography.Text>
     </Stack>
   );

@@ -1,8 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 
 @import "./animations.css";
 /* Tailwind v4 theme aliases for utility names like bg-card, ring-ring, etc. */
 @import "./theme.aliases.css";
 
-/* Tell Tailwind v4 where to scan for class names in your source */
-@source "../../**/*.{ts,tsx}";
+/* Reference only: @apply resolves utilities without discovering source files. */

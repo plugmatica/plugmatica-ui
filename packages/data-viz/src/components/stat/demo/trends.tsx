@@ -1,14 +1,9 @@
+import { Grid } from "@plugmatica/ui-kit";
 import { Stat } from "@plugmatica/data-viz";
 
 export default function StatTrendsDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid layout="auto-fit" minItemWidth={220} gap="lg">
       <Stat
         label="Orders"
         value={18420}
@@ -69,6 +64,6 @@ export default function StatTrendsDemo() {
         variant="panel"
         tone="success"
       />
-    </div>
+    </Grid>
   );
 }

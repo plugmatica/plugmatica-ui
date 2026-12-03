@@ -1,4 +1,9 @@
-import { DataTable, type DataTableRowAction } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  DataTable,
+  type DataTableRowAction,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 type Customer = { id: string; name: string; locked: boolean };
@@ -12,7 +17,9 @@ const columns = [
 ];
 
 export default function DeclarativeRowActionsDemo() {
-  const [message, setMessage] = React.useState("Choose an action to preview its local result.");
+  const [message, setMessage] = React.useState(
+    "Choose an action to preview its local result.",
+  );
   const [busy, setBusy] = React.useState(false);
   const actions: DataTableRowAction<Customer>[] = [
     {
@@ -36,11 +43,12 @@ export default function DeclarativeRowActionsDemo() {
     },
   ];
   return (
-    <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">
-        Declarative presets provide translated labels and icons. Edit is disabled
-        for a locked customer; async actions prevent duplicate submissions.
-      </p>
+    <Stack gap="sm">
+      <Typography.Text as="p" size="sm" color="muted">
+        Declarative presets provide translated labels and icons. Edit is
+        disabled for a locked customer; async actions prevent duplicate
+        submissions.
+      </Typography.Text>
       <DataTable
         columns={columns}
         data={customers}
@@ -49,7 +57,9 @@ export default function DeclarativeRowActionsDemo() {
         rowActionsMode="menu"
         hidePagination
       />
-      <p role="status" className="text-sm text-muted-foreground">{message}</p>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {message}
+      </Typography.Text>
+    </Stack>
   );
 }

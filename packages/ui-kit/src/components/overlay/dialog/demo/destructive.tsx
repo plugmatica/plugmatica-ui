@@ -12,7 +12,11 @@ export default function DestructiveDialogDemo() {
         onOpenChange={setOpen}
         title="Delete sample account?"
         description="This action cannot be undone in a real application."
-        trigger={<Button color="destructive" disabled={deleted}>Delete sample account</Button>}
+        trigger={
+          <Button color="destructive" disabled={deleted}>
+            Delete sample account
+          </Button>
+        }
         actions={[{ key: "cancel" }, { key: "delete" }]}
         onAction={({ key }) => {
           if (key === "delete") {
@@ -22,7 +26,8 @@ export default function DestructiveDialogDemo() {
         }}
       >
         <Typography.Text color="muted">
-          Confirming changes only this demo's local state. No account or service is touched.
+          Confirming changes only this demo's local state. No account or service
+          is touched.
         </Typography.Text>
       </Dialog>
       <Typography.Text role="status" color="muted">

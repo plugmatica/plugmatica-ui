@@ -92,7 +92,8 @@ export interface NavMenuItemData {
 
 /** Root nav container. @public */
 export interface NavMenuProps
-  extends React.HTMLAttributes<HTMLUListElement>, SemanticExtensionProps {
+  extends React.HTMLAttributes<HTMLUListElement>,
+    SemanticExtensionProps {
   /** Props-first navigation tree. Items may contain recursive `children`. */
   items?: NavMenuItemData[];
   /** Navigation items rendered in the footer area below the primary menu. */
@@ -446,10 +447,8 @@ function NavMenuDataItemView({
 }
 
 /** Props for {@link NavMenuItem}. @public */
-export interface NavMenuItemProps extends Omit<
-  React.LiHTMLAttributes<HTMLLIElement>,
-  "onClick"
-> {
+export interface NavMenuItemProps
+  extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "onClick"> {
   /** Icon rendered before the navigation item label. Label-only items fall back to initials in icon display. */
   icon?: React.ReactNode;
   /** Primary visible label for the navigation item. */
@@ -586,7 +585,8 @@ export function NavMenuItem({
       (target && target !== "_self") ||
       (download !== undefined && download !== false) ||
       typeof window === "undefined"
-    ) return;
+    )
+      return;
 
     const clientPath = clientNavigationPath(href, window.location.href);
     if (!clientPath) return;

@@ -1,4 +1,10 @@
-import { Button, Dialog, Stack, Typography, type DialogSize } from "@plugmatica/ui-kit";
+import {
+  Button,
+  Dialog,
+  Stack,
+  Typography,
+  type DialogSize,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 function SizeExample({ size }: { size: DialogSize }) {
@@ -24,10 +30,15 @@ function SizeExample({ size }: { size: DialogSize }) {
         }}
       >
         <Typography.Text color="muted">
-          Choose the size for a blocking decision. Persistent editing belongs in Sheet.
+          Choose the size for a blocking decision. Persistent editing belongs in
+          Sheet.
         </Typography.Text>
       </Dialog>
-      {lastAction && <Typography.Text role="status" color="muted">{lastAction}</Typography.Text>}
+      {lastAction && (
+        <Typography.Text role="status" color="muted">
+          {lastAction}
+        </Typography.Text>
+      )}
     </Stack>
   );
 }

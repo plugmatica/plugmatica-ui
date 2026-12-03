@@ -26,14 +26,10 @@
 
   .pm-pagination {
     max-width: 100%;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    padding-block: var(--pm-space-1);
   }
 
   .pm-pagination-content {
-    min-width: max-content;
-    margin-inline: auto;
+    overscroll-behavior-inline: contain;
   }
 
   .pm-toolbar {

@@ -29,9 +29,11 @@ Use `Typography.Text` to keep typography consistent with Plugmatica's theme and 
 - `as="label"` supports `htmlFor` when labelling a native form control. Avoid using colour/weight alone in place of an associated label.
 - `size`: `xs`, `sm`, `md` (default), `lg`, `xl`, `2xl`. `weight`: `regular` (default), `medium`, `semibold`, `bold`. `leading`: `none`, `tight`, `base` (default), `relaxed`.
 - `color`: `default`, `muted`, `subtle`, `primary`, `success`, `warning`, `danger`, `inherit`. `subtle` uses the muted foreground at a configurable alpha; check contrast for small or critical text on your actual surface.
-- `nowrap` prevents wrapping but **does not add an ellipsis**. `truncate` adds block display, hidden overflow and ellipsis, so place it inside a width-constrained parent. Keep the full value available through surrounding context, `title`, or another accessible pattern.
+- Ordinary text wraps long, unbroken identifiers when needed to fit its container, without a `break-all` class. `nowrap` prevents wrapping but **does not add an ellipsis**. `truncate` adds block display, hidden overflow and ellipsis, so place it inside a width-constrained parent. Keep the full value available through surrounding context, `title`, or another accessible pattern.
 - Set component typography through `--pm-text-*`, `--pm-leading-*`, `--pm-font-weight-*` and the component-owned `--pm-typography-subtle-alpha` override; avoid introducing fixed font values in consumers. Both published CSS entrypoints use these tokens. Defaults are identical in light and dark.
 
 ### Accessibility
 
 `Typography.Text` is presentational unless the selected native element carries semantics. Headings follow document order, real links/buttons handle interactions, and semantic colours complement meaningful status text. Use `truncate` thoughtfully: visual ellipsis does not shorten the accessible name, but users who cannot hover may still need a way to see the full string.
+
+For text formatting, use `italic` and `underline` booleans. `align` accepts `start`, `center`, `end`, `left` or `right`; logical start/end follow the writing direction. Omitted props retain the prior appearance, and the chosen `as` element continues to supply semantic meaning.

@@ -1,5 +1,12 @@
 import * as React from "react";
-import { Breadcrumb, Button, HStack, Stack, UiNavigationProvider } from "@plugmatica/ui-kit";
+import {
+  Typography,
+  Breadcrumb,
+  Button,
+  HStack,
+  Stack,
+  UiNavigationProvider,
+} from "@plugmatica/ui-kit";
 
 const containerSizes = [
   { label: "Wide", width: 680 },
@@ -11,9 +18,13 @@ const items = [
   { label: "Home", href: "/" },
   { label: "Customer administration", href: "/customers" },
   { label: "Acme Logistics", href: "/customers/acme-logistics" },
-  { label: "Operational configuration", href: "/customers/acme-logistics/configuration" },
   {
-    label: "International Consolidated Refrigerated Logistics and Distribution Services Limited",
+    label: "Operational configuration",
+    href: "/customers/acme-logistics/configuration",
+  },
+  {
+    label:
+      "International Consolidated Refrigerated Logistics and Distribution Services Limited",
     isCurrent: true,
   },
 ];
@@ -38,16 +49,16 @@ export default function BreadcrumbResponsiveDemo() {
           </Button>
         ))}
       </HStack>
-      <div style={{ width, maxWidth: "100%" }}>
+      <Stack width={width} shrink>
         <UiNavigationProvider navigate={(path) => setSelectedPath(path)}>
           <Breadcrumb items={items} />
         </UiNavigationProvider>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
+      </Stack>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
         {selectedPath
           ? `Local navigation preview: ${selectedPath} (the page URL has not changed).`
           : "Change the container width, then open the ellipsis to navigate to an omitted ancestor. Navigation is simulated locally."}
-      </p>
+      </Typography.Text>
     </Stack>
   );
 }

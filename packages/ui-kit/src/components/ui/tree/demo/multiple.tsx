@@ -1,4 +1,4 @@
-import { Button, Tree } from "@plugmatica/ui-kit";
+import { Stack, Typography, Button, Tree } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const treeData = [
@@ -17,7 +17,7 @@ const treeData = [
 export default function MultipleTreeDemo() {
   const [selected, setSelected] = React.useState<string[]>(["view"]);
   return (
-    <div className="max-w-md space-y-3">
+    <Stack gap="md" width={448}>
       <Tree
         aria-label="Permission selection"
         treeData={treeData}
@@ -26,13 +26,15 @@ export default function MultipleTreeDemo() {
         selectedKeys={selected}
         onSelectedKeysChange={setSelected}
       />
-      <p role="status" className="text-sm text-muted-foreground">
-        {selected.length} enabled permissions selected: {selected.join(", ") || "none"}.
-        Billing is locked.
-      </p>
-      <Button variant="outlined" size="sm" onClick={() => setSelected([])}>
-        Clear permissions
-      </Button>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {selected.length} enabled permissions selected:{" "}
+        {selected.join(", ") || "none"}. Billing is locked.
+      </Typography.Text>
+      <Stack direction="row" wrap>
+        <Button variant="outlined" size="sm" onClick={() => setSelected([])}>
+          Clear permissions
+        </Button>
+      </Stack>
+    </Stack>
   );
 }

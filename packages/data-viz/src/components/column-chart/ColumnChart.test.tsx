@@ -18,14 +18,24 @@ afterEach(cleanup);
 describe("ColumnChart states", () => {
   it("renders a custom empty state without invoking the renderer", () => {
     const { getByRole } = render(
-      <ColumnChart {...props} data={emptyRows} emptyMessage="No records" height={260} />,
+      <ColumnChart
+        {...props}
+        data={emptyRows}
+        emptyMessage="No records"
+        height={260}
+      />,
     );
     expect(getByRole("status").textContent).toBe("No records");
   });
 
   it("gives errors precedence over loading and preserves explicit height", () => {
     const { getByRole } = render(
-      <ColumnChart {...props} loading errorMessage="Source unavailable" height={280} />,
+      <ColumnChart
+        {...props}
+        loading
+        errorMessage="Source unavailable"
+        height={280}
+      />,
     );
     const alert = getByRole("alert");
     expect(alert.textContent).toBe("Source unavailable");

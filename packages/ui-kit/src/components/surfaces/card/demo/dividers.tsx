@@ -1,20 +1,22 @@
-import { Badge, Card } from "@plugmatica/ui-kit";
+import { Badge, Card, Grid, Typography } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const App: React.FC = () => (
-  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+  <Grid layout="auto-fit" minItemWidth={240} gap="md">
     <Card
       title="Structured panel"
       description="Header and footer are visually separated."
       dividers="both"
       footer={
-        <span className="text-xs text-muted-foreground">Updated just now</span>
+        <Typography.Text size="xs" color="muted">
+          Updated just now
+        </Typography.Text>
       }
     >
-      <p className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted">
         Use dividers when a card behaves like a plugin panel with persistent
         header, content, and footer regions.
-      </p>
+      </Typography.Text>
     </Card>
 
     <Card
@@ -22,35 +24,41 @@ const App: React.FC = () => (
       description="Content reads as one grouped surface."
       dividers="none"
       footer={
-        <span className="text-xs text-muted-foreground">Optional footer</span>
+        <Typography.Text size="xs" color="muted">
+          Optional footer
+        </Typography.Text>
       }
     >
-      <p className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted">
         Disable dividers when the content should feel more editorial or less
         chrome-heavy.
-      </p>
+      </Typography.Text>
     </Card>
 
     <Card
       title="Footer-only history"
       dividers="footer"
-      footer={<span className="text-xs text-muted-foreground">3 prior changes</span>}
+      footer={
+        <Typography.Text size="xs" color="muted">
+          3 prior changes
+        </Typography.Text>
+      }
     >
-      <p className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted">
         Footer separators can be independent of the header.
-      </p>
+      </Typography.Text>
     </Card>
 
     <Card
       dividers="header"
       actions={<Badge variant="warning">Service unavailable</Badge>}
     >
-      <p className="text-sm text-muted-foreground">
+      <Typography.Text as="p" size="sm" color="muted">
         Header chrome belongs to the whole semantic row. The divider remains
         continuous even when only the right-side action region is populated.
-      </p>
+      </Typography.Text>
     </Card>
-  </div>
+  </Grid>
 );
 
 export default App;

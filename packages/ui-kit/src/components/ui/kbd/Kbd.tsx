@@ -1,7 +1,6 @@
 import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
 import { KbdProps } from "./types";
-import "./Kbd.css";
 
 /**
  * KBD component for displaying keyboard shortcuts.
@@ -16,14 +15,22 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
       size = "md",
       autoParse = true,
       separator = "+",
+      keys,
+      wrap,
       children,
       ...props
     },
     ref,
   ) => {
     const renderContent = () => {
-      if (autoParse && typeof children === "string") {
-        const parts = separator ? children.split(separator) : [children];
+      const parts =
+        keys ??
+        (autoParse && typeof children === "string"
+          ? separator
+            ? children.split(separator)
+            : [children]
+          : undefined);
+      if (parts) {
         if (parts.length === 1) return parts[0].trim();
         return parts.map((part, index) => (
           <React.Fragment key={`${part}-${index}`}>
@@ -43,6 +50,7 @@ export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
         data-slot="kbd"
         data-variant={variant}
         data-size={size}
+        data-wrap={wrap ? "true" : undefined}
         className={cn("pm-kbd", className)}
         {...props}
       >

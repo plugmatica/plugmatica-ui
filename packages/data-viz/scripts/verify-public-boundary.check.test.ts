@@ -7,7 +7,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
-test('verify public boundary contract', async () => {
+test("verify public boundary contract", async () => {
   const packageRoot = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     "..",
@@ -43,7 +43,9 @@ test('verify public boundary contract', async () => {
   ];
   for (const sideEffect of requiredSideEffects) {
     if (!pkg.sideEffects?.includes(sideEffect)) {
-      throw new Error(`Data Viz package sideEffects must retain ${sideEffect}.`);
+      throw new Error(
+        `Data Viz package sideEffects must retain ${sideEffect}.`,
+      );
     }
   }
   for (const required of ["index.js", "index.d.ts", "styles.css"]) {
@@ -64,7 +66,10 @@ test('verify public boundary contract', async () => {
     );
   }
 
-  const sourceIndex = fs.readFileSync(path.join(sourceRoot, "index.ts"), "utf8");
+  const sourceIndex = fs.readFileSync(
+    path.join(sourceRoot, "index.ts"),
+    "utf8",
+  );
   if (!/import\s+["']\.\/internal\/styles["']/.test(sourceIndex)) {
     throw new Error(
       "src/index.ts must import the shared Data Viz style bootstrap.",
@@ -78,7 +83,10 @@ test('verify public boundary contract', async () => {
       "components/combo-chart/ComboChart.tsx",
       /import\s+["']\.\.\/\.\.\/internal\/styles["']/,
     ],
-    ["components/stat/Stat.tsx", /import\s+["']\.\.\/\.\.\/internal\/styles["']/],
+    [
+      "components/stat/Stat.tsx",
+      /import\s+["']\.\.\/\.\.\/internal\/styles["']/,
+    ],
     [
       "components/sparkline/Sparkline.tsx",
       /import\s+["']\.\.\/\.\.\/internal\/styles["']/,
@@ -87,7 +95,9 @@ test('verify public boundary contract', async () => {
   for (const [file, pattern] of styledRenderingRoots) {
     const source = fs.readFileSync(path.join(sourceRoot, file), "utf8");
     if (!pattern.test(source)) {
-      throw new Error(`${file} must import the shared Data Viz style bootstrap.`);
+      throw new Error(
+        `${file} must import the shared Data Viz style bootstrap.`,
+      );
     }
   }
 
@@ -129,7 +139,10 @@ test('verify public boundary contract', async () => {
 
   const noticesPath = path.join(packageRoot, "THIRD_PARTY_NOTICES.md");
   const notices = fs.readFileSync(noticesPath, "utf8");
-  if (!/Apache ECharts/i.test(notices) || !/Apache License 2\.0/i.test(notices)) {
+  if (
+    !/Apache ECharts/i.test(notices) ||
+    !/Apache License 2\.0/i.test(notices)
+  ) {
     throw new Error(
       "THIRD_PARTY_NOTICES.md must identify Apache ECharts and Apache License 2.0.",
     );
@@ -138,12 +151,16 @@ test('verify public boundary contract', async () => {
   // ECharts is an npm dependency rather than copied source, so its own installed
   // package must carry the upstream licence material that ships with the dependency.
   const require = createRequire(import.meta.url);
-  const echartsEntry = require.resolve("echarts/core", { paths: [packageRoot] });
+  const echartsEntry = require.resolve("echarts/core", {
+    paths: [packageRoot],
+  });
   const echartsRoot = findPackageRoot(path.dirname(echartsEntry), "echarts");
   const licenceCandidates = ["LICENSE", "LICENSE.txt", "LICENSE.md"];
   if (
     !echartsRoot ||
-    !licenceCandidates.some((name) => fs.existsSync(path.join(echartsRoot, name)))
+    !licenceCandidates.some((name) =>
+      fs.existsSync(path.join(echartsRoot, name)),
+    )
   ) {
     throw new Error(
       "Resolved ECharts dependency does not contain an upstream licence file.",
@@ -180,7 +197,9 @@ test('verify public boundary contract', async () => {
       const manifest = path.join(current, "package.json");
       if (fs.existsSync(manifest)) {
         try {
-          if (JSON.parse(fs.readFileSync(manifest, "utf8")).name === packageName)
+          if (
+            JSON.parse(fs.readFileSync(manifest, "utf8")).name === packageName
+          )
             return current;
         } catch {
           // Keep walking; a malformed unrelated manifest should not hide the dependency root.
@@ -190,14 +209,18 @@ test('verify public boundary contract', async () => {
     }
     return undefined;
   }
-
 });
 
 // Publishability and npm's *publication file list* are the only release checks
 // not already owned by the public-boundary suite above. Keep these executable.
 test("Data Viz npm publication is public, complete and source-less", () => {
-  const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-  const pkg = JSON.parse(fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"));
+  const packageRoot = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    "..",
+  );
+  const pkg = JSON.parse(
+    fs.readFileSync(path.join(packageRoot, "package.json"), "utf8"),
+  );
   assert.equal(pkg.name, "@plugmatica/data-viz");
   assert.notEqual(pkg.private, true);
   assert.equal(pkg.publishConfig?.access, "public");
@@ -210,17 +233,36 @@ test("Data Viz npm publication is public, complete and source-less", () => {
 
   // This checks what npm would actually publish, rather than the directory
   // inventory or a second implementation of the declaration/notice scanner.
-  const output = execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], {
-    cwd: packageRoot, env: npmEnvironment(), encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
-  });
+  const output = execFileSync(
+    "npm",
+    ["pack", "--dry-run", "--json", "--ignore-scripts"],
+    {
+      cwd: packageRoot,
+      env: npmEnvironment(),
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
   const packed = JSON.parse(output)[0];
   assert.ok(packed?.files?.length, "npm pack returned no files");
-  const names = new Set<string>(packed.files.map((entry: { path: string }) => entry.path));
+  const names = new Set<string>(
+    packed.files.map((entry: { path: string }) => entry.path),
+  );
   for (const required of [
-    "dist/index.js", "dist/index.d.ts", "dist/styles.css",
-    "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "package.json",
-  ]) assert.ok(names.has(required), `npm pack would omit ${required}`);
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/styles.css",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "package.json",
+  ])
+    assert.ok(names.has(required), `npm pack would omit ${required}`);
   for (const file of names) {
-    assert.doesNotMatch(file, /^(?:src|scripts)\//, `npm pack exposed implementation source ${file}`);
+    assert.doesNotMatch(
+      file,
+      /^(?:src|scripts)\//,
+      `npm pack exposed implementation source ${file}`,
+    );
   }
 });

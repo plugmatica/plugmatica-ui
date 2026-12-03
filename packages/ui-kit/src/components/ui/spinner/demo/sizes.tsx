@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button, Spinner } from "@plugmatica/ui-kit";
+import { Button, Spinner, Stack, Typography } from "@plugmatica/ui-kit";
 
 const sizes = ["sm", "md", "lg"] as const;
 
@@ -10,8 +10,14 @@ export default function App() {
   const [size, setSize] = React.useState<(typeof sizes)[number]>("md");
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Spinner size">
+    <Stack gap="md" align="start">
+      <Stack
+        direction="row"
+        wrap
+        gap="sm"
+        role="group"
+        aria-label="Spinner size"
+      >
         {sizes.map((option) => (
           <Button
             key={option}
@@ -24,16 +30,17 @@ export default function App() {
             {option}
           </Button>
         ))}
-      </div>
-      <div className="flex items-center gap-3">
+      </Stack>
+      <Stack direction="row" align="center" gap="md">
         <Spinner size={size} />
-        <span role="status" className="text-sm text-muted-foreground">
+        <Typography.Text role="status" size="sm" color="muted">
           {size} visual indicator selected
-        </span>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        Size affects the ring geometry; the indicator remains decorative beside readable text.
-      </p>
-    </div>
+        </Typography.Text>
+      </Stack>
+      <Typography.Text as="p" size="xs" color="muted">
+        Size affects the ring geometry; the indicator remains decorative beside
+        readable text.
+      </Typography.Text>
+    </Stack>
   );
 }

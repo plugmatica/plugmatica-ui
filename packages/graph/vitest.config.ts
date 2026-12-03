@@ -16,7 +16,10 @@ export default defineConfig({
       ...resolveReactVitestAliases(import.meta.dirname),
       // Unit tests exercise Graph source with the actual UI Kit source; the
       // published-package (dist) boundary remains a separate build/pack gate.
-      "@plugmatica/ui-kit": path.resolve(import.meta.dirname, "../ui-kit/src/index.ts"),
+      "@plugmatica/ui-kit": path.resolve(
+        import.meta.dirname,
+        "../ui-kit/src/index.ts",
+      ),
     },
     // Dedupe resolves from Graph's root, not from the importing package.
     // Only Graph's own shared peers belong here. UI Kit resolves its i18n

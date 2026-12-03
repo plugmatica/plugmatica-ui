@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, DataTable } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const columns = [
@@ -16,7 +16,7 @@ const data = [
 ];
 
 const App: React.FC = () => (
-  <div className="w-full space-y-4">
+  <Stack gap="lg" fullWidth>
     <DataTable
       columns={columns}
       data={data}
@@ -25,7 +25,7 @@ const App: React.FC = () => (
       enableColumnResizing
       density="default"
     />
-  </div>
+  </Stack>
 );
 
 export default App;

@@ -1,4 +1,4 @@
-import { DataTable } from "@plugmatica/ui-kit";
+import { Stack, Typography, DataTable } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const columns = [
@@ -14,10 +14,10 @@ const data = Array.from({ length: 1000 }, (_, i) => ({
 }));
 
 const App: React.FC = () => (
-  <div className="w-full">
-    <p className="mb-2 text-sm text-muted-foreground">
+  <Stack gap="sm" fullWidth>
+    <Typography.Text as="p" size="sm" color="muted">
       DataTable with 1,000 rows, virtualization, reordering, and resizing.
-    </p>
+    </Typography.Text>
     <DataTable
       columns={columns}
       data={data}
@@ -25,7 +25,7 @@ const App: React.FC = () => (
       enableColumnReordering
       enableColumnResizing
     />
-  </div>
+  </Stack>
 );
 
 export default App;

@@ -1,0 +1,29 @@
+# Generated outputs and dependency/lock data.
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.cache/
+.vite/
+.turbo/
+.storybook/.generated/
+storybook-static/
+**/*.tsbuildinfo
+**/*.log
+pnpm-lock.yaml
+**/package-lock.json
+packages/semantic-contracts/src/generated/
+packages/ui-kit/api/public-api.snapshot.json
+packages/ui-kit/api/public-props.md
+
+# Byte-addressed protocol inputs and reviewed governance records.
+packages/semantic-contracts/contracts/protocol-artifact.json
+packages/semantic-contracts/contracts/protocol.lock.json
+release/public-api-baseline.json
+release/api-change-approvals.json
+scripts/design-system/style-baseline.json
+scripts/design-system/registries/*.json
+
+# Preserve legal and attribution text verbatim.
+**/LICENSE
+**/THIRD_PARTY_NOTICES.md

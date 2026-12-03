@@ -54,10 +54,8 @@ type TooltipContentPrimitiveProps = React.ComponentPropsWithoutRef<
   typeof TooltipPrimitive.Content
 >;
 
-export interface TooltipProps extends Omit<
-  TooltipContentPrimitiveProps,
-  "children" | "content"
-> {
+export interface TooltipProps
+  extends Omit<TooltipContentPrimitiveProps, "children" | "content"> {
   /**
    * Tooltip text / content.
    */

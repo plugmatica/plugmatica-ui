@@ -1,3 +1,4 @@
+import { Grid, Stack, Typography } from "@plugmatica/ui-kit";
 import type { ReactNode } from "react";
 import { LineChart } from "@plugmatica/data-viz";
 
@@ -20,34 +21,25 @@ function StateCell({
   children: ReactNode;
 }) {
   return (
-    <div style={{ minWidth: 0 }}>
-      <div
-        style={{
-          marginBottom: 6,
-          color: "hsl(var(--pm-muted-foreground, 215 16% 47%))",
-          fontSize: 12,
-          fontWeight: 600,
-        }}
-      >
+    <Stack gap="xs" shrink>
+      <Typography.Text size="xs" color="muted" weight="semibold">
         {title}
-      </div>
+      </Typography.Text>
       {children}
-    </div>
+    </Stack>
   );
 }
 
 export default function ChartStatesLineChartDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid layout="auto-fit" minItemWidth={180} gap="lg">
       <StateCell title="Loading">
         <LineChart
-          {...common}
+          label={common.label}
+          description={common.description}
+          x={common.x}
+          series={common.series}
+          height={common.height}
           data={data}
           loading
           loadingMessage="Refreshing operational data…"
@@ -55,18 +47,26 @@ export default function ChartStatesLineChartDemo() {
       </StateCell>
       <StateCell title="Empty">
         <LineChart
-          {...common}
+          label={common.label}
+          description={common.description}
+          x={common.x}
+          series={common.series}
+          height={common.height}
           data={emptyData}
           emptyMessage="No history is available for this period."
         />
       </StateCell>
       <StateCell title="Error">
         <LineChart
-          {...common}
+          label={common.label}
+          description={common.description}
+          x={common.x}
+          series={common.series}
+          height={common.height}
           data={data}
           errorMessage="The reporting service could not return this series."
         />
       </StateCell>
-    </div>
+    </Grid>
   );
 }

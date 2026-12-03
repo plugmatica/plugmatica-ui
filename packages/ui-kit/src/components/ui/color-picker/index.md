@@ -14,7 +14,7 @@ Color Picker allows users to select a color from a predefined set of named prese
 
 ### Examples
 
-{{ src: "ui/color-picker/demo/basic" title: "Uncontrolled color and live preview" description: "The picker owns its initial value; the callback updates an observable local color preview." }}
+{{ src: "ui/color-picker/demo/basic" title: "Uncontrolled color and live preview" description: "The trigger displays the selected swatch; the callback reports the selected hex value in local feedback." }}
 {{ src: "ui/color-picker/demo/presets" title: "Custom brand palette" description: "Provide a six-color brand palette through the public structured presets API and observe the committed selection." }}
 {{ src: "ui/color-picker/demo/disabled" title: "Disabled and re-enabled" description: "Lock every swatch, hex and native color activation path, then enable the same controlled picker locally." }}
 {{ src: "ui/color-picker/demo/controlled" title: "Externally controlled color" description: "Set the selected color from outside the picker and observe how value and onValueChange stay synchronized." }}
@@ -37,6 +37,6 @@ Color Picker allows users to select a color from a predefined set of named prese
 - Every preset is a `{ value, label }` pair. The default 80 entries are selectable **user-domain colors**, not design-system theme colors; they must not be remapped to UI chrome tokens.
 - The swatch grid keeps native button Tab navigation and adds Arrow keys and Home/End to move focus without activating a swatch. Enter/Space performs selection. Horizontal keys follow the popover's resolved LTR/RTL direction, including after portalling.
 - `--pm-color-picker-grid-columns` controls the desktop 8-column grid; `--pm-color-picker-grid-columns-compact` controls the six-column narrow-viewport arrangement. These are visual layout defaults, not selected color tokens.
-- The popover inherits the UI Kit viewport collision clamp, and all dimensions continue to use the existing control/popover design tokens. No density default changes were made.
+- The popover respects Radix available width and height, and all dimensions continue to use the existing control/popover design tokens. Trigger, swatch, preset and native color-input boxes include their borders without a global reset. The trigger itself is the visual color preview. No density default changes were made.
 
 **Verification boundary:** compiled native-CSS fixtures exercise sizing and RTL, not an actual mounted Popover, browser color chooser, keyboard focus trap or screen reader. React/Vitest/AT acceptance is still required.

@@ -15,12 +15,14 @@ import { ButtonPrimitive } from "../../ui/button/Button";
 import { Icons } from "../../ui/icons/index";
 
 export type BannerVariant =
-  "neutral" | "info" | "success" | "warning" | "danger";
+  | "neutral"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger";
 
-export interface BannerProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "title"
-> {
+export interface BannerProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /**
    * Visual intent of the banner.
    *
@@ -66,17 +68,19 @@ export const Banner = React.forwardRef<HTMLDivElement, BannerProps>(
   ) => {
     const { t } = useUiI18n();
     const defaultIcon =
-      icon === undefined
-        ? variant === "info"
-          ? <Icons.Info />
-          : variant === "success"
-            ? <Icons.CheckCircle />
-            : variant === "warning"
-              ? <Icons.TriangleAlert />
-              : variant === "danger"
-                ? <Icons.CircleX />
-                : null
-        : icon;
+      icon === undefined ? (
+        variant === "info" ? (
+          <Icons.Info />
+        ) : variant === "success" ? (
+          <Icons.CheckCircle />
+        ) : variant === "warning" ? (
+          <Icons.TriangleAlert />
+        ) : variant === "danger" ? (
+          <Icons.CircleX />
+        ) : null
+      ) : (
+        icon
+      );
 
     // ReactNode permits numeric 0, which should render like other nonempty content.
     const hasContent = (value: React.ReactNode) =>

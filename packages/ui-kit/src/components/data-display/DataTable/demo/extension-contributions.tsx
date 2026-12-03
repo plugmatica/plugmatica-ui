@@ -1,4 +1,6 @@
 import {
+  Stack,
+  Typography,
   Button,
   Checkbox,
   DataTable,
@@ -67,14 +69,14 @@ export default function ContributionDemo() {
     [cancelSelection],
   );
   return (
-    <div className="space-y-3">
-      <p>
+    <Stack gap="md">
+      <Typography.Text as="p">
         A docs-only host contributes a risk column and Audit action. The
         contributed Audit control uses the same public Button contract as owner
         UI, so it remains extension-aware without a separate semantic variant.
         Try Select all with the selection hook blocked; it follows the same
         policy as a single row.
-      </p>
+      </Typography.Text>
       <Checkbox
         checked={cancelSelection}
         onCheckedChange={(checked) => setCancelSelection(checked === true)}
@@ -93,7 +95,9 @@ export default function ContributionDemo() {
           }
         />
       </DemoExtensionHost>
-      <p role="status">{status}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {status}
+      </Typography.Text>
+    </Stack>
   );
 }

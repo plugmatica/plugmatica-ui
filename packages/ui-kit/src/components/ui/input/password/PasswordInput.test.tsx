@@ -12,7 +12,11 @@ describe("PasswordInput", () => {
     render(
       <form onSubmit={onSubmit}>
         <label htmlFor="password">Password</label>
-        <PasswordInput id="password" defaultValue="secret" onChange={onChange} />
+        <PasswordInput
+          id="password"
+          defaultValue="secret"
+          onChange={onChange}
+        />
       </form>,
     );
     const input = screen.getByLabelText("Password");
@@ -22,7 +26,9 @@ describe("PasswordInput", () => {
     await user.click(reveal);
     expect(input).toHaveAttribute("type", "text");
     expect(input).toHaveValue("secret");
-    expect(screen.getByRole("button", { name: "Hide password" })).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", { name: "Hide password" }),
+    ).toHaveAttribute("aria-pressed", "true");
     await user.click(screen.getByRole("button", { name: "Hide password" }));
     expect(input).toHaveAttribute("type", "password");
     expect(onSubmit).not.toHaveBeenCalled();
@@ -31,16 +37,36 @@ describe("PasswordInput", () => {
 
   it("keeps the custom stable toggle label and forwards refs", () => {
     const ref = React.createRef<HTMLInputElement>();
-    render(<PasswordInput ref={ref} aria-label="Credential" toggleLabel="Password visibility" readOnly defaultValue="readonly" />);
+    render(
+      <PasswordInput
+        ref={ref}
+        aria-label="Credential"
+        toggleLabel="Password visibility"
+        readOnly
+        defaultValue="readonly"
+      />,
+    );
     expect(ref.current).toBe(screen.getByLabelText("Credential"));
-    fireEvent.click(screen.getByRole("button", { name: "Password visibility" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Password visibility" }),
+    );
     expect(ref.current?.type).toBe("text");
-    expect(screen.getByRole("button", { name: "Password visibility" })).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", { name: "Password visibility" }),
+    ).toHaveAttribute("aria-pressed", "true");
   });
 
   it("disables both the input and visibility toggle", () => {
-    render(<PasswordInput aria-label="Locked password" disabled defaultValue="secret" />);
+    render(
+      <PasswordInput
+        aria-label="Locked password"
+        disabled
+        defaultValue="secret"
+      />,
+    );
     expect(screen.getByLabelText("Locked password")).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Show password" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Show password" }),
+    ).toBeDisabled();
   });
 });

@@ -69,4 +69,4 @@ The Calendar uses component-level tokens for styling:
 - Event activation is a real button. In month/week/day views, when `onEventMove` is supplied, `Alt+Arrow` provides a non-drag movement path in addition to pointer drag-and-drop. Horizontal `Alt+Arrow` day movement follows RTL visual direction. Overlapping week/day events use logical inline offsets, preserving their columns in RTL.
 - Give event content concise, descriptive titles and preserve visible focus styles. Use `renderEvent` carefully so custom content does not remove the event's accessible name.
 
-Agenda groups records by start date and supports event activation; moving events is available in month/week/day views.
+Agenda groups records by start date; each full-width event row is the activation target. Wide layouts align times to a shared column; narrow layouts stack time and title. Moving events is available in month/week/day views.

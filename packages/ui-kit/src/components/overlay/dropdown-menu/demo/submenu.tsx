@@ -1,8 +1,15 @@
 import * as React from "react";
 import {
-  Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem,
-  DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger,
-  DropdownMenuTrigger, Stack, Typography,
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
 
 export default function DropdownMenuSubmenuDemo() {
@@ -29,7 +36,9 @@ export default function DropdownMenuSubmenuDemo() {
           </DropdownMenuSub>
         </DropdownMenuContent>
       </DropdownMenu>
-      <Typography.Text role="status" color="muted">Assigned to: {assignee} (local demo)</Typography.Text>
+      <Typography.Text role="status" color="muted">
+        Assigned to: {assignee} (local demo)
+      </Typography.Text>
     </Stack>
   );
 }

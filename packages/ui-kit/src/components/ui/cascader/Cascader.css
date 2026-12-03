@@ -6,6 +6,7 @@
 
 .pm-cascader-trigger {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
   width: 100%;
@@ -17,7 +18,9 @@
   box-shadow: var(--pm-control-shadow);
   color: var(--pm-control-fg);
   cursor: pointer;
+  font-family: var(--pm-font-sans);
   font-size: var(--pm-control-font-size-md);
+  line-height: var(--pm-leading-base);
   text-align: start;
   transition:
     border-color var(--pm-control-transition-duration)
@@ -67,7 +70,10 @@
 .pm-cascader-menus.pm-popover-surface {
   display: flex;
   box-sizing: border-box;
-  max-width: calc(100vw - (var(--pm-space-4) * 2));
+  max-width: min(
+    calc(100vw - (var(--pm-space-4) * 2)),
+    var(--radix-popover-content-available-width, 100vw)
+  );
   padding: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -78,7 +84,10 @@
   width: var(--pm-cascader-menu-width);
   box-sizing: border-box;
   height: auto;
-  max-height: var(--pm-cascader-menu-max-height);
+  max-height: min(
+    var(--pm-cascader-menu-max-height),
+    var(--radix-popover-content-available-height, 100dvh)
+  );
   flex: 0 0 var(--pm-cascader-menu-width);
   overflow-y: auto;
   padding: var(--pm-space-1) 0;

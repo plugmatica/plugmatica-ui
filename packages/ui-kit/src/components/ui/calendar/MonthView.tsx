@@ -269,7 +269,11 @@ export const MonthView = React.forwardRef<HTMLDivElement, MonthViewProps>(
                                 }}
                                 onKeyDown={(keyEvent) => {
                                   if (!onEventMove || !keyEvent.altKey) return;
-                                  const visualDayStep = isRtlCalendarTarget(keyEvent.currentTarget) ? -1 : 1;
+                                  const visualDayStep = isRtlCalendarTarget(
+                                    keyEvent.currentTarget,
+                                  )
+                                    ? -1
+                                    : 1;
                                   const dayDelta =
                                     keyEvent.key === "ArrowLeft"
                                       ? -visualDayStep

@@ -25,6 +25,8 @@
   }
 
   .pm-toolbar-item {
+    box-sizing: border-box;
+    max-inline-size: 100%;
     border-radius: var(--pm-toolbar-item-radius);
     height: calc(
       var(--pm-toolbar-height) - calc(var(--pm-toolbar-padding) * 2)
@@ -36,7 +38,8 @@
   }
 
   .pm-toolbar-item:focus-visible {
-    outline: var(--pm-toolbar-item-focus-width) solid var(--pm-toolbar-item-focus-color);
+    outline: var(--pm-toolbar-item-focus-width) solid
+      var(--pm-toolbar-item-focus-color);
     outline-offset: calc(var(--pm-toolbar-item-focus-width) * -1);
     z-index: 1;
   }
@@ -65,5 +68,22 @@
 
   .pm-toolbar-toggle-group {
     @apply flex items-center;
+  }
+
+  /* Text actions can wrap in narrow hosts without changing icon-only controls. */
+  :is(.pm-toolbar > .pm-toolbar-item, .pm-toolbar-group > .pm-toolbar-item):not(
+    [data-icon-only]
+  ) {
+    height: auto;
+    min-height: calc(
+      var(--pm-toolbar-height) - calc(var(--pm-toolbar-padding) * 2)
+    );
+    min-inline-size: 0;
+    white-space: normal;
+  }
+  .pm-toolbar-item .pm-btn-label {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

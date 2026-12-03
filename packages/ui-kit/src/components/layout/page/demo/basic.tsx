@@ -1,9 +1,28 @@
 import * as React from "react";
-import { Button, Card, Grid, Page, PageHeader } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Typography,
+  Select,
+  Button,
+  Card,
+  Grid,
+  Page,
+  PageHeader,
+} from "@plugmatica/ui-kit";
 
 const reports = {
-  current: { customers: "1,284", newCustomers: 48, attention: 12, activity: "12 account notes and 4 status changes" },
-  previous: { customers: "1,236", newCustomers: 35, attention: 9, activity: "8 account notes and 2 status changes" },
+  current: {
+    customers: "1,284",
+    newCustomers: 48,
+    attention: 12,
+    activity: "12 account notes and 4 status changes",
+  },
+  previous: {
+    customers: "1,236",
+    newCustomers: 35,
+    attention: 9,
+    activity: "8 account notes and 2 status changes",
+  },
 } as const;
 
 type Period = keyof typeof reports;
@@ -22,39 +41,50 @@ export default function BasicPageDemo() {
         description="A sample view of account activity and health. Figures are local demo data."
       />
 
-      <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor={periodId}>Reporting period</label>
-        <select
-          id={periodId}
-          value={period}
-          onChange={(event) => setPeriod(event.currentTarget.value as Period)}
-          className="rounded border bg-background px-2 py-1 text-sm"
-        >
-          <option value="current">This month</option>
-          <option value="previous">Last month</option>
-        </select>
-      </div>
+      <Stack direction="row" align="center" gap="sm" wrap>
+        <Typography.Text as="label" htmlFor={periodId} size="sm">
+          Reporting period
+        </Typography.Text>
+        <Stack width={224}>
+          <Select
+            value={period}
+            onValueChange={(value) => setPeriod(value as Period)}
+            triggerProps={{ id: periodId }}
+            options={[
+              { value: "current", label: "This month" },
+              { value: "previous", label: "Last month" },
+            ]}
+          />
+        </Stack>
+      </Stack>
 
       <Grid layout="auto-fit" gap="md">
         <Card title="Active customers">{report.customers}</Card>
-        <Card title={period === "current" ? "New this month" : "New last month"}>{report.newCustomers}</Card>
+        <Card
+          title={period === "current" ? "New this month" : "New last month"}
+        >
+          {report.newCustomers}
+        </Card>
         <Card title="Needs attention">{report.attention}</Card>
       </Grid>
 
       <Card title="Recent activity">
-        <Button
-          type="button"
-          variant="outlined"
-          onClick={() => setShowActivity((value) => !value)}
-          aria-expanded={showActivity}
-        >
-          {showActivity ? "Hide activity" : "Show activity"}
-        </Button>
-        {showActivity ? (
-          <p className="mt-2" role="status">
-            {report.activity} in {period === "current" ? "this" : "last"} month.
-          </p>
-        ) : null}
+        <Stack gap="sm" align="start">
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={() => setShowActivity((value) => !value)}
+            aria-expanded={showActivity}
+          >
+            {showActivity ? "Hide activity" : "Show activity"}
+          </Button>
+          {showActivity ? (
+            <Typography.Text as="p" role="status">
+              {report.activity} in {period === "current" ? "this" : "last"}{" "}
+              month.
+            </Typography.Text>
+          ) : null}
+        </Stack>
       </Card>
     </Page>
   );

@@ -10,19 +10,31 @@ describe("Tabs documented interactions", () => {
   it("updates controlled value from an external button and tab selection", async () => {
     const user = userEvent.setup();
     render(<TabsControlledDemo />);
-    await user.click(screen.getByRole("button", { name: "Switch section externally" }));
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("activity"));
+    await user.click(
+      screen.getByRole("button", { name: "Switch section externally" }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("activity"),
+    );
     await user.click(screen.getByRole("tab", { name: "Overview" }));
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("overview"));
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("overview"),
+    );
   });
 
   it("preserves the selected panel when preview width changes", async () => {
     const user = userEvent.setup();
     render(<TabsOverflowDemo />);
-    await user.click(screen.getByRole("tab", { name: "Extended configuration" }));
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("configuration"));
+    await user.click(
+      screen.getByRole("tab", { name: "Extended configuration" }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent("configuration"),
+    );
     await user.click(screen.getByRole("button", { name: "Expand preview" }));
-    expect(screen.getByRole("button", { name: "Constrain preview" })).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Constrain preview" }),
+    ).toBeVisible();
     expect(screen.getByRole("status")).toHaveTextContent("configuration");
   });
 
@@ -35,7 +47,20 @@ describe("Tabs documented interactions", () => {
 
   it("does not select a disabled tab", async () => {
     const user = userEvent.setup();
-    render(<Tabs defaultValue="enabled" items={[{ value: "enabled", label: "Enabled", content: "Ready" }, { value: "disabled", label: "Disabled", content: "Blocked", disabled: true }]} />);
+    render(
+      <Tabs
+        defaultValue="enabled"
+        items={[
+          { value: "enabled", label: "Enabled", content: "Ready" },
+          {
+            value: "disabled",
+            label: "Disabled",
+            content: "Blocked",
+            disabled: true,
+          },
+        ]}
+      />,
+    );
     expect(screen.getByRole("tab", { name: "Disabled" })).toBeDisabled();
     await user.click(screen.getByRole("tab", { name: "Enabled" }));
     expect(screen.getByText("Ready")).toBeVisible();

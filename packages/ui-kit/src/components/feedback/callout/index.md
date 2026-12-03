@@ -40,7 +40,7 @@ Callout uses semantic background, border, text and icon colours with component t
 
 The icon, message body and actions are vertically centered within each flex row. A multi-line message body is centered as a group; text remains start-aligned. The icon wrapper uses flex alignment, so an inline SVG does not introduce baseline spacing, and the caller controls the icon size.
 
-The actions area wraps at Callout's **own inline size**: a relatively narrow Card, Sheet or split pane can trigger its container-query rules even in a wide browser window. The icon and message remain together while actions move to a full row, and very narrow callouts let a direct Button child fill that row. A nested action wrapper may manage its own buttons. Where using `components.css` alone, host Tailwind utility classes are not provided automatically.
+Callout fills its available inline width, including when composed in a start-aligned Stack. The actions area wraps at Callout's **own inline size**: a relatively narrow Card, Sheet or split pane can trigger its container-query rules even in a wide browser window. The icon and message remain together while actions move to a full row, and very narrow callouts let a direct Button child fill that row. Direct Buttons and Buttons in a public Stack can wrap long labels while retaining their size and density minimums. Other custom wrappers remain consumer-managed. Where using `components.css` alone, host Tailwind utility classes are not provided automatically.
 
 ### Accessibility
 

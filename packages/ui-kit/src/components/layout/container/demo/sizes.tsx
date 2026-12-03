@@ -1,4 +1,11 @@
-import { Container, type ContainerSize } from "@plugmatica/ui-kit";
+import {
+  Card,
+  Container,
+  Select,
+  Stack,
+  Typography,
+  type ContainerSize,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const sizeOptions: { value: ContainerSize; maximum: string }[] = [
@@ -19,7 +26,8 @@ export default function ContainerSizesDemo() {
   React.useEffect(() => {
     const preview = previewRef.current;
     if (!preview) return;
-    const update = () => setMeasuredWidth(Math.round(preview.getBoundingClientRect().width));
+    const update = () =>
+      setMeasuredWidth(Math.round(preview.getBoundingClientRect().width));
     update();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(update);
@@ -29,40 +37,46 @@ export default function ContainerSizesDemo() {
 
   const selected = sizeOptions.find((option) => option.value === size)!;
   return (
-    <section className="grid gap-3" aria-label="Container max-width preview">
-      <label className="flex flex-wrap items-center gap-2 text-sm" htmlFor={selectId}>
-        Maximum content width
-        <select
-          id={selectId}
-          className="rounded border bg-background px-2 py-1"
+    <Stack gap="md" role="region" aria-label="Container max-width preview">
+      <Stack gap="xs" align="start">
+        <Typography.Text
+          as="label"
+          htmlFor={selectId}
+          size="sm"
+          weight="medium"
+        >
+          Maximum content width
+        </Typography.Text>
+        <Select
+          aria-label="Maximum content width"
+          triggerProps={{ id: selectId }}
           value={size}
-          onChange={(event) => setSize(event.currentTarget.value as ContainerSize)}
-          aria-controls={previewId}
-        >
-          {sizeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.value} ({option.maximum})
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="rounded bg-muted/30 py-3">
-        <Container
-          id={previewId}
-          ref={previewRef}
-          size={size}
-          className="rounded border bg-background"
-        >
-          <div className="rounded bg-muted px-3 py-2 text-sm">
-            <strong>{size}</strong> — maximum width: {selected.maximum}.
-            Centered when the preview is wider than this limit.
-          </div>
+          options={sizeOptions.map((option) => ({
+            value: option.value,
+            label: `${option.value} (${option.maximum})`,
+          }))}
+          onValueChange={(value) => setSize(value as ContainerSize)}
+        />
+      </Stack>
+      <Card variant="subtle" contentInset="none">
+        <Container id={previewId} ref={previewRef} size={size}>
+          <Card variant="outline" density="compact">
+            <Typography.Text as="p" size="sm">
+              <Typography.Text as="strong" size="sm" weight="semibold">
+                {size}
+              </Typography.Text>{" "}
+              — maximum width: {selected.maximum}. Centered when the preview is
+              wider than this limit.
+            </Typography.Text>
+          </Card>
         </Container>
-      </div>
-      <p className="text-sm text-muted-foreground" role="status">
-        Selected: {size}; rendered width: {measuredWidth === null ? "measuring" : `${measuredWidth}px`}.
-        Several presets may look identical when the documentation pane is narrower than their maximum widths.
-      </p>
-    </section>
+      </Card>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Selected: {size}; rendered width:{" "}
+        {measuredWidth === null ? "measuring" : `${measuredWidth}px`}. Several
+        presets may look identical when the documentation pane is narrower than
+        their maximum widths.
+      </Typography.Text>
+    </Stack>
   );
 }

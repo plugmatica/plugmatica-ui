@@ -1,4 +1,4 @@
-import { Button, Cascader } from "@plugmatica/ui-kit";
+import { Button, Cascader, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const options = [
@@ -30,14 +30,24 @@ const App = () => {
     "north-hub",
   ]);
   return (
-    <div className="max-w-sm space-y-3">
+    <Stack width={384} gap="md">
       <Cascader options={options} value={value} onValueChange={setValue} />
-      <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="outlined" onClick={() => setValue(["europe", "nl", "central-hub"])}>Choose Central Hub externally</Button>
-        <Button size="sm" variant="outlined" onClick={() => setValue([])}>Clear selection</Button>
-      </div>
-      <p role="status">Controlled path: <code>{value.join(" / ") || "None"}</code></p>
-    </div>
+      <Stack direction="row" wrap align="center" gap="sm">
+        <Button
+          size="sm"
+          variant="outlined"
+          onClick={() => setValue(["europe", "nl", "central-hub"])}
+        >
+          Choose Central Hub externally
+        </Button>
+        <Button size="sm" variant="outlined" onClick={() => setValue([])}>
+          Clear selection
+        </Button>
+      </Stack>
+      <Typography.Text as="p" role="status">
+        Controlled path: {value.join(" / ") || "None"}
+      </Typography.Text>
+    </Stack>
   );
 };
 

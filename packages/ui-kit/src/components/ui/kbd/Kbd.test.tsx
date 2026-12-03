@@ -33,8 +33,19 @@ describe("Kbd component", () => {
 
   it("forwards ref, caller classes and native ARIA/data attributes", () => {
     const ref = React.createRef<HTMLElement>();
-    const { container } = render(<Kbd ref={ref} className="consumer" size="lg" variant="warning"
-      aria-label="Control plus K" data-testid="shortcut" title="Shortcut">Ctrl+K</Kbd>);
+    const { container } = render(
+      <Kbd
+        ref={ref}
+        className="consumer"
+        size="lg"
+        variant="warning"
+        aria-label="Control plus K"
+        data-testid="shortcut"
+        title="Shortcut"
+      >
+        Ctrl+K
+      </Kbd>,
+    );
     expect(ref.current).toBe(container.querySelector('[data-slot="kbd"]'));
     expect(ref.current).toHaveClass("pm-kbd", "consumer");
     expect(ref.current).toHaveAttribute("data-size", "lg");
@@ -44,17 +55,50 @@ describe("Kbd component", () => {
   });
 
   it("preserves manual nested elements instead of converting them into shortcut strings", () => {
-    const { container } = render(<Kbd autoParse={false} aria-label="Shift plus J">
-      <kbd className="pm-kbd-key">Shift</kbd><span className="pm-kbd-separator">+</span><kbd className="pm-kbd-key">J</kbd>
-    </Kbd>);
+    const { container } = render(
+      <Kbd autoParse={false} aria-label="Shift plus J">
+        <kbd className="pm-kbd-key">Shift</kbd>
+        <span className="pm-kbd-separator">+</span>
+        <kbd className="pm-kbd-key">J</kbd>
+      </Kbd>,
+    );
     expect(container.querySelectorAll(".pm-kbd-key")).toHaveLength(2);
     expect(container.querySelectorAll(".pm-kbd-separator")).toHaveLength(1);
-    expect(container.querySelector('[data-slot="kbd"]')).toHaveAttribute("aria-label", "Shift plus J");
+    expect(container.querySelector('[data-slot="kbd"]')).toHaveAttribute(
+      "aria-label",
+      "Shift plus J",
+    );
+  });
+
+  it("renders explicit keys including literal separators without parsing or leaking props", () => {
+    const { container, rerender } = render(
+      <Kbd keys={["Ctrl", "+"]} wrap>
+        Ignored
+      </Kbd>,
+    );
+    const root = container.querySelector('[data-slot="kbd"]');
+    expect(
+      Array.from(root?.querySelectorAll(".pm-kbd-key") ?? []).map(
+        (key) => key.textContent,
+      ),
+    ).toEqual(["Ctrl", "+"]);
+    expect(root).toHaveAttribute("data-wrap", "true");
+    expect(root).not.toHaveAttribute("keys");
+    expect(root).not.toHaveAttribute("wrap");
+    expect(screen.queryByText("Ignored")).not.toBeInTheDocument();
+    rerender(<Kbd keys={["+"]} />);
+    expect(container.querySelectorAll("kbd")).toHaveLength(1);
+    expect(root).toHaveTextContent("+");
+    expect(root).not.toHaveAttribute("data-wrap");
+    rerender(<Kbd data-wrap="true">LongKey</Kbd>);
+    expect(root).toHaveAttribute("data-wrap", "true");
   });
 
   it("does not create an interactive control by itself", () => {
     const { container } = render(<Kbd>Enter</Kbd>);
-    expect(container.querySelector("button, input, [role=button], [tabindex]")).toBeNull();
+    expect(
+      container.querySelector("button, input, [role=button], [tabindex]"),
+    ).toBeNull();
   });
 });
 
@@ -68,11 +112,29 @@ describe("Kbd long-content resilience", () => {
   });
 });
 
-it.each(["default", "primary", "secondary", "success", "warning", "danger", "info"] as const)("renders %s without a nested single keycap", (variant) => {
-  const {container, rerender} = render(<Kbd variant={variant}>Esc</Kbd>);
+it.each([
+  "default",
+  "primary",
+  "secondary",
+  "success",
+  "warning",
+  "danger",
+  "info",
+] as const)("renders %s without a nested single keycap", (variant) => {
+  const { container, rerender } = render(<Kbd variant={variant}>Esc</Kbd>);
   expect(container.querySelectorAll("kbd")).toHaveLength(1);
-  expect(container.querySelector("kbd")).toHaveAttribute("data-variant", variant);
-  rerender(<Kbd variant={variant} autoParse={false}>Ctrl+S</Kbd>);
+  expect(container.querySelector("kbd")).toHaveAttribute(
+    "data-variant",
+    variant,
+  );
+  rerender(
+    <Kbd variant={variant} autoParse={false}>
+      Ctrl+S
+    </Kbd>,
+  );
   expect(container.querySelectorAll("kbd")).toHaveLength(1);
-  expect(container.querySelector("kbd")).toHaveAttribute("data-variant", variant);
+  expect(container.querySelector("kbd")).toHaveAttribute(
+    "data-variant",
+    variant,
+  );
 });

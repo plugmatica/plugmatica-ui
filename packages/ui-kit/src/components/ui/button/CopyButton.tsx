@@ -23,7 +23,8 @@ type CopyButtonBaseProps = Omit<
  * @public
  */
 export interface CopyButtonProps
-  extends CopyButtonBaseProps, SemanticExtensionProps {
+  extends CopyButtonBaseProps,
+    SemanticExtensionProps {
   /**
    * The string value to copy to the clipboard.
    */

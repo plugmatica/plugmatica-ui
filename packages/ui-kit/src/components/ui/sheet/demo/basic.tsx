@@ -1,34 +1,40 @@
 "use client";
 
 import * as React from "react";
+import { useForm } from "react-hook-form";
 import {
-  Sheet, SheetBody, SheetContent, SheetClose, SheetDescription,
-  SheetHeader, SheetTitle, SheetTrigger, SheetFooter,
-  Button, Input, Stack,
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetClose,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetFooter,
+  Button,
+  Form,
+  Stack,
+  Typography,
 } from "@plugmatica/ui-kit";
+
+type Draft = { name: string; host: string; username: string };
 
 /** A local draft workflow: opening, editing, validating, and confirming. */
 const App = () => {
   const [open, setOpen] = React.useState(false);
-  const [name, setName] = React.useState("");
-  const [host, setHost] = React.useState("");
-  const [username, setUsername] = React.useState("");
-  const [error, setError] = React.useState("");
+  const form = useForm<Draft>({
+    defaultValues: { name: "", host: "", username: "" },
+  });
   const [created, setCreated] = React.useState("");
 
-  const createDraft = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!name.trim() || !host.trim()) {
-      setError("Connection name and host are required.");
-      return;
-    }
+  const createDraft = ({ name, host }: Draft) => {
     setCreated(`${name.trim()} (${host.trim()})`);
-    setError("");
     setOpen(false);
   };
 
   return (
-    <div className="space-y-3">
+    <Stack gap="md" align="start">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button size="sm">Create connection</Button>
@@ -40,48 +46,55 @@ const App = () => {
               Configure a local draft. No data is sent to a server.
             </SheetDescription>
           </SheetHeader>
-          <form onSubmit={createDraft} className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
+          <Form form={form} onSubmit={createDraft} fill>
             <SheetBody>
-              <Stack gap="md" align="stretch">
-                <label htmlFor="demo-connection-name" className="text-sm font-medium">Connection name</label>
-                <Input
-                  id="demo-connection-name"
-                  value={name}
-                  aria-invalid={Boolean(error && !name.trim())}
-                  aria-describedby={error ? "demo-connection-error" : undefined}
-                  onChange={(event) => { setName(event.target.value); setError(""); }}
+              <Form.Fields>
+                <Form.Input<Draft, "name">
+                  name="name"
+                  label="Connection name"
+                  required
+                  rules={{
+                    validate: (value) =>
+                      Boolean(value.trim()) || "Connection name is required.",
+                  }}
                   placeholder="Production reporting"
                 />
-                <label htmlFor="demo-connection-host" className="text-sm font-medium">Host</label>
-                <Input
-                  id="demo-connection-host"
-                  value={host}
-                  aria-invalid={Boolean(error && !host.trim())}
-                  aria-describedby={error ? "demo-connection-error" : undefined}
-                  onChange={(event) => { setHost(event.target.value); setError(""); }}
+                <Form.Input<Draft, "host">
+                  name="host"
+                  label="Host"
+                  required
+                  rules={{
+                    validate: (value) =>
+                      Boolean(value.trim()) || "Host is required.",
+                  }}
                   placeholder="reports.example.com"
                 />
-                <label htmlFor="demo-connection-username" className="text-sm font-medium">Username (optional)</label>
-                <Input
-                  id="demo-connection-username"
-                  value={username}
-                  onChange={(event) => setUsername(event.target.value)}
+                <Form.Input<Draft>
+                  name="username"
+                  label="Username (optional)"
                   placeholder="reporter"
                 />
-                {error && <p id="demo-connection-error" role="alert" className="text-sm text-destructive">{error}</p>}
-              </Stack>
+              </Form.Fields>
             </SheetBody>
             <SheetFooter>
               <SheetClose asChild>
-                <Button type="button" variant="outlined" size="sm">Cancel</Button>
+                <Button type="button" variant="outlined" size="sm">
+                  Cancel
+                </Button>
               </SheetClose>
-              <Button type="submit" size="sm">Create draft</Button>
+              <Button type="submit" size="sm">
+                Create draft
+              </Button>
             </SheetFooter>
-          </form>
+          </Form>
         </SheetContent>
       </Sheet>
-      {created && <p role="status" className="text-sm">Created local draft: {created}. This example does not persist changes.</p>}
-    </div>
+      {created && (
+        <Typography.Text as="p" role="status" size="sm">
+          Created local draft: {created}. This example does not persist changes.
+        </Typography.Text>
+      )}
+    </Stack>
   );
 };
 

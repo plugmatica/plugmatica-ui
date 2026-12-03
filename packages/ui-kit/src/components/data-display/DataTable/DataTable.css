@@ -12,6 +12,7 @@
     --pm-datatable-density-filter-padding-x: var(--pm-space-2);
     --pm-datatable-density-filter-padding-y: var(--pm-space-1);
     box-sizing: border-box;
+    font-family: var(--pm-font-sans);
   }
 
   .pm-datatable-container[data-density="compact"] {
@@ -59,6 +60,7 @@
   }
 
   .pm-datatable-header-cell {
+    box-sizing: border-box;
     @apply relative min-w-0 overflow-hidden text-ellipsis whitespace-nowrap bg-[var(--pm-datatable-header-bg)] font-[var(--pm-datatable-header-font-weight)] text-[length:var(--pm-datatable-header-font-size)] select-none;
     border: 0 !important;
     padding: var(--pm-datatable-density-header-padding-y)
@@ -704,80 +706,8 @@
 
   /* Pagination */
   .pm-datatable-pagination {
-    display: flex;
     box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    align-items: center;
-    justify-content: flex-end;
-    gap: var(--pm-space-4);
     padding-inline: var(--pm-space-2);
-  }
-
-  .pm-datatable-pagination-controls {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    gap: var(--pm-space-6);
-  }
-
-  .pm-datatable-page-size,
-  .pm-datatable-page-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--pm-space-2);
-  }
-
-  .pm-datatable-page-size-label,
-  .pm-datatable-page-status {
-    white-space: nowrap;
-    font-size: var(--pm-text-sm);
-    font-weight: var(--pm-font-weight-medium);
-  }
-
-  .pm-datatable-page-status {
-    min-width: 6.25rem;
-    text-align: center;
-  }
-
-  /* Directional arrows communicate page movement, not physical screen edges. */
-  :dir(rtl) .pm-datatable-page-nav-icon {
-    transform: rotate(180deg);
-  }
-
-  .pm-datatable-page-size-trigger {
-    width: auto;
-    min-width: var(--pm-datatable-page-size-trigger-width);
-    height: var(--pm-control-height-sm);
-    padding-inline: var(--pm-space-1);
-    border-color: transparent;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  .pm-datatable-page-size-trigger:hover {
-    border-color: transparent;
-    background: hsl(var(--pm-surface-hover));
-  }
-
-  .pm-datatable-page-size-trigger:focus-visible {
-    border-color: var(--pm-control-border-focus);
-    background: hsl(var(--pm-surface-hover));
-  }
-
-  .pm-datatable-page-size-content {
-    min-width: var(--pm-datatable-page-size-content-width);
-  }
-
-  .pm-datatable-page-size-content .pm-datatable-page-size-item {
-    padding-left: var(--pm-space-2);
-    padding-right: var(--pm-space-2);
-  }
-
-  .pm-datatable-page-size-content
-    .pm-datatable-page-size-item
-    .pm-select-item-indicator {
-    display: none;
   }
 
   @container pm-datatable-controls (max-width: 700px) {
@@ -789,25 +719,6 @@
     .pm-datatable-selection-actions {
       width: 100%;
       justify-content: flex-start;
-    }
-
-    .pm-datatable-pagination {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-
-    .pm-datatable-pagination-controls {
-      width: 100%;
-      justify-content: space-between;
-      gap: var(--pm-space-2);
-    }
-
-    .pm-datatable-page-size-label {
-      display: none;
-    }
-
-    .pm-datatable-page-status {
-      min-width: 0;
     }
   }
 
@@ -826,7 +737,7 @@
     height: auto;
     max-width: 100%;
     overscroll-behavior-x: contain;
-    scrollbar-gutter: stable;
+    scrollbar-gutter: auto;
   }
 
   .pm-datatable-grid-view {
@@ -835,7 +746,7 @@
 
   .pm-datatable-grid-loading {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
     gap: var(--pm-space-4);
   }
 
@@ -847,6 +758,7 @@
   .pm-datatable-container[data-virtualized="true"] .pm-datatable-viewport {
     height: var(--pm-datatable-viewport-height);
     overflow: auto;
+    scrollbar-gutter: stable;
   }
 
   .pm-datatable-empty-container {
@@ -944,17 +856,62 @@
   }
 
   .pm-datatable-cell {
+    box-sizing: border-box;
     @apply min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-[var(--pm-datatable-row-fg)];
     border: 0 !important;
     padding: var(--pm-datatable-density-cell-padding-y)
       var(--pm-datatable-density-cell-padding-x) !important;
   }
   .pm-datatable-row-actions {
-    @apply flex w-full items-center justify-end gap-[var(--pm-space-1)];
+    display: flex;
+    inline-size: 100%;
+    min-inline-size: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--pm-space-1);
+  }
+
+  .pm-datatable-row-actions > * {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .pm-datatable-row-actions .pm-btn:not([data-icon-only]),
+  .pm-datatable-row-actions-menu
+    .pm-dropdown-menu-item.pm-btn:not([data-icon-only]) {
+    height: auto;
+    min-block-size: var(--pm-btn-height-sm);
+    padding-block: var(--pm-space-1);
+  }
+
+  .pm-datatable-row-actions .pm-btn-content,
+  .pm-datatable-row-actions-menu .pm-btn-content {
+    min-inline-size: 0;
+    line-height: normal;
+  }
+
+  .pm-datatable-row-actions .pm-btn-label,
+  .pm-datatable-row-actions-menu .pm-btn-label {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  /* Menu alignment must win over Button's own data-justify selector even
+   * when the compiled stylesheet changes the order of component rules. */
+  .pm-datatable-row-actions-menu .pm-btn .pm-btn-content {
+    justify-content: flex-start;
+  }
+
+  .pm-datatable-row-actions-menu .pm-btn-label {
+    flex: 1 1 auto;
   }
 
   .pm-datatable-row-actions-menu {
     width: var(--pm-datatable-row-actions-menu-width);
+    max-inline-size: var(--radix-dropdown-menu-content-available-width, 100vw);
   }
 
   .pm-datatable-row-actions-menu-items {
@@ -1089,5 +1046,7 @@
 
 /* Physical panel-chevron direction follows the document's writing direction. */
 @layer components {
-  :dir(rtl) .pm-datatable-filter-menu-panel-chevron { transform: rotate(180deg); }
+  :dir(rtl) .pm-datatable-filter-menu-panel-chevron {
+    transform: rotate(180deg);
+  }
 }

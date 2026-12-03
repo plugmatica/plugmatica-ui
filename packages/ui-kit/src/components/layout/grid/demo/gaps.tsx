@@ -1,5 +1,12 @@
 import * as React from "react";
-import { Card, Grid, Text, type GridGap } from "@plugmatica/ui-kit";
+import {
+  Card,
+  Grid,
+  Select,
+  Stack,
+  Text,
+  type GridGap,
+} from "@plugmatica/ui-kit";
 
 const gapOptions: { value: GridGap; token: string }[] = [
   { value: "none", token: "0" },
@@ -16,27 +23,47 @@ export default function GridGapsDemo() {
   const selected = gapOptions.find((option) => option.value === gap)!;
 
   return (
-    <section className="grid gap-3" aria-label="Grid spacing tokens">
-      <label htmlFor={fieldId} className="flex flex-wrap items-center gap-2 text-sm">
-        Gap preset
-        <select
-          id={fieldId}
+    <Stack gap="md" role="region" aria-label="Grid spacing tokens">
+      <Stack align="start" gap="xs">
+        <Text as="label" htmlFor={fieldId} size="sm" weight="medium">
+          Gap preset
+        </Text>
+        <Select
+          aria-label="Gap preset"
+          triggerProps={{ id: fieldId }}
           value={gap}
-          onChange={(event) => setGap(event.currentTarget.value as GridGap)}
-          aria-controls={gridId}
-          className="rounded border bg-background px-2 py-1"
-        >
-          {gapOptions.map((option) => <option key={option.value} value={option.value}>{option.value}</option>)}
-        </select>
-      </label>
-      <Text color="muted">The <code>{gap}</code> preset uses <code>{selected.token}</code> for both row and column gaps.</Text>
-      <Grid id={gridId} cols={3} gap={gap} aria-label={`Grid with ${gap} spacing`}>
+          options={gapOptions.map((option) => ({
+            value: option.value,
+            label: option.value,
+          }))}
+          onValueChange={(value) => setGap(value as GridGap)}
+        />
+      </Stack>
+      <Text color="muted">
+        The{" "}
+        <Text as="strong" color="inherit" weight="medium">
+          {gap}
+        </Text>{" "}
+        preset uses{" "}
+        <Text as="strong" color="inherit" weight="medium">
+          {selected.token}
+        </Text>{" "}
+        for both row and column gaps.
+      </Text>
+      <Grid
+        id={gridId}
+        cols={3}
+        gap={gap}
+        aria-label={`Grid with ${gap} spacing`}
+      >
         {Array.from({ length: 6 }, (_, index) => (
-          <Card key={index} className="flex min-w-0 items-center justify-center p-3 bg-muted/50">
-            {index + 1}
+          <Card key={index} density="compact" variant="subtle">
+            <Stack align="center">
+              <Text>{index + 1}</Text>
+            </Stack>
           </Card>
         ))}
       </Grid>
-    </section>
+    </Stack>
   );
 }

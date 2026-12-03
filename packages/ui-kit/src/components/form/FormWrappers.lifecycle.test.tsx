@@ -9,21 +9,37 @@ it("keeps RHF in charge when native and checked controls have consumer callbacks
   const blur = vi.fn();
   const checked = vi.fn();
   function Harness() {
-    const form = useForm({ defaultValues: { reference: "initial", approved: false } });
+    const form = useForm({
+      defaultValues: { reference: "initial", approved: false },
+    });
     const values = useWatch({ control: form.control });
-    return <Form form={form} onSubmit={() => undefined}>
-      <Form.Input name="reference" label="Reference" onChange={change} onBlur={blur} />
-      <Form.Checkbox name="approved" label="Approved" onCheckedChange={checked} />
-      <output data-testid="values">{JSON.stringify(values)}</output>
-    </Form>;
+    return (
+      <Form form={form} onSubmit={() => undefined}>
+        <Form.Input
+          name="reference"
+          label="Reference"
+          onChange={change}
+          onBlur={blur}
+        />
+        <Form.Checkbox
+          name="approved"
+          label="Approved"
+          onCheckedChange={checked}
+        />
+        <output data-testid="values">{JSON.stringify(values)}</output>
+      </Form>
+    );
   }
   render(<Harness />);
   const reference = screen.getByRole("textbox", { name: "Reference" });
   fireEvent.change(reference, { target: { value: "updated" } });
   fireEvent.blur(reference);
   fireEvent.click(screen.getByRole("checkbox", { name: "Approved" }));
-  await waitFor(() => expect(JSON.parse(screen.getByTestId("values").textContent ?? "{}"))
-    .toMatchObject({ reference: "updated", approved: true }));
+  await waitFor(() =>
+    expect(
+      JSON.parse(screen.getByTestId("values").textContent ?? "{}"),
+    ).toMatchObject({ reference: "updated", approved: true }),
+  );
   expect(change).toHaveBeenCalledTimes(1);
   expect(blur).toHaveBeenCalledTimes(1);
   expect(checked).toHaveBeenCalledWith(true);

@@ -34,5 +34,5 @@ The track aligns with the first line of its label (or standalone description), w
 - The visible `description` is connected using `aria-describedby`, **not** included in the control's accessible name. Caller-provided `aria-describedby` references are retained alongside the visible description, and caller-provided naming overrides take precedence.
 - Clicking the field text continues to activate the switch. Disabled controls stay inert. A description without a label still needs an accessible name from the caller.
 - Track, thumb, colours, focus, opacity and motion use existing `--pm-switch-*`, `--pm-control-*` and shared tokens. Default track geometry is 36 × 20 px; customize through scoped tokens, not arbitrary local styling.
-- Load `@plugmatica/ui-kit/styles.css` when using Tailwind utilities in these examples; `@plugmatica/ui-kit/components.css` supplies component CSS/tokens without globally generating every layout utility used by the docs host.
+- All examples compose public UI Kit components and work with `@plugmatica/ui-kit/components.css` alone. Use `Form.Switch` for a standard form field, or `FormFieldWrapper` to retain Switch’s own inline label and description while binding its checked value to Form.
 - Each example is a **local preview**. Toggling or submitting does not persist account settings, send email or alter the real application theme.

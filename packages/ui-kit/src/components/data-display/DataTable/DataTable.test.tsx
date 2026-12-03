@@ -71,7 +71,9 @@ describe("DataTable Component", () => {
           .split(/\s+/);
       const resize = (columnId: string, from: number, to: number) => {
         const handle = container.querySelector(
-          '.pm-datatable-header-cell[data-column-id="' + columnId + '"] .pm-datatable-resizer',
+          '.pm-datatable-header-cell[data-column-id="' +
+            columnId +
+            '"] .pm-datatable-resizer',
         );
         expect(handle, `missing resizer for ${columnId}`).not.toBeNull();
         fireEvent.mouseDown(handle as Element, { clientX: from });
@@ -132,8 +134,8 @@ describe("DataTable Component", () => {
     expect(getByText("Item 1")).toBeInTheDocument();
     expect(queryByText("Item 6")).not.toBeInTheDocument();
 
-    // Pagination uses sr-only text or icons. We can find by "Go to next page"
-    const nextButton = getByText("Go to next page");
+    // The shared Pagination uses accessible names for its arrow controls.
+    const nextButton = screen.getByRole("button", { name: "Go to next page" });
     await act(async () => {
       fireEvent.click(nextButton);
     });
@@ -144,10 +146,17 @@ describe("DataTable Component", () => {
 
   it("manualPagination renders the complete server-owned page when the footer is hidden", () => {
     const serverPage = Array.from({ length: 199 }, (_, i) => ({
-      id: String(i + 1), name: `Run ${i + 1}`, status: "Succeeded",
+      id: String(i + 1),
+      name: `Run ${i + 1}`,
+      status: "Succeeded",
     }));
     const baseline = render(
-      <DataTable columns={columns} data={serverPage} hideToolbar hidePagination />,
+      <DataTable
+        columns={columns}
+        data={serverPage}
+        hideToolbar
+        hidePagination
+      />,
     );
     // hidePagination is only a presentation switch: the default row model
     // still slices down to 10 while offering no visible page controls.
@@ -171,7 +180,9 @@ describe("DataTable Component", () => {
     expect(screen.getByText("Run 199")).toBeInTheDocument();
     // One header, every visible server row, and no pagination footer.
     expect(screen.getAllByRole("row")).toHaveLength(200);
-    expect(screen.queryByText("Go to next page")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Go to next page" }),
+    ).not.toBeInTheDocument();
   });
 
   it("supports user-facing column visibility and column management", async () => {
@@ -261,7 +272,7 @@ describe("DataTable Component", () => {
 
     expect(onSortingChange).toHaveBeenCalled();
 
-    const nextButton = screen.getByText("Go to next page");
+    const nextButton = screen.getByRole("button", { name: "Go to next page" });
     await act(async () => {
       fireEvent.click(nextButton);
     });
@@ -710,7 +721,9 @@ describe("DataTable Component", () => {
 
   it("keeps fill width after manual resizing by compensating with the nearest sibling", async () => {
     await withMeasuredFill(600, false, async ({ tracks, resize }) => {
-      await waitFor(() => expect(tracks()).toEqual(["200px", "200px", "200px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "200px", "200px"]),
+      );
       resize("id", 200, 40);
       await waitFor(() => expect(tracks()).toEqual(["40px", "360px", "200px"]));
     });
@@ -720,7 +733,9 @@ describe("DataTable Component", () => {
     await withMeasuredFill(800, true, async ({ tracks, resize }) => {
       const assertEdge = () => {
         expect(tracks().at(-1)).toBe("72px");
-        expect(tracks().reduce((sum, track) => sum + Number.parseFloat(track), 0)).toBeCloseTo(800, 3);
+        expect(
+          tracks().reduce((sum, track) => sum + Number.parseFloat(track), 0),
+        ).toBeCloseTo(800, 3);
       };
       await waitFor(assertEdge);
       resize("id", 200, 80);
@@ -730,23 +745,33 @@ describe("DataTable Component", () => {
 
   it("resizes the penultimate data column against the previous column when actions are fixed", async () => {
     await withMeasuredFill(672, true, async ({ tracks, resize }) => {
-      await waitFor(() => expect(tracks()).toEqual(["200px", "200px", "200px", "72px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "200px", "200px", "72px"]),
+      );
       resize("status", 200, 240);
-      await waitFor(() => expect(tracks()).toEqual(["200px", "160px", "240px", "72px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "160px", "240px", "72px"]),
+      );
     });
   });
 
   it("allows the final ordinary column to resize while the previous column absorbs fill", async () => {
     await withMeasuredFill(600, false, async ({ tracks, resize }) => {
-      await waitFor(() => expect(tracks()).toEqual(["200px", "200px", "200px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "200px", "200px"]),
+      );
       resize("status", 200, 240);
-      await waitFor(() => expect(tracks()).toEqual(["200px", "160px", "240px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "160px", "240px"]),
+      );
     });
   });
 
   it("preserves existing horizontal overflow when a different column is resized next", async () => {
     await withMeasuredFill(600, false, async ({ tracks, resize }) => {
-      await waitFor(() => expect(tracks()).toEqual(["200px", "200px", "200px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "200px", "200px"]),
+      );
       resize("id", 200, 700);
       await waitFor(() => expect(tracks()).toEqual(["700px", "20px", "20px"]));
       resize("name", 20, 60);
@@ -756,11 +781,15 @@ describe("DataTable Component", () => {
 
   it("allows the row-actions utility column to be resized without becoming a fill absorber", async () => {
     await withMeasuredFill(672, true, async ({ tracks, resize }) => {
-      await waitFor(() => expect(tracks()).toEqual(["200px", "200px", "200px", "72px"]));
+      await waitFor(() =>
+        expect(tracks()).toEqual(["200px", "200px", "200px", "72px"]),
+      );
       resize("__pm_extension_row_actions", 72, 120);
       await waitFor(() => {
         expect(tracks().at(-1)).toBe("120px");
-        expect(tracks().reduce((sum, track) => sum + Number.parseFloat(track), 0)).toBeCloseTo(672, 3);
+        expect(
+          tracks().reduce((sum, track) => sum + Number.parseFloat(track), 0),
+        ).toBeCloseTo(672, 3);
       });
     });
   });
@@ -1405,10 +1434,102 @@ describe("DataTable Component", () => {
       />,
     );
 
+    expect(screen.getByText("Apple")).toBeInTheDocument();
+    expect(screen.getByText("Banana")).toBeInTheDocument();
     expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Go to next page" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Go to last page" }),
+    ).toBeDisabled();
     expect(
       screen.queryByText(/0 of 0 row\(s\) selected/i),
     ).not.toBeInTheDocument();
+  });
+
+  it("keeps a loaded later manual page when its reported row total is stale", async () => {
+    const user = userEvent.setup();
+    const onPaginationChange = vi.fn();
+    render(
+      <DataTable
+        columns={columns}
+        data={data}
+        hideToolbar
+        manualPagination
+        rowCount={0}
+        state={{ pagination: { pageIndex: 2, pageSize: 10 } }}
+        onPaginationChange={onPaginationChange}
+      />,
+    );
+
+    expect(screen.getByText("Page 3 of 3")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Go to next page" }),
+    ).toBeDisabled();
+    await user.click(
+      screen.getByRole("button", { name: "Go to previous page" }),
+    );
+    await waitFor(() =>
+      expect(onPaginationChange).toHaveBeenCalledWith({
+        pageIndex: 1,
+        pageSize: 10,
+      }),
+    );
+  });
+
+  it("preserves explicit remote page counts even when the row total is stale", () => {
+    const { rerender } = render(
+      <DataTable
+        columns={columns}
+        data={data}
+        hideToolbar
+        manualPagination
+        rowCount={0}
+        pageCount={5}
+      />,
+    );
+    expect(screen.getByText("Page 1 of 5")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Go to last page" }),
+    ).toBeEnabled();
+    rerender(
+      <DataTable
+        columns={columns}
+        data={data}
+        hideToolbar
+        manualPagination
+        rowCount={0}
+        pageCount={-1}
+      />,
+    );
+    expect(screen.getByText("Page 1 of ?")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Go to next page" }),
+    ).toBeEnabled();
+    expect(
+      screen.getByRole("button", { name: "Go to last page" }),
+    ).toBeDisabled();
+  });
+
+  it("does not infer extra records from an empty remote page", () => {
+    render(
+      <DataTable
+        columns={columns}
+        data={[]}
+        hideToolbar
+        manualPagination
+        rowCount={0}
+        state={{ pagination: { pageIndex: 2, pageSize: 10 } }}
+      />,
+    );
+    expect(screen.getByText("Page 0 of 0")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Go to previous page" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Go to next page" }),
+    ).toBeDisabled();
   });
 });
 describe("component interaction regressions", () => {
@@ -1449,7 +1570,10 @@ describe("component interaction regressions", () => {
       return (
         <>
           <DataTable
-            data={[{ id: "2", name: "Beta" }, { id: "1", name: "Alpha" }]}
+            data={[
+              { id: "2", name: "Beta" },
+              { id: "1", name: "Alpha" },
+            ]}
             columns={[{ accessorKey: "name", header: "Name" }]}
             getRowId={(row) => row.id}
             showSelection
@@ -1468,7 +1592,8 @@ describe("component interaction regressions", () => {
     }
 
     render(<Harness />);
-    const checkbox = () => screen.getByRole("checkbox", { name: "Select row 1" });
+    const checkbox = () =>
+      screen.getByRole("checkbox", { name: "Select row 1" });
     expect(checkbox()).not.toBeChecked();
 
     for (const selected of [true, false]) {
@@ -1483,8 +1608,11 @@ describe("component interaction regressions", () => {
       });
 
       const finish = completions.shift();
-      if (!finish) throw new Error("The selection owner callback was not reached");
-      await act(async () => { finish(); });
+      if (!finish)
+        throw new Error("The selection owner callback was not reached");
+      await act(async () => {
+        finish();
+      });
       await waitFor(() => {
         const current = checkbox();
         expect(current.isConnected).toBe(true);
@@ -1494,9 +1622,14 @@ describe("component interaction regressions", () => {
           selected ? "selected" : null,
         );
       });
-      expect(screen.getByRole("checkbox", { name: "Select row 2" })).not.toBeChecked();
+      expect(
+        screen.getByRole("checkbox", { name: "Select row 2" }),
+      ).not.toBeChecked();
     }
-    expect(calls).toEqual([["1", true], ["1", false]]);
+    expect(calls).toEqual([
+      ["1", true],
+      ["1", false],
+    ]);
   });
 
   it("applies per-row cancellation to select-all and respects disabled rows", async () => {

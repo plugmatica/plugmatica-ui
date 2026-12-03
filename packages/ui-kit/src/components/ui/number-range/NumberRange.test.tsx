@@ -44,7 +44,14 @@ describe("NumberRange", () => {
 
 describe("NumberRange hard bounds and group semantics", () => {
   it("names both controls and their group without losing the contextual labels", () => {
-    render(<NumberRange aria-label="Revenue" defaultValue={[20, 80]} min={0} max={100} />);
+    render(
+      <NumberRange
+        aria-label="Revenue"
+        defaultValue={[20, 80]}
+        min={0}
+        max={100}
+      />,
+    );
     expect(screen.getByRole("group", { name: "Revenue" })).toBeInTheDocument();
     expect(screen.getByLabelText("Revenue minimum")).toHaveValue("20");
     expect(screen.getByLabelText("Revenue maximum")).toHaveValue("80");
@@ -53,8 +60,15 @@ describe("NumberRange hard bounds and group semantics", () => {
   it("limits the editable lower endpoint using both global and selected upper bounds", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<NumberRange defaultValue={[20, 80]} onValueChange={onValueChange}
-      min={10} max={70} aria-label="Quantity" />);
+    render(
+      <NumberRange
+        defaultValue={[20, 80]}
+        onValueChange={onValueChange}
+        min={10}
+        max={70}
+        aria-label="Quantity"
+      />,
+    );
     const minimum = screen.getByLabelText("Quantity minimum");
     await user.clear(minimum);
     await user.type(minimum, "90");

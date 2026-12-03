@@ -2,10 +2,8 @@ import { useDroppable } from "@dnd-kit/core";
 import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
 
-export interface DroppableDayProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "id"
-> {
+export interface DroppableDayProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "id"> {
   /** Stable drag/drop identity; this is not emitted as a DOM id. */
   id: string;
   date: Date;

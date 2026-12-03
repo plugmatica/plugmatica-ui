@@ -229,14 +229,40 @@ describe("DatePicker components", () => {
 it("offers an optional controlled clear action without changing onValueChange's Date contract", async () => {
   const onClear = vi.fn();
   const onValueChange = vi.fn();
-  const { rerender } = render(<DatePicker value={new Date(2026, 9, 30)} onClear={onClear} onValueChange={onValueChange} clearLabel="Clear delivery date" />);
-  await userEvent.setup().click(screen.getByRole("button", { name: "Clear delivery date" }));
+  const { rerender } = render(
+    <DatePicker
+      value={new Date(2026, 9, 30)}
+      onClear={onClear}
+      onValueChange={onValueChange}
+      clearLabel="Clear delivery date"
+    />,
+  );
+  await userEvent
+    .setup()
+    .click(screen.getByRole("button", { name: "Clear delivery date" }));
   expect(onClear).toHaveBeenCalledTimes(1);
   expect(onValueChange).not.toHaveBeenCalled();
-  rerender(<DatePicker value={undefined} onClear={onClear} clearLabel="Clear delivery date" />);
-  expect(screen.getByRole("button", { name: "Clear delivery date" })).toBeDisabled();
-  rerender(<DatePicker value={new Date(2026, 9, 30)} onClear={onClear} disabled clearLabel="Clear delivery date" />);
-  expect(screen.getByRole("button", { name: "Clear delivery date" })).toBeDisabled();
+  rerender(
+    <DatePicker
+      value={undefined}
+      onClear={onClear}
+      clearLabel="Clear delivery date"
+    />,
+  );
+  expect(
+    screen.getByRole("button", { name: "Clear delivery date" }),
+  ).toBeDisabled();
+  rerender(
+    <DatePicker
+      value={new Date(2026, 9, 30)}
+      onClear={onClear}
+      disabled
+      clearLabel="Clear delivery date"
+    />,
+  );
+  expect(
+    screen.getByRole("button", { name: "Clear delivery date" }),
+  ).toBeDisabled();
 });
 describe("component interaction regressions", () => {
   it("clears controlled optional input values back to their placeholders", async () => {
@@ -271,13 +297,19 @@ describe("DatePicker portal direction and forwarded ref", () => {
     const onValueChange = vi.fn();
     render(
       <div dir="rtl">
-        <DatePicker value={new Date(2026, 8, 9)} onValueChange={onValueChange} aria-label="RTL delivery date" />
+        <DatePicker
+          value={new Date(2026, 8, 9)}
+          onValueChange={onValueChange}
+          aria-label="RTL delivery date"
+        />
       </div>,
     );
     await user.click(screen.getByRole("button", { name: "RTL delivery date" }));
     const dialog = screen.getByRole("dialog", { name: "Choose date" });
     expect(dialog).toHaveAttribute("dir", "rtl");
-    const selected = screen.getByRole("button", { name: /Wednesday, 9 September 2026/i });
+    const selected = screen.getByRole("button", {
+      name: /Wednesday, 9 September 2026/i,
+    });
     selected.focus();
     await user.keyboard("{ArrowLeft}{Enter}");
     const next = onValueChange.mock.calls.at(-1)?.[0] as Date;
@@ -300,10 +332,14 @@ describe("DatePicker portal direction and forwarded ref", () => {
       </div>,
     );
     await user.click(screen.getByRole("button", { name: "RTL range" }));
-    expect(screen.getByRole("dialog", { name: "Choose date range" })).toHaveAttribute("dir", "rtl");
+    expect(
+      screen.getByRole("dialog", { name: "Choose date range" }),
+    ).toHaveAttribute("dir", "rtl");
     await user.keyboard("{Escape}");
     await user.click(screen.getByRole("button", { name: "RTL date-time" }));
-    expect(screen.getByRole("dialog", { name: "Choose date and time" })).toHaveAttribute("dir", "rtl");
+    expect(
+      screen.getByRole("dialog", { name: "Choose date and time" }),
+    ).toHaveAttribute("dir", "rtl");
   });
 });
 
@@ -312,7 +348,12 @@ describe("DatePicker date-time restoration contracts", () => {
   it("chooses local midnight for a new date-time rather than an arbitrary current minute", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<DateTimePicker onValueChange={onValueChange} aria-label="New appointment" />);
+    render(
+      <DateTimePicker
+        onValueChange={onValueChange}
+        aria-label="New appointment"
+      />,
+    );
     await user.click(screen.getByRole("button", { name: "New appointment" }));
     const firstDay = document.querySelector<HTMLButtonElement>(
       '.pm-date-calendar-day:not([data-outside="true"])',
@@ -337,11 +378,24 @@ describe("DatePicker date-time restoration contracts", () => {
         aria-label="Existing appointment"
       />,
     );
-    await user.click(screen.getByRole("button", { name: "Existing appointment" }));
-    await user.click(screen.getByRole("button", { name: /Thursday, 10 September 2026/i }));
+    await user.click(
+      screen.getByRole("button", { name: "Existing appointment" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: /Thursday, 10 September 2026/i }),
+    );
     const selected = onValueChange.mock.calls.at(-1)?.[0] as Date;
-    expect([selected.getFullYear(), selected.getMonth(), selected.getDate()]).toEqual([2026, 8, 10]);
-    expect([selected.getHours(), selected.getMinutes(), selected.getSeconds(), selected.getMilliseconds()]).toEqual([9, 15, 0, 0]);
+    expect([
+      selected.getFullYear(),
+      selected.getMonth(),
+      selected.getDate(),
+    ]).toEqual([2026, 8, 10]);
+    expect([
+      selected.getHours(),
+      selected.getMinutes(),
+      selected.getSeconds(),
+      selected.getMilliseconds(),
+    ]).toEqual([9, 15, 0, 0]);
   });
 
   it("rejects an invalid minute step before a date-time popover opens", () => {

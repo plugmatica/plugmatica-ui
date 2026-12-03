@@ -1,4 +1,7 @@
-import { nextCompactGraphSheet, type CompactGraphSheet } from "./graphWorkspacePresentation";
+import {
+  nextCompactGraphSheet,
+  type CompactGraphSheet,
+} from "./graphWorkspacePresentation";
 import {
   Button,
   Icon,
@@ -67,16 +70,48 @@ export type GraphWorkspaceProps = {
   compactBreakpoint?: number;
 };
 
-function useCompactWorkspace(breakpoint: number) {
+function useCompactWorkspace(
+  breakpoint: number,
+  workspaceRef: React.RefObject<HTMLElement | null>,
+) {
   const [compact, setCompact] = React.useState(false);
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (typeof window === "undefined") return;
+    const element = workspaceRef.current;
+    if (!element) return;
     const query = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const update = () => setCompact(query.matches);
+    const update = () => {
+      const width = element.getBoundingClientRect().width;
+      // A hidden or not-yet-measured workspace falls back to the viewport.
+      // ResizeObserver re-evaluates it when it becomes visible.
+      setCompact(query.matches || (width > 0 && width < breakpoint));
+    };
+    // Measure the initial layout before paint. Subsequent resize notifications
+    // must not synchronously replace the observed layout (desktop panels or
+    // compact sheets) during ResizeObserver delivery.
+    let frame: number | null = null;
+    const scheduleUpdate = () => {
+      if (frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        update();
+      });
+    };
     update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, [breakpoint]);
+    query.addEventListener("change", scheduleUpdate);
+    window.addEventListener("resize", scheduleUpdate);
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(scheduleUpdate);
+    observer?.observe(element);
+    return () => {
+      observer?.disconnect();
+      query.removeEventListener("change", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
+  }, [breakpoint, workspaceRef]);
   return compact;
 }
 
@@ -135,12 +170,13 @@ export function GraphWorkspace({
   showCollapsedRailControls = true,
   compactBreakpoint = 960,
 }: GraphWorkspaceProps) {
-  const compact = useCompactWorkspace(compactBreakpoint);
   const workspaceRef = React.useRef<HTMLElement | null>(null);
+  const compact = useCompactWorkspace(compactBreakpoint, workspaceRef);
   const [availableHeight, setAvailableHeight] = React.useState<number | null>(
     null,
   );
-  const [compactSheet, setCompactSheet] = React.useState<CompactGraphSheet>(null);
+  const [compactSheet, setCompactSheet] =
+    React.useState<CompactGraphSheet>(null);
   const [desktopPaletteOpen, setDesktopPaletteOpen] = useControllableVisibility(
     {
       value: paletteOpen,
@@ -168,27 +204,34 @@ export function GraphWorkspace({
     const element = workspaceRef.current;
     if (!element) return;
 
-    let frame = 0;
+    let frame: number | null = null;
     const measure = () => {
-      window.cancelAnimationFrame(frame);
+      const top = element.getBoundingClientRect().top;
+      const next = Math.max(360, Math.floor(window.innerHeight - top - 12));
+      setAvailableHeight((current) => (current === next ? current : next));
+    };
+    const scheduleMeasure = () => {
+      if (frame !== null) return;
       frame = window.requestAnimationFrame(() => {
-        const top = element.getBoundingClientRect().top;
-        const next = Math.max(360, Math.floor(window.innerHeight - top - 12));
-        setAvailableHeight((current) => (current === next ? current : next));
+        frame = null;
+        measure();
       });
     };
 
+    // Resolve the viewport height in the same pre-paint layout phase as the
+    // compact breakpoint, rather than first mounting an observed canvas at
+    // its CSS fallback height and resizing it on the next frame.
     measure();
-    window.addEventListener("resize", measure);
+    window.addEventListener("resize", scheduleMeasure);
     const observer =
       typeof ResizeObserver === "undefined"
         ? null
-        : new ResizeObserver(measure);
+        : new ResizeObserver(scheduleMeasure);
     if (element.parentElement) observer?.observe(element.parentElement);
     return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", measure);
       observer?.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, [compact, showPalette, showInspector]);
 
@@ -212,30 +255,30 @@ export function GraphWorkspace({
         style={availableHeight ? { height: availableHeight } : undefined}
       >
         <div className="pm-graph-workspace__compact-toolbar">
-            <Stack direction="row" justify="between" align="center" gap="sm">
-              <Button
-                variant="outlined"
-                size="sm"
-                density="compact"
-                leading={<Icon name="PanelLeft" size={16} />}
-                onClick={() => {
-                  setCompactSheet("palette");
-                }}
-              >
-                {paletteLabel}
-              </Button>
-              <Button
-                variant="outlined"
-                size="sm"
-                density="compact"
-                leading={<Icon name="PanelRight" size={16} />}
-                onClick={() => {
-                  setCompactSheet("inspector");
-                }}
-              >
-                {inspectorLabel}
-              </Button>
-            </Stack>
+          <Stack direction="row" justify="between" align="center" gap="sm" wrap>
+            <Button
+              variant="outlined"
+              size="sm"
+              density="compact"
+              leading={<Icon name="PanelLeft" size={16} />}
+              onClick={() => {
+                setCompactSheet("palette");
+              }}
+            >
+              {paletteLabel}
+            </Button>
+            <Button
+              variant="outlined"
+              size="sm"
+              density="compact"
+              leading={<Icon name="PanelRight" size={16} />}
+              onClick={() => {
+                setCompactSheet("inspector");
+              }}
+            >
+              {inspectorLabel}
+            </Button>
+          </Stack>
         </div>
         {canvasHeader ? (
           <div className="pm-graph-workspace__header pm-graph-workspace__canvas-header">
@@ -252,7 +295,9 @@ export function GraphWorkspace({
         <Sheet
           open={compactSheet === "palette"}
           onOpenChange={(open) =>
-            setCompactSheet((current) => nextCompactGraphSheet(current, "palette", open))
+            setCompactSheet((current) =>
+              nextCompactGraphSheet(current, "palette", open),
+            )
           }
         >
           <SheetContent side="left" className="pm-graph-workspace__sheet">
@@ -290,7 +335,9 @@ export function GraphWorkspace({
         <Sheet
           open={compactSheet === "inspector"}
           onOpenChange={(open) =>
-            setCompactSheet((current) => nextCompactGraphSheet(current, "inspector", open))
+            setCompactSheet((current) =>
+              nextCompactGraphSheet(current, "inspector", open),
+            )
           }
         >
           <SheetContent side="right" className="pm-graph-workspace__sheet">

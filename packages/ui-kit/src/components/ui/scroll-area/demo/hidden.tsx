@@ -1,41 +1,58 @@
 "use client";
 
 import * as React from "react";
-import { Button, ScrollArea } from "@plugmatica/ui-kit";
+import {
+  Button,
+  Card,
+  ScrollArea,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 
-const App: React.FC = () => {
-  const [visibility, setVisibility] = React.useState<"hidden" | "auto">("hidden");
+export default function HiddenScrollAreaDemo() {
+  const [visibility, setVisibility] = React.useState<"hidden" | "auto">(
+    "hidden",
+  );
   return (
-    <div className="space-y-3">
+    <Stack gap="md" align="start">
       <Button
         size="sm"
         variant="outlined"
         aria-pressed={visibility === "hidden"}
-        onClick={() => setVisibility((value) => value === "hidden" ? "auto" : "hidden")}
+        onClick={() =>
+          setVisibility((value) => (value === "hidden" ? "auto" : "hidden"))
+        }
       >
         {visibility === "hidden" ? "Show scrollbars" : "Hide scrollbars"}
       </Button>
-      <p role="status" className="text-sm text-muted-foreground">
-        Scrollbars are {visibility === "hidden" ? "hidden, but content still scrolls" : "visible when needed"}.
-      </p>
-      <section role="region" aria-label="Scrollable activity log">
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        Scrollbars are{" "}
+        {visibility === "hidden"
+          ? "hidden, but content still scrolls"
+          : "visible when needed"}
+        .
+      </Typography.Text>
+      <Card title="Activity log" variant="outline" density="compact">
         <ScrollArea
           visibility={visibility}
           showShadow
-          className="h-48 w-64 max-w-full rounded-md border border-border bg-muted/30"
+          width={256}
+          height={192}
+          viewportProps={{
+            tabIndex: 0,
+            role: "region",
+            "aria-label": "Scrollable activity log",
+          }}
         >
-          <div className="p-4">
-            <h4 className="mb-4 text-sm font-medium leading-none">Activity log</h4>
-            {Array.from({ length: 15 }).map((_, i) => (
-              <div key={i} className="py-2 text-sm">
-                Event {i + 1}: Completed
-              </div>
+          <Stack gap="md" paddingBlock="sm">
+            {Array.from({ length: 15 }, (_, index) => (
+              <Typography.Text key={index} size="sm">
+                Event {index + 1}: Completed
+              </Typography.Text>
             ))}
-          </div>
+          </Stack>
         </ScrollArea>
-      </section>
-    </div>
+      </Card>
+    </Stack>
   );
-};
-
-export default App;
+}

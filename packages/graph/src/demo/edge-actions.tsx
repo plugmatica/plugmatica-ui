@@ -1,8 +1,13 @@
 import {
-  BaseEdge, GraphCanvas, GraphEdgeOverlay, getSmoothStepPath,
-  type EdgeProps, type Edge, type Node,
+  BaseEdge,
+  GraphCanvas,
+  GraphEdgeOverlay,
+  getSmoothStepPath,
+  type EdgeProps,
+  type Edge,
+  type Node,
 } from "@plugmatica/graph";
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography, Card } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** a real React Flow edge label portal with a consumer-owned action. */
@@ -12,8 +17,20 @@ function ActionEdge(props: EdgeProps<Edge>) {
   return (
     <>
       <BaseEdge path={path} markerEnd={props.markerEnd} />
-      <GraphEdgeOverlay x={labelX} y={labelY} label={0} ariaLabel="Connection actions">
-        <Button type="button" size="sm" onClick={onInspect} disabled={!onInspect}>Inspect</Button>
+      <GraphEdgeOverlay
+        x={labelX}
+        y={labelY}
+        label={0}
+        ariaLabel="Connection actions"
+      >
+        <Button
+          type="button"
+          size="sm"
+          onClick={onInspect}
+          disabled={!onInspect}
+        >
+          Inspect
+        </Button>
       </GraphEdgeOverlay>
     </>
   );
@@ -26,16 +43,32 @@ export function GraphEdgeActionsDemo() {
     { id: "source", position: { x: 30, y: 80 }, data: { label: "Source" } },
     { id: "target", position: { x: 290, y: 80 }, data: { label: "Target" } },
   ];
-  const edges: Edge[] = [{
-    id: "source-target", source: "source", target: "target", type: "actionable",
-    data: { onInspect: () => setCount((current) => current + 1) },
-  }];
+  const edges: Edge[] = [
+    {
+      id: "source-target",
+      source: "source",
+      target: "target",
+      type: "actionable",
+      data: { onInspect: () => setCount((current) => current + 1) },
+    },
+  ];
   return (
-    <section aria-label="Edge action example">
-      <p role="status">Connection inspections: {count}</p>
-      <div className="pm-graph-workspace">
-        <GraphCanvas ariaLabel="Graph edge actions" nodes={nodes} edges={edges} edgeTypes={edgeTypes} nodesDraggable={false} nodesConnectable={false} />
-      </div>
-    </section>
+    <Stack role="region" aria-label="Edge action example" gap="md">
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Connection inspections: {count}
+      </Typography.Text>
+      <Card variant="outline" contentInset="none">
+        <Stack height={360} gap="none" shrink>
+          <GraphCanvas
+            ariaLabel="Graph edge actions"
+            nodes={nodes}
+            edges={edges}
+            edgeTypes={edgeTypes}
+            nodesDraggable={false}
+            nodesConnectable={false}
+          />
+        </Stack>
+      </Card>
+    </Stack>
   );
 }

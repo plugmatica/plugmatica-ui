@@ -15,6 +15,12 @@
     inline-size: 100%;
   }
 
+  /* All layout modes must let their direct items fit the assigned track.
+     Individual children still own their internal wrapping and overflow. */
+  .pm-grid > :where(:not([data-pm-grid-measure="true"])) {
+    min-inline-size: 0;
+  }
+
   /* Fixed column count. */
   .pm-grid[data-layout="fixed"][data-cols="1"] {
     @apply grid-cols-1;
@@ -44,7 +50,13 @@
   .pm-grid[data-layout="auto-fit"] {
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%), 1fr)
+      minmax(
+        min(
+          var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)),
+          100%
+        ),
+        1fr
+      )
     );
   }
 
@@ -60,7 +72,10 @@
     grid-template-columns: repeat(
       auto-fit,
       minmax(
-        min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%),
+        min(
+          var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)),
+          100%
+        ),
         var(--pm-grid-max-item-width, 1fr)
       )
     );
@@ -77,7 +92,10 @@
     grid-template-columns: repeat(
       var(--pm-grid-balanced-columns, 1),
       minmax(
-        min(var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)), 100%),
+        min(
+          var(--pm-grid-min-item-width, var(--pm-grid-default-min-item-width)),
+          100%
+        ),
         var(--pm-grid-max-item-width, 1fr)
       )
     );
@@ -205,31 +223,81 @@
   .pm-grid[data-layout="fixed"][data-tracks] {
     grid-template-columns: var(--pm-grid-tracks);
   }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="1"] { grid-column-start: 1; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="2"] { grid-column-start: 2; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="3"] { grid-column-start: 3; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="4"] { grid-column-start: 4; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="5"] { grid-column-start: 5; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="6"] { grid-column-start: 6; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="7"] { grid-column-start: 7; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="8"] { grid-column-start: 8; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="9"] { grid-column-start: 9; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="10"] { grid-column-start: 10; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="11"] { grid-column-start: 11; }
-  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="12"] { grid-column-start: 12; }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="1"] {
+    grid-column-start: 1;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="2"] {
+    grid-column-start: 2;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="3"] {
+    grid-column-start: 3;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="4"] {
+    grid-column-start: 4;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="5"] {
+    grid-column-start: 5;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="6"] {
+    grid-column-start: 6;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="7"] {
+    grid-column-start: 7;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="8"] {
+    grid-column-start: 8;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="9"] {
+    grid-column-start: 9;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="10"] {
+    grid-column-start: 10;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="11"] {
+    grid-column-start: 11;
+  }
+  .pm-grid[data-layout="fixed"] > .pm-grid-item[data-start="12"] {
+    grid-column-start: 12;
+  }
 
   /* Fixed-grid placement uses the same item span attributes as fluid layout. */
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="1"] { grid-column-end: span 1; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="2"] { grid-column-end: span 2; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="3"] { grid-column-end: span 3; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="4"] { grid-column-end: span 4; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="5"] { grid-column-end: span 5; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="6"] { grid-column-end: span 6; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="7"] { grid-column-end: span 7; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="8"] { grid-column-end: span 8; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="9"] { grid-column-end: span 9; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="10"] { grid-column-end: span 10; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="11"] { grid-column-end: span 11; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="12"] { grid-column-end: span 12; }
-  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="full"] { grid-column: 1 / -1; }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="1"] {
+    grid-column-end: span 1;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="2"] {
+    grid-column-end: span 2;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="3"] {
+    grid-column-end: span 3;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="4"] {
+    grid-column-end: span 4;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="5"] {
+    grid-column-end: span 5;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="6"] {
+    grid-column-end: span 6;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="7"] {
+    grid-column-end: span 7;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="8"] {
+    grid-column-end: span 8;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="9"] {
+    grid-column-end: span 9;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="10"] {
+    grid-column-end: span 10;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="11"] {
+    grid-column-end: span 11;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="12"] {
+    grid-column-end: span 12;
+  }
+  .pm-grid[data-layout="fixed"] > [data-pm-grid-span="full"] {
+    grid-column: 1 / -1;
+  }
 }

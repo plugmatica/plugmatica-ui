@@ -1,15 +1,17 @@
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "../../../foundations/lib/cn";
+import { useInheritedDirection } from "../../../foundations/lib/useInheritedDirection";
 import { useUiI18n } from "../../../i18n";
 import { useControllableState } from "../../../foundations/hooks/useControllableState";
 import { Popover, PopoverContent, PopoverTrigger } from "../../overlay/popover";
 import { Tree, TreeDataNode } from "../tree";
 
-export interface TreeSelectProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "className" | "defaultValue" | "onChange" | "value"
-> {
+export interface TreeSelectProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "className" | "defaultValue" | "onChange" | "value"
+  > {
   /** Additional CSS class names applied to the tree select root. */
   className?: string;
   /** Hierarchical node data rendered by the tree control. */
@@ -43,7 +45,10 @@ const findNodeTitle = (
 };
 
 /** Find the expanded branch needed to expose a nested selected value. */
-function getAncestorKeys(nodes: readonly TreeDataNode[], value?: string): string[] {
+function getAncestorKeys(
+  nodes: readonly TreeDataNode[],
+  value?: string,
+): string[] {
   if (value === undefined) return [];
   const visit = (branch: readonly TreeDataNode[]): string[] | undefined => {
     for (const node of branch) {
@@ -80,18 +85,25 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
 
     const [isOpen, setIsOpen] = React.useState(false);
     const contentRef = React.useRef<HTMLDivElement>(null);
+    const rootRef = React.useRef<HTMLDivElement>(null);
+    const direction = useInheritedDirection(
+      rootRef,
+      props.dir === "ltr" || props.dir === "rtl" ? props.dir : undefined,
+      true,
+    );
     React.useEffect(() => {
       if (disabled) setIsOpen(false);
     }, [disabled]);
 
-    const selectedTitle = value !== undefined ? findNodeTitle(treeData, value) : null;
+    const selectedTitle =
+      value !== undefined ? findNodeTitle(treeData, value) : null;
     const initiallyExpanded = React.useMemo(
       () => getAncestorKeys(treeData, value),
       [treeData, value],
     );
 
     return (
-      <div className={cn("pm-tree-select", className)}>
+      <div ref={rootRef} className={cn("pm-tree-select", className)}>
         <Popover
           open={isOpen}
           onOpenChange={(open) => {
@@ -120,6 +132,7 @@ export const TreeSelect = React.forwardRef<HTMLButtonElement, TreeSelectProps>(
           </PopoverTrigger>
           <PopoverContent
             ref={contentRef}
+            dir={direction}
             className="pm-tree-select-content"
             align="start"
             onOpenAutoFocus={(event) => {

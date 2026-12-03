@@ -1,11 +1,18 @@
-import { Button, DatePicker, Stack } from "@plugmatica/ui-kit";
+import { Button, DatePicker, Stack, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function DatePickerControlledDemo() {
   const [value, setValue] = useState<Date | undefined>(new Date(2026, 8, 9));
   return (
-    <Stack align="stretch" gap="sm">
-      <label htmlFor="controlled-delivery" className="text-sm font-medium">Controlled delivery date</label>
+    <Stack width={384} gap="sm">
+      <Typography.Text
+        as="label"
+        size="sm"
+        weight="medium"
+        htmlFor="controlled-delivery"
+      >
+        Controlled delivery date
+      </Typography.Text>
       <DatePicker
         id="controlled-delivery"
         value={value}
@@ -14,13 +21,33 @@ export default function DatePickerControlledDemo() {
         clearLabel="Clear delivery date"
         aria-describedby="controlled-delivery-status"
       />
-      <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outlined" onClick={() => setValue(new Date(2026, 8, 10))}>Set 10 September</Button>
-        <Button type="button" variant="text" onClick={() => setValue(undefined)}>Reset externally</Button>
-      </div>
-      <p id="controlled-delivery-status" role="status" aria-live="polite" className="text-sm">
-        {value ? `Controlled value: ${value.toLocaleDateString("en-GB")}` : "Controlled value: empty"}
-      </p>
+      <Stack direction="row" wrap align="start" gap="sm">
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => setValue(new Date(2026, 8, 10))}
+        >
+          Set 10 September
+        </Button>
+        <Button
+          type="button"
+          variant="text"
+          onClick={() => setValue(undefined)}
+        >
+          Reset externally
+        </Button>
+      </Stack>
+      <Typography.Text
+        as="p"
+        size="sm"
+        id="controlled-delivery-status"
+        role="status"
+        aria-live="polite"
+      >
+        {value
+          ? `Controlled value: ${value.toLocaleDateString("en-GB")}`
+          : "Controlled value: empty"}
+      </Typography.Text>
     </Stack>
   );
 }

@@ -1,5 +1,4 @@
-import { Toolbar } from "@plugmatica/ui-kit";
-import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Link, Redo2, Undo2 } from "lucide-react";
+import { Stack, Typography, Icon, Card, Toolbar } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 type Snapshot = { format: string[]; alignment: "left" | "center" | "right" };
@@ -16,55 +15,103 @@ export default function ToolbarEditorDemo() {
   };
 
   return (
-    <div className="w-full space-y-3">
+    <Stack gap="md">
       <Toolbar
         aria-label="Editor formatting and history"
         items={[
-          { type: "action", key: "undo", label: "Undo", icon: <Undo2 className="size-4" aria-hidden="true" />, disabled: position === 0 },
-          { type: "action", key: "redo", label: "Redo", icon: <Redo2 className="size-4" aria-hidden="true" />, disabled: position === history.length - 1 },
+          {
+            type: "action",
+            key: "undo",
+            label: "Undo",
+            icon: <Icon name="Undo2" />,
+            disabled: position === 0,
+          },
+          {
+            type: "action",
+            key: "redo",
+            label: "Redo",
+            icon: <Icon name="Redo2" />,
+            disabled: position === history.length - 1,
+          },
           { type: "separator", key: "history-format-separator" },
           {
-            type: "group", key: "format", ariaLabel: "Text formatting", selectionType: "multiple", value: current.format,
+            type: "group",
+            key: "format",
+            ariaLabel: "Text formatting",
+            selectionType: "multiple",
+            value: current.format,
             items: [
-              { key: "bold", label: "Bold", icon: <Bold className="size-4" aria-hidden="true" /> },
-              { key: "italic", label: "Italic", icon: <Italic className="size-4" aria-hidden="true" /> },
-              { key: "link", label: "Link", icon: <Link className="size-4" aria-hidden="true" /> },
+              { key: "bold", label: "Bold", icon: <Icon name="Bold" /> },
+              { key: "italic", label: "Italic", icon: <Icon name="Italic" /> },
+              { key: "link", label: "Link", icon: <Icon name="Link" /> },
             ],
           },
           { type: "separator", key: "format-alignment-separator" },
           {
-            type: "group", key: "alignment", ariaLabel: "Paragraph alignment", selectionType: "single", value: current.alignment,
+            type: "group",
+            key: "alignment",
+            ariaLabel: "Paragraph alignment",
+            selectionType: "single",
+            value: current.alignment,
             items: [
-              { key: "left", label: "Align left", icon: <AlignLeft className="size-4" aria-hidden="true" /> },
-              { key: "center", label: "Align center", icon: <AlignCenter className="size-4" aria-hidden="true" /> },
-              { key: "right", label: "Align right", icon: <AlignRight className="size-4" aria-hidden="true" /> },
+              {
+                key: "left",
+                label: "Align left",
+                icon: <Icon name="AlignLeft" />,
+              },
+              {
+                key: "center",
+                label: "Align center",
+                icon: <Icon name="AlignCenter" />,
+              },
+              {
+                key: "right",
+                label: "Align right",
+                icon: <Icon name="AlignRight" />,
+              },
             ],
           },
         ]}
         onAction={(action) => {
-          if (action.key === "undo") setPosition((previous) => Math.max(0, previous - 1));
-          if (action.key === "redo") setPosition((previous) => Math.min(history.length - 1, previous + 1));
+          if (action.key === "undo")
+            setPosition((previous) => Math.max(0, previous - 1));
+          if (action.key === "redo")
+            setPosition((previous) =>
+              Math.min(history.length - 1, previous + 1),
+            );
         }}
         onGroupValueChange={(group, value) => {
-          if (group.key === "format" && Array.isArray(value)) commit({ ...current, format: value });
-          if (group.key === "alignment" && (value === "left" || value === "center" || value === "right")) {
+          if (group.key === "format" && Array.isArray(value))
+            commit({ ...current, format: value });
+          if (
+            group.key === "alignment" &&
+            (value === "left" || value === "center" || value === "right")
+          ) {
             commit({ ...current, alignment: value });
           }
         }}
       />
-      <div className="rounded-md border border-border p-3">
-        <p className={[
-          current.format.includes("bold") ? "font-bold" : "font-normal",
-          current.format.includes("italic") ? "italic" : "not-italic",
-          current.format.includes("link") ? "underline" : "no-underline",
-          current.alignment === "left" ? "text-left" : current.alignment === "center" ? "text-center" : "text-right",
-        ].join(" ")}>
+      <Card variant="outline">
+        <Typography.Text
+          as="p"
+          weight={current.format.includes("bold") ? "bold" : "regular"}
+          italic={current.format.includes("italic")}
+          underline={current.format.includes("link")}
+          align={current.alignment}
+        >
           A local editor preview — use Undo and Redo to replay changes.
-        </p>
-      </div>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        Revision {position + 1} of {history.length}; {current.alignment} aligned; {current.format.join(", ") || "plain"}.
-      </p>
-    </div>
+        </Typography.Text>
+      </Card>
+      <Typography.Text
+        as="p"
+        role="status"
+        aria-live="polite"
+        size="sm"
+        color="muted"
+      >
+        Revision {position + 1} of {history.length}; {current.alignment}{" "}
+        aligned; {current.format.join(", ") || "plain"}.
+      </Typography.Text>
+    </Stack>
   );
 }

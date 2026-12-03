@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Card, Grid, Stack, Text } from "@plugmatica/ui-kit";
+import { Card, Grid, Slider, Stack, Text } from "@plugmatica/ui-kit";
 
 export default function GridResponsiveDemo() {
   const [requestedWidth, setRequestedWidth] = React.useState(740);
@@ -11,7 +11,8 @@ export default function GridResponsiveDemo() {
   React.useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
-    const measure = () => setActualWidth(Math.round(root.getBoundingClientRect().width));
+    const measure = () =>
+      setActualWidth(Math.round(root.getBoundingClientRect().width));
     measure();
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(measure);
@@ -20,56 +21,82 @@ export default function GridResponsiveDemo() {
   }, []);
 
   return (
-    <Stack gap="md" align="stretch" className="w-full min-w-0">
-      <label htmlFor={controlId} className="grid gap-1 text-sm">
-        <span>Requested preview width: {requestedWidth}px</span>
-        <input
-          id={controlId}
-          type="range"
+    <Stack gap="md" fullWidth shrink>
+      <Stack gap="xs">
+        <Text id={controlId} size="sm">
+          Requested preview width: {requestedWidth}px
+        </Text>
+        <Slider
+          aria-labelledby={controlId}
+          aria-controls={previewId}
           min={320}
           max={1080}
           step={20}
-          value={requestedWidth}
-          onChange={(event) => setRequestedWidth(Number(event.currentTarget.value))}
-          aria-controls={previewId}
+          value={[requestedWidth]}
+          onValueChange={(values) =>
+            setRequestedWidth(values[0] ?? requestedWidth)
+          }
         />
-      </label>
-      <Text color="muted">Actual available width: {actualWidth === null ? "measuring" : `${actualWidth}px`}. Fluid columns use the Grid’s container width, not the page width.</Text>
-      <div
+      </Stack>
+      <Text color="muted">
+        Actual available width:{" "}
+        {actualWidth === null ? "measuring" : `${actualWidth}px`}. Fluid columns
+        use the Grid’s container width, not the page width.
+      </Text>
+      <Stack
         id={previewId}
         ref={containerRef}
-        className="min-w-0 max-w-full rounded border bg-muted/20 p-2"
-        style={{ width: `${requestedWidth}px` }}
+        width={requestedWidth}
+        gap="lg"
+        shrink
       >
-        <Stack gap="lg" align="stretch" className="w-full min-w-0">
-          <section className="grid gap-2" aria-label="Auto-fit grid preview">
-            <Text weight="semibold">Auto-fit: equal-width, equal-row cards</Text>
-            <Grid layout="auto-fit" minItemWidth={220} gap="sm">
-              {Array.from({ length: 4 }, (_, index) => (
-                <Card key={index} className="min-w-0 p-3">Tile {index + 1}</Card>
-              ))}
-            </Grid>
-          </section>
-          <section className="grid gap-2" aria-label="Fluid grid preview">
-            <Text weight="semibold">Fluid: independent heights and responsive spans</Text>
-            <Grid layout="fluid" columns={{ sm: 1, md: 2, lg: 3 }} gap="sm">
-              <Grid.Item>
-                <Card title="Customer Defaults" className="p-3">
+        <Stack gap="sm" role="region" aria-label="Auto-fit grid preview">
+          <Text weight="semibold">Auto-fit: equal-width, equal-row cards</Text>
+          <Grid layout="auto-fit" minItemWidth={220} gap="sm">
+            {Array.from({ length: 4 }, (_, index) => (
+              <Card key={index} density="compact">
+                Tile {index + 1}
+              </Card>
+            ))}
+          </Grid>
+        </Stack>
+        <Stack gap="sm" role="region" aria-label="Fluid grid preview">
+          <Text weight="semibold">
+            Fluid: independent heights and responsive spans
+          </Text>
+          <Grid layout="fluid" columns={{ sm: 1, md: 2, lg: 3 }} gap="sm">
+            <Grid.Item>
+              <Card title="Customer Defaults" density="compact">
+                <Stack gap="xs">
                   <Text>Long form summary</Text>
                   <Text>Additional configuration detail</Text>
                   <Text>One more line</Text>
-                </Card>
-              </Grid.Item>
-              <Grid.Item><Card title="Segment Rules" className="p-3">Short summary</Card></Grid.Item>
-              <Grid.Item><Card title="Health Score" className="p-3">Latest score</Card></Grid.Item>
-              <Grid.Item span={{ sm: 1, md: 2, lg: 2 }}>
-                <Card title="Renewal Alerts" className="p-3">Span two columns at the medium and large tiers</Card>
-              </Grid.Item>
-              <Grid.Item><Card title="Support SLA" className="p-3">Response summary</Card></Grid.Item>
-            </Grid>
-          </section>
+                </Stack>
+              </Card>
+            </Grid.Item>
+            <Grid.Item>
+              <Card title="Segment Rules" density="compact">
+                Short summary
+              </Card>
+            </Grid.Item>
+            <Grid.Item>
+              <Card title="Health Score" density="compact">
+                Latest score
+              </Card>
+            </Grid.Item>
+            <Grid.Item span={{ sm: 1, md: 2, lg: 2 }}>
+              <Card title="Renewal Alerts" density="compact">
+                Span two columns at the medium and large tiers
+              </Card>
+            </Grid.Item>
+            <Grid.Item>
+              <Card title="Support SLA" density="compact">
+                Response summary
+              </Card>
+            </Grid.Item>
+          </Grid>
         </Stack>
-      </div>
+      </Stack>
     </Stack>
   );
 }

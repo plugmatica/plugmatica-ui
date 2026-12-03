@@ -52,9 +52,12 @@ export const Switch = React.forwardRef<
     const hasDescription = Boolean(description) || description === 0;
     // Bare switches remain bare; field IDs provide stable references for the
     // text that actually names/describes the button-based Radix switch.
-    const controlId = id ?? (hasLabel || hasDescription ? generatedId : undefined);
+    const controlId =
+      id ?? (hasLabel || hasDescription ? generatedId : undefined);
     const labelId = hasLabel ? `${controlId}-label` : undefined;
-    const descriptionId = hasDescription ? `${controlId}-description` : undefined;
+    const descriptionId = hasDescription
+      ? `${controlId}-description`
+      : undefined;
     // Explicit caller names take precedence. Description must not become part
     // of the accessible name, but must remain available as help text.
     const labelledBy =
@@ -95,7 +98,9 @@ export const Switch = React.forwardRef<
         {control}
         <span className="pm-switch-text">
           {hasLabel && (
-            <span id={labelId} className="pm-switch-label">{label}</span>
+            <span id={labelId} className="pm-switch-label">
+              {label}
+            </span>
           )}
           {hasDescription && (
             <span id={descriptionId} className="pm-switch-description">

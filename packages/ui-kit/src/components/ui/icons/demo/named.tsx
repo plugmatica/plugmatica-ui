@@ -1,35 +1,49 @@
-import { Icon, Icons } from "@plugmatica/ui-kit";
-import { useState } from "react";
+import { Icon, Icons, Select, Stack, Typography } from "@plugmatica/ui-kit";
+import { useId, useState } from "react";
 
-const iconChoices = ["Home", "Settings", "Building2", "FileSpreadsheet"] as const;
-
+const iconChoices = [
+  "Home",
+  "Settings",
+  "Building2",
+  "FileSpreadsheet",
+] as const;
 type Choice = (typeof iconChoices)[number];
 
 export default function NamedIconsDemo() {
   const [selected, setSelected] = useState<Choice>("Home");
-
+  const id = useId();
   return (
-    <div className="flex flex-col gap-4 text-sm">
-      <div className="flex items-center gap-2">
-        <Icons.Search aria-hidden="true" className="h-5 w-5" />
-        <span>Static icon: <code>Icons.Search</code> (known at compile time)</span>
-      </div>
-      <label className="flex flex-wrap items-center gap-2" htmlFor="icon-choice">
-        <span>Runtime icon name</span>
-        <select
-          id="icon-choice"
+    <Stack gap="lg">
+      <Stack direction="row" align="center" gap="sm" wrap>
+        <Icons.Search aria-hidden="true" size={20} />
+        <Typography.Text size="sm">
+          Static icon: Icons.Search (known at compile time)
+        </Typography.Text>
+      </Stack>
+      <Stack gap="xs" align="start">
+        <Typography.Text as="label" htmlFor={id} size="sm" weight="medium">
+          Runtime icon name
+        </Typography.Text>
+        <Select
+          triggerProps={{ id }}
           value={selected}
-          onChange={(event) => setSelected(event.target.value as Choice)}
-          className="rounded-md border border-border bg-background p-2 text-foreground"
-        >
-          {iconChoices.map((name) => <option key={name} value={name}>{name}</option>)}
-        </select>
-      </label>
-      <div className="flex items-center gap-2" role="status" aria-live="polite">
+          options={iconChoices.map((name) => ({ value: name, label: name }))}
+          onValueChange={(value) => setSelected(value as Choice)}
+        />
+      </Stack>
+      <Stack
+        direction="row"
+        align="center"
+        gap="sm"
+        wrap
+        role="status"
+        aria-live="polite"
+      >
         <Icon name={selected} size={24} />
-        <code>{selected}</code>
-        <span>resolved from the selected string</span>
-      </div>
-    </div>
+        <Typography.Text size="sm">
+          {selected} resolved from the selected string
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 }

@@ -13,7 +13,6 @@ Point size, shape, focus scaling and dark/light grid contrast are platform-owned
 
 This component is a standard Plugmatica `chart` semantic surface. The compiler derives a stable public identity from its semantic scope and the runtime registers that same surface for contributions, diagnostics, and devtools. V1 exposes contextual `before` and `after` points only; datasets, axes, series, and renderer options remain owner-controlled. Use a static `extension` only when an explicit stable identity override is required, `instanceKey` for repeated runtime instances of the same semantic chart, and `extensionContext` for runtime context that must not affect identity.
 
-
 ### Missing values
 
 Numeric X or Y readings that are null, non-finite or absent cannot form a scatter point and are omitted from ECharts data. A finite zero is a valid observation, not a gap. The incomplete-observations demo toggles whether these rows are present in source data while keeping the four drawable points unchanged.

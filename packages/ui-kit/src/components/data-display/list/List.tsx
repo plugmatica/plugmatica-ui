@@ -18,9 +18,8 @@ export type ListDensity = "compact" | "default" | "relaxed";
 export type ListVariant = "default" | "outline" | "subtle";
 
 /** Structured action rendered at the end of a List item. @public */
-export interface ListItemActionData<
-  TData = unknown,
-> extends ActionDefinition<TData> {}
+export interface ListItemActionData<TData = unknown>
+  extends ActionDefinition<TData> {}
 
 /** Data-driven List row. @public */
 export interface ListItemData {
@@ -49,10 +48,8 @@ export interface ListItemData {
 }
 
 /** Props for {@link List}. @public */
-export interface ListProps extends Omit<
-  React.HTMLAttributes<HTMLUListElement>,
-  "onSelect"
-> {
+export interface ListProps
+  extends Omit<React.HTMLAttributes<HTMLUListElement>, "onSelect"> {
   /** Rows rendered by the List. */
   items: readonly ListItemData[];
   /** Visual density. @defaultValue "default" */

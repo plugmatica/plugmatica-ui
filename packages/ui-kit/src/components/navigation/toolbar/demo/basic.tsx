@@ -1,5 +1,4 @@
-import { Toolbar } from "@plugmatica/ui-kit";
-import { BoldIcon, ItalicIcon, UnderlineIcon, SaveIcon, TrashIcon } from "lucide-react";
+import { Stack, Typography, Icon, Toolbar } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 export default function ToolbarBasicDemo() {
@@ -7,12 +6,22 @@ export default function ToolbarBasicDemo() {
   const [format, setFormat] = React.useState<string[]>([]);
 
   return (
-    <div className="w-full space-y-3">
+    <Stack gap="md">
       <Toolbar
         aria-label="Quick formatting actions"
         items={[
-          { type: "action", key: "save", label: "Save", icon: <SaveIcon className="size-4" aria-hidden="true" /> },
-          { type: "action", key: "clear-formatting", label: "Clear formatting", icon: <TrashIcon className="size-4" aria-hidden="true" /> },
+          {
+            type: "action",
+            key: "save",
+            label: "Save",
+            icon: <Icon name="Save" />,
+          },
+          {
+            type: "action",
+            key: "clear-formatting",
+            label: "Clear formatting",
+            icon: <Icon name="Trash" />,
+          },
           { type: "separator", key: "format-separator" },
           {
             type: "group",
@@ -21,14 +30,21 @@ export default function ToolbarBasicDemo() {
             selectionType: "multiple",
             value: format,
             items: [
-              { key: "bold", icon: <BoldIcon className="size-4" aria-hidden="true" />, label: "Bold" },
-              { key: "italic", icon: <ItalicIcon className="size-4" aria-hidden="true" />, label: "Italic" },
-              { key: "underline", icon: <UnderlineIcon className="size-4" aria-hidden="true" />, label: "Underline" },
+              { key: "bold", icon: <Icon name="Bold" />, label: "Bold" },
+              { key: "italic", icon: <Icon name="Italic" />, label: "Italic" },
+              {
+                key: "underline",
+                icon: <Icon name="Underline" />,
+                label: "Underline",
+              },
             ],
           },
         ]}
         onAction={(action) => {
-          if (action.key === "save") setStatus(`Saved local formatting: ${format.join(", ") || "plain"}.`);
+          if (action.key === "save")
+            setStatus(
+              `Saved local formatting: ${format.join(", ") || "plain"}.`,
+            );
           if (action.key === "clear-formatting") {
             setFormat([]);
             setStatus("Formatting cleared locally.");
@@ -41,8 +57,18 @@ export default function ToolbarBasicDemo() {
           }
         }}
       />
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">{status}</p>
-      <p className="text-sm">Active formats: {format.join(", ") || "none"}</p>
-    </div>
+      <Typography.Text
+        as="p"
+        role="status"
+        aria-live="polite"
+        size="sm"
+        color="muted"
+      >
+        {status}
+      </Typography.Text>
+      <Typography.Text as="p" size="sm">
+        Active formats: {format.join(", ") || "none"}
+      </Typography.Text>
+    </Stack>
   );
 }

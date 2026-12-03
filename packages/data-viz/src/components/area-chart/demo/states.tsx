@@ -1,9 +1,12 @@
 import * as React from "react";
 import { AreaChart } from "@plugmatica/data-viz";
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography } from "@plugmatica/ui-kit";
 
 type View = "ready" | "loading" | "empty" | "error";
-const values = [{ day: "Mon", units: 12 }, { day: "Tue", units: 17 }];
+const values = [
+  { day: "Mon", units: 12 },
+  { day: "Tue", units: 17 },
+];
 const options: { id: View; label: string }[] = [
   { id: "ready", label: "Ready" },
   { id: "loading", label: "Loading" },
@@ -14,8 +17,14 @@ const options: { id: View; label: string }[] = [
 export default function AreaChartStatesDemo() {
   const [view, setView] = React.useState<View>("ready");
   return (
-    <section aria-label="AreaChart lifecycle states">
-      <div role="group" aria-label="Select data state" style={{ display: "flex", flexWrap: "wrap", gap: "var(--pm-space-2)" }}>
+    <Stack gap="md" role="region" aria-label="AreaChart lifecycle states">
+      <Stack
+        direction="row"
+        wrap
+        gap="sm"
+        role="group"
+        aria-label="Select data state"
+      >
         {options.map(({ id, label }) => (
           <Button
             key={id}
@@ -29,8 +38,10 @@ export default function AreaChartStatesDemo() {
             {label}
           </Button>
         ))}
-      </div>
-      <p role="status">Visible state: {view}</p>
+      </Stack>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        Visible state: {view}
+      </Typography.Text>
       <AreaChart
         label="Energy consumption"
         description="State transitions of the same chart without changing its public API."
@@ -39,10 +50,12 @@ export default function AreaChartStatesDemo() {
         series={[{ field: "units", label: "MWh" }]}
         loading={view === "loading"}
         loadingMessage="Refreshing chart data…"
-        errorMessage={view === "error" ? "Telemetry service unavailable." : undefined}
+        errorMessage={
+          view === "error" ? "Telemetry service unavailable." : undefined
+        }
         emptyMessage="No readings in the selected period."
         height={240}
       />
-    </section>
+    </Stack>
   );
 }

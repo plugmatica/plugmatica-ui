@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    min-inline-size: 0;
   }
 
   .pm-textarea-wrapper {
@@ -24,7 +25,7 @@
     background: var(--pm-textarea-bg);
     color: var(--pm-textarea-fg);
     padding: var(--pm-textarea-padding-y-md) var(--pm-textarea-padding-x-md);
-    font: inherit;
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-textarea-font-size-md);
     line-height: var(--pm-leading-base);
     outline: none;

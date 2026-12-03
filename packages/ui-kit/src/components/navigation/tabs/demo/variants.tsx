@@ -1,21 +1,51 @@
-import { Tabs } from "@plugmatica/ui-kit";
+import { Stack, Typography, Grid, Tabs } from "@plugmatica/ui-kit";
 
 const items = [
-  { label: "Summary", value: "summary", content: <p>Summary panel for this presentation style.</p> },
-  { label: "Details", value: "details", content: <p>Detailed panel for this presentation style.</p> },
+  {
+    label: "Summary",
+    value: "summary",
+    content: (
+      <Typography.Text as="p">
+        Summary panel for this presentation style.
+      </Typography.Text>
+    ),
+  },
+  {
+    label: "Details",
+    value: "details",
+    content: (
+      <Typography.Text as="p">
+        Detailed panel for this presentation style.
+      </Typography.Text>
+    ),
+  },
 ];
 
 export default function TabsVariantsDemo() {
   return (
-    <div className="grid w-full gap-6 md:grid-cols-2">
-      <section className="space-y-2">
-        <h3 className="text-sm font-medium">Solid</h3>
-        <Tabs items={items} defaultValue="summary" variant="solid" tabListAriaLabel="Solid example" />
-      </section>
-      <section className="space-y-2">
-        <h3 className="text-sm font-medium">Underline</h3>
-        <Tabs items={items} defaultValue="summary" variant="underline" tabListAriaLabel="Underline example" />
-      </section>
-    </div>
+    <Grid layout="auto-fit" minItemWidth={280} gap="xl">
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Solid
+        </Typography.Text>
+        <Tabs
+          items={items}
+          defaultValue="summary"
+          variant="solid"
+          tabListAriaLabel="Solid example"
+        />
+      </Stack>
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Underline
+        </Typography.Text>
+        <Tabs
+          items={items}
+          defaultValue="summary"
+          variant="underline"
+          tabListAriaLabel="Underline example"
+        />
+      </Stack>
+    </Grid>
   );
 }

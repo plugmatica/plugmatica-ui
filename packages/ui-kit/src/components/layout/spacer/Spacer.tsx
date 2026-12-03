@@ -5,7 +5,7 @@
  * when you need vertical or horizontal breathing room between larger blocks,
  * such as sections on a page or between major layout regions.
  * Each size maps directly to a shared `--pm-space-*` token; spacers do not
- * grow to fill a row unless their caller explicitly opts in (e.g. `flex-1`).
+ * grow to fill a row. Use Stack justification to distribute free space.
  *
  * @category Layout
  * @sidebar 3

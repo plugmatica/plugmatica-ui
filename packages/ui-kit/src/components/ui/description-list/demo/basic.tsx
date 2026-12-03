@@ -1,4 +1,4 @@
-import { DescriptionList } from "@plugmatica/ui-kit";
+import { Stack, Card, DescriptionList } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const items = [
@@ -9,9 +9,11 @@ const items = [
 ];
 
 const App: React.FC = () => (
-  <div className="p-4 max-w-md border rounded-lg bg-card">
-    <DescriptionList items={items} fixedLabelWidth />
-  </div>
+  <Stack width={448}>
+    <Card variant="outline">
+      <DescriptionList items={items} fixedLabelWidth />
+    </Card>
+  </Stack>
 );
 
 export default App;

@@ -99,6 +99,9 @@
   font-size: var(--pm-kbd-glyph-font-scale);
   font-weight: var(--pm-font-weight-regular);
 }
+.pm-kbd[data-slot="kbd"][data-wrap="true"] {
+  flex-wrap: wrap;
+}
 .pm-kbd[data-slot="kbd"][data-wrap="true"],
 .pm-kbd[data-slot="kbd"][data-wrap="true"] kbd {
   min-inline-size: 0;

@@ -1,4 +1,9 @@
 import {
+  Stack,
+  Typography,
+  Card,
+  Page,
+  Separator,
   Button,
   Icons,
   Sidebar,
@@ -15,46 +20,68 @@ const App = () => {
   const [selected, setSelected] = React.useState("Home");
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-4 p-4 border rounded-lg bg-muted/20">
-        <span className="text-sm font-medium">Collapsible Mode:</span>
-        <div className="flex gap-2">
-          {(["offcanvas", "icon", "none"] as const).map((c) => (
-            <Button
-              key={c}
-              size="sm"
-              variant={collapsible === c ? "solid" : "outlined"}
-              color={collapsible === c ? "primary" : "default"}
-              aria-pressed={collapsible === c}
-              onClick={() => setCollapsible(c)}
-            >
-              {c === "none"
-                ? "None"
-                : c === "icon"
-                  ? "Rail (Icon)"
-                  : "Off-canvas"}
-            </Button>
-          ))}
-        </div>
-      </div>
+    <Stack gap="lg">
+      <Card variant="outline">
+        <Stack gap="sm">
+          <Typography.Text size="sm" weight="medium">
+            Collapsible Mode:
+          </Typography.Text>
+          <Stack direction="row" wrap gap="sm">
+            {(["offcanvas", "icon", "none"] as const).map((c) => (
+              <Button
+                key={c}
+                size="sm"
+                variant={collapsible === c ? "solid" : "outlined"}
+                color={collapsible === c ? "primary" : "default"}
+                aria-pressed={collapsible === c}
+                onClick={() => setCollapsible(c)}
+              >
+                {c === "none"
+                  ? "None"
+                  : c === "icon"
+                    ? "Rail (Icon)"
+                    : "Off-canvas"}
+              </Button>
+            ))}
+          </Stack>
+        </Stack>
+      </Card>
 
-      <div className="border rounded-xl overflow-hidden h-[400px] relative">
-        <SidebarProvider className="h-full">
+      <Card variant="outline" contentInset="none">
+        <SidebarProvider height={400} keyboardShortcut={collapsible !== "none"}>
           <Sidebar
             position="embedded"
             collapsible={collapsible}
             variant="sidebar"
             header={{
               label: (
-                <span className="font-bold truncate">
+                <Typography.Text weight="bold" truncate>
                   Behavior: {collapsible}
-                </span>
+                </Typography.Text>
               ),
             }}
             items={[
-              { id: "home", label: "Home", icon: <Icons.Home />, isActive: selected === "Home", onClick: () => setSelected("Home") },
-              { id: "dashboard", label: "Dashboard", icon: <Icons.LayoutDashboard />, isActive: selected === "Dashboard", onClick: () => setSelected("Dashboard") },
-              { id: "settings", label: "Settings", icon: <Icons.Settings />, isActive: selected === "Settings", onClick: () => setSelected("Settings") },
+              {
+                id: "home",
+                label: "Home",
+                icon: <Icons.Home />,
+                isActive: selected === "Home",
+                onClick: () => setSelected("Home"),
+              },
+              {
+                id: "dashboard",
+                label: "Dashboard",
+                icon: <Icons.LayoutDashboard />,
+                isActive: selected === "Dashboard",
+                onClick: () => setSelected("Dashboard"),
+              },
+              {
+                id: "settings",
+                label: "Settings",
+                icon: <Icons.Settings />,
+                isActive: selected === "Settings",
+                onClick: () => setSelected("Settings"),
+              },
             ]}
             footer={{
               user: {
@@ -64,31 +91,47 @@ const App = () => {
             }}
           />
           <SidebarInset>
-            <div className="flex items-center gap-2 border-b px-4 py-2">
+            <Stack direction="row" align="center" padding="sm" gap="sm">
               {collapsible !== "none" && <SidebarTrigger />}
-              <span className="text-sm text-muted-foreground italic">
-                {collapsible === "none" ? "This mode cannot be collapsed" : "Use trigger or Ctrl/Cmd+B"}
-              </span>
-            </div>
-            <div className="p-6">
-              <h2 className="text-xl font-bold mb-4">Collapsible Logic</h2>
-              <p role="status" aria-live="polite" className="mb-3 text-sm">Selected: {selected}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                <strong>Icon (Rail):</strong> Collapses to a narrow strip
-                showing only icons.
-                <br />
-                <strong>Off-canvas:</strong> Completely hides the sidebar.
-                <br />
-                <strong>None:</strong> Sidebar is fixed and cannot be collapsed.
-                <br />
-                The user footer follows the same presentation state: identity
-                details in full mode, avatar/initials in the icon rail.
-              </p>
-            </div>
+              <Typography.Text size="sm" color="muted" italic>
+                {collapsible === "none"
+                  ? "This mode cannot be collapsed"
+                  : "Focus the trigger or preview, then press Ctrl/Cmd+B"}
+              </Typography.Text>
+            </Stack>
+            <Separator />
+            <Page>
+              <Typography.Text as="h2" size="xl" weight="bold">
+                Collapsible Logic
+              </Typography.Text>
+              <Typography.Text
+                as="p"
+                role="status"
+                aria-live="polite"
+                size="sm"
+              >
+                Selected: {selected}
+              </Typography.Text>
+              <Stack gap="xs">
+                <Typography.Text size="sm" color="muted">
+                  Icon (Rail): Collapses to a narrow strip showing only icons.
+                </Typography.Text>
+                <Typography.Text size="sm" color="muted">
+                  Off-canvas: Completely hides the sidebar.
+                </Typography.Text>
+                <Typography.Text size="sm" color="muted">
+                  None: Sidebar is fixed and cannot be collapsed.
+                </Typography.Text>
+                <Typography.Text size="sm" color="muted">
+                  The user footer follows the same presentation state: identity
+                  details in full mode, avatar/initials in the icon rail.
+                </Typography.Text>
+              </Stack>
+            </Page>
           </SidebarInset>
         </SidebarProvider>
-      </div>
-    </div>
+      </Card>
+    </Stack>
   );
 };
 

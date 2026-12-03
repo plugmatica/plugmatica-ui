@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { observeChartTheme } from "./theme-observer";
 
-afterEach(() => { document.body.replaceChildren(); vi.restoreAllMocks(); });
+afterEach(() => {
+  document.body.replaceChildren();
+  vi.restoreAllMocks();
+});
 
 describe("chart theme ancestry", () => {
   it("rerenders for nested theme overrides and stops observing after cleanup", async () => {

@@ -1,33 +1,71 @@
-import { Upload, Button, type UploadFile } from "@plugmatica/ui-kit";
-import { User } from "lucide-react";
+import {
+  Upload,
+  Button,
+  type UploadFile,
+  Stack,
+  Typography,
+  Card,
+  Icon,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 export default function CustomUploadTriggerDemo() {
   const [profile, setProfile] = React.useState<UploadFile[]>([]);
   const [documents, setDocuments] = React.useState<UploadFile[]>([]);
   return (
-    <div className="flex flex-col gap-6 max-w-md">
-      <section className="space-y-2">
-        <h3 className="text-sm font-medium">Native button trigger</h3>
-        <Upload value={profile} onValueChange={setProfile} accept="image/*" dragAndDrop={false}>
-          <Button variant="outlined" shape="circle" aria-label="Choose profile photo">
-            <User aria-hidden="true" />
-          </Button>
+    <Stack width={448} shrink gap="lg">
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Native button trigger
+        </Typography.Text>
+        <Upload
+          value={profile}
+          onValueChange={setProfile}
+          accept="image/*"
+          dragAndDrop={false}
+        >
+          <Button
+            variant="outlined"
+            shape="circle"
+            aria-label="Choose profile photo"
+            leading={<Icon name="User" aria-hidden="true" />}
+          />
         </Upload>
-        <p role="status" className="text-sm">Profile: {profile[0]?.name ?? "none"}</p>
-      </section>
-      <section className="space-y-2">
-        <h3 className="text-sm font-medium">Keyboard-accessible custom card</h3>
-        <Upload value={documents} onValueChange={setDocuments} dragAndDrop multiple>
-          <div className="p-6 border-2 border-dashed rounded-xl flex flex-col items-center gap-2 hover:bg-muted/50 cursor-pointer">
-            <span className="text-sm font-medium">Choose or drop documents</span>
-            <span className="text-xs text-muted-foreground text-center">
-              This div receives button semantics, Tab focus, and Enter/Space activation.
-            </span>
-          </div>
+        <Typography.Text as="p" size="sm" role="status">
+          Profile: {profile[0]?.name ?? "none"}
+        </Typography.Text>
+      </Stack>
+      <Stack gap="sm">
+        <Typography.Text as="h3" size="sm" weight="medium">
+          Keyboard-accessible custom card
+        </Typography.Text>
+        <Upload
+          value={documents}
+          onValueChange={setDocuments}
+          dragAndDrop
+          multiple
+        >
+          <Card
+            variant="outline"
+            role="button"
+            tabIndex={0}
+            aria-label="Choose or drop documents"
+          >
+            <Stack align="center" gap="sm">
+              <Icon name="Upload" size={24} />
+              <Typography.Text weight="medium" size="sm">
+                Choose or drop documents
+              </Typography.Text>
+              <Typography.Text size="xs" color="muted">
+                Use Tab to focus this card and Enter or Space to select files.
+              </Typography.Text>
+            </Stack>
+          </Card>
         </Upload>
-        <p role="status" className="text-sm">Documents: {documents.length}</p>
-      </section>
-    </div>
+        <Typography.Text as="p" size="sm" role="status">
+          Documents: {documents.length}
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 }

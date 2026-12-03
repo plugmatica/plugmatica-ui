@@ -1,4 +1,4 @@
-import { PieChart } from "../PieChart";
+import { PieChart } from "@plugmatica/data-viz";
 
 const data = [
   { status: "Healthy", count: 9, tone: "success" },

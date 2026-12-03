@@ -11,14 +11,16 @@ import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
 
 export type CalloutVariant =
-  "neutral" | "info" | "success" | "warning" | "danger";
+  | "neutral"
+  | "info"
+  | "success"
+  | "warning"
+  | "danger";
 
 export type CalloutSize = "sm" | "md";
 
-export interface CalloutProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "title"
-> {
+export interface CalloutProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /**
    * Visual intent.
    *

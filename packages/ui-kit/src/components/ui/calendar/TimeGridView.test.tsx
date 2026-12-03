@@ -7,7 +7,6 @@ import { TimeGridView } from "./TimeGridView";
 const currentDate = new Date(2026, 1, 15);
 
 describe("TimeGridView", () => {
-
   it("renders one or seven day columns for day/week view", () => {
     const { rerender } = render(
       <TimeGridView currentDate={currentDate} view="day" events={[]} />,
@@ -117,25 +116,58 @@ describe("TimeGridView", () => {
   });
 });
 
-
 describe("TimeGridView RTL geometry and keyboard regressions", () => {
   it("moves the focused slot toward the next visual day in RTL", async () => {
     const user = userEvent.setup();
-    render(<div dir="rtl"><TimeGridView currentDate={currentDate} view="week" events={[]} onSlotActivate={() => {}} /></div>);
-    const sunday = screen.getByRole("button", { name: /Select Sunday, 15 February 2026 at 00:00/i });
+    render(
+      <div dir="rtl">
+        <TimeGridView
+          currentDate={currentDate}
+          view="week"
+          events={[]}
+          onSlotActivate={() => {}}
+        />
+      </div>,
+    );
+    const sunday = screen.getByRole("button", {
+      name: /Select Sunday, 15 February 2026 at 00:00/i,
+    });
     sunday.focus();
     await user.keyboard("{ArrowLeft}");
-    expect(screen.getByRole("button", { name: /Select Monday, 16 February 2026 at 00:00/i })).toHaveFocus();
+    expect(
+      screen.getByRole("button", {
+        name: /Select Monday, 16 February 2026 at 00:00/i,
+      }),
+    ).toHaveFocus();
   });
 
   it("uses logical positioning for overlapping events and reverses horizontal Alt movement in RTL", async () => {
     const user = userEvent.setup();
     const onEventMove = vi.fn();
     const events = [
-      { id: "a", title: "Start", start: new Date(2026, 1, 15, 10), end: new Date(2026, 1, 15, 12) },
-      { id: "b", title: "Overlap", start: new Date(2026, 1, 15, 11), end: new Date(2026, 1, 15, 13) },
+      {
+        id: "a",
+        title: "Start",
+        start: new Date(2026, 1, 15, 10),
+        end: new Date(2026, 1, 15, 12),
+      },
+      {
+        id: "b",
+        title: "Overlap",
+        start: new Date(2026, 1, 15, 11),
+        end: new Date(2026, 1, 15, 13),
+      },
     ];
-    render(<div dir="rtl"><TimeGridView currentDate={currentDate} view="week" events={events} onEventMove={onEventMove} /></div>);
+    render(
+      <div dir="rtl">
+        <TimeGridView
+          currentDate={currentDate}
+          view="week"
+          events={events}
+          onEventMove={onEventMove}
+        />
+      </div>,
+    );
     const overlap = screen.getByRole("button", { name: "Overlap" });
     expect(overlap.style.insetInlineStart).toBe("50%");
     overlap.focus();

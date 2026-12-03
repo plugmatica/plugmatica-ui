@@ -1,6 +1,9 @@
 @layer components {
   .pm-accordion {
     width: 100%;
+    min-inline-size: 0;
+    box-sizing: border-box;
+    font-family: var(--pm-font-sans);
     border-top: var(--pm-accordion-border-width) solid
       var(--pm-accordion-border);
   }
@@ -31,7 +34,9 @@
     background: transparent;
     color: var(--pm-accordion-trigger-fg);
     cursor: pointer;
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-accordion-font-size);
+    line-height: var(--pm-leading-base);
     font-weight: var(--pm-accordion-font-weight);
     text-align: start;
     overflow-wrap: anywhere;
@@ -44,6 +49,36 @@
   .pm-accordion-trigger:hover:not(:disabled) {
     color: var(--pm-accordion-trigger-fg-hover);
     background: var(--pm-accordion-trigger-bg-hover);
+  }
+
+  .pm-accordion-trigger[data-state="open"] {
+    background: var(--pm-accordion-trigger-bg-hover);
+    font-weight: var(--pm-font-weight-semibold);
+  }
+
+  .pm-accordion[data-chevron-position="start"]
+    > .pm-accordion-item
+    > .pm-accordion-header
+    > .pm-accordion-trigger {
+    justify-content: flex-start;
+  }
+
+  .pm-accordion[data-chevron-position="start"]
+    > .pm-accordion-item
+    > .pm-accordion-header
+    > .pm-accordion-trigger
+    > .pm-accordion-chevron {
+    order: -1;
+  }
+
+  .pm-accordion[data-chevron-position="start"]
+    > .pm-accordion-item
+    > .pm-accordion-content
+    > .pm-accordion-content-inner {
+    padding-inline-start: calc(
+      var(--pm-accordion-trigger-padding-x) + var(--pm-accordion-icon-size) +
+        var(--pm-accordion-trigger-gap)
+    );
   }
 
   .pm-accordion-trigger:focus-visible {

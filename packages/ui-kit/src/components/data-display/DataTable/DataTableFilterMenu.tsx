@@ -89,8 +89,10 @@ export function DataTableFilterMenu<TData, TValue>({
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
       const latest = column.getFilterValue();
-      const advanced = latest && typeof latest === "object" && !Array.isArray(latest)
-        ? (latest as AdvancedFilterValue) : undefined;
+      const advanced =
+        latest && typeof latest === "object" && !Array.isArray(latest)
+          ? (latest as AdvancedFilterValue)
+          : undefined;
       setValue(advanced?.value == null ? "" : String(advanced.value));
       setOperator(advanced?.operator ?? "contains");
     }
@@ -129,7 +131,12 @@ export function DataTableFilterMenu<TData, TValue>({
             onClick={(event) => event.stopPropagation()}
             aria-label={t("table.filterColumn", { column: columnLabel })}
             data-filtered={isFiltered ? "true" : undefined}
-            trailing={<ChevronRight className="pm-datatable-filter-menu-panel-chevron h-4 w-4" aria-hidden="true" />}
+            trailing={
+              <ChevronRight
+                className="pm-datatable-filter-menu-panel-chevron h-4 w-4"
+                aria-hidden="true"
+              />
+            }
           >
             <span className="pm-datatable-filter-menu-panel-trigger-content">
               <span className="pm-datatable-filter-menu-panel-title">
@@ -182,7 +189,10 @@ export function DataTableFilterMenu<TData, TValue>({
                 {t("table.operator")}
               </span>
               <Select value={operator} onValueChange={setOperator}>
-                <SelectTrigger className="h-8" aria-label={`${columnLabel}: ${t("table.operator")}`}>
+                <SelectTrigger
+                  className="h-8"
+                  aria-label={`${columnLabel}: ${t("table.operator")}`}
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

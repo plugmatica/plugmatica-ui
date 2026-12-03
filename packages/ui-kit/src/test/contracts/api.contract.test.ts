@@ -2,12 +2,9 @@
 
 import { describe, expect, it } from "vitest";
 import { packageRoot, read } from "./helpers";
+// prettier-ignore
 // @ts-expect-error JavaScript generator module has no declaration file.
-import {
-  createPublicApiSnapshot,
-  createPublicPropReport,
-  serializePublicApiSnapshot,
-} from "../../../scripts/update-api.mjs";
+import { createPublicApiSnapshot, createPublicPropReport, serializePublicApiSnapshot } from "../../../scripts/update-api.mjs";
 
 type PublicPropEntry = {
   name: string;
@@ -271,5 +268,4 @@ describe("public API contract", () => {
       }
     }
   });
-
 });

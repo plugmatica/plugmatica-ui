@@ -56,14 +56,41 @@ describe("List", () => {
     expect(onAction).toHaveBeenCalledTimes(1);
   });
   it("renders numeric-zero title metadata and supporting content", () => {
-    render(<List items={[{ id: "zero", title: 0, leading: 0, description: 0, metadata: 0, trailing: 0 }]} />);
+    render(
+      <List
+        items={[
+          {
+            id: "zero",
+            title: 0,
+            leading: 0,
+            description: 0,
+            metadata: 0,
+            trailing: 0,
+          },
+        ]}
+      />,
+    );
     expect(screen.getAllByText("0")).toHaveLength(5);
   });
 
   it("does not activate disabled native destinations or structured actions", () => {
     const onItemSelect = vi.fn();
     const onAction = vi.fn();
-    render(<List items={[{ id: "locked", title: "Locked", href: "/locked", disabled: true, actions: [{ key: "open", label: "Open" }] }]} onItemSelect={onItemSelect} onAction={onAction} />);
+    render(
+      <List
+        items={[
+          {
+            id: "locked",
+            title: "Locked",
+            href: "/locked",
+            disabled: true,
+            actions: [{ key: "open", label: "Open" }],
+          },
+        ]}
+        onItemSelect={onItemSelect}
+        onAction={onAction}
+      />,
+    );
     const link = screen.getByText("Locked").closest("a") as HTMLAnchorElement;
     expect(link).toHaveAttribute("aria-disabled", "true");
     expect(link).not.toHaveAttribute("href");

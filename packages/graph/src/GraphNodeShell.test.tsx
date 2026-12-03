@@ -40,20 +40,36 @@ describe("GraphNodeShell", () => {
   it("sets explicit Typography roles and wraps comfortable subtitles", () => {
     const { rerender } = render(
       <ReactFlowProvider>
-        <GraphNodeShell title="Review" subtitle="Long description" density="comfortable" />
+        <GraphNodeShell
+          title="Review"
+          subtitle="Long description"
+          density="comfortable"
+        />
       </ReactFlowProvider>,
     );
     expect(screen.getByText("Review").getAttribute("data-size")).toBe("sm");
-    expect(screen.getByText("Review").getAttribute("data-weight")).toBe("semibold");
-    expect(screen.getByText("Long description").getAttribute("data-size")).toBe("xs");
-    expect(screen.getByText("Long description").hasAttribute("data-truncate")).toBe(false);
+    expect(screen.getByText("Review").getAttribute("data-weight")).toBe(
+      "semibold",
+    );
+    expect(screen.getByText("Long description").getAttribute("data-size")).toBe(
+      "xs",
+    );
+    expect(
+      screen.getByText("Long description").hasAttribute("data-truncate"),
+    ).toBe(false);
     rerender(
       <ReactFlowProvider>
-        <GraphNodeShell title="Review" subtitle="Long description" density="compact" />
+        <GraphNodeShell
+          title="Review"
+          subtitle="Long description"
+          density="compact"
+        />
       </ReactFlowProvider>,
     );
     expect(screen.getByText("Review").getAttribute("data-size")).toBe("xs");
-    expect(screen.getByText("Long description").hasAttribute("data-truncate")).toBe(true);
+    expect(
+      screen.getByText("Long description").hasAttribute("data-truncate"),
+    ).toBe(true);
   });
 
   it("supports unlabeled control-flow handles without rendering empty port labels", () => {
@@ -127,5 +143,4 @@ describe("GraphNodeShell", () => {
     expect(screen.getByRole("button", { name: "out" })).toBeTruthy();
     expect(label).toHaveBeenCalled();
   });
-
 });

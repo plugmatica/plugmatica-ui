@@ -11,8 +11,9 @@ function withoutComments(source: string): string {
 
 describe("UI-owned chrome i18n contract", () => {
   const require = createRequire(import.meta.url);
-  const commonCatalogPath =
-    require.resolve("@plugmatica/i18n/catalogs/common/en-GB.json");
+  const commonCatalogPath = require.resolve(
+    "@plugmatica/i18n/catalogs/common/en-GB.json",
+  );
   const commonCatalog = JSON.parse(
     fs.readFileSync(commonCatalogPath, "utf8"),
   ) as Record<string, string>;

@@ -12,30 +12,38 @@ import { cn } from "../../../foundations/lib/cn";
 /**
  * Props for {@link Skeleton}.
  *
- * Accepts all `div` props for sizing and layout.
+ * Accepts native div props plus explicit, responsive placeholder dimensions.
  *
  * @public
  */
-export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Explicit placeholder width; a number is CSS pixels. Presets keep their token default when omitted. */
+  width?: React.CSSProperties["width"];
+  /** Explicit placeholder height; a number is CSS pixels. Presets keep their token default when omitted. */
+  height?: React.CSSProperties["height"];
+}
 
 /**
  * A skeleton placeholder for loading states.
  *
  * @example
  * ```tsx
- * <Skeleton className="h-4 w-32" />
- * <Skeleton className="h-8 w-full rounded-md" />
+ * <Skeleton height={16} width={128} />
+ * <Skeleton height={32} width="100%" />
  * ```
  *
  * @public
  */
 export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
-  ({ className, ...props }, ref) => {
+  ({ className, width, height, style, ...props }, ref) => {
     return (
       <div
         ref={ref}
         data-slot="skeleton"
         className={cn("pm-skeleton", className)}
+        style={
+          width == null && height == null ? style : { width, height, ...style }
+        }
         {...props}
         aria-hidden={props["aria-hidden"] ?? true}
       />
@@ -52,8 +60,8 @@ export default Skeleton;
  *
  * @example
  * ```tsx
- * <SkeletonText className="w-40" />
- * <SkeletonText className="w-64" />
+ * <SkeletonText width={160} />
+ * <SkeletonText width={256} />
  * ```
  *
  * @public
@@ -75,7 +83,7 @@ SkeletonText.displayName = "SkeletonText";
  *
  * @example
  * ```tsx
- * <SkeletonTitle className="w-48" />
+ * <SkeletonTitle width={192} />
  * ```
  *
  * @public
@@ -98,7 +106,7 @@ SkeletonTitle.displayName = "SkeletonTitle";
  * @example
  * ```tsx
  * <SkeletonAvatar />
- * <SkeletonAvatar className="h-12 w-12" />
+ * <SkeletonAvatar width={48} height={48} />
  * ```
  *
  * @public
@@ -120,7 +128,7 @@ SkeletonAvatar.displayName = "SkeletonAvatar";
  *
  * @example
  * ```tsx
- * <SkeletonButton className="w-32" />
+ * <SkeletonButton width={128} />
  * ```
  *
  * @public

@@ -1,4 +1,8 @@
 .pm-graph {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  font-family: var(--pm-font-sans);
   width: 100%;
   height: 100%;
   min-width: 0;
@@ -25,7 +29,8 @@
   stroke-width: 2.25;
 }
 .pm-graph .react-flow__minimap {
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: 10px;
   overflow: hidden;
   box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
@@ -40,8 +45,10 @@
   --pm-graph-node-accent: var(--pm-color-border, hsl(var(--pm-border)));
   min-width: 220px;
   max-width: 280px;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
-  border-inline-start: calc(var(--pm-border-width-1) + var(--pm-border-width-2)) solid var(--pm-graph-node-accent);
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-inline-start: calc(var(--pm-border-width-1) + var(--pm-border-width-2))
+    solid var(--pm-graph-node-accent);
   border-radius: var(--pm-radius-2xl);
   background: var(--pm-color-surface, hsl(var(--pm-card)));
   box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%));
@@ -103,7 +110,11 @@
   border-color: var(--pm-color-primary, hsl(var(--pm-primary)));
   box-shadow:
     0 0 0 2px
-      color-mix(in srgb, var(--pm-color-primary, hsl(var(--pm-primary))) 22%, transparent),
+      color-mix(
+        in srgb,
+        var(--pm-color-primary, hsl(var(--pm-primary))) 22%,
+        transparent
+      ),
     var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 10%));
 }
 .pm-graph-node[data-invalid="true"] {
@@ -114,7 +125,11 @@
   );
   box-shadow:
     0 0 0 1px
-      color-mix(in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 12%, transparent),
+      color-mix(
+        in srgb,
+        var(--pm-color-danger, hsl(var(--pm-danger))) 12%,
+        transparent
+      ),
     var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%));
 }
 .pm-graph-node__header {
@@ -152,7 +167,8 @@
   overflow-wrap: anywhere;
 }
 .pm-graph-node__body {
-  border-top: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-top: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   padding: 8px 14px;
   font-size: 11px;
   color: var(--pm-color-text-muted, hsl(var(--pm-muted-foreground)));
@@ -160,7 +176,8 @@
 .pm-graph-node__handle {
   width: 14px;
   height: 14px;
-  border: var(--pm-border-width-2) solid var(--pm-color-surface, hsl(var(--pm-card)));
+  border: var(--pm-border-width-2) solid
+    var(--pm-color-surface, hsl(var(--pm-card)));
   background: var(--pm-color-primary, hsl(var(--pm-primary)));
   opacity: 0;
   transition:
@@ -277,7 +294,8 @@
   height: 70dvh;
   min-height: 360px;
   overflow: hidden;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: var(--pm-radius-2xl);
   background: var(--pm-color-surface, hsl(var(--pm-card)));
 }
@@ -304,7 +322,8 @@
   display: flex;
   align-items: center;
   padding: 10px 12px;
-  border-bottom: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-bottom: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
 }
 .pm-graph-workspace__rail-header {
   gap: var(--pm-space-2);
@@ -322,7 +341,8 @@
   display: flex;
   align-items: center;
   padding: 6px 10px;
-  border-top: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-top: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   background: var(--pm-color-surface, hsl(var(--pm-card)));
 }
 .pm-graph-workspace__canvas-footer {
@@ -337,7 +357,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: 10px;
   background: color-mix(
     in srgb,
@@ -379,7 +400,8 @@
   stroke-width: 2;
 }
 .pm-graph .react-flow__node:focus-visible .pm-graph-node {
-  outline: var(--pm-border-width-2) solid var(--pm-color-primary, hsl(var(--pm-primary)));
+  outline: var(--pm-border-width-2) solid
+    var(--pm-color-primary, hsl(var(--pm-primary)));
   outline-offset: 2px;
 }
 
@@ -388,7 +410,8 @@
 }
 .pm-graph__viewport-controls .pm-toolbar {
   padding: 4px;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: 10px;
   background: var(--pm-color-surface, hsl(var(--pm-card)));
   box-shadow: var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 10%));
@@ -413,7 +436,8 @@
 .pm-graph-workspace__compact-toolbar {
   flex: 0 0 auto;
   padding: 8px 10px;
-  border-bottom: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border-bottom: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   background: var(--pm-color-surface-subtle, hsl(var(--pm-surface-subtle)));
 }
 .pm-graph-workspace__sheet-body {
@@ -459,7 +483,8 @@
   align-items: center;
   min-height: 22px;
   padding: 2px 7px;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: 999px;
   background: color-mix(
     in srgb,
@@ -478,7 +503,8 @@
 
 .pm-graph-edge-overlay [role="toolbar"] {
   padding: 3px;
-  border: var(--pm-border-width-1) solid var(--pm-color-border-subtle, hsl(var(--pm-border)));
+  border: var(--pm-border-width-1) solid
+    var(--pm-color-border-subtle, hsl(var(--pm-border)));
   border-radius: 9px;
   background: var(--pm-color-surface, hsl(var(--pm-card)));
   box-shadow: var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 12%));

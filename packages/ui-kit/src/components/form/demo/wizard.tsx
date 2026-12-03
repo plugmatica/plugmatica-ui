@@ -1,4 +1,10 @@
-import { Button, Form } from "@plugmatica/ui-kit";
+import {
+  Button,
+  Form,
+  Stack,
+  Typography,
+  DescriptionList,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -12,15 +18,19 @@ export default function OnboardingDemo() {
   const [generation, setGeneration] = React.useState(0);
   const [message, setMessage] = React.useState("");
   return (
-    <div className="max-w-2xl space-y-4">
-      <p>
+    <Stack width={672} shrink gap="md">
+      <Typography.Text as="p">
         Create a plugin workspace. Required fields block Next; Review shows the
         exact values that Finish submits. Data stays in this preview.
-      </p>
+      </Typography.Text>
       {created ? (
         <>
-          <p role="status">Local preview completed for {created.name}.</p>
-          <pre>{JSON.stringify(created, null, 2)}</pre>
+          <Typography.Text as="p" role="status">
+            Local preview completed for {created.name}.
+          </Typography.Text>
+          <Typography.Text as="div" size="xs" role="status">
+            {JSON.stringify(created, null, 2)}
+          </Typography.Text>
           <Button
             onClick={() => {
               form.reset(defaults);
@@ -68,22 +78,24 @@ export default function OnboardingDemo() {
               <Form.Input name="team" label="Team" required />
             </Form.Step>
             <Form.Step stepKey="review" title="Review" validationFields={[]}>
-              <dl>
-                <dt>Name</dt>
-                <dd>{draft.name}</dd>
-                <dt>Email</dt>
-                <dd>{draft.email}</dd>
-                <dt>Team</dt>
-                <dd>{draft.team}</dd>
-              </dl>
-              <p>
-                Previous preserves your entries. Finish completes the local preview.
-              </p>
+              <DescriptionList
+                items={[
+                  { label: "Name", value: draft.name },
+                  { label: "Email", value: draft.email },
+                  { label: "Team", value: draft.team },
+                ]}
+              />
+              <Typography.Text as="p">
+                Previous preserves your entries. Finish completes the local
+                preview.
+              </Typography.Text>
             </Form.Step>
           </Form.Wizard>
         </Form>
       )}
-      <p role="status">{message}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {message}
+      </Typography.Text>
+    </Stack>
   );
 }

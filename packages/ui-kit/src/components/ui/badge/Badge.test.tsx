@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Badge } from "./Badge";
+import IndicatorSizes from "./demo/scoped-indicators";
 
 describe("Badge", () => {
   it("uses compact circular geometry for a single-character primitive value", () => {
@@ -67,7 +68,14 @@ describe("Badge public contract", () => {
   it("preserves all semantic variants, size props, ref and caller overrides", () => {
     const ref = { current: null as HTMLSpanElement | null };
     const { rerender } = render(
-      <Badge ref={ref} variant="outline" size="lg" className="consumer" aria-label="Backlog" style={{ opacity: 0.8 }}>
+      <Badge
+        ref={ref}
+        variant="outline"
+        size="lg"
+        className="consumer"
+        aria-label="Backlog"
+        style={{ opacity: 0.8 }}
+      >
         25
       </Badge>,
     );
@@ -78,15 +86,32 @@ describe("Badge public contract", () => {
     expect(badge).toHaveAttribute("data-size", "lg");
     expect(badge).toHaveClass("pm-badge", "consumer");
     expect(badge).toHaveStyle({ opacity: "0.8" });
-    for (const variant of ["default", "secondary", "success", "warning", "info", "destructive", "outline"] as const) {
+    for (const variant of [
+      "default",
+      "secondary",
+      "success",
+      "warning",
+      "info",
+      "destructive",
+      "outline",
+    ] as const) {
       rerender(<Badge variant={variant}>Status</Badge>);
-      expect(screen.getByText("Status")).toHaveAttribute("data-variant", variant);
+      expect(screen.getByText("Status")).toHaveAttribute(
+        "data-variant",
+        variant,
+      );
     }
   });
 
   it("keeps element content and indicated single-character labels from collapsing into a circle", () => {
-    const { rerender } = render(<Badge><strong>A</strong></Badge>);
-    expect(screen.getByText("A").closest('[data-slot="badge"]')).not.toHaveAttribute("data-compact");
+    const { rerender } = render(
+      <Badge>
+        <strong>A</strong>
+      </Badge>,
+    );
+    expect(
+      screen.getByText("A").closest('[data-slot="badge"]'),
+    ).not.toHaveAttribute("data-compact");
     rerender(<Badge indicator="dot">7</Badge>);
     expect(screen.getByText("7")).not.toHaveAttribute("data-compact");
     expect(screen.getByText("7")).toHaveAttribute("data-numeric", "true");
@@ -94,12 +119,21 @@ describe("Badge public contract", () => {
 
   it("keeps icon indicators decorative and the label accessible", () => {
     const { container } = render(
-      <Badge variant="info" indicator={<svg data-testid="status-icon" aria-label="decorative" />}>
+      <Badge
+        variant="info"
+        indicator={<svg data-testid="status-icon" aria-label="decorative" />}
+      >
         Verified
       </Badge>,
     );
-    expect(screen.getByText("Verified")).toHaveAttribute("data-has-indicator", "true");
-    expect(container.querySelector('[data-indicator="icon"]')).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("Verified")).toHaveAttribute(
+      "data-has-indicator",
+      "true",
+    );
+    expect(container.querySelector('[data-indicator="icon"]')).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   });
 });
 
@@ -114,5 +148,22 @@ describe("Badge edge content and scope", () => {
     render(<Badge indicator="dot">0</Badge>);
     expect(screen.getByText("0")).not.toHaveAttribute("data-compact");
     expect(screen.getByText("0")).toHaveAttribute("data-has-indicator", "true");
+  });
+});
+
+describe("Badge indicator size demo", () => {
+  it("compares the three public size presets without presentation overrides", () => {
+    const { container } = render(<IndicatorSizes />);
+    const badges = Array.from(
+      container.querySelectorAll('[data-slot="badge"]'),
+    );
+    expect(badges.map((badge) => badge.getAttribute("data-size"))).toEqual([
+      "sm",
+      "md",
+      "lg",
+    ]);
+    expect(
+      badges.every((badge) => badge.querySelector('[data-indicator="dot"]')),
+    ).toBe(true);
   });
 });

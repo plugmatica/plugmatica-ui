@@ -4,7 +4,10 @@ import { Search } from "lucide-react";
 import { useUiI18n } from "../../../i18n";
 import { Input } from "../../ui/input/index";
 import { isDataTableUtilityColumn } from "./columnCapabilities";
-import { getDataTableFilterRowText, updateDataTableFilterRowValue } from "./filtering";
+import {
+  getDataTableFilterRowText,
+  updateDataTableFilterRowValue,
+} from "./filtering";
 
 interface DataTableFilterRowProps<TData> {
   headerGroup: HeaderGroup<TData>;
@@ -40,7 +43,9 @@ export function DataTableFilterRow<TData>({
                       ? header.column.columnDef.header
                       : header.column.id,
                 })}
-                value={getDataTableFilterRowText(header.column.getFilterValue())}
+                value={getDataTableFilterRowText(
+                  header.column.getFilterValue(),
+                )}
                 aria-label={t("table.filterColumn", {
                   column:
                     typeof header.column.columnDef.header === "string"

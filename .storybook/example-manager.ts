@@ -9,11 +9,19 @@ addons.register(id, () => {
   addons.add(`${id}/code`, {
     type: types.PANEL,
     title: "Code",
-    render: ({ active }) => createElement(AddonPanel, { active: active ?? false, children: createElement(ExampleCodePanel) }),
+    render: ({ active }) =>
+      createElement(AddonPanel, {
+        active: active ?? false,
+        children: createElement(ExampleCodePanel),
+      }),
   });
   addons.add(`${id}/api`, {
     type: types.PANEL,
     title: "API",
-    render: ({ active }) => createElement(AddonPanel, { active: active ?? false, children: createElement(ExampleApiPanel) }),
+    render: ({ active }) =>
+      createElement(AddonPanel, {
+        active: active ?? false,
+        children: createElement(ExampleApiPanel),
+      }),
   });
 });

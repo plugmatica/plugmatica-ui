@@ -1,16 +1,20 @@
-import { Avatar } from "@plugmatica/ui-kit";
+import { Avatar, Stack, Typography } from "@plugmatica/ui-kit";
 
 export default function AvatarShapesDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <div className="flex flex-col items-center gap-2">
+    <Stack direction="row" wrap align="center" gap="lg">
+      <Stack align="center" gap="sm">
         <Avatar shape="circle" alt="Alex Morgan" fallback="AM" />
-        <span className="text-xs text-muted-foreground">Person · circle</span>
-      </div>
-      <div className="flex flex-col items-center gap-2">
+        <Typography.Text size="xs" color="muted">
+          Person · circle
+        </Typography.Text>
+      </Stack>
+      <Stack align="center" gap="sm">
         <Avatar shape="square" alt="Acme Studio" fallback="AS" />
-        <span className="text-xs text-muted-foreground">Team · square</span>
-      </div>
-    </div>
+        <Typography.Text size="xs" color="muted">
+          Team · square
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 }

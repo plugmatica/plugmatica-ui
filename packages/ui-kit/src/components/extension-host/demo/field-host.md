@@ -3,7 +3,7 @@
 This **host-maintainer-only** example shows how `ExtensionFieldHost` uses an
 actual `<label htmlFor>`/input-id association while `ExtensionSlotContainer`
 retains host-owned children. Enter a reference and select **Preview locally**
-to update the live status. Select **Show loading** to render a *simulated*
+to update the live status. Select **Show loading** to render a _simulated_
 loading state; there is no network call or persistent extension operation.
 
 **Import boundary:** `Button` and `Input` are ordinary public UI-kit exports.

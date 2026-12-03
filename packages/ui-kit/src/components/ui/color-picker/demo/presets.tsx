@@ -1,4 +1,9 @@
-import { ColorPicker, type ColorPreset } from "@plugmatica/ui-kit";
+import {
+  ColorPicker,
+  type ColorPreset,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const brandPresets: ColorPreset[] = [
@@ -13,14 +18,16 @@ const brandPresets: ColorPreset[] = [
 const App = () => {
   const [value, setValue] = React.useState(brandPresets[0].value);
   return (
-    <div className="max-w-xs space-y-3">
+    <Stack width={320} gap="md">
       <ColorPicker
         value={value}
         onValueChange={setValue}
         presets={brandPresets}
       />
-      <p className="text-sm text-muted-foreground">Brand colour: {value}</p>
-    </div>
+      <Typography.Text as="p" size="sm" color="muted">
+        Brand colour: {value}
+      </Typography.Text>
+    </Stack>
   );
 };
 

@@ -88,6 +88,8 @@ Start with workspace creation, draft restore, or failure/retry. The remaining ex
 {{ src: "form/demo/wizard-controlled" title: "Save and restore a wizard draft" description: "The owner saves and restores both field values and the stable step key without making Next bypass validation." }}
 {{ src: "form/demo/wizard-private" title: "Semantic wizard contribution" description: "Shows that Form.Wizard is semantic by construction and continues to expose its standard contribution topology." }}
 
+Horizontal managed fields keep the label in its own column and the control, help text and validation messages together in the other column. In narrow forms, the label moves above the control. `Form.Actions` provides token-spaced, wrapping actions without additional layout styles.
+
 ### Accessibility
 
 - Associate every control with a visible label or an equivalent accessible name.

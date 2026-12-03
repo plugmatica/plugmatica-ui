@@ -1,4 +1,4 @@
-import { DescriptionList } from "@plugmatica/ui-kit";
+import { Stack, Typography, Card, DescriptionList } from "@plugmatica/ui-kit";
 import type * as React from "react";
 
 const items = [
@@ -9,25 +9,25 @@ const items = [
 ];
 
 const App: React.FC = () => (
-  <div className="flex flex-col gap-8 p-4 max-w-md">
-    <section className="space-y-4">
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+  <Stack gap="xl" padding="lg" width={448}>
+    <Stack gap="lg">
+      <Typography.Text as="h3" size="sm" color="muted" weight="semibold">
         Default Density
-      </h3>
-      <div className="border rounded-lg bg-card overflow-hidden">
+      </Typography.Text>
+      <Card variant="outline" contentInset="none">
         <DescriptionList items={items} fixedLabelWidth />
-      </div>
-    </section>
+      </Card>
+    </Stack>
 
-    <section className="space-y-4">
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+    <Stack gap="lg">
+      <Typography.Text as="h3" size="sm" color="muted" weight="semibold">
         Compact Density
-      </h3>
-      <div className="border rounded-lg bg-card overflow-hidden">
+      </Typography.Text>
+      <Card variant="outline" contentInset="none">
         <DescriptionList items={items} density="compact" fixedLabelWidth />
-      </div>
-    </section>
-  </div>
+      </Card>
+    </Stack>
+  </Stack>
 );
 
 export default App;

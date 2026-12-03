@@ -16,5 +16,8 @@ describe("compact chart layout", () => {
     expect(normalizedSparklineHeight(undefined)).toBe(32);
     expect(normalizedSparklineHeight(64)).toBe(64);
     expect(normalizedSparklineHeight(5)).toBe(24);
+    expect(normalizedSparklineHeight(undefined, "sm")).toBe(20);
+    expect(normalizedSparklineHeight(5, "sm")).toBe(16);
+    expect(normalizedSparklineHeight(300, "sm")).toBe(160);
   });
 });

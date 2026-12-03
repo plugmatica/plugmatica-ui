@@ -5,10 +5,11 @@ import { useUiI18n } from "../../../i18n";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "../select";
 import { generateTimeOptions, validateMinuteStep } from "./timeOptions";
 
-export interface TimePickerProps extends Omit<
-  React.ButtonHTMLAttributes<HTMLButtonElement>,
-  "defaultValue" | "onChange" | "value"
-> {
+export interface TimePickerProps
+  extends Omit<
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
+    "defaultValue" | "onChange" | "value"
+  > {
   /** Additional CSS class names applied to the time picker root. */
   className?: string;
   /** Disables interaction with the time picker when true. */
@@ -55,7 +56,9 @@ export const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
     // document direction for the portalled listbox or its keyboard behaviour.
     const triggerRef = React.useRef<HTMLButtonElement>(null);
     React.useImperativeHandle(ref, () => triggerRef.current!);
-    const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">("ltr");
+    const [popupDirection, setPopupDirection] = React.useState<"ltr" | "rtl">(
+      "ltr",
+    );
     const captureDirection = React.useCallback(() => {
       if (!triggerRef.current) return;
       // Radix may apply its own direction to the trigger. Read the hosting
@@ -66,7 +69,8 @@ export const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
       ).direction;
       setPopupDirection(
         requested === "rtl" || (requested !== "ltr" && inherited === "rtl")
-          ? "rtl" : "ltr",
+          ? "rtl"
+          : "ltr",
       );
     }, [triggerProps.dir]);
     React.useEffect(captureDirection, [captureDirection]);
@@ -103,10 +107,11 @@ export const TimePicker = React.forwardRef<HTMLButtonElement, TimePickerProps>(
 
 TimePicker.displayName = "TimePicker";
 
-export interface TimeRangePickerProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "defaultValue" | "onChange"
-> {
+export interface TimeRangePickerProps
+  extends Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "defaultValue" | "onChange"
+  > {
   /** Additional CSS class names applied to the time-range picker root. */
   className?: string;
   /** Controlled selected time range. */

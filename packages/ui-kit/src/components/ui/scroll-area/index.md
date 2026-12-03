@@ -29,6 +29,9 @@ The Scroll Area uses its own component-level tokens:
 - **Visibility**: Configurable visibility modes (`auto`, `hidden`). Use `hidden` to maintain functionality while hiding the scrollbar visually.
 - **Show Shadow**: Optional edge overlays on whichever axes can still scroll; the left/right shadows also respect RTL horizontal scroll positions.
 
+- **Sizing**: Set `width` and/or `height` using CSS pixels or CSS lengths. Width is bounded by the containing inline space.
+- **Viewport accessibility**: Pass `viewportProps={{ tabIndex: 0, role: "region", "aria-label": "Activity log" }}` to name and focus the actual scrollable viewport.
+
 ### Examples
 
 {{ src: "ui/scroll-area/demo/basic" title: "Basic Vertical Scroll" description: "Basic custom scroll area." }}
@@ -41,9 +44,11 @@ The Scroll Area uses its own component-level tokens:
 
 Give a scrollable panel an explicit size (for example, a bounded height or width) and place overflowing content inside it. Set `orientation="both"` only when content really exceeds the viewport on two axes. `visibility="hidden"` affects the visual scrollbar, not the ability to scroll, and `showShadow` is decorative (`aria-hidden`). It does not replace visible instructions for keyboard users.
 
-A label on `ScrollArea`'s **root** is not a label on Radix's inner scrollable viewport. If a region needs a name, place it in a labelled `<section role="region" aria-label="…">` and ensure meaningful content inside can receive keyboard focus. The horizontal example shows runtime LTR/RTL switching; shadows follow physical edges, not start/end logical order. Container sizing is caller-owned and no scrollbar width default was changed.
+A label on `ScrollArea`'s **root** is not a label on Radix's inner scrollable viewport. Use `viewportProps` to give a static scrollable region an accessible name and keyboard focus. When it contains interactive content, preserve the appropriate tab sequence rather than automatically adding another tab stop. The horizontal example shows runtime LTR/RTL switching; shadows follow physical edges, not start/end logical order.
 
-The both-axes demo intentionally fixes its larger _content_ to 500 × 500 CSS pixels to demonstrate overflow; this is fixture geometry, not a new component size token.
+Horizontal and two-axis modes measure the natural inline extent of the content instead of compressing it into the viewport. Short content still fills the available width. Use a vertical-only region if the contents should wrap to the viewport width.
+
+The both-axes example composes five columns of cards with Stack so the contents naturally exceed the bounded viewport on both axes. Use Card for the surrounding surface and Stack for inner content spacing; ScrollArea owns scrolling, not decorative chrome.
 
 ### API reference
 

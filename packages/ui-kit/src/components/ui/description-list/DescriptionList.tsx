@@ -68,7 +68,8 @@ type DescriptionListStyle = React.CSSProperties & {
  * Props for {@link DescriptionList}.
  * @public
  */
-export interface DescriptionListProps extends React.HTMLAttributes<HTMLDListElement> {
+export interface DescriptionListProps
+  extends React.HTMLAttributes<HTMLDListElement> {
   /**
    * Array of items to display.
    */

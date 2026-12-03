@@ -1,4 +1,12 @@
-import { Checkbox, Form, SettingsSection } from "@plugmatica/ui-kit";
+import {
+  Checkbox,
+  Form,
+  SettingsSection,
+  Stack,
+  Typography,
+  Collapsible,
+  Button,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 type Connection = { endpoint: string; enabled: boolean };
@@ -19,31 +27,31 @@ export default function IntegrationSettingsDemo() {
   );
   const [fail, setFail] = React.useState(false);
   const [status, setStatus] = React.useState("No changes saved.");
-  const saveConnection = async () => {
+  const saveConnection = async (values: Connection) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
     if (fail)
       throw new Error(
         "Integration service unavailable. Your changes are retained; retry when ready.",
       );
-    const values = connection.getValues();
     setSavedConnection(values);
     connection.reset(values);
     setStatus("Connection saved. Notification draft is unchanged.");
   };
-  const saveNotifications = async () => {
+  const saveNotifications = async (values: Notifications) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
-    const values = notifications.getValues();
     setSavedNotifications(values);
     notifications.reset(values);
     setStatus("Notifications saved independently.");
   };
   return (
-    <div className="space-y-5 max-w-3xl">
-      <p>
+    <Stack width={768} shrink gap="lg">
+      <Typography.Text as="p">
         Each SettingsSection is an independent save boundary. Edit both groups,
-        save one, then reset the other. The first footer puts two custom actions between and after its standard operations. Form owns values and validation;
-        SettingsSection owns the save/reset operation and pending/error display.
-      </p>
+        save one, then reset the other. The first footer puts two custom actions
+        between and after its standard operations. Form owns values and
+        validation; SettingsSection owns the save/reset operation and
+        pending/error display.
+      </Typography.Text>
       <Checkbox
         checked={fail}
         onCheckedChange={(checked) => setFail(checked === true)}
@@ -56,18 +64,24 @@ export default function IntegrationSettingsDemo() {
           dirty={connection.formState.isDirty}
           pending={connection.formState.isSubmitting}
           validate={() => connection.trigger(undefined, { shouldFocus: true })}
-          onSave={saveConnection}
+          onSave={() => connection.handleSubmit(saveConnection)()}
           onReset={() => connection.reset(savedConnection)}
           actions={[
             { key: "reset" },
-            { key: "test-connection", label: "Test connection", variant: "outlined" },
+            {
+              key: "test-connection",
+              label: "Test connection",
+              variant: "outlined",
+            },
             { key: "save" },
             { key: "review", label: "Review saved", variant: "text" },
           ]}
           onAction={async ({ key }) => {
             if (key === "test-connection") {
               if (await connection.trigger("endpoint"))
-                setStatus(`Preview connection check passed for ${connection.getValues("endpoint")}. No network request was sent.`);
+                setStatus(
+                  `Preview connection check passed for ${connection.getValues("endpoint")}. No network request was sent.`,
+                );
             } else if (key === "review") {
               setStatus(`Saved connection: ${savedConnection.endpoint}`);
             }
@@ -96,7 +110,7 @@ export default function IntegrationSettingsDemo() {
           validate={() =>
             notifications.trigger(undefined, { shouldFocus: true })
           }
-          onSave={saveNotifications}
+          onSave={() => notifications.handleSubmit(saveNotifications)()}
           onReset={() => notifications.reset(savedNotifications)}
           actions={[{ key: "reset" }, { key: "save" }]}
         >
@@ -116,17 +130,24 @@ export default function IntegrationSettingsDemo() {
           </Form.Fields>
         </SettingsSection>
       </Form>
-      <p role="status">{status}</p>
-      <details>
-        <summary>Saved values</summary>
-        <pre>
+      <Typography.Text as="p" role="status">
+        {status}
+      </Typography.Text>
+      <Collapsible
+        trigger={
+          <Button variant="text" size="sm">
+            Saved values
+          </Button>
+        }
+      >
+        <Typography.Text as="div" size="xs" role="status">
           {JSON.stringify(
             { connection: savedConnection, notifications: savedNotifications },
             null,
             2,
           )}
-        </pre>
-      </details>
-    </div>
+        </Typography.Text>
+      </Collapsible>
+    </Stack>
   );
 }

@@ -1,19 +1,42 @@
-import { OtpInput } from "@plugmatica/ui-kit";
+import { OtpInput, Stack, Typography, Button } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const App: React.FC = () => {
   const [code, setCode] = React.useState("");
 
   return (
-    <div className="grid w-full max-w-sm gap-3">
-      <span className="text-sm font-medium">Parent-controlled confirmation code</span>
-      <OtpInput length={6} value={code} onValueChange={setCode} aria-label="Confirmation code" />
-      <div className="flex flex-wrap gap-3">
-        <button type="button" className="underline text-sm" onClick={() => setCode("123456")}>Fill sample</button>
-        <button type="button" className="underline text-sm" onClick={() => setCode("")}>Clear externally</button>
-      </div>
-      <p role="status" className="text-sm opacity-70">Controlled value contains {code.length} of 6 digits.</p>
-    </div>
+    <Stack width={384} gap="md">
+      <Typography.Text size="sm" weight="medium">
+        Parent-controlled confirmation code
+      </Typography.Text>
+      <OtpInput
+        length={6}
+        value={code}
+        onValueChange={setCode}
+        aria-label="Confirmation code"
+      />
+      <Stack direction="row" wrap gap="md">
+        <Button
+          type="button"
+          variant="link"
+          size="sm"
+          onClick={() => setCode("123456")}
+        >
+          Fill sample
+        </Button>
+        <Button
+          type="button"
+          variant="link"
+          size="sm"
+          onClick={() => setCode("")}
+        >
+          Clear externally
+        </Button>
+      </Stack>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        Controlled value contains {code.length} of 6 digits.
+      </Typography.Text>
+    </Stack>
   );
 };
 

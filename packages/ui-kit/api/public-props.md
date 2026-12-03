@@ -4,6 +4,7 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 
 | Public props type | Prop | Category | Review flags |
 |---|---|---|---|
+| AccordionProps | chevronPosition | value/slot | - |
 | AccordionProps | contentClassName | value/slot | - |
 | AccordionProps | itemClassName | value/slot | - |
 | AccordionProps | items | value/slot | - |
@@ -138,6 +139,7 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | DataTableProps | hideToolbar | value/slot | optional-boolean: verify default/tri-state intent |
 | DataTableProps | loading | state | optional-boolean: verify default/tri-state intent |
 | DataTableProps | loadingState | state | - |
+| DataTableProps | maxInlineActions | value/slot | - |
 | DataTableProps | onExport | callback | - |
 | DataTableProps | onRefresh | callback | - |
 | DataTableProps | onRowActionError | callback | - |
@@ -236,6 +238,7 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | IconProps | fallbackIcon | value/slot | - |
 | IconProps | name | value/slot | - |
 | IconProps | renderFallback | value/slot | - |
+| IconProps | tone | value/slot | - |
 | InputProps | endAction | value/slot | - |
 | InputProps | invalid | value/slot | optional-boolean: verify default/tri-state intent |
 | InputProps | prefix | value/slot | - |
@@ -244,9 +247,11 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | InputProps | suffix | value/slot | - |
 | InputProps | wrapperClassName | value/slot | - |
 | KbdProps | autoParse | value/slot | optional-boolean: verify default/tri-state intent |
+| KbdProps | keys | value/slot | - |
 | KbdProps | separator | value/slot | - |
 | KbdProps | size | value/slot | - |
 | KbdProps | variant | value/slot | - |
+| KbdProps | wrap | value/slot | optional-boolean: verify default/tri-state intent |
 | ListProps | density | value/slot | - |
 | ListProps | dividers | value/slot | optional-boolean: verify default/tri-state intent |
 | ListProps | emptyContent | value/slot | - |
@@ -327,9 +332,16 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | PageProps | children | value/slot | - |
 | PaginationProps | hideOnSinglePage | value/slot | optional-boolean: verify default/tri-state intent |
 | PaginationProps | onPageChange | callback | - |
+| PaginationProps | onPageSizeChange | callback | - |
 | PaginationProps | page | controlled-state | - |
+| PaginationProps | pageCount | value/slot | - |
 | PaginationProps | pageSize | value/slot | - |
+| PaginationProps | pageSizeOptions | value/slot | - |
+| PaginationProps | showFirstLast | value/slot | optional-boolean: verify default/tri-state intent |
+| PaginationProps | showPageStatus | value/slot | optional-boolean: verify default/tri-state intent |
+| PaginationProps | showWhenEmpty | value/slot | optional-boolean: verify default/tri-state intent |
 | PaginationProps | total | value/slot | - |
+| PaginationProps | variant | value/slot | - |
 | PanelProps | actions | value/slot | - |
 | PanelProps | children | value/slot | - |
 | PanelProps | className | value/slot | - |
@@ -346,6 +358,7 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | ProgressProps | thickness | value/slot | - |
 | ProgressProps | type | value/slot | - |
 | ProgressProps | value | controlled-state | - |
+| ProgressProps | valuePosition | value/slot | - |
 | RadioProps | description | accessibility/content | - |
 | RadioProps | label | accessibility/content | - |
 | RangePickerProps | className | value/slot | - |
@@ -368,9 +381,12 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | ResizablePanelGroupProps | direction | value/slot | - |
 | ResizablePanelProps | children | value/slot | - |
 | ResizablePanelProps | className | value/slot | - |
+| ScrollAreaProps | height | value/slot | - |
 | ScrollAreaProps | orientation | value/slot | - |
 | ScrollAreaProps | showShadow | value/slot | optional-boolean: verify default/tri-state intent |
+| ScrollAreaProps | viewportProps | value/slot | - |
 | ScrollAreaProps | visibility | value/slot | - |
+| ScrollAreaProps | width | value/slot | - |
 | SearchInputProps | clearLabel | value/slot | - |
 | SearchInputProps | clearable | value/slot | optional-boolean: verify default/tri-state intent |
 | SelectProps | children | value/slot | - |
@@ -442,6 +458,7 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | SidebarProps | side | value/slot | - |
 | SidebarProps | variant | value/slot | - |
 | SidebarProviderProps | defaultOpen | uncontrolled-default | optional-boolean: verify default/tri-state intent |
+| SidebarProviderProps | height | value/slot | - |
 | SidebarProviderProps | keyboardShortcut | value/slot | optional-boolean: verify default/tri-state intent |
 | SidebarProviderProps | onOpenChange | callback | - |
 | SidebarProviderProps | open | controlled-state | optional-boolean: verify default/tri-state intent |
@@ -452,6 +469,8 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | SidebarUserProps | fallback | value/slot | - |
 | SidebarUserProps | name | value/slot | - |
 | SidebarUserProps | onClick | callback | - |
+| SkeletonProps | height | value/slot | - |
+| SkeletonProps | width | value/slot | - |
 | SliderProps | thumbAriaLabels | value/slot | - |
 | SpacerProps | axis | value/slot | - |
 | SpacerProps | size | value/slot | - |
@@ -461,11 +480,13 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | StackProps | fullWidth | value/slot | optional-boolean: verify default/tri-state intent |
 | StackProps | gap | value/slot | - |
 | StackProps | grow | value/slot | optional-boolean: verify default/tri-state intent |
+| StackProps | height | value/slot | - |
 | StackProps | indent | value/slot | - |
 | StackProps | justify | value/slot | - |
 | StackProps | padding | value/slot | - |
 | StackProps | paddingBlock | value/slot | - |
 | StackProps | shrink | value/slot | optional-boolean: verify default/tri-state intent |
+| StackProps | width | value/slot | - |
 | StackProps | wrap | value/slot | optional-boolean: verify default/tri-state intent |
 | StepperProps | defaultValue | uncontrolled-default | - |
 | StepperProps | direction | value/slot | - |
@@ -561,13 +582,16 @@ Generated from the shipping public API snapshot. Do not hand-edit.
 | TreeSelectProps | placeholder | value/slot | - |
 | TreeSelectProps | treeData | value/slot | - |
 | TreeSelectProps | value | controlled-state | - |
+| TypographyTextProps | align | value/slot | - |
 | TypographyTextProps | as | value/slot | - |
 | TypographyTextProps | color | value/slot | - |
 | TypographyTextProps | htmlFor | value/slot | - |
+| TypographyTextProps | italic | value/slot | optional-boolean: verify default/tri-state intent |
 | TypographyTextProps | leading | value/slot | - |
 | TypographyTextProps | nowrap | value/slot | optional-boolean: verify default/tri-state intent |
 | TypographyTextProps | size | value/slot | - |
 | TypographyTextProps | truncate | value/slot | optional-boolean: verify default/tri-state intent |
+| TypographyTextProps | underline | value/slot | optional-boolean: verify default/tri-state intent |
 | TypographyTextProps | weight | value/slot | - |
 | UploadProps | accept | value/slot | - |
 | UploadProps | children | value/slot | - |

@@ -84,17 +84,28 @@ describe("Stepper", () => {
 
 describe("Stepper regression cases", () => {
   it("remains a semantic non-interactive list without onValueChange", () => {
-    const { container } = render(<Stepper items={items} value={1} aria-label="Setup progress" />);
-    expect(screen.getByRole("list", { name: "Setup progress" })).toBeInTheDocument();
+    const { container } = render(
+      <Stepper items={items} value={1} aria-label="Setup progress" />,
+    );
+    expect(
+      screen.getByRole("list", { name: "Setup progress" }),
+    ).toBeInTheDocument();
     expect(container.querySelectorAll(".pm-stepper button")).toHaveLength(0);
-    expect(container.querySelector('[aria-current="step"]')).toBeInTheDocument();
-    expect(container.querySelectorAll(".pm-stepper-control[aria-disabled]")).toHaveLength(0);
+    expect(
+      container.querySelector('[aria-current="step"]'),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelectorAll(".pm-stepper-control[aria-disabled]"),
+    ).toHaveLength(0);
   });
 
   it("preserves size, direction, rest attributes, custom icons and marker suppression", () => {
     const { container } = render(
       <Stepper
-        items={[{ key: "custom", title: "Custom", icon: <span>★</span> }, { key: "rest", title: "Rest" }]}
+        items={[
+          { key: "custom", title: "Custom", icon: <span>★</span> },
+          { key: "rest", title: "Rest" },
+        ]}
         size="lg"
         direction="vertical"
         showStepNumbers={false}
@@ -115,7 +126,13 @@ describe("Stepper regression cases", () => {
   it("lets native keyboard actions reach enabled steps but not disabled steps", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
-    render(<Stepper items={[items[0], { ...items[1], disabled: true }, items[2]]} value={0} onValueChange={onValueChange} />);
+    render(
+      <Stepper
+        items={[items[0], { ...items[1], disabled: true }, items[2]]}
+        value={0}
+        onValueChange={onValueChange}
+      />,
+    );
     const first = screen.getByRole("button", { name: /Step 1/ });
     first.focus();
     await user.keyboard("{Enter}");
@@ -130,8 +147,14 @@ describe("Stepper regression cases", () => {
   it("retains one announced current step when item statuses are derived", () => {
     const { container } = render(<Stepper items={items} value={1} />);
     expect(container.querySelectorAll('[aria-current="step"]')).toHaveLength(1);
-    expect(container.querySelectorAll('[data-status="completed"]')).toHaveLength(1);
-    expect(container.querySelectorAll('[data-status="active"]')).toHaveLength(1);
-    expect(container.querySelectorAll('[data-status="pending"]')).toHaveLength(1);
+    expect(
+      container.querySelectorAll('[data-status="completed"]'),
+    ).toHaveLength(1);
+    expect(container.querySelectorAll('[data-status="active"]')).toHaveLength(
+      1,
+    );
+    expect(container.querySelectorAll('[data-status="pending"]')).toHaveLength(
+      1,
+    );
   });
 });

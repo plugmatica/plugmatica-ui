@@ -138,13 +138,21 @@ describe("Card Component", () => {
 
   it("keeps the complete nine-zone order and surface-specific CSS", () => {
     const { container } = render(
-      <Card title="Header" actions="Actions" footer="Footer">Body</Card>,
+      <Card title="Header" actions="Actions" footer="Footer">
+        Body
+      </Card>,
     );
-    expect([...container.querySelectorAll("[data-pm-extension-point]")].map(
-      (element) => element.getAttribute("data-pm-extension-point"),
-    )).toEqual(["top.center", "top.right", "middle.center", "bottom.center"]);
-    expect(container.querySelector(".pm-card-zone-copy")).toHaveTextContent("Header");
-    expect(container.querySelector(".pm-card-zone-footer")).toHaveTextContent("Footer");
+    expect(
+      [...container.querySelectorAll("[data-pm-extension-point]")].map(
+        (element) => element.getAttribute("data-pm-extension-point"),
+      ),
+    ).toEqual(["top.center", "top.right", "middle.center", "bottom.center"]);
+    expect(container.querySelector(".pm-card-zone-copy")).toHaveTextContent(
+      "Header",
+    );
+    expect(container.querySelector(".pm-card-zone-footer")).toHaveTextContent(
+      "Footer",
+    );
   });
 
   it("does not mount spatial chrome when the card has no owner or contributed content", () => {

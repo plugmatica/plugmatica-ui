@@ -12,10 +12,11 @@ import { resizeTextarea, resetTextareaResize } from "./resizeTextarea";
 
 export type TextareaSize = "sm" | "md" | "lg";
 
-export interface TextareaProps extends Omit<
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>,
-  "size" | "value" | "defaultValue" | "onChange"
-> {
+export interface TextareaProps
+  extends Omit<
+    React.TextareaHTMLAttributes<HTMLTextAreaElement>,
+    "size" | "value" | "defaultValue" | "onChange"
+  > {
   /**
    * Controlled value.
    */
@@ -138,11 +139,14 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     // message in the control's accessible description without changing layout.
     const countId = `${generatedId}-count`;
     const errorId = `${generatedId}-error`;
-    const describedBy = [
-      ariaDescribedBy,
-      showCount ? countId : undefined,
-      shouldShowError ? errorId : undefined,
-    ].filter(Boolean).join(" ") || undefined;
+    const describedBy =
+      [
+        ariaDescribedBy,
+        showCount ? countId : undefined,
+        shouldShowError ? errorId : undefined,
+      ]
+        .filter(Boolean)
+        .join(" ") || undefined;
 
     // Measure native content on edits and when the available inline width changes.
     React.useLayoutEffect(() => {
@@ -167,7 +171,16 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       });
       observer.observe(wrapper);
       return () => observer.disconnect();
-    }, [internalValue, autoResize, size, minRows, maxRows, className, props.style, props.wrap]);
+    }, [
+      internalValue,
+      autoResize,
+      size,
+      minRows,
+      maxRows,
+      className,
+      props.style,
+      props.wrap,
+    ]);
 
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
       setInternalValue(e.target.value);

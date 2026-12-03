@@ -10,6 +10,7 @@
       minmax(0, 1fr)
     );
     color: var(--pm-description-list-fg);
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-description-list-font-size);
     container-name: pm-description-list;
     container-type: inline-size;
@@ -68,6 +69,7 @@
   }
 
   .pm-description-list-label {
+    box-sizing: border-box;
     min-width: 0;
     flex-shrink: 1;
     overflow-wrap: anywhere;

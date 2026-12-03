@@ -20,6 +20,12 @@ The standalone consumer fixture's `src/style.css` is explicitly outside the
 library styling policy: it is an external application layout, not distributed
 library styling. Other demo and package styles remain in scope.
 
+CSS function-parenthesis whitespace is normalized for audit comparisons,
+including the frozen baseline and reviewed token/exception values. Formatting
+alone must not create a new design decision. An exception with a source line
+still requires that exact location; review and update shifted references after
+formatting, without changing approved values or reasons.
+
 Do not replace a baseline or expand an exception merely to obtain a green check.
 Source audits complement native tests and manual visual/accessibility review;
 they do not compile CSS or assert a mounted browser result.

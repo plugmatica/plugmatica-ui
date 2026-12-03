@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Button, Spinner } from "@plugmatica/ui-kit";
+import { Button, Spinner, Stack, Typography, Card } from "@plugmatica/ui-kit";
 
 /** Locally simulated workflow: use a visible label to name a status spinner. */
 export default function App() {
@@ -9,23 +9,41 @@ export default function App() {
   const labelId = React.useId();
 
   return (
-    <div className="space-y-3">
-      <Button type="button" size="sm" variant="outlined" onClick={() => setBusy((value) => !value)}>
-        {busy ? "Finish sample sync" : "Restart sample sync"}
-      </Button>
-      <section className="rounded-md border border-border p-3" aria-label="Sample records" aria-busy={busy}>
+    <Stack gap="md">
+      <Stack direction="row">
+        <Button
+          type="button"
+          size="sm"
+          variant="outlined"
+          onClick={() => setBusy((value) => !value)}
+        >
+          {busy ? "Finish sample sync" : "Restart sample sync"}
+        </Button>
+      </Stack>
+      <Card
+        role="region"
+        variant="outline"
+        aria-label="Sample records"
+        aria-busy={busy}
+      >
         {busy ? (
-          <div className="flex items-center gap-2">
+          <Stack direction="row" align="center" gap="sm">
             <Spinner aria-labelledby={labelId} />
-            <span id={labelId}>Synchronising sample records</span>
-          </div>
+            <Typography.Text id={labelId}>
+              Synchronising sample records
+            </Typography.Text>
+          </Stack>
         ) : (
-          <p role="status">Sample records are ready.</p>
+          <Typography.Text as="p" role="status">
+            Sample records are ready.
+          </Typography.Text>
         )}
-      </section>
-      <p className="text-xs text-muted-foreground">
-        A labelled spinner has role=status; unlike the decorative spinner, it is available to assistive technology. This example performs no network request.
-      </p>
-    </div>
+      </Card>
+      <Typography.Text as="p" size="xs" color="muted">
+        A labelled spinner has role=status; unlike the decorative spinner, it is
+        available to assistive technology. This example performs no network
+        request.
+      </Typography.Text>
+    </Stack>
   );
 }

@@ -12,7 +12,10 @@ import {
   type ReactFlowProps,
 } from "@xyflow/react";
 import * as React from "react";
-import { decorateGraphEdges, shouldShowGraphMiniMap } from "./graphPresentation";
+import {
+  decorateGraphEdges,
+  shouldShowGraphMiniMap,
+} from "./graphPresentation";
 
 export type GraphControlLabels = {
   toolbar?: string;
@@ -162,7 +165,11 @@ export function GraphCanvas<
 }: GraphCanvasProps<NodeType, EdgeType>) {
   // Uncontrolled consumers pass defaultNodes rather than nodes. An explicit
   // empty controlled nodes array must take priority over defaultNodes.
-  const minimap = shouldShowGraphMiniMap(showMiniMap, nodes, props.defaultNodes);
+  const minimap = shouldShowGraphMiniMap(
+    showMiniMap,
+    nodes,
+    props.defaultNodes,
+  );
   const decoratedEdges = React.useMemo(
     () => decorateGraphEdges(edges, invalidEdgeIds),
     [edges, invalidEdgeIds],

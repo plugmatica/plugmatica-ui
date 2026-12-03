@@ -2,6 +2,13 @@ import * as React from "react";
 import { cn } from "../../../foundations/lib/cn";
 import { useUiI18n } from "../../../i18n";
 import { Icons } from "../../ui/icons/index";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "../../ui/select/index";
+import { normalizePagination, resolvePageSizeOptions } from "./paginationModel";
 
 export interface PaginationProps extends React.ComponentPropsWithoutRef<"nav"> {
   /**
@@ -28,6 +35,20 @@ export interface PaginationProps extends React.ComponentPropsWithoutRef<"nav"> {
    * @defaultValue false
    */
   hideOnSinglePage?: boolean;
+  /** Explicit page count for server pagination. Use -1 when the total is unknown. Overrides total. */
+  pageCount?: number;
+  /** Show disabled controls and page 0 of 0 for an empty result set. @defaultValue false */
+  showWhenEmpty?: boolean;
+  /** Numbered navigation or compact arrow controls. @defaultValue "numbered" */
+  variant?: "numbered" | "compact";
+  /** Include first/last jump controls. Last is disabled when the count is unknown. */
+  showFirstLast?: boolean;
+  /** Show localized current page / page count. @defaultValue false */
+  showPageStatus?: boolean;
+  /** Page size choices. The current size is always included. */
+  pageSizeOptions?: readonly number[];
+  /** Enables the page-size selector. The host owns the page reset or retention policy. */
+  onPageSizeChange?: (pageSize: number) => void;
 }
 
 /**
@@ -51,30 +72,45 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
       pageSize = 10,
       onPageChange,
       hideOnSinglePage = false,
+      pageCount: explicitPageCount,
+      showWhenEmpty = false,
+      variant = "numbered",
+      showFirstLast = false,
+      showPageStatus = false,
+      pageSizeOptions,
+      onPageSizeChange,
       className,
       ...props
     },
     ref,
   ) => {
     const { t } = useUiI18n();
-    const safePageSize = Math.max(
-      1,
-      Math.trunc(Number.isFinite(pageSize) ? pageSize : 10),
-    );
-    const safeTotal = Math.max(0, Number.isFinite(total) ? total : 0);
-    const pageCount = Math.ceil(safeTotal / safePageSize);
-
-    if (pageCount === 0 || (hideOnSinglePage && pageCount <= 1)) {
+    const { safePageSize, pageCount, safePage, known, canPrevious, canNext } =
+      normalizePagination(total, page, pageSize, explicitPageCount);
+    if (
+      (pageCount === 0 && !showWhenEmpty) ||
+      (hideOnSinglePage && known && pageCount === 1)
+    ) {
       return null;
     }
-    const requestedPage = Math.trunc(Number.isFinite(page) ? page : 1);
-    const safePage = Math.min(Math.max(1, requestedPage), pageCount);
 
     const handlePageChange = (nextPage: number) => {
-      if (nextPage >= 1 && nextPage <= pageCount && nextPage !== safePage) {
+      if (
+        Number.isSafeInteger(nextPage) &&
+        nextPage >= 1 &&
+        (!known || nextPage <= pageCount) &&
+        nextPage !== safePage
+      ) {
         onPageChange?.(nextPage);
       }
     };
+    const renderNumbers = variant === "numbered" && known && pageCount > 0;
+    const renderStatus = showPageStatus || variant === "compact" || !known;
+    const sizes = resolvePageSizeOptions(safePageSize, pageSizeOptions);
+    const pageStatus = t("table.page", {
+      page: safePage,
+      total: known ? pageCount : "?",
+    });
 
     const renderPageItems = () => {
       const items: React.ReactNode[] = [];
@@ -146,39 +182,104 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(
         ref={ref}
         aria-label={t("pagination.label")}
         className={cn("pm-pagination", className)}
+        data-variant={variant}
         {...props}
       >
-        <ul className="pm-pagination-content">
-          <li className="pm-pagination-item">
-            <button
-              type="button"
-              onClick={() => handlePageChange(safePage - 1)}
-              disabled={safePage <= 1}
-              aria-label={t("pagination.previousPage")}
-              className="pm-pagination-link pm-pagination-prev"
-              data-size="md"
-            >
-              <Icons.ChevronLeft aria-hidden="true" />
-              <span>{t("actions.previous")}</span>
-            </button>
-          </li>
+        <div className="pm-pagination-layout">
+          {onPageSizeChange && (
+            <div className="pm-pagination-page-size">
+              <span className="pm-pagination-page-size-label">
+                {t("table.rowsPerPage")}
+              </span>
+              <Select
+                value={String(safePageSize)}
+                onValueChange={(value) => {
+                  const nextSize = Number(value);
+                  if (sizes.includes(nextSize) && nextSize !== safePageSize)
+                    onPageSizeChange(nextSize);
+                }}
+              >
+                <SelectTrigger
+                  size="sm"
+                  className="pm-pagination-page-size-trigger"
+                  aria-label={t("table.rowsPerPage")}
+                />
+                <SelectContent
+                  side="top"
+                  className="pm-pagination-page-size-content"
+                >
+                  {sizes.map((size) => (
+                    <SelectItem key={size} value={String(size)}>
+                      {size}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
+          {renderStatus && (
+            <span className="pm-pagination-status" aria-live="polite">
+              {pageStatus}
+            </span>
+          )}
+          <ul className="pm-pagination-content">
+            {showFirstLast && (
+              <li className="pm-pagination-item">
+                <button
+                  type="button"
+                  className="pm-pagination-link pm-pagination-first"
+                  aria-label={t("pagination.first")}
+                  disabled={!canPrevious}
+                  onClick={() => handlePageChange(1)}
+                >
+                  <Icons.ChevronsLeft aria-hidden="true" />
+                </button>
+              </li>
+            )}
+            <li className="pm-pagination-item">
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={!canPrevious}
+                aria-label={t("pagination.previousPage")}
+                className="pm-pagination-link pm-pagination-prev"
+                data-size="md"
+              >
+                <Icons.ChevronLeft aria-hidden="true" />
+                <span>{t("actions.previous")}</span>
+              </button>
+            </li>
 
-          {renderPageItems()}
+            {renderNumbers && renderPageItems()}
 
-          <li className="pm-pagination-item">
-            <button
-              type="button"
-              onClick={() => handlePageChange(safePage + 1)}
-              disabled={safePage >= pageCount}
-              aria-label={t("pagination.nextPage")}
-              className="pm-pagination-link pm-pagination-next"
-              data-size="md"
-            >
-              <span>{t("actions.next")}</span>
-              <Icons.ChevronRight aria-hidden="true" />
-            </button>
-          </li>
-        </ul>
+            <li className="pm-pagination-item">
+              <button
+                type="button"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={!canNext}
+                aria-label={t("pagination.nextPage")}
+                className="pm-pagination-link pm-pagination-next"
+                data-size="md"
+              >
+                <span>{t("actions.next")}</span>
+                <Icons.ChevronRight aria-hidden="true" />
+              </button>
+            </li>
+            {showFirstLast && (
+              <li className="pm-pagination-item">
+                <button
+                  type="button"
+                  className="pm-pagination-link pm-pagination-last"
+                  aria-label={t("pagination.last")}
+                  disabled={!known || !canNext}
+                  onClick={() => handlePageChange(pageCount)}
+                >
+                  <Icons.ChevronsRight aria-hidden="true" />
+                </button>
+              </li>
+            )}
+          </ul>
+        </div>
       </nav>
     );
   },

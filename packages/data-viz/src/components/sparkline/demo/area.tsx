@@ -1,3 +1,4 @@
+import { Stack } from "@plugmatica/ui-kit";
 import { Sparkline } from "@plugmatica/data-viz";
 
 const data = [
@@ -12,7 +13,7 @@ const data = [
 
 export default function AreaSparklineDemo() {
   return (
-    <div style={{ width: 220 }}>
+    <Stack width={220}>
       <Sparkline
         data={data}
         label="Capacity utilisation"
@@ -22,6 +23,6 @@ export default function AreaSparklineDemo() {
         variant="area"
         tone="info"
       />
-    </div>
+    </Stack>
   );
 }

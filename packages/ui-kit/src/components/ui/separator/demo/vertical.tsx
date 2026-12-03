@@ -1,4 +1,4 @@
-import { Button, Separator } from "@plugmatica/ui-kit";
+import { Button, Separator, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** Fixed toolbar separators and stretched dividers between taller content. */
@@ -6,8 +6,8 @@ export default function App() {
   const [pane, setPane] = React.useState<"overview" | "activity">("overview");
 
   return (
-    <div className="max-w-lg space-y-4">
-      <div className="flex items-center gap-3">
+    <Stack width={512} gap="lg">
+      <Stack direction="row" align="center" gap="md" wrap>
         <Button
           size="sm"
           variant={pane === "overview" ? "solid" : "outlined"}
@@ -25,26 +25,39 @@ export default function App() {
         >
           Activity
         </Button>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
-        {pane === "overview" ? "Overview: latest account summary." : "Activity: recent account events."}
-      </p>
+      </Stack>
+      <Typography.Text as="p" role="status" size="sm" color="muted">
+        {pane === "overview"
+          ? "Overview: latest account summary."
+          : "Activity: recent account events."}
+      </Typography.Text>
 
-      <div className="flex items-center gap-3">
-        <div>
-          <strong className="text-sm">Assigned</strong>
-          <p className="text-sm text-muted-foreground">Engineering and design</p>
-        </div>
+      <Stack direction="row" align="center" gap="md">
+        <Stack gap="xs" shrink>
+          <Typography.Text weight="medium" size="sm">
+            Assigned
+          </Typography.Text>
+          <Typography.Text as="p" size="sm" color="muted">
+            Engineering and design
+          </Typography.Text>
+        </Stack>
         <Separator orientation="vertical" decorative />
-        <div>
-          <strong className="text-sm">Updated</strong>
-          <p className="text-sm text-muted-foreground">A moment ago</p>
-        </div>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        The first divider uses <code>stretch={"{false}"}</code> to keep its token height;
-        the second fills its flex row's cross-axis.
-      </p>
-    </div>
+        <Stack gap="xs" shrink>
+          <Typography.Text weight="medium" size="sm">
+            Updated
+          </Typography.Text>
+          <Typography.Text as="p" size="sm" color="muted">
+            A moment ago
+          </Typography.Text>
+        </Stack>
+      </Stack>
+      <Typography.Text as="p" size="xs" color="muted">
+        The first divider uses{" "}
+        <Typography.Text as="span" color="inherit" weight="medium">
+          stretch={"{false}"}
+        </Typography.Text>{" "}
+        to keep its token height; the second fills its flex row's cross-axis.
+      </Typography.Text>
+    </Stack>
   );
 }

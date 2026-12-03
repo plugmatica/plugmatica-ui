@@ -42,3 +42,5 @@ Panel consumes `--pm-panel-padding`, `--pm-panel-border-width`, `--pm-panel-radi
 <!-- AUTO_PROPS -->
 
 `Panel` and `Card` share a private nine-zone resolution/row renderer; Panel-specific open/close operations, error state and persistent grid shell stay local.
+
+The action and footer zones constrain long direct Button labels and Buttons inside a public Stack. They preserve size/density minimums while permitting text wrapping. Extension regions still render in their existing semantic order.

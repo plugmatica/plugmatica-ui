@@ -41,10 +41,61 @@ function Harness() {
   );
 }
 
+describe("Managed form layout", () => {
+  it("keeps help and validation in the control column while preserving label associations and submitted values", async () => {
+    let submitted: { owner: string } | undefined;
+    function HorizontalHarness() {
+      const form = useForm<{ owner: string }>({ defaultValues: { owner: "" } });
+      return (
+        <Form
+          form={form}
+          layout="horizontal"
+          onSubmit={(values) => {
+            submitted = values;
+          }}
+        >
+          <Form.Fields>
+            <Form.Input
+              name="owner"
+              label="Owner"
+              description="Responsible team."
+              required
+            />
+          </Form.Fields>
+          <Form.Actions>
+            <Button type="submit">Save</Button>
+          </Form.Actions>
+        </Form>
+      );
+    }
+    const user = userEvent.setup();
+    render(<HorizontalHarness />);
+    const input = screen.getByRole("textbox", { name: "Owner" });
+    const label = screen.getByText("Owner");
+    const help = screen.getByText("Responsible team.");
+    const body = input.closest(".pm-form-field-body");
+    expect(body).not.toBeNull();
+    expect(body).toContainElement(help);
+    expect(label.closest(".pm-form-field-label-group")).not.toBeNull();
+    expect(body).not.toContainElement(label);
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    const error = await screen.findByText("This field is required");
+    expect(body).toContainElement(error);
+    expect(input.getAttribute("aria-describedby")?.split(" ")).toEqual(
+      expect.arrayContaining([help.id, error.id]),
+    );
+    await user.type(input, "Platform");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(submitted).toEqual({ owner: "Platform" }));
+  });
+});
+
 describe("FormField extension operations", () => {
   it("shows and validates required fields consistently when rules conflict", async () => {
     function RequiredHarness() {
-      const form = useForm<{ reference: string }>({ defaultValues: { reference: "" } });
+      const form = useForm<{ reference: string }>({
+        defaultValues: { reference: "" },
+      });
       return (
         <Form form={form} onSubmit={() => undefined}>
           <FormFieldWrapper<{ reference: string }, "reference">
@@ -60,14 +111,21 @@ describe("FormField extension operations", () => {
     }
     const user = userEvent.setup();
     render(<RequiredHarness />);
-    expect(screen.getByLabelText("Reference")).toHaveAttribute("aria-required", "true");
+    expect(screen.getByLabelText("Reference")).toHaveAttribute(
+      "aria-required",
+      "true",
+    );
     await user.click(screen.getByRole("button", { name: "Save" }));
-    expect(await screen.findByText("This field is required")).toBeInTheDocument();
+    expect(
+      await screen.findByText("This field is required"),
+    ).toBeInTheDocument();
   });
 
   it("merges a child input's aria-describedby with help and error IDs", async () => {
     function HarnessWithHints() {
-      const form = useForm<{ reference: string }>({ defaultValues: { reference: "" } });
+      const form = useForm<{ reference: string }>({
+        defaultValues: { reference: "" },
+      });
       return (
         <Form form={form} onSubmit={() => undefined}>
           <FormFieldWrapper<{ reference: string }, "reference">
@@ -75,7 +133,9 @@ describe("FormField extension operations", () => {
             label="Reference"
             description="Use the expected reference format."
             required
-            render={({ field }) => <input {...field} aria-describedby="external-instructions" />}
+            render={({ field }) => (
+              <input {...field} aria-describedby="external-instructions" />
+            )}
           />
           <p id="external-instructions">External instructions</p>
           <Button type="submit">Validate</Button>
@@ -85,16 +145,24 @@ describe("FormField extension operations", () => {
     const user = userEvent.setup();
     render(<HarnessWithHints />);
     const input = screen.getByLabelText("Reference");
-    expect(input.getAttribute("aria-describedby")).toContain("external-instructions");
-    expect(input.getAttribute("aria-describedby")).toContain("form-item-description");
+    expect(input.getAttribute("aria-describedby")).toContain(
+      "external-instructions",
+    );
+    expect(input.getAttribute("aria-describedby")).toContain(
+      "form-item-description",
+    );
     await user.click(screen.getByRole("button", { name: "Validate" }));
     await screen.findByText("This field is required");
-    expect(input.getAttribute("aria-describedby")).toContain("form-item-message");
+    expect(input.getAttribute("aria-describedby")).toContain(
+      "form-item-message",
+    );
   });
 
   it("marks rules.required-only controls as required to assistive technology", () => {
     function RequiredByRuleHarness() {
-      const form = useForm<{ reference: string }>({ defaultValues: { reference: "" } });
+      const form = useForm<{ reference: string }>({
+        defaultValues: { reference: "" },
+      });
       return (
         <Form form={form} onSubmit={() => undefined}>
           <FormFieldWrapper<{ reference: string }, "reference">
@@ -107,7 +175,10 @@ describe("FormField extension operations", () => {
       );
     }
     render(<RequiredByRuleHarness />);
-    expect(screen.getByLabelText("Reference")).toHaveAttribute("aria-required", "true");
+    expect(screen.getByLabelText("Reference")).toHaveAttribute(
+      "aria-required",
+      "true",
+    );
   });
 
   it("resolves compiler-relative field metadata under the owning form namespace", async () => {
@@ -335,7 +406,9 @@ describe("FormField extension operations", () => {
   });
   it("keeps radio and switch values bound through their shared field lifecycle", async () => {
     function MixedControls() {
-      const form = useForm({ defaultValues: { choice: "alpha", enabled: false } });
+      const form = useForm({
+        defaultValues: { choice: "alpha", enabled: false },
+      });
       const values = useWatch({ control: form.control });
       return (
         <Form form={form} onSubmit={async () => undefined}>
@@ -356,9 +429,13 @@ describe("FormField extension operations", () => {
     render(<MixedControls />);
     expect(screen.getByText("alpha:false")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("radio", { name: "Beta" }));
-    await waitFor(() => expect(screen.getByText("beta:false")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("beta:false")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByRole("switch", { name: "Enabled" }));
-    await waitFor(() => expect(screen.getByText("beta:true")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("beta:true")).toBeInTheDocument(),
+    );
   });
 
   it("uses the visible Form label to name compound controls", () => {

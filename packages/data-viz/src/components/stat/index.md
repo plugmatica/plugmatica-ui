@@ -22,10 +22,43 @@ Use `valueDisplay="full"` when exact visible precision matters, or `valueDisplay
 
 The short top accent is opt-in through `accent`. Use it to call attention to an important KPI or exception; it is not a default decoration for every tile. Use `loading` while the value is unresolved to preserve the metric footprint and provide a consistent skeleton state.
 
+## Embedded history and drill-down
+
+`size="sm"`, `"md"`, and `"lg"` use 20px, 24px, and 28px default values (relative to the standard 16px root size), with a shared semibold weight and more relaxed line height. Narrow medium/large cards use a smaller cap, without collapsing all sizes to a single value. Existing status and trend placement is unchanged. Semantic chip text uses the semantic text tokens with a small foreground blend to maintain readability over tinted Stat surfaces; indicator dots, accents and progress fills retain their semantic fill colors. Footers remain at the bottom of stretched cards; loading uses size-matched value, sparkline and footer placeholders where those regions are configured.
+
+Use `sparkline` for a compact ordered numeric history, including `null` gaps. It reuses Sparkline, not a separate chart engine, and supports tone, variant, baseline, height, size, endpoint and `connectMissing` options. The default `placement="below"` retains the full-width history. Set `placement="inline"` for a bounded 96px-wide indicator aligned to the logical end of the value/trend row, wrapping to a new end-aligned line when necessary. Inline placement defaults to `size="sm"` with a 28px embedded height and no endpoint marker; standalone `sm` Sparkline retains its 20px height. Below defaults to `md` (32px), retains the endpoint marker, and aligns near the bottom of the metric body above the footer. Explicit size, height and `showEndPoint` remain authoritative. `connectMissing` bridges gaps without inventing observations, and defaults to false. Status and trend placement are otherwise unchanged. Its label is required and should describe the period or measure. Use `action` to add a named drill-down; clicking a non-interactive part of the card or activating its visible native button invokes the same callback. The button supports ordinary Enter/Space navigation, and nested interactive footer/meta content remains independent. The action is disabled while loading or when explicitly disabled. Avoid assigning a duplicate root `onClick` for the same drill-down.
+
+```tsx
+<Stat
+  label="Cases today"
+  value={18000}
+  variant="panel"
+  sparkline={{ values: [15100, 15800, 16250, 18000], label: "Cases over four days", tone: "success", height: 48 }}
+  action={{ label: "View cases", onSelect: openCases }}
+  footer="Updated just now"
+/>
+```
+
+For a dense KPI:
+
+```tsx
+<Stat
+  label="Orders"
+  value="18k"
+  variant="panel"
+  sparkline={{
+    values: [12, 14, null, 15, 18],
+    label: "Orders over five days",
+    placement: "inline",
+    connectMissing: true,
+    tone: "success",
+  }}
+/>
+```
+
 ## Extensibility
 
 This component is a standard Plugmatica `metric` semantic surface. The compiler derives a stable public identity from its semantic scope and the runtime registers that same surface for contributions, diagnostics, and devtools. V1 exposes contextual `before` and `after` points only; the metric value and presentation contract remain owner-controlled. Use a static `extension` when sibling metrics need distinct stable identities, `instanceKey` for repeated runtime instances of the same semantic metric, and `extensionContext` for runtime context that must not affect identity.
-
 
 ### Progress accuracy at the boundaries
 
@@ -43,6 +76,8 @@ Stat keeps the exact clamped numeric value in `aria-valuenow`. Near 0% and 100%,
 {{ src: "stat/demo/variants" title: "Variants and sizes" }}
 {{ src: "stat/demo/progress-precision" title: "Bounded progress precision and accessible numeric state" }}
 {{ src: "stat/demo/resilience" title: "Dense, long-content and loading states" }}
+{{ src: "stat/demo/embedded-sparkline" title: "Embedded sparkline history" description: "Compare ordered history, missing observations and a target baseline inside KPI cards." }}
+{{ src: "stat/demo/clickable" title: "Clickable KPI cards" description: "Activate a card or its keyboard-accessible drill-down button; the disabled card must not activate." }}
 {{ src: "stat/demo/dashboard" title: "Composed Data Viz dashboard" }}
 
 ### Guidance
@@ -61,3 +96,5 @@ Stat keeps the exact clamped numeric value in `aria-valuenow`. Near 0% and 100%,
 ### API reference
 
 <!-- AUTO_PROPS -->
+
+Stat fills its available inline width, including inside a start-aligned Stack. Its icon frame uses border-inclusive sizing, and long progress labels can wrap. Use a public Stack width or Grid layout to constrain the available width instead of restyling the Stat.

@@ -1,18 +1,9 @@
 .pm-number-input-step {
   @apply p-0 opacity-60 hover:opacity-100 transition-opacity;
-  height: var(--pm-space-6);
   border-radius: var(--pm-radius-sm);
 }
 
 .pm-number-input-step svg {
   width: var(--pm-space-3);
   height: var(--pm-space-3);
-}
-
-.pm-number-input-step-down {
-  margin-inline-start: var(--pm-space-1);
-}
-
-.pm-number-input-step-up {
-  margin-inline-end: var(--pm-space-1);
 }

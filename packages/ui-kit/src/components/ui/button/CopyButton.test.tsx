@@ -44,12 +44,17 @@ describe("CopyButton", () => {
 });
 
 describe("CopyButton browser clipboard fallback", () => {
-  const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  const originalClipboard = Object.getOwnPropertyDescriptor(
+    navigator,
+    "clipboard",
+  );
   const originalCopy = Object.getOwnPropertyDescriptor(document, "execCommand");
   afterEach(() => {
-    if (originalClipboard) Object.defineProperty(navigator, "clipboard", originalClipboard);
+    if (originalClipboard)
+      Object.defineProperty(navigator, "clipboard", originalClipboard);
     else Reflect.deleteProperty(navigator, "clipboard");
-    if (originalCopy) Object.defineProperty(document, "execCommand", originalCopy);
+    if (originalCopy)
+      Object.defineProperty(document, "execCommand", originalCopy);
     else Reflect.deleteProperty(document, "execCommand");
     vi.restoreAllMocks();
   });
@@ -58,11 +63,25 @@ describe("CopyButton browser clipboard fallback", () => {
     const user = userEvent.setup();
     const onCopied = vi.fn();
     const onCopyError = vi.fn();
-    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    });
     const copy = vi.fn(() => false);
-    Object.defineProperty(document, "execCommand", { configurable: true, value: copy });
+    Object.defineProperty(document, "execCommand", {
+      configurable: true,
+      value: copy,
+    });
 
-    render(<CopyButton value="demo-key" onCopied={onCopied} onCopyError={onCopyError}>Copy sample</CopyButton>);
+    render(
+      <CopyButton
+        value="demo-key"
+        onCopied={onCopied}
+        onCopyError={onCopyError}
+      >
+        Copy sample
+      </CopyButton>,
+    );
     await user.click(screen.getByRole("button", { name: "Copy sample" }));
     await waitFor(() => expect(onCopyError).toHaveBeenCalledTimes(1));
     expect(onCopyError.mock.calls[0][0]).toBeInstanceOf(Error);
@@ -74,9 +93,21 @@ describe("CopyButton browser clipboard fallback", () => {
   it("cleans the temporary textarea even if execCommand throws", async () => {
     const user = userEvent.setup();
     const onCopyError = vi.fn();
-    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
-    Object.defineProperty(document, "execCommand", { configurable: true, value: vi.fn(() => { throw new Error("not allowed"); }) });
-    render(<CopyButton value="demo-key" onCopyError={onCopyError}>Copy sample</CopyButton>);
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    });
+    Object.defineProperty(document, "execCommand", {
+      configurable: true,
+      value: vi.fn(() => {
+        throw new Error("not allowed");
+      }),
+    });
+    render(
+      <CopyButton value="demo-key" onCopyError={onCopyError}>
+        Copy sample
+      </CopyButton>,
+    );
     await user.click(screen.getByRole("button", { name: "Copy sample" }));
     await waitFor(() => expect(onCopyError).toHaveBeenCalledTimes(1));
     expect(document.querySelector("textarea[readonly]")).toBeNull();

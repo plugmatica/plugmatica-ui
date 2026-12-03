@@ -26,7 +26,9 @@ export const Spinner: React.FC<SpinnerProps> = ({
   ...props
 }) => {
   // Either supported accessible-name mechanism makes the indicator meaningful.
-  const hasAccessibleName = Boolean(ariaLabel?.trim() || ariaLabelledBy?.trim());
+  const hasAccessibleName = Boolean(
+    ariaLabel?.trim() || ariaLabelledBy?.trim(),
+  );
   const ariaHidden = hasAccessibleName ? undefined : true;
 
   return (

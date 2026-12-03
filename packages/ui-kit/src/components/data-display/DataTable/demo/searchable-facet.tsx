@@ -1,10 +1,12 @@
 import {
+  Stack,
+  Typography,
   Button,
   DataTable,
+  Icons,
   type DataTableFacetedFilterDefinition,
 } from "@plugmatica/ui-kit";
 import type { ColumnDef } from "@tanstack/react-table";
-import { Building2 } from "lucide-react";
 import * as React from "react";
 
 type Row = { id: string; customerId: string; customer: string; status: string };
@@ -61,7 +63,7 @@ export default function SearchableFacetDemo() {
     {
       columnId: "customerId",
       title: "Customer",
-      icon: Building2,
+      icon: Icons.Building2,
       quick: true,
       options,
       search: {
@@ -74,27 +76,32 @@ export default function SearchableFacetDemo() {
   ];
 
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-muted-foreground">
+    <Stack gap="md">
+      <Typography.Text as="p" size="sm" color="muted">
         This example searches an in-memory list as a stand-in for a bounded
         remote search. Type at least two characters inside the Customer facet.
-      </p>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <output aria-live="polite" className="text-sm">
+      </Typography.Text>
+      <Stack direction="row" wrap align="center" justify="between" gap="sm">
+        <Typography.Text role="status" size="sm" aria-live="polite">
           {normalizedSearch.length < 2
             ? "Enter two or more characters in the facet search"
             : `${options.length} matching customer option${options.length === 1 ? "" : "s"} (local simulation)`}
-        </output>
-        <Button size="sm" variant="outlined" onClick={() => setSearch("")} disabled={!search}>
+        </Typography.Text>
+        <Button
+          size="sm"
+          variant="outlined"
+          onClick={() => setSearch("")}
+          disabled={!search}
+        >
           Reset facet search
         </Button>
-      </div>
+      </Stack>
       <DataTable
         columns={columns}
         data={rows}
         facetedFilters={facets}
         searchPlaceholder="Search records..."
       />
-    </div>
+    </Stack>
   );
 }

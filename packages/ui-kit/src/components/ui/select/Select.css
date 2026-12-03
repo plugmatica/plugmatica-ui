@@ -14,6 +14,8 @@
     background: var(--pm-select-bg);
     color: var(--pm-select-fg);
     padding-inline: var(--pm-select-padding-x-md);
+    font-family: var(--pm-font-sans);
+    font-weight: var(--pm-font-weight-regular);
     font-size: var(--pm-select-font-size-md);
     line-height: var(--pm-leading-base);
     outline: none;
@@ -60,6 +62,22 @@
     font-size: var(--pm-select-font-size-lg);
   }
 
+  .pm-select-trigger[aria-invalid="true"]:not(:disabled),
+  [data-slot="select-trigger"][aria-invalid="true"]:not(:disabled) {
+    border-color: var(--pm-control-border-danger);
+  }
+
+  .pm-select-trigger[aria-invalid="true"]:not(:disabled):is(
+      :focus-visible,
+      [aria-expanded="true"]
+    ),
+  [data-slot="select-trigger"][aria-invalid="true"]:not(:disabled):is(
+      :focus-visible,
+      [aria-expanded="true"]
+    ) {
+    box-shadow: var(--pm-control-focus-ring-danger);
+  }
+
   .pm-select-value,
   [data-slot="select-value"] {
     min-width: 0;
@@ -93,7 +111,10 @@
   [data-slot="select-content"] {
     overflow: hidden;
     box-sizing: border-box;
-    min-inline-size: min(var(--radix-select-trigger-width, var(--pm-space-0)), var(--radix-select-content-available-width, 100vw));
+    min-inline-size: min(
+      var(--radix-select-trigger-width, var(--pm-space-0)),
+      var(--radix-select-content-available-width, 100vw)
+    );
     max-inline-size: var(--radix-select-content-available-width, 100vw);
     border: var(--pm-border-width-1) solid var(--pm-select-content-border);
     border-radius: var(--pm-select-content-radius);
@@ -187,10 +208,11 @@
   }
   .pm-select-searchable-trigger {
     cursor: pointer;
-    font: inherit;
   }
 
-  .pm-select-searchable-trigger[aria-expanded="true"] {
+  .pm-select-searchable-trigger[aria-expanded="true"]:not(
+      [aria-invalid="true"]
+    ) {
     border-color: var(--pm-select-border-focus);
     box-shadow: var(--pm-select-focus-ring);
   }
@@ -207,35 +229,83 @@
   .pm-select-search-content {
     box-sizing: border-box;
     width: var(--radix-popover-trigger-width);
-    min-width: min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)));
-    max-width: min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)));
+    min-width: min(
+      var(--pm-select-search-content-min-width),
+      calc(100vw - var(--pm-space-8)),
+      var(--radix-popover-content-available-width, 100vw)
+    );
+    max-width: min(
+      var(--pm-select-search-content-max-width),
+      calc(100vw - var(--pm-space-8)),
+      var(--radix-popover-content-available-width, 100vw)
+    );
     padding: 0;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The popover's available height is a limit for the entire surface, not
+     just its list. Keep the input, hint and paging action outside that list. */
+  .pm-select-search-content > .pm-command {
+    flex: 1 1 auto;
+    block-size: auto;
+    min-block-size: 0;
+  }
+
+  .pm-select-search-content .pm-command-input-wrapper,
+  .pm-select-search-hint,
+  .pm-select-search-footer {
+    flex: 0 0 auto;
   }
 
   .pm-select-search-list {
-    max-height: min(var(--pm-select-search-list-max-height), var(--pm-select-search-list-viewport-max-height));
+    flex: 1 1 auto;
+    min-block-size: 0;
+    max-height: min(
+      var(--pm-select-search-list-max-height),
+      var(--pm-select-search-list-viewport-max-height)
+    );
   }
 
   .pm-select-search-hint {
     padding: var(--pm-space-2) var(--pm-space-3);
-    border-bottom: var(--pm-border-width-1) solid var(--pm-border);
-    color: var(--pm-muted-foreground);
+    border-bottom: var(--pm-border-width-1) solid hsl(var(--pm-border));
+    color: hsl(var(--pm-muted-foreground));
     font-size: var(--pm-text-xs);
     line-height: var(--pm-leading-base);
   }
 
+  /* Select owns option layout, independently of Command and Button rows. */
   .pm-select-search-item {
-    cursor: pointer;
+    display: flex;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--pm-select-height-md);
+    align-items: center;
+    gap: var(--pm-space-2);
+    padding: var(--pm-select-item-padding-y) var(--pm-select-padding-x-md);
     border-radius: var(--pm-select-item-radius);
+    color: var(--pm-select-content-fg);
+    font-family: var(--pm-font-sans);
+    font-size: var(--pm-select-font-size-md);
+    font-weight: var(--pm-font-weight-normal);
+    line-height: var(--pm-leading-base);
+    text-align: start;
+    cursor: pointer;
+    outline: none;
   }
 
-  .pm-select-search-content
-    .pm-select-search-item.pm-btn[data-variant="text"]:hover,
-  .pm-select-search-content
-    .pm-select-search-item.pm-btn[data-variant="text"][data-selected="true"] {
+  .pm-select-search-item:not([data-disabled="true"]):hover,
+  .pm-select-search-item:not([data-disabled="true"])[data-selected="true"] {
     background: var(--pm-select-item-bg-hover);
     color: var(--pm-select-item-fg-hover);
+  }
+
+  .pm-select-search-item[data-disabled="true"] {
+    opacity: var(--pm-opacity-disabled);
+    cursor: not-allowed;
   }
 
   .pm-select-search-indicator {
@@ -257,6 +327,8 @@
   }
 
   .pm-select-search-option-label {
+    display: block;
+    inline-size: 100%;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -264,9 +336,11 @@
   }
 
   .pm-select-search-option-description {
+    display: block;
+    inline-size: 100%;
     max-width: 100%;
     overflow: hidden;
-    color: var(--pm-muted-foreground);
+    color: hsl(var(--pm-muted-foreground));
     font-size: var(--pm-text-xs);
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -284,7 +358,7 @@
   }
 
   .pm-select-search-footer {
-    border-top: var(--pm-border-width-1) solid var(--pm-border);
+    border-top: var(--pm-border-width-1) solid hsl(var(--pm-border));
     padding: var(--pm-space-1);
   }
 
@@ -299,14 +373,14 @@
     border: 0;
     border-radius: var(--pm-radius-sm);
     background: transparent;
-    color: var(--pm-muted-foreground);
+    color: hsl(var(--pm-muted-foreground));
     cursor: pointer;
     font: inherit;
     font-size: var(--pm-text-sm);
   }
 
   .pm-select-search-load-more:not(:disabled):hover {
-    background: var(--pm-muted);
-    color: var(--pm-foreground);
+    background: hsl(var(--pm-muted));
+    color: hsl(var(--pm-foreground));
   }
 }

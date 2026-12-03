@@ -12,7 +12,11 @@ export function normalizedChartHeight(
   return Math.max(120, Math.min(1600, Math.round(value)));
 }
 
-export function normalizedSparklineHeight(value: number | undefined): number {
-  if (value == null || !Number.isFinite(value)) return 32;
-  return Math.max(24, Math.min(160, Math.round(value)));
+export function normalizedSparklineHeight(
+  value: number | undefined,
+  size: "sm" | "md" = "md",
+): number {
+  const compact = size === "sm";
+  if (value == null || !Number.isFinite(value)) return compact ? 20 : 32;
+  return Math.max(compact ? 16 : 24, Math.min(160, Math.round(value)));
 }

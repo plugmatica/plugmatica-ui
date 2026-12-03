@@ -184,22 +184,34 @@ describe("fixed structured tracks", () => {
       </GridPrimitive>,
     );
     expect(markup).toContain('data-tracks=""');
-    expect(markup).toContain('--pm-grid-tracks:minmax(0, 0.4fr) minmax(0, 1fr) auto');
+    expect(markup).toContain(
+      "--pm-grid-tracks:minmax(0, 0.4fr) minmax(0, 1fr) auto",
+    );
     expect(markup).toContain('data-start="2"');
     expect(markup).toContain('data-pm-grid-span="full"');
   });
 
   it("falls back to cols for invalid/empty weights and ignores tracks in adaptive layouts", () => {
-    for (const tracks of [[], [0], [-1, 1], [Number.NaN], [Number.POSITIVE_INFINITY]]) {
-      const markup = renderToStaticMarkup(<GridPrimitive cols={3} tracks={tracks} />);
+    for (const tracks of [
+      [],
+      [0],
+      [-1, 1],
+      [Number.NaN],
+      [Number.POSITIVE_INFINITY],
+    ]) {
+      const markup = renderToStaticMarkup(
+        <GridPrimitive cols={3} tracks={tracks} />,
+      );
       expect(markup).toContain('data-cols="3"');
-      expect(markup).not.toContain('data-tracks');
-      expect(markup).not.toContain('--pm-grid-tracks');
+      expect(markup).not.toContain("data-tracks");
+      expect(markup).not.toContain("--pm-grid-tracks");
     }
     for (const layout of ["auto-fit", "balanced", "fluid"] as const) {
-      const markup = renderToStaticMarkup(<GridPrimitive layout={layout} tracks={[1, "auto"]} />);
-      expect(markup).not.toContain('data-tracks');
-      expect(markup).not.toContain('--pm-grid-tracks');
+      const markup = renderToStaticMarkup(
+        <GridPrimitive layout={layout} tracks={[1, "auto"]} />,
+      );
+      expect(markup).not.toContain("data-tracks");
+      expect(markup).not.toContain("--pm-grid-tracks");
     }
   });
 });

@@ -54,7 +54,7 @@ When `extension` is set, action keys inherit its stable namespace (`users-access
 
 ### Responsive behavior and styling
 
-The content width respects `size="sm" | "md" | "lg" | "xl"` and is capped to the viewport. Long content scrolls **inside the dialog** so the footer remains reachable at mobile widths, short viewport heights and high browser zoom. The scroll container is the Dialog content surface; do not add a second fixed-height scroll wrapper around your action footer.
+The content width respects `size="sm" | "md" | "lg" | "xl"` and is capped to the viewport. Long content scrolls **inside the dialog** so the footer remains reachable at mobile widths, short viewport heights and high browser zoom. The scroll container is the Dialog content surface; do not add a second fixed-height scroll wrapper around your action footer. The footer wraps actions to the actual dialog width, including on wide screens with a small dialog preset. Long action labels may wrap within a button; ordinary labels retain their size preset. Header title and description margins are owned by Dialog, including when using `components.css` without preflight. The `accessibleTitle` remains visually hidden without relying on a generated utility class.
 
 Component defaults inherit foundation tokens. Override only the relevant surface; for example, `--pm-dialog-viewport-inset`, `--pm-dialog-header-action-gap`, `--pm-dialog-footer-gap`, `--pm-dialog-close-inset` and `--pm-dialog-description-gap` can be set on an ancestor or a scoped dialog class. These keep existing defaults unchanged. A nested Select uses its own portal layer above the modal; do not set custom z-index values in your demo.
 

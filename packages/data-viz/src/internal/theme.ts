@@ -139,11 +139,12 @@ function safeRendererColor(value: string): string | undefined {
   const rgb = concreteRgb(value);
   if (!rgb) return value === "transparent" ? "rgba(0, 0, 0, 0)" : undefined;
   const alphaHex = HEX.exec(value.trim())?.[1];
-  const alpha = alphaHex?.length === 4
-    ? Number.parseInt(alphaHex[3] + alphaHex[3], 16) / 255
-    : alphaHex?.length === 8
-      ? Number.parseInt(alphaHex.slice(6, 8), 16) / 255
-      : RGB.exec(value.trim())?.[4];
+  const alpha =
+    alphaHex?.length === 4
+      ? Number.parseInt(alphaHex[3] + alphaHex[3], 16) / 255
+      : alphaHex?.length === 8
+        ? Number.parseInt(alphaHex.slice(6, 8), 16) / 255
+        : RGB.exec(value.trim())?.[4];
   if (alpha === undefined) return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
   const opacity = typeof alpha === "string" ? alphaValue(alpha) : alpha;
   if (!Number.isFinite(opacity)) return undefined;
@@ -158,7 +159,9 @@ function echartsColor(
   const token = styles.getPropertyValue(name).trim() || fallback;
   const resolved = resolveCssValue(styles, token, new Set([name]));
   // Never feed an unresolved var()/unsupported colour directly to zrender.
-  return safeRendererColor(resolved) ?? safeRendererColor(fallback) ?? "rgb(0, 0, 0)";
+  return (
+    safeRendererColor(resolved) ?? safeRendererColor(fallback) ?? "rgb(0, 0, 0)"
+  );
 }
 
 /** Resolved pixel font metrics for ECharts (which cannot read CSS var() values). */

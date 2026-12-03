@@ -1,4 +1,8 @@
 import {
+  Stack,
+  Typography,
+  Page,
+  Separator,
   Icons,
   Sidebar,
   SidebarInput,
@@ -44,23 +48,25 @@ export default function SidebarNavigationDemo() {
           child.label.toLocaleLowerCase().includes(needle),
         );
     if (!parentMatches && !children?.length) return [];
-    return [{
-      ...item,
-      children: children?.map((child) => ({
-        ...child,
-        isActive: selected.id === child.id,
-        onClick: () => setSelected({ id: child.id, label: child.label }),
-      })),
-      isActive: item.id === selected.id,
-      // Hierarchy parents remain NavMenu disclosures, not fake destinations.
-      onClick: item.children?.length
-        ? undefined
-        : () => setSelected({ id: item.id, label: item.label }),
-    }];
+    return [
+      {
+        ...item,
+        children: children?.map((child) => ({
+          ...child,
+          isActive: selected.id === child.id,
+          onClick: () => setSelected({ id: child.id, label: child.label }),
+        })),
+        isActive: item.id === selected.id,
+        // Hierarchy parents remain NavMenu disclosures, not fake destinations.
+        onClick: item.children?.length
+          ? undefined
+          : () => setSelected({ id: item.id, label: item.label }),
+      },
+    ];
   });
 
   return (
-    <SidebarProvider style={{ height: 400 }}>
+    <SidebarProvider height={400}>
       <Sidebar
         variant="inset"
         position="embedded"
@@ -86,26 +92,33 @@ export default function SidebarNavigationDemo() {
         }}
       />
       <SidebarInset>
-        <div className="flex items-center gap-2 border-b p-3">
+        <Stack direction="row" align="center" gap="sm" padding="sm">
           <SidebarTrigger />
-          <h2>{selected.label}</h2>
-        </div>
-        <div className="p-4 space-y-3">
-          <p role="status" aria-live="polite">
+          <Typography.Text as="h2" size="lg" weight="semibold">
+            {selected.label}
+          </Typography.Text>
+        </Stack>
+        <Separator />
+        <Page>
+          <Typography.Text as="p" role="status" aria-live="polite">
             Current destination: {selected.label}
-          </p>
+          </Typography.Text>
           {query && (
-            <p role="status">
-              {visible.length ? `${visible.length} matching navigation groups/items` : "No matching destinations"}
-            </p>
+            <Typography.Text as="p" role="status">
+              {visible.length
+                ? `${visible.length} matching navigation groups/items`
+                : "No matching destinations"}
+            </Typography.Text>
           )}
-          <p>
+          <Typography.Text as="p">
             Select a destination (including a nested Resource), filter the tree,
             or collapse to a rail. These choices update local preview state;
             they do not navigate away from the documentation. At narrow widths
-            the trigger opens a Sheet. Ctrl/Cmd+B works inside this preview.
-          </p>
-        </div>
+            the trigger opens a Sheet. Focus the trigger or preview, then press
+            Ctrl/Cmd+B. The shortcut is scoped to this shell and does not
+            interrupt text editing.
+          </Typography.Text>
+        </Page>
       </SidebarInset>
     </SidebarProvider>
   );

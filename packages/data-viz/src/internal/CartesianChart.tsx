@@ -10,17 +10,13 @@ import type {
 import { ChartState } from "./ChartState";
 import { hasPlottableCartesianData } from "./data";
 import { EChart } from "./EChart";
-import {
-  DEFAULT_CHART_HEIGHT,
-  normalizedChartHeight,
-} from "./layout";
+import { DEFAULT_CHART_HEIGHT, normalizedChartHeight } from "./layout";
 import { cartesianOption } from "./options";
 import { DataVizSemanticFrame } from "./SemanticFrame";
 import { useDataVizSemanticSurface } from "./semantic";
 
-export interface CartesianChartProps<
-  T extends ChartRow,
-> extends CartesianChartCommonProps<T> {
+export interface CartesianChartProps<T extends ChartRow>
+  extends CartesianChartCommonProps<T> {
   /** Internal specialization used only by BarChart/ColumnChart. */
   mode?: ChartBarMode;
   /** Internal specialization used only by AreaChart. */

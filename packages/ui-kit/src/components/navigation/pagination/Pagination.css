@@ -4,21 +4,95 @@
     width: 100%;
     min-width: 0;
     justify-content: safe center;
-    overflow-x: auto;
+    font-family: var(--pm-font-sans);
     container-name: pm-pagination;
     container-type: inline-size;
+  }
+
+  .pm-pagination-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pm-space-3);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .pm-pagination-page-size {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--pm-space-2);
+    min-inline-size: 0;
+    font-size: var(--pm-pagination-font-size);
+  }
+
+  /* Keep the published DataTable page-size width tokens live now that both
+     components share Pagination. These are minimums, not fixed widths. */
+  .pm-pagination .pm-pagination-page-size-trigger {
+    inline-size: auto;
+    min-inline-size: min(
+      max(
+        var(--pm-pagination-item-size),
+        var(--pm-datatable-page-size-trigger-width)
+      ),
+      100%
+    );
+    max-inline-size: 100%;
+  }
+
+  /* SelectContent is portalled, so it cannot depend on a nav ancestor. */
+  .pm-pagination-page-size-content.pm-select-content {
+    min-inline-size: min(
+      max(
+        var(--pm-datatable-page-size-content-width),
+        var(--radix-select-trigger-width, var(--pm-space-0))
+      ),
+      var(--radix-select-content-available-width, 100vw)
+    );
+  }
+
+  .pm-pagination-status {
+    font-size: var(--pm-pagination-font-size);
+    font-variant-numeric: tabular-nums;
+    color: var(--pm-pagination-item-fg);
+    text-align: center;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .pm-pagination-content {
     display: flex;
     min-width: 0;
     max-width: 100%;
+    box-sizing: border-box;
     flex-direction: row;
     align-items: center;
     gap: var(--pm-pagination-gap);
     margin: 0;
     padding: 0;
     list-style: none;
+    overflow-x: auto;
+    padding-block: var(--pm-space-1);
+  }
+
+  .pm-pagination[data-variant="compact"] .pm-pagination-layout {
+    justify-content: flex-end;
+  }
+
+  .pm-pagination[data-variant="compact"] .pm-pagination-link {
+    border-color: var(--pm-pagination-item-border-active);
+  }
+
+  .pm-pagination[data-variant="compact"] .pm-pagination-link {
+    padding-inline: var(--pm-pagination-item-padding-inline-narrow);
+  }
+
+  .pm-pagination[data-variant="compact"] .pm-pagination-prev > span,
+  .pm-pagination[data-variant="compact"] .pm-pagination-next > span {
+    display: none;
   }
 
   .pm-pagination-item {
@@ -60,6 +134,8 @@
 
   .pm-pagination-link:focus-visible {
     box-shadow: var(--pm-pagination-focus-ring);
+    outline: var(--pm-ring-width) solid hsl(var(--pm-ring));
+    outline-offset: calc(-1 * var(--pm-ring-width));
   }
 
   .pm-pagination-link:disabled {
@@ -82,6 +158,8 @@
   }
 
   /* Chevron glyphs follow logical Previous/Next in RTL navigation. */
+  .pm-pagination:dir(rtl) .pm-pagination-first svg,
+  .pm-pagination:dir(rtl) .pm-pagination-last svg,
   .pm-pagination:dir(rtl) .pm-pagination-prev svg,
   .pm-pagination:dir(rtl) .pm-pagination-next svg {
     transform: scaleX(-1);

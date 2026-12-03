@@ -136,26 +136,26 @@ MIT; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 Data Viz shares UI Kit colour, font and radius semantics while keeping chart
 geometry under its own CSS and component-size contracts. The default full
-plot height is **224px**; the default sparkline height is **32px**. Explicit public `height` props override both defaults.
+plot height is **224px**; the default sparkline height is **32px** (20px with `size="sm"`). Explicit public `height` props override both defaults. `connectMissing` optionally bridges missing observations without treating them as zero. A Stat can use `sparkline.placement="inline"` for a 96px-wide, 28px-high compact indicator at the logical end of the value/trend row (endpoint hidden by default); the default `below` placement remains a full-width history aligned above the footer.
 
 These CSS tokens are available for tuning presentation without adding a
 parallel JavaScript theme API:
 
-| Token | Default | Purpose |
-| --- | --- | --- |
-| `--pm-data-viz-stat-panel-min-height` | `6rem` | Standard metric card |
-| `--pm-data-viz-stat-panel-min-height-sm` | `5.5rem` | Small metric |
-| `--pm-data-viz-stat-panel-min-height-lg` | `7rem` | Large metric |
-| `--pm-data-viz-stat-panel-padding` | `var(--pm-space-3)` | Metric inset |
-| `--pm-data-viz-stat-value-size` | `1.625rem` | Main number |
-| `--pm-data-viz-stat-label-size` | `var(--pm-text-sm)` | Metric label |
-| `--pm-data-viz-meta-font-size` | `var(--pm-text-xs)` | Supporting text |
-| `--pm-data-viz-axis-font-size` | `11px` | Plot axes |
-| `--pm-data-viz-legend-font-size` | `11px` | ECharts legends |
-| `--pm-data-viz-tooltip-font-size` | `12px` | ECharts tooltips |
-| `--pm-data-viz-label-font-size` | `11px` | ECharts annotations |
-| `--pm-data-viz-donut-center-value-size` | `1.5rem` | Composition center number |
-| `--pm-data-viz-state-padding` | `var(--pm-space-4)` | Chart loading/empty states |
+| Token                                    | Default             | Purpose                                            |
+| ---------------------------------------- | ------------------- | -------------------------------------------------- |
+| `--pm-data-viz-stat-panel-min-height`    | `6rem`              | Standard metric card                               |
+| `--pm-data-viz-stat-panel-min-height-sm` | `5.5rem`            | Small metric                                       |
+| `--pm-data-viz-stat-panel-min-height-lg` | `7rem`              | Large metric                                       |
+| `--pm-data-viz-stat-panel-padding`       | `var(--pm-space-3)` | Metric inset                                       |
+| `--pm-data-viz-stat-value-size`          | `1.5rem`            | Main number (medium; small 1.25rem, large 1.75rem) |
+| `--pm-data-viz-stat-label-size`          | `var(--pm-text-sm)` | Metric label                                       |
+| `--pm-data-viz-meta-font-size`           | `var(--pm-text-xs)` | Supporting text                                    |
+| `--pm-data-viz-axis-font-size`           | `11px`              | Plot axes                                          |
+| `--pm-data-viz-legend-font-size`         | `11px`              | ECharts legends                                    |
+| `--pm-data-viz-tooltip-font-size`        | `12px`              | ECharts tooltips                                   |
+| `--pm-data-viz-label-font-size`          | `11px`              | ECharts annotations                                |
+| `--pm-data-viz-donut-center-value-size`  | `1.5rem`            | Composition center number                          |
+| `--pm-data-viz-state-padding`            | `var(--pm-space-4)` | Chart loading/empty states                         |
 
 Additional `*-sm`, `*-lg`, icon-frame and leading-layout variants are
 present in `src/styles.css`. Because ECharts draws its own labels, chart font

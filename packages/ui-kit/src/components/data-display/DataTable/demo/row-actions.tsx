@@ -1,97 +1,114 @@
-import { Button, DataTable, Icons } from "@plugmatica/ui-kit";
+import {
+  Stack,
+  Grid,
+  Typography,
+  DataTable,
+  Icon,
+  type DataTableRowAction,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const columns = [
-  { header: "Customer", accessorKey: "name" },
-  { header: "Status", accessorKey: "status" },
+  { header: "Customer", accessorKey: "name", size: 144 },
+  { header: "Status", accessorKey: "status", size: 88 },
 ];
 
-const data = [
+type Customer = { id: string; name: string; status: string };
+const data: Customer[] = [
   { id: "customer-1", name: "Northstar Retail", status: "Active" },
   { id: "customer-2", name: "Harbour Foods", status: "Pending" },
 ];
 
 export default function DataTableRowActionsDemo() {
   const [message, setMessage] = React.useState("");
+  const actions: DataTableRowAction<Customer>[] = [
+    {
+      key: "view",
+      onSelect: (row) => setMessage(`Viewed ${row.name} (local)`),
+    },
+    {
+      key: "edit",
+      onSelect: (row) => setMessage(`Editing ${row.name} (local)`),
+    },
+    {
+      key: "duplicate",
+      label: "Duplicate",
+      icon: <Icon name="Copy" />,
+      onSelect: (row) => setMessage(`Duplicated ${row.name} (local)`),
+    },
+    {
+      key: "download",
+      label: "Download",
+      icon: <Icon name="Download" />,
+      onSelect: (row) =>
+        setMessage(`Download requested for ${row.name} (local)`),
+    },
+    {
+      key: "history",
+      label: "History",
+      icon: <Icon name="History" />,
+      onSelect: (row) => setMessage(`Viewed history for ${row.name} (local)`),
+    },
+    {
+      key: "disable",
+      hidden: (row) => row.status !== "Active",
+      onSelect: (row) => setMessage(`Disabled ${row.name} (local)`),
+    },
+    {
+      key: "enable",
+      hidden: (row) => row.status === "Active",
+      onSelect: (row) => setMessage(`Enabled ${row.name} (local)`),
+    },
+    {
+      key: "archive",
+      label: "Archive",
+      icon: <Icon name="Archive" />,
+      color: "destructive",
+      onSelect: (row) => setMessage(`Archived ${row.name} in this demo only`),
+    },
+    {
+      key: "delete",
+      disabled: (row) => row.status === "Active",
+      onSelect: (row) => setMessage(`Deleted ${row.name} in this demo only`),
+    },
+  ];
   return (
-    <div className="space-y-2">
-      <div className="grid gap-6 xl:grid-cols-2">
-      <div className="space-y-2">
-        <div className="text-sm font-medium">Inline</div>
-        <DataTable
-          columns={columns}
-          data={data}
-          getRowId={(row) => row.id}
-          hideToolbar
-          hidePagination
-          rowActionsMode="inline"
-          renderRowActions={(row) => (
-            <>
-              <Button
-                size="sm"
-                variant="text"
-                onClick={() => setMessage(`Viewed ${row.name} (local)`)}
-                leading={<Icons.Eye aria-hidden="true" />}
-              >
-                View {row.name}
-              </Button>
-              <Button
-                size="sm"
-                variant="text"
-                onClick={() => setMessage(`Editing ${row.name} (local)`)}
-                leading={<Icons.Pencil aria-hidden="true" />}
-              >
-                Edit
-              </Button>
-            </>
-          )}
-        />
-      </div>
+    <Stack gap="sm">
+      <Grid layout="auto-fit" minItemWidth={480} gap="lg">
+        <Stack gap="sm">
+          <Typography.Text as="p" size="sm" weight="medium">
+            Inline with overflow (two priority actions)
+          </Typography.Text>
+          <DataTable
+            columns={columns}
+            data={data}
+            getRowId={(row) => row.id}
+            hideToolbar
+            hidePagination
+            rowActionsMode="inline"
+            maxInlineActions={2}
+            rowActions={actions}
+          />
+        </Stack>
 
-      <div className="space-y-2">
-        <div className="text-sm font-medium">Menu</div>
-        <DataTable
-          columns={columns}
-          data={data}
-          getRowId={(row) => row.id}
-          hideToolbar
-          hidePagination
-          rowActionsMode="menu"
-          renderRowActions={(row) => (
-            <>
-              <Button
-                size="sm"
-                variant="text"
-                onClick={() => setMessage(`Viewed ${row.name} (local)`)}
-                leading={<Icons.Eye aria-hidden="true" />}
-              >
-                View {row.name}
-              </Button>
-              <Button
-                size="sm"
-                variant="text"
-                onClick={() => setMessage(`Editing ${row.name} (local)`)}
-                leading={<Icons.Pencil aria-hidden="true" />}
-              >
-                Edit
-              </Button>
-              <Button
-                size="sm"
-                variant="text"
-                color="destructive"
-                onClick={() => setMessage(`Archived ${row.name} in this demo only`)}
-                leading={<Icons.Archive aria-hidden="true" />}
-              >
-                Archive
-              </Button>
-            </>
-          )}
-        />
-      </div>
-      </div>
-      <p role="status" className="text-sm text-muted-foreground">
+        <Stack gap="sm">
+          <Typography.Text as="p" size="sm" weight="medium">
+            Menu
+          </Typography.Text>
+          <DataTable
+            columns={columns}
+            data={data}
+            getRowId={(row) => row.id}
+            hideToolbar
+            hidePagination
+            rowActionsMode="menu"
+            rowActions={actions}
+          />
+        </Stack>
+      </Grid>
+      <Typography.Text as="p" size="sm" color="muted" role="status">
         {message || "Run a row action from either presentation."}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

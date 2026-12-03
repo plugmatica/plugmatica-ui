@@ -1,27 +1,43 @@
-import { ScrollArea } from "@plugmatica/ui-kit";
-import * as React from "react";
+import { Card, ScrollArea, Stack, Typography } from "@plugmatica/ui-kit";
 
-const App: React.FC = () => (
-  <section role="region" aria-label="Two-dimensional scrollable schedule">
-    <ScrollArea
-      orientation="both"
-      showShadow
-      className="h-48 w-64 max-w-full rounded-md border border-border"
-    >
-      {/* Deliberately larger than the viewport on both axes: demo-only geometry. */}
-      <div className="grid grid-cols-5 gap-3 p-4" style={{ width: "500px", height: "500px" }}>
-        {Array.from({ length: 25 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex items-center justify-center rounded border border-border bg-muted text-xs"
-          >
-            Row {Math.floor(i / 5) + 1}, Col {(i % 5) + 1}
-          </div>
-        ))}
-      </div>
-    </ScrollArea>
-    <p className="mt-2 text-sm text-muted-foreground">Scroll in both directions to inspect the schedule.</p>
-  </section>
-);
-
-export default App;
+export default function BothAxesScrollAreaDemo() {
+  return (
+    <Stack gap="sm" align="start">
+      <Card variant="outline" density="compact">
+        <ScrollArea
+          orientation="both"
+          showShadow
+          width={256}
+          height={192}
+          viewportProps={{
+            tabIndex: 0,
+            role: "region",
+            "aria-label": "Two-dimensional scrollable schedule",
+          }}
+        >
+          <Stack direction="row" gap="sm" align="stretch">
+            {Array.from({ length: 5 }, (_, column) => (
+              <Stack key={column} gap="sm">
+                {Array.from({ length: 5 }, (_, row) => (
+                  <Card key={row} variant="subtle" density="compact">
+                    <Stack gap="xs" paddingBlock="sm" align="center">
+                      <Typography.Text size="sm" nowrap>
+                        Row {row + 1}, Col {column + 1}
+                      </Typography.Text>
+                      <Typography.Text size="xs" color="muted">
+                        Scheduled
+                      </Typography.Text>
+                    </Stack>
+                  </Card>
+                ))}
+              </Stack>
+            ))}
+          </Stack>
+        </ScrollArea>
+      </Card>
+      <Typography.Text as="p" size="sm" color="muted">
+        Scroll in both directions to inspect the schedule.
+      </Typography.Text>
+    </Stack>
+  );
+}

@@ -87,19 +87,23 @@ create an additional provider per control or per canvas. The Plugmatica runtime 
 and isolated component tests need to provide it themselves.
 
 ```tsx
-import { TooltipProvider } from "@plugmatica/ui-kit";
+import { Card, Stack, TooltipProvider } from "@plugmatica/ui-kit";
 import { GraphCanvas } from "@plugmatica/graph";
 
 export function Diagram() {
   return (
     <TooltipProvider>
-      <div style={{ height: 360 }}>
-        <GraphCanvas ariaLabel="Workflow diagram" nodes={[]} edges={[]} />
-      </div>
+      <Card variant="outline" contentInset="none">
+        <Stack height={360} gap="none" shrink>
+          <GraphCanvas ariaLabel="Workflow diagram" nodes={[]} edges={[]} />
+        </Stack>
+      </Card>
     </TooltipProvider>
   );
 }
 ```
+
+GraphCanvas owns the empty-state positioning context, so a bounded Stack needs no private graph classes. GraphWorkspace enters compact mode when either its available width or the viewport is below `compactBreakpoint` (960px by default). Container resizing is observed; a hidden/unmeasured workspace falls back to the viewport until measured. Initial dimensions are resolved before paint, and subsequent resize-driven layout updates are coalesced into animation frames.
 
 Compact `GraphWorkspace` sheets are modal. Dismiss an open sheet using its
 Close button (or Escape) before interacting with toolbar buttons behind it;
@@ -131,7 +135,7 @@ The [graph canvas guide](https://plugmatica.com/plugmatica/plugin-development/fr
 explains host integration and the repository's copyable source examples:
 `src/demo/theme-tokens.tsx`, `canvas-controls.tsx`, `edge-actions.tsx`,
 `node-port-actions.tsx` and `workspace-sheets.tsx`. They cover semantic theme
-tokens, viewport controls, edge actions, node-port quick-add and compact sheets.
+tokens, viewport controls, edge actions, node-port quick-add and compact sheets. Use the compact preview toggle inside the workspace example to test sheet behaviour without resizing the whole browser. A desktop rail preview needs at least the configured breakpoint width.
 
 These modules are source examples, not published package exports. They are
 rendered in the generated Storybook catalogue with the shared styles and

@@ -1,4 +1,4 @@
-import { Button, Panel } from "@plugmatica/ui-kit";
+import { Typography, Stack, List, Button, Panel } from "@plugmatica/ui-kit";
 import * as React from "react";
 export default function ActivityPanelDemo() {
   const [events, setEvents] = React.useState([
@@ -30,12 +30,17 @@ export default function ActivityPanelDemo() {
         </Button>
       }
     >
-      <p role="status">{events.length} recorded events.</p>
-      <ol>
-        {(history ? events : events.slice(-2)).map((event, index) => (
-          <li key={index}>{event}</li>
-        ))}
-      </ol>
+      <Stack gap="sm">
+        <Typography.Text as="p" role="status">
+          {events.length} recorded events.
+        </Typography.Text>
+        <List
+          items={(history ? events : events.slice(-2)).map((event) => ({
+            id: event,
+            title: event,
+          }))}
+        />
+      </Stack>
     </Panel>
   );
 }

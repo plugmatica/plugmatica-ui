@@ -25,7 +25,7 @@
 
 .pm-calendar-header-row {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background-color: var(--pm-calendar-header-bg);
   color: var(--pm-calendar-header-fg);
   border-bottom: var(--pm-border-width-1) solid var(--pm-calendar-border);
@@ -36,12 +36,14 @@
 }
 
 .pm-calendar-header-cell {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   padding-inline-end: var(--pm-space-2);
 }
 
 .pm-calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .pm-calendar-day-cell {
@@ -256,6 +258,9 @@
 
 .pm-calendar-agenda-event {
   display: flex;
+  inline-size: 100%;
+  min-inline-size: 0;
+  align-items: baseline;
   gap: var(--pm-space-4);
   padding: var(--pm-space-2);
   border-radius: var(--pm-calendar-radius);
@@ -270,12 +275,17 @@
 }
 
 .pm-calendar-agenda-time {
-  min-width: var(--pm-calendar-agenda-time-width);
+  flex: 0 0 var(--pm-calendar-agenda-time-width);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   color: hsl(var(--pm-muted-foreground));
   font-size: var(--pm-text-sm);
 }
 
 .pm-calendar-agenda-title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-weight: var(--pm-font-weight-medium);
   color: hsl(var(--pm-foreground));
 }
@@ -404,7 +414,10 @@ button.pm-calendar-agenda-event:focus-visible {
 @container pm-calendar (max-width: 45rem) {
   .pm-calendar-time-grid-view[data-view="week"] .pm-calendar-time-header,
   .pm-calendar-time-grid-view[data-view="week"] .pm-calendar-time-body {
-    min-inline-size: calc(var(--pm-calendar-time-axis-width-compact) + (var(--pm-calendar-time-column-min-width) * 7));
+    min-inline-size: calc(
+      var(--pm-calendar-time-axis-width-compact) +
+        (var(--pm-calendar-time-column-min-width) * 7)
+    );
   }
 
   .pm-calendar-header {
@@ -432,10 +445,13 @@ button.pm-calendar-agenda-event:focus-visible {
 
   .pm-calendar-agenda-event {
     flex-direction: column;
+    align-items: stretch;
     gap: var(--pm-space-1);
   }
 
-  .pm-calendar-agenda-time {
+  .pm-calendar-agenda-time,
+  .pm-calendar-agenda-title {
+    flex: 0 1 auto;
     min-width: 0;
   }
 }

@@ -32,10 +32,8 @@ export interface BreadcrumbItem {
   isEllipsis?: boolean;
 }
 
-export interface BreadcrumbProps extends Omit<
-  React.ComponentPropsWithoutRef<"nav">,
-  "children"
-> {
+export interface BreadcrumbProps
+  extends Omit<React.ComponentPropsWithoutRef<"nav">, "children"> {
   /**
    * Array of breadcrumb items. The first item is treated as the root destination
    * and receives the canonical home icon.

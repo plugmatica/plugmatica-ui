@@ -59,9 +59,7 @@ import { FormSubmissionContext } from "./FormSubmissionContext";
 export interface FormProps<
   TFieldValues extends FieldValues = FieldValues,
   TResult = void,
->
-  extends
-    Omit<React.FormHTMLAttributes<HTMLFormElement>, "onSubmit">,
+> extends Omit<React.FormHTMLAttributes<HTMLFormElement>, "onSubmit">,
     SemanticExtensionProps {
   /** React Hook Form instance that owns the form state and validation lifecycle. */
   form: UseFormReturn<TFieldValues>;
@@ -307,7 +305,9 @@ function FormCollection({
             >)
           | undefined;
         const compiled =
-          point === "actions" ? readCompiledExtensionMetadata(props, "action") : null;
+          point === "actions"
+            ? readCompiledExtensionMetadata(props, "action")
+            : null;
         const key =
           point === "fields"
             ? typeof props?.name === "string" && props.name.trim()
@@ -385,10 +385,8 @@ export function FormActions(props: FormCollectionProps) {
   return <FormCollection {...props} point="actions" />;
 }
 
-export interface FormErrorSummaryProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "title"
-> {
+export interface FormErrorSummaryProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Primary title content displayed by the form error summary. */
   title?: React.ReactNode;
 }
@@ -457,8 +455,7 @@ function collectFormErrors(
     }
 
     for (const [childKey, childValue] of Object.entries(value)) {
-      if (["type", "message", "ref", "types"].includes(childKey))
-        continue;
+      if (["type", "message", "ref", "types"].includes(childKey)) continue;
       if (!childValue || typeof childValue !== "object") continue;
       result.push(...collectFormErrors({ [childKey]: childValue }, path));
     }

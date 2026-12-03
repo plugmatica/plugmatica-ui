@@ -2,9 +2,8 @@ import * as React from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
 import { cn } from "../../../foundations/lib/cn";
 
-export interface SliderProps extends React.ComponentPropsWithoutRef<
-  typeof SliderPrimitive.Root
-> {
+export interface SliderProps
+  extends React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> {
   /** Accessible names for individual thumbs, especially useful for ranges. */
   thumbAriaLabels?: readonly string[];
 }

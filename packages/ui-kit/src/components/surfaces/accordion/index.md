@@ -34,7 +34,7 @@ Accordion appearance is already mapped to `--pm-accordion-*` component tokens. O
 </div>
 ```
 
-The normal density, borders and spacing are unchanged. `itemClassName`, `triggerClassName` and `contentClassName` apply to their respective rendered elements. The root `className` is forwarded to Radix.
+Expanded headings use a subtle surface highlight and semibold text, in addition to the rotated chevron. Set `chevronPosition="start"` to move the disclosure icon to the logical start (including RTL); the default is `end`. The content follows the label indentation for start-positioned chevrons. `itemClassName`, `triggerClassName` and `contentClassName` apply to their respective rendered elements. The root `className` is forwarded to Radix.
 
 ### Long content and motion
 
@@ -50,3 +50,5 @@ The trigger and content wrap long identifiers and use logical alignment for RTL 
 - Use Enter or Space on a focused trigger; arrow-key navigation moves between enabled headers according to the Radix keyboard contract.
 - Disabled items are not activatable, and their availability should be explained in surrounding product content.
 - Keyboard interaction, focus styling, reduced-motion behavior and screen-reader announcements must be verified in the installed docs host before release. The source-only CSS probe cannot establish those behaviors.
+
+Accordion owns its trigger font family and line height in both stylesheet entrypoints. Long headings wrap without clipping the disclosure indicator.

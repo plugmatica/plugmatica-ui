@@ -1,16 +1,25 @@
-/* 1) Declare the layers you'll use */
-@layer theme, utilities, components;
+/* The same layer precedence as styles.css, without the base reset. */
+@layer properties, theme, base, components, utilities;
 
 /* 2) Pull in Tailwind's theme + utilities only (no base) */
 @import "tailwindcss/theme" layer(theme);
-@import "tailwindcss/utilities" layer(utilities);
+@import "tailwindcss/utilities" layer(utilities) source(none);
 
 /* Tailwind v4 does not auto-discover JavaScript config files. */
 @config "../../../tailwind.config.js";
 
 @import "./animations.css";
 
-@source "../../**/*.{ts,tsx}";
+/* Only implementation files may contribute utilities. No automatic workspace,
+   demo, documentation, test or consumer scanning. Keep both entries in sync. */
+@source "../../components/**/*.{ts,tsx}";
+@source "../../extensions/**/*.{ts,tsx}";
+@source "../../foundations/**/*.{ts,tsx}";
+@source "../../navigation.tsx";
+@source not "../../**/demo/**";
+@source not "../../**/*.test.{ts,tsx}";
+@source not "../../**/*.spec.{ts,tsx}";
+@source not "../../**/*.stories.{ts,tsx}";
 
 /* tokens first */
 @import "../tokens/tokens.css";

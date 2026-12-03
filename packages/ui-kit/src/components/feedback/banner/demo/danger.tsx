@@ -1,4 +1,4 @@
-import { Banner, Button } from "@plugmatica/ui-kit";
+import { Banner, Button, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** A deterministic retry/diagnostics workflow. No server is contacted. */
@@ -8,40 +8,64 @@ export default function BannerDangerDemo() {
   const diagnosticsId = React.useId();
 
   return (
-    <div>
+    <Stack gap="md" align="start">
       <Banner
         variant={connected ? "success" : "danger"}
         title={connected ? "Connection restored (demo)" : "Sync failed"}
-        description={connected
-          ? "The simulated retry succeeded. No request was sent."
-          : "The example connection is offline. You can retry or view the local error details."}
-        action={connected ? (
-          <Button size="sm" variant="outlined" onClick={() => setConnected(false)}>
-            Simulate failure again
-          </Button>
-        ) : (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--pm-space-2)" }}>
-            <Button size="sm" onClick={() => { setConnected(true); setShowDetails(false); }}>
-              Retry (demo)
-            </Button>
+        description={
+          connected
+            ? "The simulated retry succeeded. No request was sent."
+            : "The example connection is offline. You can retry or view the local error details."
+        }
+        action={
+          connected ? (
             <Button
-              variant="outlined"
               size="sm"
-              aria-expanded={showDetails}
-              aria-controls={diagnosticsId}
-              onClick={() => setShowDetails((value) => !value)}
+              variant="outlined"
+              onClick={() => setConnected(false)}
             >
-              {showDetails ? "Hide details" : "Details"}
+              Simulate failure again
             </Button>
-          </div>
-        )}
+          ) : (
+            <Stack direction="row" wrap gap="sm">
+              <Button
+                size="sm"
+                onClick={() => {
+                  setConnected(true);
+                  setShowDetails(false);
+                }}
+              >
+                Retry (demo)
+              </Button>
+              <Button
+                variant="outlined"
+                size="sm"
+                aria-expanded={showDetails}
+                aria-controls={diagnosticsId}
+                onClick={() => setShowDetails((value) => !value)}
+              >
+                {showDetails ? "Hide details" : "Details"}
+              </Button>
+            </Stack>
+          )
+        }
       />
       {!connected && (
-        <p id={diagnosticsId} hidden={!showDetails}>
-          Simulated timeout: the remote endpoint did not respond. This is local sample data.
-        </p>
+        <Typography.Text
+          as="p"
+          id={diagnosticsId}
+          hidden={!showDetails}
+          size="sm"
+        >
+          Simulated timeout: the remote endpoint did not respond. This is local
+          sample data.
+        </Typography.Text>
       )}
-      <p role="status">{connected ? "Demo connection is restored." : "Demo connection is offline."}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        {connected
+          ? "Demo connection is restored."
+          : "Demo connection is offline."}
+      </Typography.Text>
+    </Stack>
   );
 }

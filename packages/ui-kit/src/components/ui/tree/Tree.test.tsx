@@ -170,7 +170,9 @@ describe("Tree Component", () => {
   it("mirrors branch navigation and collapsed chevron in RTL", async () => {
     const user = userEvent.setup();
     const { container } = render(
-      <div dir="rtl"><Tree treeData={treeData} aria-label="RTL explorer" /></div>,
+      <div dir="rtl">
+        <Tree treeData={treeData} aria-label="RTL explorer" />
+      </div>,
     );
     const parent = screen.getByRole("treeitem", { name: "Node 1" });
     parent.focus();
@@ -182,18 +184,25 @@ describe("Tree Component", () => {
     expect(parent).toHaveFocus();
     await user.keyboard("{ArrowRight}");
     expect(parent).toHaveAttribute("aria-expanded", "false");
-    expect(container.querySelector('.pm-tree')).not.toBeNull();
+    expect(container.querySelector(".pm-tree")).not.toBeNull();
   });
 
   it("initially roves to an already selected controlled visible treeitem", () => {
-    render(<Tree treeData={treeData} selectedKeys={["1-2"]} defaultExpandAll />);
-    expect(screen.getByRole("treeitem", { name: "Node 1-2" })).toHaveAttribute("tabindex", "0");
-    expect(screen.getByRole("treeitem", { name: "Node 1" })).toHaveAttribute("tabindex", "-1");
+    render(
+      <Tree treeData={treeData} selectedKeys={["1-2"]} defaultExpandAll />,
+    );
+    expect(screen.getByRole("treeitem", { name: "Node 1-2" })).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+    expect(screen.getByRole("treeitem", { name: "Node 1" })).toHaveAttribute(
+      "tabindex",
+      "-1",
+    );
   });
 
   it("names numeric node titles without an extra ariaLabel", () => {
     render(<Tree treeData={[{ key: "zero", title: 0 }]} />);
     expect(screen.getByRole("treeitem", { name: "0" })).toBeInTheDocument();
   });
-
 });

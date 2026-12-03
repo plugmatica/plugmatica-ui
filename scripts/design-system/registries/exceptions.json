@@ -2,31 +2,23 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/select/Select.css",
-    "line": "210",
+    "line": "232",
     "property": "min-width",
-    "value": "min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)))",
-    "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"
+    "value": "min(var(--pm-select-search-content-min-width), calc(100vw - var(--pm-space-8)), var(--radix-popover-content-available-width, 100vw))",
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
   },
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/select/Select.css",
-    "line": "211",
+    "line": "237",
     "property": "max-width",
-    "value": "min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)))",
-    "reason": "100vw minus semantic spacing is an intentional viewport-safe portal clamp; 100vw is browser geometry, not a reusable visual design size; 18/30rem design decisions are governed tokens"
-  },
-  {
-    "status": "approved",
-    "path": "packages/ui-kit/src/components/layout/resizable/demo/vertical.tsx",
-    "line": "14",
-    "property": "className",
-    "value": "h-[240px]",
-    "reason": "Fixed 240px demo-only viewport is a deterministic bounded-height fixture for a vertical panel split. It is not a reusable component design default; downstream users choose their own resizable container height."
+    "value": "min(var(--pm-select-search-content-max-width), calc(100vw - var(--pm-space-8)), var(--radix-popover-content-available-width, 100vw))",
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
   },
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/navigation/nav-menu/NavMenu.css",
-    "line": "332",
+    "line": "361",
     "property": "width",
     "value": "min(var(--pm-nav-flyout-width), calc(100vw - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)))",
     "reason": "Viewport-derived width clamp is technical responsive geometry, with all reusable dimensions referencing component/primitive tokens. No new arbitrary density."
@@ -34,7 +26,7 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/navigation/nav-menu/NavMenu.css",
-    "line": "333",
+    "line": "368",
     "property": "max-height",
     "value": "min(var(--pm-nav-flyout-max-height), calc(100vh - var(--pm-nav-flyout-viewport-gutter) - var(--pm-nav-flyout-viewport-gutter)))",
     "reason": "Viewport-derived max block size is technical responsive geometry; static design dimensions are component tokens."
@@ -42,7 +34,7 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/navigation/pagination/Pagination.css",
-    "line": "114",
+    "line": "192",
     "property": "@container",
     "value": "pm-pagination (max-width: 20rem)",
     "reason": "320px container-query threshold is a technical overlap-prevention rule: hides redundant ellipses and neighbor pages but retains the current/first/last and enabled arrows. A shared primitive spacing token is not a screen-size decision; this cannot be expressed with existing size primitives."
@@ -60,16 +52,16 @@
     "path": "packages/ui-kit/src/components/overlay/dropdown-menu/DropdownMenu.css",
     "line": "",
     "property": "min-width",
-    "value": "min( var(--pm-dropdown-menu-min-width), calc(100vw - var(--pm-dropdown-menu-viewport-inset)) )",
-    "reason": "Radix portal width must clamp to the available viewport rather than overflow narrow hosts."
+    "value": "min( var(--pm-dropdown-menu-min-width), var(--radix-dropdown-menu-content-available-width, 100vw), calc(100vw - 2 * var(--pm-dropdown-menu-viewport-inset)) )",
+    "reason": "Radix portal width clamps to collision-adjusted available width and symmetric viewport insets; runtime geometry rather than a new static visual size."
   },
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/overlay/dropdown-menu/DropdownMenu.css",
     "line": "",
     "property": "max-width",
-    "value": "min( var(--pm-dropdown-menu-max-width), calc(100vw - var(--pm-dropdown-menu-viewport-inset)) )",
-    "reason": "Radix portal maximum width must clamp to viewport geometry."
+    "value": "min( var(--pm-dropdown-menu-max-width), var(--radix-dropdown-menu-content-available-width, 100vw), calc(100vw - 2 * var(--pm-dropdown-menu-viewport-inset)) )",
+    "reason": "Radix portal maximum width clamps to collision-adjusted available width and symmetric viewport insets; runtime geometry rather than a new static visual size."
   },
   {
     "status": "approved",
@@ -122,22 +114,6 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
-    "line": "85",
-    "property": "min-width",
-    "value": "min( var(--pm-date-picker-min-width), calc(100vw - (2 * var(--pm-popover-viewport-inset))) )",
-    "reason": "Runtime viewport-clamped intrinsic calendar width; existing named tokens control dimension and inset"
-  },
-  {
-    "status": "approved",
-    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
-    "line": "89",
-    "property": "max-width",
-    "value": "calc(100vw - (2 * var(--pm-popover-viewport-inset)))",
-    "reason": "Viewport collision geometry; standard inset role, not a new raw component width"
-  },
-  {
-    "status": "approved",
-    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
     "line": "",
     "property": "max-block-size",
     "value": "min(var(--radix-popover-content-available-height, 100dvh), calc(100dvh - 2 * var(--pm-popover-viewport-inset)))",
@@ -145,11 +121,11 @@
   },
   {
     "status": "approved",
-    "path": "packages/ui-kit/src/components/ui/date-picker/DatePicker.css",
+    "path": "packages/ui-kit/src/components/ui/number-range/NumberRange.css",
     "line": "",
-    "property": "@media",
-    "value": "(max-width: 640px)",
-    "reason": "Pre-existing viewport breakpoint stacks the two-panel range popover below narrow widths; not a density shift"
+    "property": "@container",
+    "value": "pm-number-range (max-width: 16rem)",
+    "reason": "Structural container threshold: below this width two sets of NumberInput steppers leave insufficient editable space. Stack the two fields, retaining token-based input sizes and spacing."
   },
   {
     "status": "approved",
@@ -180,8 +156,8 @@
     "path": "packages/ui-kit/src/components/ui/time-picker/TimePicker.css",
     "line": "14",
     "property": "min-width",
-    "value": "min( var(--radix-select-trigger-width), calc(100vw - (2 * var(--pm-popover-viewport-inset))) )",
-    "reason": "Technical Radix trigger-width and viewport collision clamp; uses the existing governed popover inset, not a reusable component default."
+    "value": "min( var(--radix-select-trigger-width, 0px), calc(100vw - (2 * var(--pm-popover-viewport-inset))), var(--radix-select-content-available-width, 100vw) )",
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
   },
   {
     "status": "approved",
@@ -218,15 +194,15 @@
   {
     "status": "approved",
     "path": "packages/ui-kit/src/components/ui/tree-select/TreeSelect.css",
-    "line": "71",
+    "line": "74",
     "property": "max-height",
     "value": "min( var(--pm-tree-select-content-max-height), 70vh, var(--radix-popover-content-available-height, 70vh) )",
-    "reason": "70vh and Radix available-height custom property are viewport/portal collision geometry; component default 320px remains token controlled, no density change."
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
   },
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "104",
+    "line": "111",
     "property": "box-shadow",
     "value": "0 0 0 2px color-mix(in srgb, var(--pm-color-primary, hsl(var(--pm-primary))) 22%, transparent), var(--pm-shadow-md, 0 4px 12px rgb(0 0 0 / 10%))",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -234,7 +210,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "110",
+    "line": "121",
     "property": "border-color",
     "value": "color-mix( in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 66%, var(--pm-color-border-subtle, hsl(var(--pm-border))) )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -242,7 +218,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "115",
+    "line": "126",
     "property": "box-shadow",
     "value": "0 0 0 1px color-mix(in srgb, var(--pm-color-danger, hsl(var(--pm-danger))) 12%, transparent), var(--pm-shadow-sm, 0 1px 3px rgb(0 0 0 / 9%))",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -250,7 +226,7 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "342",
+    "line": "363",
     "property": "background",
     "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 94%, transparent )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
@@ -258,9 +234,73 @@
   {
     "status": "approved",
     "path": "packages/graph/src/styles.css",
-    "line": "464",
+    "line": "489",
     "property": "background",
     "value": "color-mix( in srgb, var(--pm-color-surface, hsl(var(--pm-card))) 96%, transparent )",
     "reason": "Retained the pre-existing graph overlay opacity/edge focus blend percentage and geometry unchanged while replacing the orphaned hardcoded --pm-color-* fallback with valid UI Kit semantic HSL tokens. This fingerprint changed only because the token expression changed. No new design percentage or density default; intentional theme colour correction documented."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/cascader/Cascader.css",
+    "line": "73",
+    "property": "max-width",
+    "value": "min(calc(100vw - (var(--pm-space-4) * 2)), var(--radix-popover-content-available-width, 100vw))",
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
+  },
+  {
+    "status": "approved",
+    "path": "packages/ui-kit/src/components/ui/tree-select/TreeSelect.css",
+    "line": "69",
+    "property": "width",
+    "value": "min( var(--pm-tree-select-content-width), calc(100vw - (var(--pm-space-4) * 2)), var(--radix-popover-content-available-width, 100vw) )",
+    "reason": "Browser/Radix collision geometry constrains the popup to actual available space; existing component design sizes and viewport insets remain token-controlled. No new visual size or demo workaround."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "",
+    "property": "@container",
+    "value": "pm-data-viz-composition (max-width: 26rem)",
+    "reason": "Preserve the pre-existing compact legend threshold while scoping it to the actual chart viewport instead of an unrelated or optional semantic ancestor."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "",
+    "property": "@container",
+    "value": "pm-data-viz-composition (max-width: 20rem)",
+    "reason": "Technical plot-area protection: at 320px or less the external side legend must move below the plot rather than compress the plotting surface. Existing semantic sizes remain unchanged."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "10",
+    "property": "--pm-data-viz-stat-value-size",
+    "value": "1.5rem",
+    "reason": "Batch 14.1 explicit Stat value-scale refinement: 20/24/28px compact/normal/hero defaults, shared by inline and leading layouts; retains the existing scoped Data Viz size tokens."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "12",
+    "property": "--pm-data-viz-stat-value-size-lg",
+    "value": "1.75rem",
+    "reason": "Batch 14.1 explicit Stat value-scale refinement: 20/24/28px compact/normal/hero defaults, shared by inline and leading layouts; retains the existing scoped Data Viz size tokens."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "324",
+    "property": "--pm-stat-chip-color",
+    "value": "color-mix(in srgb, hsl(var(--pm-stat-chip-fg)), hsl(var(--pm-stat-fg)) 15%)",
+    "reason": "Batch 14.1 contrast correction: direct semantic success and danger text tokens fell below 4.5:1 on tinted Stat surfaces. A 15% foreground blend retains the hue and passes both light/dark geometry contrast checks without changing shared theme tokens."
+  },
+  {
+    "status": "approved",
+    "path": "packages/data-viz/src/styles.css",
+    "line": "",
+    "property": "stroke-width",
+    "value": "1.5",
+    "reason": "Compact Sparkline indicator uses a smaller non-scaling SVG stroke to retain a readable line in the 20px-height preset; existing standard stroke remains 2."
   }
 ]

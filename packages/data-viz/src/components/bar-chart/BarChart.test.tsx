@@ -18,14 +18,24 @@ afterEach(cleanup);
 describe("BarChart states", () => {
   it("renders a custom empty state without invoking the renderer", () => {
     const { getByRole } = render(
-      <BarChart {...props} data={emptyRows} emptyMessage="No records" height={260} />,
+      <BarChart
+        {...props}
+        data={emptyRows}
+        emptyMessage="No records"
+        height={260}
+      />,
     );
     expect(getByRole("status").textContent).toBe("No records");
   });
 
   it("gives errors precedence over loading and preserves explicit height", () => {
     const { getByRole } = render(
-      <BarChart {...props} loading errorMessage="Source unavailable" height={280} />,
+      <BarChart
+        {...props}
+        loading
+        errorMessage="Source unavailable"
+        height={280}
+      />,
     );
     const alert = getByRole("alert");
     expect(alert.textContent).toBe("Source unavailable");

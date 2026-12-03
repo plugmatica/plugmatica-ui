@@ -13,12 +13,25 @@ describe("DataTable core layout", () => {
   it("uses logical sticky inline edges for selection and row actions", () => {
     const { container } = render(
       <div dir="rtl">
-        <DataTable data={data} columns={columns} getRowId={(row) => row.id} showSelection
-          hideToolbar hidePagination renderRowActions={(row) => <button type="button">View {row.name}</button>} />
+        <DataTable
+          data={data}
+          columns={columns}
+          getRowId={(row) => row.id}
+          showSelection
+          hideToolbar
+          hidePagination
+          renderRowActions={(row) => (
+            <button type="button">View {row.name}</button>
+          )}
+        />
       </div>,
     );
-    const start = container.querySelector<HTMLTableCellElement>('th[data-sticky-side="left"]');
-    const end = container.querySelector<HTMLTableCellElement>('th[data-sticky-side="right"]');
+    const start = container.querySelector<HTMLTableCellElement>(
+      'th[data-sticky-side="left"]',
+    );
+    const end = container.querySelector<HTMLTableCellElement>(
+      'th[data-sticky-side="right"]',
+    );
     expect(start).not.toBeNull();
     expect(end).not.toBeNull();
     expect(start?.style.insetInlineStart).toBe("0px");
@@ -26,13 +39,40 @@ describe("DataTable core layout", () => {
   });
 
   it("keeps row virtualization compatible with runtime density switches", () => {
-    const manyRows = Array.from({ length: 100 }, (_, index) => ({ id: String(index), name: `Row ${index}` }));
+    const manyRows = Array.from({ length: 100 }, (_, index) => ({
+      id: String(index),
+      name: `Row ${index}`,
+    }));
     const { container, rerender } = render(
-      <DataTable data={manyRows} columns={columns} getRowId={(row) => row.id} virtualized density="default" hideToolbar hidePagination />,
+      <DataTable
+        data={manyRows}
+        columns={columns}
+        getRowId={(row) => row.id}
+        virtualized
+        density="default"
+        hideToolbar
+        hidePagination
+      />,
     );
-    expect(container.querySelector('.pm-datatable-container')).toHaveAttribute("data-density", "default");
-    rerender(<DataTable data={manyRows} columns={columns} getRowId={(row) => row.id} virtualized density="compact" hideToolbar hidePagination />);
-    expect(container.querySelector('.pm-datatable-container')).toHaveAttribute("data-density", "compact");
+    expect(container.querySelector(".pm-datatable-container")).toHaveAttribute(
+      "data-density",
+      "default",
+    );
+    rerender(
+      <DataTable
+        data={manyRows}
+        columns={columns}
+        getRowId={(row) => row.id}
+        virtualized
+        density="compact"
+        hideToolbar
+        hidePagination
+      />,
+    );
+    expect(container.querySelector(".pm-datatable-container")).toHaveAttribute(
+      "data-density",
+      "compact",
+    );
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
 });

@@ -14,7 +14,9 @@ export function reorderDataTableColumns(
   overId: string,
 ): string[] | null {
   if (activeId === overId) return null;
-  const movable = columns.filter((column) => column.managed && column.reorderable);
+  const movable = columns.filter(
+    (column) => column.managed && column.reorderable,
+  );
   const oldIndex = movable.findIndex((column) => column.id === activeId);
   const newIndex = movable.findIndex((column) => column.id === overId);
   if (oldIndex < 0 || newIndex < 0) return null;

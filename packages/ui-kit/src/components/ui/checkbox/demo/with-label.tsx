@@ -1,4 +1,4 @@
-import { Checkbox } from "@plugmatica/ui-kit";
+import { Checkbox, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const App: React.FC = () => {
@@ -8,7 +8,7 @@ const App: React.FC = () => {
   const [product, setProduct] = React.useState(false);
 
   return (
-    <div className="grid gap-3">
+    <Stack gap="md">
       <Checkbox
         defaultChecked
         label="Email notifications"
@@ -20,10 +20,13 @@ const App: React.FC = () => {
         description="Be notified when new platform features become available."
         onCheckedChange={(checked) => setProduct(checked === true)}
       />
-      <p role="status" aria-live="polite">
-        Locally enabled: {[email && "email", product && "product"].filter(Boolean).join(", ") || "none"}.
-      </p>
-    </div>
+      <Typography.Text as="p" role="status" aria-live="polite">
+        Locally enabled:{" "}
+        {[email && "email", product && "product"].filter(Boolean).join(", ") ||
+          "none"}
+        .
+      </Typography.Text>
+    </Stack>
   );
 };
 

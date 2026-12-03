@@ -13,6 +13,55 @@
     overflow-wrap: anywhere;
   }
 
+  .pm-collapsible > .pm-stack {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+    [data-icon-only]
+  ) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    height: auto;
+    min-height: var(--pm-btn-height-md);
+    white-space: normal;
+    line-height: var(--pm-leading-base);
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )
+    .pm-btn-label {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-size="sm"] {
+    min-height: var(--pm-btn-height-sm);
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-size="lg"] {
+    min-height: var(--pm-btn-height-lg);
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="sm"] {
+    min-height: var(--pm-btn-height-compact-sm);
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="md"] {
+    min-height: var(--pm-btn-height-compact-md);
+  }
+  :is(.pm-collapsible > .pm-btn, .pm-collapsible > .pm-stack > .pm-btn):not(
+      [data-icon-only]
+    )[data-density="compact"][data-size="lg"] {
+    min-height: var(--pm-btn-height-compact-lg);
+  }
+
   .pm-collapsible-content {
     min-width: 0;
     overflow: hidden;
@@ -20,11 +69,13 @@
   }
 
   .pm-collapsible-content[data-state="closed"] {
-    animation: pm-collapsible-up var(--pm-collapsible-motion-duration) var(--pm-collapsible-motion-easing);
+    animation: pm-collapsible-up var(--pm-collapsible-motion-duration)
+      var(--pm-collapsible-motion-easing);
   }
 
   .pm-collapsible-content[data-state="open"] {
-    animation: pm-collapsible-down var(--pm-collapsible-motion-duration) var(--pm-collapsible-motion-easing);
+    animation: pm-collapsible-down var(--pm-collapsible-motion-duration)
+      var(--pm-collapsible-motion-easing);
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -29,10 +29,11 @@ export interface UploadRejection {
   message: string;
 }
 
-export interface UploadProps extends Omit<
-  React.HTMLAttributes<HTMLDivElement>,
-  "defaultValue" | "onChange"
-> {
+export interface UploadProps
+  extends Omit<
+    React.HTMLAttributes<HTMLDivElement>,
+    "defaultValue" | "onChange"
+  > {
   /** Controlled file list. */
   value?: UploadFile[];
   /** Initial file list used when the upload is uncontrolled. */
@@ -257,12 +258,33 @@ export const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
         ? trigger.type
         : null;
     const isNativeAnchor = nativeTag === "a";
-    const isNativeNonInteractive =
-      nativeTag !== null &&
-      !["button", "a", "input", "select", "textarea"].includes(nativeTag);
+    const customSurface = React.isValidElement<{
+      role?: string;
+      tabIndex?: number;
+      disabled?: boolean;
+      "aria-disabled"?: boolean | "true" | "false";
+    }>(trigger)
+      ? trigger.props
+      : undefined;
+    const triggerDisabled =
+      disabled ||
+      customSurface?.disabled === true ||
+      customSurface?.["aria-disabled"] === true ||
+      customSurface?.["aria-disabled"] === "true";
+    // Composite non-interactive surfaces opt in through the native button
+    // role and tabIndex. Do not pass a manufactured disabled prop to a div.
+    const isCustomNonInteractive =
+      nativeTag === null &&
+      customSurface?.role === "button" &&
+      customSurface.tabIndex !== undefined;
+    const isNonInteractive =
+      isCustomNonInteractive ||
+      (nativeTag !== null &&
+        !["button", "a", "input", "select", "textarea"].includes(nativeTag));
     const supportsDisabledProp =
-      nativeTag === null ||
-      ["button", "input", "select", "textarea"].includes(nativeTag);
+      nativeTag === null
+        ? !isCustomNonInteractive
+        : ["button", "input", "select", "textarea"].includes(nativeTag);
 
     const interactiveTrigger =
       React.isValidElement<{
@@ -275,18 +297,18 @@ export const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
       }>(trigger) && trigger.type !== React.Fragment ? (
         React.cloneElement(trigger, {
           disabled: supportsDisabledProp
-            ? disabled || trigger.props.disabled
-            : undefined,
-          "aria-disabled": disabled || trigger.props["aria-disabled"],
-          role: isNativeNonInteractive ? "button" : trigger.props.role,
+            ? triggerDisabled
+            : trigger.props.disabled,
+          "aria-disabled": triggerDisabled || undefined,
+          role: isNonInteractive ? "button" : trigger.props.role,
           tabIndex:
-            disabled && (isNativeNonInteractive || isNativeAnchor)
+            triggerDisabled && (isNonInteractive || isNativeAnchor)
               ? -1
-              : isNativeNonInteractive
+              : isNonInteractive
                 ? (trigger.props.tabIndex ?? 0)
                 : trigger.props.tabIndex,
           onClick: (event) => {
-            if (disabled) {
+            if (triggerDisabled) {
               event.preventDefault();
               event.stopPropagation();
               return;
@@ -298,7 +320,7 @@ export const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
             }
           },
           onKeyDown: (event) => {
-            if (disabled) {
+            if (triggerDisabled) {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 event.stopPropagation();
@@ -307,7 +329,10 @@ export const Upload = React.forwardRef<HTMLDivElement, UploadProps>(
             }
             trigger.props.onKeyDown?.(event);
             if (
-              isNativeNonInteractive &&
+              isNonInteractive &&
+              !event.currentTarget.matches(
+                "button, a, input, select, textarea",
+              ) &&
               !event.defaultPrevented &&
               (event.key === "Enter" || event.key === " ")
             ) {

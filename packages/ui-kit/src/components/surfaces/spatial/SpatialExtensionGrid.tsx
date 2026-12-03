@@ -29,7 +29,10 @@ export function resolveSpatialContent(
   for (const points of Object.values(spatialRows)) {
     for (const point of points) {
       content[point] = resolveExtensionRegionContent(
-        scope, point, payload, ownerContent[point],
+        scope,
+        point,
+        payload,
+        ownerContent[point],
       );
     }
   }
@@ -60,17 +63,24 @@ export function SpatialExtensionGrid({
     const points = spatialRows[row];
     if (!points.some((point) => hasRenderableNode(content[point]))) return null;
     return (
-      <div className={`pm-${surface}-spatial-row pm-${surface}-spatial-row-${row}`}>
+      <div
+        className={`pm-${surface}-spatial-row pm-${surface}-spatial-row-${row}`}
+      >
         {points.map((point) => {
-          const modifier = point === "top.center"
-            ? surface === "card" ? "pm-card-zone-copy" : "pm-panel-zone-title"
-            : point === "top.right"
-              ? `pm-${surface}-zone-actions`
-              : point === "middle.center"
-                ? middleCenterClassName
-                : point === "bottom.center"
-                  ? surface === "card" ? "pm-card-zone-footer" : "pm-panel-footer"
-                  : undefined;
+          const modifier =
+            point === "top.center"
+              ? surface === "card"
+                ? "pm-card-zone-copy"
+                : "pm-panel-zone-title"
+              : point === "top.right"
+                ? `pm-${surface}-zone-actions`
+                : point === "middle.center"
+                  ? middleCenterClassName
+                  : point === "bottom.center"
+                    ? surface === "card"
+                      ? "pm-card-zone-footer"
+                      : "pm-panel-footer"
+                    : undefined;
           return (
             <ResolvedExtensionRegion
               key={point}

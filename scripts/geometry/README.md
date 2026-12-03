@@ -34,6 +34,11 @@ Sidebar fixtures check viewport-top placement by default, explicit shared
 Topbar and custom offsets, matching gap heights, header/footer containment,
 and bounded embedded layouts. Both sides and desktop collapse modes are
 covered.
+Overlay fixtures exercise real native heading/description tags, hidden accessible Dialog titles without scanned utilities, long footer action labels at constrained widths, Radix collision-sized DropdownMenu/Popover/Tooltip surfaces, menu icons, and reachable final options.
+Feedback fixtures check notice widths in start-aligned Stacks, long direct and nested actions, EmptyState/ErrorState text, persistent toast scrolling, spinner and circular Progress diameters, Badge/Avatar geometry and stretched separators.
+Shell fixtures check PageHeader/Tabs query-root sizing, long disclosure and panel/toolbar actions, logical NavMenu indentation, fixed floating/inset rail gap widths, bounded embedded sidebar and public typography formatting.
+Data and navigation fixtures check bounded split-panel geometry without utilities, logical vertical Stepper connectors, narrow DataTable loading tracks and scroll extents, List action boxes, Calendar heading/day tracks, DescriptionList label boxes, wrapped keycaps and Tree text containment.
+Data Viz fixtures also load its unchanged-copy source stylesheet and verify Stat width in start-aligned Stacks, icon geometry, wrapped progress labels, collision-free pie/donut legend placement, and reachable long messages in bounded chart states. Accordion fixtures compare expanded and collapsed appearance and logical chevron placement; Breadcrumb fixtures compare current-page emphasis without changing vertical alignment. Sidebar fixtures verify the shortcut scope's focusability; the actual key event contract belongs to the mounted tests.
 The assertions allow one CSS pixel for fractional layout rounding. Each case
 fails on a measured geometry error; missing Chromium and missing builds also
 fail. Run this locally after `pnpm verify` builds the packages, before merging
@@ -44,6 +49,10 @@ failed layout assertion as a passing local check. Browser transport errors
 report the process exit status and captured stderr for diagnosis. Mounted React contracts remain in the component Vitest tests: this
 suite does not replace event, accessibility, portal, keyboard or visual review.
 When changing component markup, update its matching geometry fixture as needed.
+For mounted canonical demos, run the separate local `pnpm acceptance:ui:catalogue`
+check after building; both checks use the same Chromium CDP transport. The
+catalogue gate uses the packed npm artifacts, not representative HTML. See
+[its scope and requirements](../catalogue/README.md).
 
 `node scripts/geometry/verify.mjs --css-dir DIR` can verify alternate compiled
 CSS outputs containing both stylesheet names; the ordinary check uses `dist`.

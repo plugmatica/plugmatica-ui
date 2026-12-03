@@ -1,25 +1,47 @@
-import { Button } from "@plugmatica/ui-kit";
+import { Button, Stack, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function ButtonAsLinkDemo() {
   const [lastAction, setLastAction] = useState("No button action yet");
   return (
-    <div className="flex flex-col items-start gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="link" onClick={() => setLastAction("Help opened (local demo)")}>
+    <Stack align="start" gap="md">
+      <Stack direction="row" align="center" wrap gap="sm">
+        <Button
+          variant="link"
+          onClick={() => setLastAction("Help opened (local demo)")}
+        >
           Help (button action)
         </Button>
-        <Button variant="link" color="destructive" onClick={() => setLastAction("Delete confirmation requested (local demo)")}>
+        <Button
+          variant="link"
+          color="destructive"
+          onClick={() =>
+            setLastAction("Delete confirmation requested (local demo)")
+          }
+        >
           Delete (button action)
         </Button>
-      </div>
-      <p role="status" aria-live="polite">{lastAction}</p>
+      </Stack>
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
+        {lastAction}
+      </Typography.Text>
       <Button asChild variant="outlined">
-        <a href="#button-link-example-target">Jump to example details (real anchor)</a>
+        <a href="#button-link-example-target">
+          Jump to example details (real anchor)
+        </a>
       </Button>
-      <p id="button-link-example-target" tabIndex={-1}>
-        Anchor destination: the <code>asChild</code> button renders an actual link with a working fragment target.
-      </p>
-    </div>
+      <Typography.Text
+        as="p"
+        size="sm"
+        id="button-link-example-target"
+        tabIndex={-1}
+      >
+        Anchor destination: the{" "}
+        <Typography.Text as="strong" size="sm" weight="medium" color="inherit">
+          asChild
+        </Typography.Text>{" "}
+        button renders an actual link with a working fragment target.
+      </Typography.Text>
+    </Stack>
   );
 }

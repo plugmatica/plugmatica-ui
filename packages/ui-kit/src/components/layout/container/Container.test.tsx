@@ -13,22 +13,41 @@ describe("Container", () => {
     expect(screen.getByText("Account overview")).toBeInTheDocument();
   });
   it("supports all five size presets, including full width", () => {
-    const { container, rerender } = render(<Container size="sm">Content</Container>);
+    const { container, rerender } = render(
+      <Container size="sm">Content</Container>,
+    );
     for (const size of ["sm", "md", "lg", "xl", "full"] as const) {
       rerender(<Container size={size}>Content</Container>);
-      expect(container.querySelector('[data-slot="container"]')).toHaveAttribute("data-size", size);
+      expect(
+        container.querySelector('[data-slot="container"]'),
+      ).toHaveAttribute("data-size", size);
     }
   });
   it("supports all four vertical padding presets", () => {
-    const { container, rerender } = render(<Container padding="none">Content</Container>);
+    const { container, rerender } = render(
+      <Container padding="none">Content</Container>,
+    );
     for (const padding of ["none", "sm", "md", "lg"] as const) {
       rerender(<Container padding={padding}>Content</Container>);
-      expect(container.querySelector('[data-slot="container"]')).toHaveAttribute("data-padding", padding);
+      expect(
+        container.querySelector('[data-slot="container"]'),
+      ).toHaveAttribute("data-padding", padding);
     }
   });
   it("forwards ref, native attributes, className and style", () => {
     const ref = React.createRef<HTMLDivElement>();
-    render(<Container ref={ref} id="primary-container" className="owner-class" style={{ opacity: 0.8 }} aria-label="Primary region" data-owner="account">Content</Container>);
+    render(
+      <Container
+        ref={ref}
+        id="primary-container"
+        className="owner-class"
+        style={{ opacity: 0.8 }}
+        aria-label="Primary region"
+        data-owner="account"
+      >
+        Content
+      </Container>,
+    );
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current).toHaveAttribute("data-owner", "account");
     expect(ref.current).toHaveAttribute("aria-label", "Primary region");
@@ -36,10 +55,16 @@ describe("Container", () => {
     expect(ref.current?.style.opacity).toBe("0.8");
   });
   it("does not add a landmark role or tab stop to a neutral layout wrapper", () => {
-    const { container } = render(<Container><button type="button">Focusable child</button></Container>);
-    const root=container.querySelector('[data-slot="container"]');
+    const { container } = render(
+      <Container>
+        <button type="button">Focusable child</button>
+      </Container>,
+    );
+    const root = container.querySelector('[data-slot="container"]');
     expect(root).not.toHaveAttribute("role");
     expect(root).not.toHaveAttribute("tabindex");
-    expect(screen.getByRole("button", { name: "Focusable child" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Focusable child" }),
+    ).toBeInTheDocument();
   });
 });

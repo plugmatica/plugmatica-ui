@@ -1,15 +1,9 @@
 import { Stat } from "@plugmatica/data-viz";
-import { Icons } from "@plugmatica/ui-kit";
+import { Grid, Icons } from "@plugmatica/ui-kit";
 
 export default function StatLeadingKpisDemo() {
   return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-        gap: 16,
-      }}
-    >
+    <Grid layout="auto-fit" minItemWidth={220} gap="lg">
       <Stat
         label="Total customers"
         value={1247}
@@ -78,6 +72,6 @@ export default function StatLeadingKpisDemo() {
         size="lg"
         variant="panel"
       />
-    </div>
+    </Grid>
   );
 }

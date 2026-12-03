@@ -1,4 +1,10 @@
-import { Button, TimePicker, TimeRangePicker } from "@plugmatica/ui-kit";
+import {
+  Button,
+  TimePicker,
+  TimeRangePicker,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function TimePickerDisabledDemo() {
@@ -7,7 +13,7 @@ export default function TimePickerDisabledDemo() {
   const [range, setRange] = useState<[string, string]>(["10:00", "12:00"]);
 
   return (
-    <div className="max-w-sm space-y-3">
+    <Stack width={384} gap="md">
       <TimePicker
         aria-label="Approved appointment time"
         value={time}
@@ -20,12 +26,24 @@ export default function TimePickerDisabledDemo() {
         placeholder={["Window start", "Window end"]}
         disabled={locked}
       />
-      <Button type="button" variant="outlined" onClick={() => setLocked((current) => !current)}>
+      <Button
+        type="button"
+        variant="outlined"
+        onClick={() => setLocked((current) => !current)}
+      >
         {locked ? "Unlock time controls" : "Lock time controls"}
       </Button>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        {locked ? "Locked: neither list can be opened." : `Unlocked: time ${time}, window ${range.join("–")}.`}
-      </p>
-    </div>
+      <Typography.Text
+        as="p"
+        size="sm"
+        color="muted"
+        role="status"
+        aria-live="polite"
+      >
+        {locked
+          ? "Locked: neither list can be opened."
+          : `Unlocked: time ${time}, window ${range.join("–")}.`}
+      </Typography.Text>
+    </Stack>
   );
 }

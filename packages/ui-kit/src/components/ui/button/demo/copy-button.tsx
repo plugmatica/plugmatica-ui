@@ -1,15 +1,26 @@
-import { CopyButton } from "@plugmatica/ui-kit";
+import { CopyButton, Stack, Typography } from "@plugmatica/ui-kit";
 import { useState } from "react";
 
 export default function CopyButtonDemo() {
-  const [status, setStatus] = useState("Copy a sample value to test clipboard permissions");
-  const copied = (value: string) => setStatus(`Copied ${value} to your clipboard`);
-  const copyFailed = () => setStatus("Clipboard access failed. Check browser permissions or secure context.");
+  const [status, setStatus] = useState(
+    "Copy a sample value to test clipboard permissions",
+  );
+  const copied = (value: string) =>
+    setStatus(`Copied ${value} to your clipboard`);
+  const copyFailed = () =>
+    setStatus(
+      "Clipboard access failed. Check browser permissions or secure context.",
+    );
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <CopyButton value="demo-key-123" variant="outlined" onCopied={copied} onCopyError={copyFailed} />
+    <Stack gap="md">
+      <Stack direction="row" align="center" wrap gap="md">
+        <CopyButton
+          value="demo-key-123"
+          variant="outlined"
+          onCopied={copied}
+          onCopyError={copyFailed}
+        />
         <CopyButton
           value="https://plugmatica.com"
           variant="filled"
@@ -19,9 +30,15 @@ export default function CopyButtonDemo() {
         >
           Copy URL
         </CopyButton>
-        <CopyButton value="demo-token-abc" variant="text" size="sm" onCopied={copied} onCopyError={copyFailed} />
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
+        <CopyButton
+          value="demo-token-abc"
+          variant="text"
+          size="sm"
+          onCopied={copied}
+          onCopyError={copyFailed}
+        />
+      </Stack>
+      <Stack direction="row" align="center" wrap gap="md">
         <CopyButton
           value="demo-token-icon-only"
           size="md"
@@ -31,8 +48,10 @@ export default function CopyButtonDemo() {
           onCopied={copied}
           onCopyError={copyFailed}
         />
-      </div>
-      <p role="status" aria-live="polite">{status}</p>
-    </div>
+      </Stack>
+      <Typography.Text as="p" size="sm" role="status" aria-live="polite">
+        {status}
+      </Typography.Text>
+    </Stack>
   );
 }

@@ -1,4 +1,4 @@
-import { Tree } from "@plugmatica/ui-kit";
+import { Stack, Typography, Tree } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const treeData = [
@@ -16,11 +16,11 @@ const treeData = [
 export default function ParentSelectionTreeDemo() {
   const [selected, setSelected] = React.useState<string[]>(["platform"]);
   return (
-    <div className="max-w-md space-y-3">
-      <p className="text-sm text-muted-foreground">
-        Parent rows can be selected when allowParentSelection is enabled;
-        the chevron still expands or collapses the branch.
-      </p>
+    <Stack gap="md" width={448}>
+      <Typography.Text as="p" size="sm" color="muted">
+        Parent rows can be selected when allowParentSelection is enabled; the
+        chevron still expands or collapses the branch.
+      </Typography.Text>
       <Tree
         aria-label="Team owner"
         treeData={treeData}
@@ -29,7 +29,9 @@ export default function ParentSelectionTreeDemo() {
         selectedKeys={selected}
         onSelectedKeysChange={setSelected}
       />
-      <p role="status" className="text-sm">Assigned owner: {selected[0] ?? "none"}</p>
-    </div>
+      <Typography.Text as="p" size="sm" role="status">
+        Assigned owner: {selected[0] ?? "none"}
+      </Typography.Text>
+    </Stack>
   );
 }

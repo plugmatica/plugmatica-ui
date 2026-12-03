@@ -996,7 +996,9 @@ or semantic tokens.
   --pm-sidebar-control-height: var(--pm-size-3);
   --pm-sidebar-group-action-size: var(--pm-space-5);
   --pm-sidebar-group-action-hit-outset: var(--pm-space-2);
-  --pm-sidebar-group-action-offset-top: calc(var(--pm-space-3) + var(--pm-space-0_5));
+  --pm-sidebar-group-action-offset-top: calc(
+    var(--pm-space-3) + var(--pm-space-0_5)
+  );
   --pm-sidebar-group-action-offset-end: var(--pm-space-3);
   --pm-sidebar-brand-min-height: var(--pm-size-4);
   --pm-sidebar-brand-max-width: 12rem;
@@ -1020,9 +1022,9 @@ or semantic tokens.
   --pm-sidebar-label-font-size: var(--pm-text-xs);
   --pm-sidebar-label-font-weight: var(--pm-font-weight-medium);
   --pm-sidebar-item-active-font-weight: var(--pm-nav-item-font-weight-active);
-  --pm-sidebar-focus-ring: 0 0 0 var(--pm-ring-width) hsl(var(--pm-sidebar-ring));
+  --pm-sidebar-focus-ring: 0 0 0 var(--pm-ring-width)
+    hsl(var(--pm-sidebar-ring));
   --pm-sidebar-transition-ease: linear;
-
 
   /* Tabs */
   /* vertical orientation is owned by Tabs rather than application flex classes. */
@@ -1099,13 +1101,27 @@ or semantic tokens.
   /* host-only SlotFrame: diagnostic appearance is a component-owned
      contract; visual defaults match its original CSS. No global density change. */
   --pm-slot-frame-radius: var(--pm-radius-lg);
-  --pm-slot-frame-debug-bg-start: color-mix(in srgb, hsl(var(--pm-primary)) 8%, hsl(var(--pm-surface)));
-  --pm-slot-frame-debug-bg-end: color-mix(in srgb, hsl(var(--pm-surface)) 98%, hsl(var(--pm-background)));
+  --pm-slot-frame-debug-bg-start: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 8%,
+    hsl(var(--pm-surface))
+  );
+  --pm-slot-frame-debug-bg-end: color-mix(
+    in srgb,
+    hsl(var(--pm-surface)) 98%,
+    hsl(var(--pm-background))
+  );
   --pm-slot-frame-debug-border-width: var(--pm-border-width-2);
-  --pm-slot-frame-debug-border-color: color-mix(in srgb, hsl(var(--pm-primary)) 52%, transparent);
+  --pm-slot-frame-debug-border-color: color-mix(
+    in srgb,
+    hsl(var(--pm-primary)) 52%,
+    transparent
+  );
   --pm-slot-frame-debug-label-inset-inline: var(--pm-indicator-3);
   --pm-slot-frame-debug-label-padding-block: 3px;
-  --pm-slot-frame-debug-label-padding-inline: calc(var(--pm-space-2) + var(--pm-space-0_5));
+  --pm-slot-frame-debug-label-padding-inline: calc(
+    var(--pm-space-2) + var(--pm-space-0_5)
+  );
   --pm-slot-frame-debug-label-radius: var(--pm-radius-full);
   --pm-slot-frame-debug-label-bg: hsl(var(--pm-primary));
   --pm-slot-frame-debug-label-fg: hsl(var(--pm-primary-foreground));
@@ -1113,7 +1129,8 @@ or semantic tokens.
   --pm-slot-frame-debug-label-font-weight: var(--pm-font-weight-semibold);
   --pm-slot-frame-debug-label-letter-spacing: 0.02em;
   --pm-slot-frame-debug-label-line-height: 1.2;
-  --pm-slot-frame-debug-label-shadow: 0 4px 12px color-mix(in srgb, hsl(var(--pm-primary)) 30%, transparent);
+  --pm-slot-frame-debug-label-shadow: 0 4px 12px
+    color-mix(in srgb, hsl(var(--pm-primary)) 30%, transparent);
   --pm-slot-frame-region-gap: var(--pm-space-2);
 
   /* Accordion */
@@ -1193,7 +1210,7 @@ or semantic tokens.
 
   /* Rate */
   --pm-rate-star-size: var(--pm-space-5);
-  --pm-rate-star-color: hsl(var(--pm-muted));
+  --pm-rate-star-color: hsl(var(--pm-muted-foreground));
   --pm-rate-star-color-active: hsl(var(--pm-warning));
   --pm-rate-gap: var(--pm-space-0_5);
   --pm-rate-hit-padding: var(--pm-space-1);
@@ -1291,7 +1308,9 @@ or semantic tokens.
   --pm-date-picker-range-radius: var(--pm-radius-sm);
   --pm-date-picker-content-padding: var(--pm-space-3);
   --pm-date-picker-panel-gap: var(--pm-space-4);
-  --pm-date-picker-today-selected-border: hsl(var(--pm-primary-foreground) / 0.7);
+  --pm-date-picker-today-selected-border: hsl(
+    var(--pm-primary-foreground) / 0.7
+  );
 
   /* Stepper — governed local aliases preserve original visual defaults. */
   --pm-stepper-root-gap: var(--pm-space-2);
@@ -1399,7 +1418,8 @@ or semantic tokens.
   --pm-kbd-key-min-size-md: 1.8em;
   --pm-kbd-key-min-size-lg: 2em;
   --pm-kbd-key-line-height: var(--pm-leading-none);
-  --pm-kbd-key-shadow: 0 var(--pm-border-width-1) 0 hsl(var(--pm-foreground) / 0.05);
+  --pm-kbd-key-shadow: 0 var(--pm-border-width-1) 0
+    hsl(var(--pm-foreground) / 0.05);
   --pm-kbd-separator-fg: hsl(var(--pm-muted-foreground));
 
   /* Collapsible motion follows the existing animation contract. */
@@ -1591,7 +1611,9 @@ or semantic tokens.
   --pm-description-list-item-gap: var(--pm-space-1_5);
   --pm-description-list-label-padding-right: var(--pm-space-4);
   /* Logical alias keeps pre-existing caller overrides working in RTL. */
-  --pm-description-list-label-padding-inline-end: var(--pm-description-list-label-padding-right);
+  --pm-description-list-label-padding-inline-end: var(
+    --pm-description-list-label-padding-right
+  );
   --pm-description-list-value-gap: var(--pm-space-2);
   --pm-description-list-fg: hsl(var(--pm-foreground));
   --pm-description-list-label-fg: hsl(var(--pm-muted-foreground));
@@ -1599,7 +1621,11 @@ or semantic tokens.
   --pm-description-list-label-weight: var(--pm-font-weight-semibold);
   --pm-description-list-label-letter-spacing: -0.01em;
   --pm-description-list-line-height: var(--pm-leading-base);
-  --pm-description-list-zebra-bg: hsl(var(--pm-muted) / 0.3);
+  --pm-description-list-zebra-bg: color-mix(
+    in srgb,
+    hsl(var(--pm-muted)),
+    hsl(var(--pm-border))
+  );
   --pm-description-list-divider: hsl(var(--pm-border) / 0.5);
   --pm-description-list-divider-width: var(--pm-border-width-1);
   --pm-description-list-status-size: var(--pm-space-2);

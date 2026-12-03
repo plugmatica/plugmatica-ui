@@ -1,4 +1,4 @@
-import { Cascader } from "@plugmatica/ui-kit";
+import { Cascader, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 const options = [
@@ -40,15 +40,17 @@ const App: React.FC = () => {
   const [lastCommitted, setLastCommitted] = React.useState<string[]>([]);
 
   return (
-    <div className="max-w-xs">
+    <Stack width={320} gap="md">
       <Cascader
         defaultValue={[]}
         options={options}
         onValueChange={setLastCommitted}
         placeholder="Please select address"
       />
-      <p role="status">Last committed path: {lastCommitted.join(" / ") || "None"}</p>
-    </div>
+      <Typography.Text as="p" role="status">
+        Last committed path: {lastCommitted.join(" / ") || "None"}
+      </Typography.Text>
+    </Stack>
   );
 };
 

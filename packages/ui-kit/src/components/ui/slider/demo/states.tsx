@@ -1,15 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { Button, Slider } from "@plugmatica/ui-kit";
+import { Button, Slider, Stack, Typography } from "@plugmatica/ui-kit";
 
 const App: React.FC = () => {
   const [draft, setDraft] = React.useState([20]);
   const [committed, setCommitted] = React.useState(20);
   return (
-    <div className="max-w-sm space-y-7">
-      <div className="space-y-2">
-        <p className="text-sm font-medium">Step by 10 and release to commit</p>
+    <Stack width={384} gap="xl">
+      <Stack gap="sm">
+        <Typography.Text as="p" size="sm" weight="medium">
+          Step by 10 and release to commit
+        </Typography.Text>
         <Slider
           aria-label="Alert threshold"
           value={draft}
@@ -19,23 +21,30 @@ const App: React.FC = () => {
           max={100}
           step={10}
         />
-        <p role="status" className="text-sm text-muted-foreground">
+        <Typography.Text as="p" size="sm" color="muted" role="status">
           Preview: {draft[0]}%; last committed locally: {committed}%
-        </p>
+        </Typography.Text>
         <Button
           size="sm"
           variant="outlined"
-          onClick={() => { setDraft([20]); setCommitted(20); }}
+          onClick={() => {
+            setDraft([20]);
+            setCommitted(20);
+          }}
         >
           Reset threshold
         </Button>
-      </div>
-      <div className="space-y-2">
-        <p className="text-sm font-medium">Disabled for read-only policy</p>
+      </Stack>
+      <Stack gap="sm">
+        <Typography.Text as="p" size="sm" weight="medium">
+          Disabled for read-only policy
+        </Typography.Text>
         <Slider aria-label="Read-only limit" defaultValue={[40]} disabled />
-        <p className="text-sm text-muted-foreground">The disabled thumb cannot be dragged or changed with the keyboard.</p>
-      </div>
-    </div>
+        <Typography.Text as="p" size="sm" color="muted">
+          The disabled thumb cannot be dragged or changed with the keyboard.
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 };
 

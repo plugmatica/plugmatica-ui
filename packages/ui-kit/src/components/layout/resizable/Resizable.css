@@ -1,3 +1,21 @@
+/* Layout must not depend on scanned demo utilities. */
+.pm-resizable-group {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.pm-resizable-group[data-panel-group-direction="vertical"] {
+  flex-direction: column;
+}
+.pm-resizable-panel {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
 .pm-resizable-handle {
   position: relative;
   display: flex;
@@ -12,8 +30,14 @@
   outline: none;
   /* Match the previous ring-1 + ring-offset-1 composite shadow. */
   box-shadow:
-    0 0 0 var(--pm-resizable-focus-ring-offset) var(--pm-resizable-focus-ring-offset-color),
-    0 0 0 calc(var(--pm-resizable-focus-ring-offset) + var(--pm-resizable-focus-ring-width)) var(--pm-resizable-focus-ring-color);
+    0 0 0 var(--pm-resizable-focus-ring-offset)
+      var(--pm-resizable-focus-ring-offset-color),
+    0 0 0
+      calc(
+        var(--pm-resizable-focus-ring-offset) +
+          var(--pm-resizable-focus-ring-width)
+      )
+      var(--pm-resizable-focus-ring-color);
 }
 
 .pm-resizable-handle:hover,
@@ -48,13 +72,19 @@
   cursor: row-resize;
 }
 
-/* The grip uses component tokens and a local stacking layer (.z-10). */
+/* The grip uses component tokens and a local stacking layer. */
 .pm-resizable-grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 1;
   height: var(--pm-resizable-grip-height);
   width: var(--pm-resizable-grip-width);
   flex-shrink: 0; /* A grip wider than the separator must not silently compress. */
   border-radius: var(--pm-resizable-grip-radius);
-  border: var(--pm-resizable-grip-border-width) solid var(--pm-resizable-grip-border-color);
+  border: var(--pm-resizable-grip-border-width) solid
+    var(--pm-resizable-grip-border-color);
   background-color: var(--pm-resizable-grip-bg);
 }
 

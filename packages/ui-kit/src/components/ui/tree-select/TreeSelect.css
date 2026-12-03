@@ -17,7 +17,9 @@
   box-shadow: var(--pm-control-shadow);
   color: var(--pm-control-fg);
   cursor: pointer;
+  font-family: var(--pm-font-sans);
   font-size: var(--pm-control-font-size-md);
+  line-height: var(--pm-leading-base);
   text-align: start;
   transition:
     border-color var(--pm-control-transition-duration)
@@ -66,7 +68,8 @@
 .pm-tree-select-content.pm-popover-surface {
   width: min(
     var(--pm-tree-select-content-width),
-    calc(100vw - (var(--pm-space-4) * 2))
+    calc(100vw - (var(--pm-space-4) * 2)),
+    var(--radix-popover-content-available-width, 100vw)
   );
   max-height: min(
     var(--pm-tree-select-content-max-height),

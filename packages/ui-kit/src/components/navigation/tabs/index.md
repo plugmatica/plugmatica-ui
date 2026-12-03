@@ -54,3 +54,5 @@ Keep primitive spacing and color semantics unchanged; use a scoped component ali
 - Provide a descriptive accessible name for the list and avoid nested interactive widgets inside tab labels.
 - Disabled tab items (`disabled: true`) are not selectable; do not assume hidden/inactive panels are mounted.
 - When the host is narrow, tabs remain scrollable rather than wrapping into multiple rows. Validate focus visibility and touch/keyboard access in your actual app.
+
+Tabs fills the available inline width even inside a start-aligned Stack. Use `Stack.width` for deliberately constrained previews. Trigger typography and border-box sizing are owned by Tabs in both published stylesheet entrypoints.

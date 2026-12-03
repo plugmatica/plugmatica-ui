@@ -1,3 +1,4 @@
+import { Stack, Typography } from "@plugmatica/ui-kit";
 import { BarChart } from "@plugmatica/data-viz";
 
 const variance = [
@@ -9,8 +10,15 @@ const variance = [
 
 export default function DivergingBarChartDemo() {
   return (
-    <section aria-label="Positive and negative horizontal bars">
-      <p>Positive bars extend right from plan; negative bars extend left, with rounded outer caps.</p>
+    <Stack
+      gap="md"
+      role="region"
+      aria-label="Positive and negative horizontal bars"
+    >
+      <Typography.Text as="p" size="sm" color="muted">
+        Positive bars extend right from plan; negative bars extend left, with
+        rounded outer caps.
+      </Typography.Text>
       <BarChart
         label="Regional variance from plan"
         description="Signed percentage point variances. Zero is the plan; negative figures are below target."
@@ -27,6 +35,6 @@ export default function DivergingBarChartDemo() {
         series={[{ field: "variance", label: "Variance" }]}
         height={300}
       />
-    </section>
+    </Stack>
   );
 }

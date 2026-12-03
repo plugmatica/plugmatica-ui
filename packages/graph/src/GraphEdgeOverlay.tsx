@@ -1,7 +1,10 @@
 import { Typography } from "@plugmatica/ui-kit";
 import { EdgeLabelRenderer } from "@xyflow/react";
 import type * as React from "react";
-import { graphEdgeOverlayTransform, hasGraphEdgeLabel } from "./graphPresentation";
+import {
+  graphEdgeOverlayTransform,
+  hasGraphEdgeLabel,
+} from "./graphPresentation";
 
 export type GraphEdgeOverlayProps = {
   /** Graph-space coordinates, normally returned by a React Flow path helper. */
@@ -17,7 +20,11 @@ export type GraphEdgeOverlayProps = {
 
 /** Positions edge labels/actions and isolates them from canvas dragging/panning. */
 export function GraphEdgeOverlay({
-  x, y, label, children, ariaLabel,
+  x,
+  y,
+  label,
+  children,
+  ariaLabel,
 }: GraphEdgeOverlayProps) {
   const transform = graphEdgeOverlayTransform(x, y);
   // React Flow may briefly supply incomplete coordinates during geometry updates.

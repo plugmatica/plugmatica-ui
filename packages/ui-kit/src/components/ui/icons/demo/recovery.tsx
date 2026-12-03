@@ -1,30 +1,49 @@
-import { Icon, hasIcon } from "@plugmatica/ui-kit";
-import { useState } from "react";
+import { Icon, Input, Stack, Typography, hasIcon } from "@plugmatica/ui-kit";
+import { useId, useState } from "react";
 
 export default function IconRecoveryDemo() {
   const [name, setName] = useState("file-spreadsheet");
+  const id = useId();
   const found = hasIcon(name);
-
   return (
-    <div className="flex flex-col gap-4 text-sm">
-      <label className="flex flex-col gap-2" htmlFor="plugin-icon-name">
-        <span>Icon name from a local plugin setting</span>
-        <input
-          id="plugin-icon-name"
-          className="w-full rounded-md border border-border bg-background p-2 text-foreground"
+    <Stack gap="lg">
+      <Stack gap="xs">
+        <Typography.Text as="label" htmlFor={id} size="sm" weight="medium">
+          Icon name from a local plugin setting
+        </Typography.Text>
+        <Input
+          id={id}
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="Try: home, file-spreadsheet or an unknown name"
         />
-      </label>
-      <div className="flex flex-wrap items-center gap-2" role="status" aria-live="polite">
-        <Icon name={name} fallbackIcon="CircleHelp" size={24} />
-        <span>{found ? `Resolved: ${name.trim()}` : "Unknown name: displaying CircleHelp fallback"}</span>
-      </div>
-      <div className="flex items-center gap-2">
+      </Stack>
+      <Stack
+        direction="row"
+        align="center"
+        gap="sm"
+        wrap
+        role="status"
+        aria-live="polite"
+      >
+        <Icon
+          name={name}
+          fallbackIcon="CircleHelp"
+          size={24}
+          tone={found ? "success" : "warning"}
+        />
+        <Typography.Text size="sm">
+          {found
+            ? `Resolved: ${name.trim()}`
+            : "Unknown name: displaying CircleHelp fallback"}
+        </Typography.Text>
+      </Stack>
+      <Stack direction="row" align="center" gap="sm" wrap>
         <Icon name="NotARealIcon" fallbackIcon={null} />
-        <span><code>fallbackIcon={"{null}"}</code> suppresses a missing glyph entirely.</span>
-      </div>
-    </div>
+        <Typography.Text size="sm">
+          fallbackIcon={"{null}"} suppresses a missing glyph entirely.
+        </Typography.Text>
+      </Stack>
+    </Stack>
   );
 }

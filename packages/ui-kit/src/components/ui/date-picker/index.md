@@ -37,7 +37,7 @@ Date Picker lets users select a single date, a date range, or a specific date an
 ### Accessibility
 
 - Triggers expose their open state and open a labelled dialog-style popover. The popup is portalled, but captures the trigger's LTR/RTL direction so keyboard movement, chevrons and range highlighting follow the visible grid.
-- Tall popups scroll within Radix's available viewport height; narrow range pickers stack month panels rather than overflowing the page. Trigger/calendar sizing explicitly uses border-box so it also works when only `components.css` is loaded (without a global reset).
+- Tall popups scroll within Radix's available viewport height. The actual available popup width, not the outer browser width, bounds DatePicker and determines whether RangePicker month panels can fit side by side. Otherwise the panels wrap into a column, with confirmation reachable by scrolling. Trigger/calendar sizing explicitly uses border-box and the UI Kit font family, including when only `components.css` is loaded.
 - Calendar days use a true `role="grid"` structure with row/column metadata and a single roving day tab stop.
 - `ArrowLeft` / `ArrowRight` move visually by one day (reversed in RTL); `ArrowUp` / `ArrowDown` move by one week; `Home` / `End` move to the start/end of the configured week; `PageUp` / `PageDown` move by month.
 - `Enter` / `Space` choose the focused day. Today uses `aria-current="date"`; the chosen day exposes pressed state.

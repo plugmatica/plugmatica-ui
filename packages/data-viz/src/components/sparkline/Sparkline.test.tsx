@@ -67,8 +67,13 @@ describe("Sparkline", () => {
     ).toHaveLength(2);
   });
   it("preserves a large numeric input series without exceeding the JS call argument limit", () => {
-    const many = Array.from({ length: 150_000 }, (_, t) => ({ t, value: t % 11 }));
-    const view = render(<Sparkline data={many} label="Large series" xField="t" yField="value" />);
+    const many = Array.from({ length: 150_000 }, (_, t) => ({
+      t,
+      value: t % 11,
+    }));
+    const view = render(
+      <Sparkline data={many} label="Large series" xField="t" yField="value" />,
+    );
     const line = view.container.querySelector(".pm-data-viz-sparkline-line");
     expect(line?.getAttribute("d")).toMatch(/^M /);
     view.unmount();
@@ -80,9 +85,116 @@ describe("Sparkline", () => {
       { hour: 2, value: null },
       { hour: 4, value: 2 },
     ];
-    const view = render(<Sparkline data={observations} label="Partial trend" xField="hour" yField="value" />);
-    expect(view.container.querySelectorAll(".pm-data-viz-sparkline-line")).toHaveLength(2);
-    expect(view.container.querySelector(".pm-data-viz-sparkline-end")).toBeTruthy();
+    const view = render(
+      <Sparkline
+        data={observations}
+        label="Partial trend"
+        xField="hour"
+        yField="value"
+      />,
+    );
+    expect(
+      view.container.querySelectorAll(".pm-data-viz-sparkline-line"),
+    ).toHaveLength(2);
+    expect(
+      view.container.querySelector(".pm-data-viz-sparkline-end"),
+    ).toBeTruthy();
+  });
+});
+
+describe("Sparkline gap connection and size", () => {
+  it("bridges only finite readings with their original proportional positions", () => {
+    const data = [
+      { x: 0, value: null },
+      { x: 1, value: 0 },
+      { x: 3, value: null },
+      { x: 7, value: 10 },
+      { x: 8, value: null },
+    ];
+    const { container, rerender } = render(
+      <Sparkline
+        data={data}
+        label="Orders"
+        xField="x"
+        yField="value"
+        variant="area"
+      />,
+    );
+    const paths = () =>
+      Array.from(container.querySelectorAll(".pm-data-viz-sparkline-line"));
+    const observed = paths().map((path) => path.getAttribute("d")!);
+    expect(observed).toHaveLength(2);
+    const end = container.querySelector<HTMLElement>(
+      ".pm-data-viz-sparkline-end",
+    )?.style.left;
+    rerender(
+      <Sparkline
+        data={data}
+        label="Orders"
+        xField="x"
+        yField="value"
+        variant="area"
+        connectMissing
+      />,
+    );
+    expect(paths()).toHaveLength(1);
+    expect(paths()[0]?.getAttribute("d")).toBe(
+      `${observed[0]} ${observed[1]!.replace(/^M /, "L ")}`,
+    );
+    expect(
+      container.querySelectorAll(".pm-data-viz-sparkline-area"),
+    ).toHaveLength(1);
+    expect(
+      container.querySelector<HTMLElement>(".pm-data-viz-sparkline-end")?.style
+        .left,
+    ).toBe(end);
+    rerender(
+      <Sparkline
+        data={[
+          { x: 0, value: null },
+          { x: 1, value: Number.NaN },
+        ]}
+        label="Orders"
+        xField="x"
+        yField="value"
+        connectMissing
+      />,
+    );
+    expect(paths()).toHaveLength(0);
+    expect(container.querySelector(".pm-data-viz-sparkline-end")).toBeNull();
+    expect(
+      container.querySelector(".pm-data-viz-sparkline-empty"),
+    ).not.toBeNull();
   });
 
+  it("preserves standard height and applies compact height bounds and marker preset", () => {
+    const { container, rerender } = render(
+      <Sparkline data={data} label="Orders" xField="at" yField="value" />,
+    );
+    const root = () =>
+      container.querySelector<HTMLElement>('[data-slot="data-viz-sparkline"]')!;
+    expect(root().style.height).toBe("32px");
+    rerender(
+      <Sparkline
+        data={data}
+        label="Orders"
+        xField="at"
+        yField="value"
+        size="sm"
+      />,
+    );
+    expect(root().getAttribute("data-size")).toBe("sm");
+    expect(root().style.height).toBe("20px");
+    rerender(
+      <Sparkline
+        data={data}
+        label="Orders"
+        xField="at"
+        yField="value"
+        size="sm"
+        height={8}
+      />,
+    );
+    expect(root().style.height).toBe("16px");
+  });
 });

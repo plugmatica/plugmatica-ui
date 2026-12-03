@@ -275,3 +275,27 @@ describe("component interaction regressions", () => {
     expect(screen.getAllByText("Overnight job")).toHaveLength(2);
   });
 });
+
+it("keeps Agenda events as full-row keyboard activation targets", async () => {
+  const user = userEvent.setup();
+  const onEventClick = vi.fn();
+  const event = {
+    id: "agenda-1",
+    title: "Plugin release review",
+    start: new Date(2026, 1, 1, 10),
+    end: new Date(2026, 1, 1, 11),
+  };
+  render(
+    <Calendar
+      date={new Date(2026, 1, 1)}
+      view="agenda"
+      events={[event]}
+      onEventClick={onEventClick}
+    />,
+  );
+  const action = screen.getByRole("button", { name: /Plugin release review/ });
+  expect(action).toHaveClass("pm-calendar-agenda-event");
+  action.focus();
+  await user.keyboard("{Enter}");
+  expect(onEventClick).toHaveBeenCalledWith(event);
+});

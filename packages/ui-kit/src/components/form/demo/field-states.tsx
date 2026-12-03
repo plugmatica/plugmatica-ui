@@ -1,4 +1,4 @@
-import { Button, Form } from "@plugmatica/ui-kit";
+import { Button, Form, Stack, Typography } from "@plugmatica/ui-kit";
 import * as React from "react";
 import { useForm } from "react-hook-form";
 
@@ -11,11 +11,12 @@ export default function FormFieldStatesDemo() {
   const [submitted, setSubmitted] = React.useState<Values | null>(null);
 
   return (
-    <div className="max-w-xl space-y-3">
-      <p className="text-sm text-muted-foreground">
+    <Stack width={576} shrink gap="md">
+      <Typography.Text as="p" size="sm" color="muted">
         Read-only values remain readable and focusable. Disabled controls are
-        unavailable for editing. Submit to inspect the values provided by the form.
-      </p>
+        unavailable for editing. Submit to inspect the values provided by the
+        form.
+      </Typography.Text>
       <Form form={form} onSubmit={(values) => setSubmitted(values)}>
         <Form.Fields>
           <Form.Input
@@ -31,11 +32,13 @@ export default function FormFieldStatesDemo() {
             disabled
           />
         </Form.Fields>
-        <Form.Actions><Button type="submit">Inspect submitted values</Button></Form.Actions>
+        <Form.Actions>
+          <Button type="submit">Inspect submitted values</Button>
+        </Form.Actions>
       </Form>
-      <pre role="status" className="text-xs">
+      <Typography.Text as="div" size="xs" role="status">
         {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet."}
-      </pre>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

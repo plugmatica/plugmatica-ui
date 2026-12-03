@@ -14,8 +14,9 @@ function tokenReferences(source: string): Set<string> {
   );
 }
 
-function cssBlock(source: string, marker: string): string {
-  const markerIndex = source.indexOf(marker);
+function cssBlock(source: string, marker: string | RegExp): string {
+  const markerIndex =
+    typeof marker === "string" ? source.indexOf(marker) : source.search(marker);
   expect(markerIndex, `missing CSS marker ${marker}`).toBeGreaterThanOrEqual(0);
   const open = source.indexOf("{", markerIndex);
   expect(open, `missing CSS block after ${marker}`).toBeGreaterThanOrEqual(0);
@@ -126,9 +127,29 @@ describe("CSS and token contracts", () => {
     expect(icon).toMatch(/align-items:\s*center\s*;/);
     expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
     const narrow = cssBlock(css, "@container pm-callout (max-width: 34rem)");
-    expect(cssBlock(narrow, ".pm-callout-body {")).toMatch(/flex-basis:\s*0\s*;/);
+    expect(cssBlock(narrow, ".pm-callout-body {")).toMatch(
+      /flex-basis:\s*0\s*;/,
+    );
+    const actions = cssBlock(narrow, ".pm-callout-actions {");
+    expect(actions).toMatch(/width:\s*100%\s*;/);
+    expect(actions).toMatch(/margin-inline-start:\s*0\s*;/);
+    const wrapping = cssBlock(
+      css,
+      /:is\(\s*\.pm-callout-actions > \.pm-btn,\s*\.pm-callout-actions > \.pm-stack > \.pm-btn\s*\):not\(\[data-icon-only\]\)\s*\{/,
+    );
+    expect(wrapping).toMatch(/white-space:\s*normal\s*;/);
+    expect(wrapping).toMatch(/height:\s*auto\s*;/);
     const compact = cssBlock(css, "@container pm-callout (max-width: 24rem)");
-    expect(cssBlock(compact, ".pm-callout-actions > .pm-btn {")).toMatch(/box-sizing:\s*border-box\s*;/);
+    expect(
+      cssBlock(
+        compact,
+        ".pm-callout-actions > .pm-btn:not([data-icon-only]) {",
+      ),
+    ).toMatch(/width:\s*100%\s*;/);
+    // Shared Button owns border-box sizing for direct and composed actions.
+    expect(
+      cssBlock(read("src/components/ui/button/Button.css"), ".pm-btn {"),
+    ).toMatch(/box-sizing:\s*border-box\s*;/);
   });
   it("centers Banner content and keeps its icon beside the message at narrow widths", () => {
     const css = read("src/components/feedback/banner/Banner.css");
@@ -138,17 +159,44 @@ describe("CSS and token contracts", () => {
     expect(icon).toMatch(/align-items:\s*center\s*;/);
     expect(icon).not.toMatch(/margin-(?:top|block-start)\s*:/);
     const narrow = cssBlock(css, "@container pm-banner (max-width: 34rem)");
-    expect(cssBlock(narrow, ".pm-banner-body {")).toMatch(/flex-basis:\s*0\s*;/);
-    const compact = cssBlock(css, "@container pm-banner (max-width: 24rem)");
-    expect(cssBlock(compact, ".pm-banner-actions > .pm-btn:not(.pm-banner-close) {")).toMatch(/box-sizing:\s*border-box\s*;/);
+    expect(cssBlock(narrow, ".pm-banner-body {")).toMatch(
+      /flex-basis:\s*0\s*;/,
+    );
+    // Banner keeps its actions on a wrapping row rather than stretching each
+    // button (including the dismiss control) at a second breakpoint.
+    const actions = cssBlock(narrow, ".pm-banner-actions {");
+    expect(actions).toMatch(/width:\s*100%\s*;/);
+    expect(actions).toMatch(/margin-inline-start:\s*0\s*;/);
+    expect(cssBlock(css, ".pm-banner-actions {")).toMatch(
+      /flex-wrap:\s*wrap\s*;/,
+    );
+    const wrapping = cssBlock(
+      css,
+      /:is\(\s*\.pm-banner-actions > \.pm-btn,\s*\.pm-banner-actions > \.pm-stack > \.pm-btn\s*\):not\(\[data-icon-only\]\)\s*\{/,
+    );
+    expect(wrapping).toMatch(/white-space:\s*normal\s*;/);
+    expect(wrapping).toMatch(/height:\s*auto\s*;/);
+    expect(cssBlock(css, ".pm-banner-close {")).toMatch(
+      /margin-inline-start:\s*auto\s*;/,
+    );
+    expect(
+      cssBlock(read("src/components/ui/button/Button.css"), ".pm-btn {"),
+    ).toMatch(/box-sizing:\s*border-box\s*;/);
   });
   it("loads the shared Tailwind configuration and token graph from both shipping entries", () => {
     const config = read("tailwind.config.js");
     expect(config).toContain("export default");
-    for (const token of ["--pm-border", "--pm-background", "--pm-font-sans", "--pm-radius-md"]) {
+    for (const token of [
+      "--pm-border",
+      "--pm-background",
+      "--pm-font-sans",
+      "--pm-radius-md",
+    ]) {
       expect(config, `required Tailwind alias ${token}`).toContain(token);
     }
-    expect(config).not.toMatch(/tailwindcss-animate|@tailwindcss\/container-queries|--font-geist-|--border\)|--background\)|--radius\)/);
+    expect(config).not.toMatch(
+      /tailwindcss-animate|@tailwindcss\/container-queries|--font-geist-|--border\)|--background\)|--radius\)/,
+    );
     for (const name of ["tailwind-entry.css", "components-only.entry.css"]) {
       const css = read(`src/foundations/css/${name}`);
       expect(css).toContain('@config "../../../tailwind.config.js";');
@@ -265,9 +313,10 @@ describe("CSS and token contracts", () => {
       if (!file.endsWith(".css")) continue;
       const source = fs.readFileSync(file, "utf8");
       // Obsolete focus-ring spellings must not return in a component file.
-      expect(source, `${relative(file)} uses obsolete focus-ring tokens`).not.toMatch(
-        /--pm-focus-ring-(?:width|offset)\b/,
-      );
+      expect(
+        source,
+        `${relative(file)} uses obsolete focus-ring tokens`,
+      ).not.toMatch(/--pm-focus-ring-(?:width|offset)\b/);
       for (const match of source.matchAll(
         /var\(\s*(--pm-[a-z0-9_-]+)(\s*,[^)]*)?\)/gi,
       )) {
@@ -439,9 +488,7 @@ describe("CSS and token contracts", () => {
             expect(
               match[2].trim(),
               `${token} must select only an approved central density token`,
-            ).toMatch(new RegExp(
-              `^var\\(${token}-(?:compact|relaxed)\\)$`,
-            ));
+            ).toMatch(new RegExp(`^var\\(${token}-(?:compact|relaxed)\\)$`));
           } else {
             expect(
               !declarations.has(token) || allowedOverrides.has(token),
@@ -477,7 +524,9 @@ describe("CSS and token contracts", () => {
       "src/components/ui/color-picker/ColorPicker.css",
     ]);
     const colorPicker = read("src/components/ui/color-picker/ColorPicker.css");
-    expect(colorPicker).toContain("calc(100vw - 2 * var(--pm-popover-viewport-inset))");
+    expect(colorPicker).toContain(
+      "calc(100vw - 2 * var(--pm-popover-viewport-inset))",
+    );
 
     for (const file of walk(componentsRoot)) {
       if (!file.endsWith(".css")) continue;
@@ -528,7 +577,10 @@ describe("CSS and token contracts", () => {
     expect(list).toMatch(/flex:\s*1\s+1\s+0%\s*;/);
     expect(list).toMatch(/min-inline-size:\s*0\s*;/);
     expect(list).toMatch(/box-sizing:\s*border-box\s*;/);
-    const horizontal = cssBlock(tabs, '.pm-tabs-list[data-orientation="horizontal"] {');
+    const horizontal = cssBlock(
+      tabs,
+      '.pm-tabs-list[data-orientation="horizontal"] {',
+    );
     expect(horizontal).toMatch(/overflow-x:\s*auto\s*;/);
     expect(horizontal).toMatch(/overflow-y:\s*hidden\s*;/);
     expect(horizontal).toMatch(/overscroll-behavior-inline:\s*contain\s*;/);
@@ -598,9 +650,22 @@ describe("CSS and token contracts", () => {
   it("preserves nested NavMenu indentation outside component layers", () => {
     const navMenu = read("src/components/navigation/nav-menu/NavMenu.css");
 
-    expect(navMenu).toMatch(
-      /\.pm-nav-sublist\s*\{[\s\S]*?margin:\s*var\(--pm-nav-sub-offset\) 0 0 var\(--pm-nav-sub-margin\);[\s\S]*?padding:\s*0 0 0 var\(--pm-nav-sub-indent\);/,
-    );
+    // Verify both the component layer and the unlayered host-CSS override.
+    // Matching just the first rule would miss a host reset that flattens it.
+    const layered = cssBlock(navMenu, "@layer components {");
+    const unlayered = navMenu.replace(`@layer components {${layered}}`, "");
+    for (const scope of [layered, unlayered]) {
+      const sublist = cssBlock(scope, ".pm-nav-sublist {");
+      expect(sublist).toMatch(/margin:\s*var\(--pm-nav-sub-offset\) 0 0;/);
+      expect(sublist).toMatch(
+        /margin-inline-start:\s*var\(--pm-nav-sub-margin\);/,
+      );
+      expect(sublist).toMatch(/padding:\s*0;/);
+      expect(sublist).toMatch(
+        /padding-inline-start:\s*var\(--pm-nav-sub-indent\);/,
+      );
+      expect(sublist).not.toMatch(/(?:margin|padding)-(?:left|right)\s*:/);
+    }
     expect(navMenu).not.toMatch(
       /\.pm-nav-root,\s*\.pm-nav-sublist,\s*\.pm-nav-footer\s*\{[\s\S]*?padding-left:\s*0/,
     );
@@ -663,5 +728,4 @@ describe("CSS and token contracts", () => {
       ).toBe(true);
     }
   });
-
 });

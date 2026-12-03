@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Button, Select } from "@plugmatica/ui-kit";
+import { useForm } from "react-hook-form";
+import { Button, Form, Stack, Typography } from "@plugmatica/ui-kit";
 
 const options = [
   { value: "light", label: "Light" },
@@ -7,30 +8,43 @@ const options = [
   { value: "system", label: "Follow system" },
 ];
 
+type Values = { theme: string };
+
 export default function App() {
-  const triggerId = React.useId();
+  const form = useForm<Values>({ defaultValues: { theme: "system" } });
   const [submitted, setSubmitted] = React.useState<string | null>(null);
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const value = new FormData(event.currentTarget).get("theme");
-    setSubmitted(options.find((option) => option.value === value)?.label ?? "None");
-  }
-
   return (
-    <form className="grid max-w-sm gap-3" onSubmit={handleSubmit}>
-      <label htmlFor={triggerId} className="text-sm font-medium">Theme preference</label>
-      <Select
-        name="theme"
-        defaultValue="system"
-        options={options}
-        triggerProps={{ id: triggerId }}
-        aria-label="Theme preference"
-      />
-      <Button type="submit">Save locally</Button>
-      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
-        {submitted ? `Form submitted: ${submitted}` : "Choose a theme and submit the sample form."}
-      </p>
-    </form>
+    <Stack width={384}>
+      <Form
+        form={form}
+        onSubmit={({ theme }) => {
+          setSubmitted(
+            options.find((option) => option.value === theme)?.label ?? "None",
+          );
+        }}
+      >
+        <Stack gap="md">
+          <Form.Select<Values>
+            name="theme"
+            label="Theme preference"
+            options={options}
+          />
+          <Stack direction="row">
+            <Button type="submit">Save locally</Button>
+          </Stack>
+          <Typography.Text
+            as="p"
+            role="status"
+            aria-live="polite"
+            size="sm"
+            color="muted"
+          >
+            {submitted
+              ? `Form submitted: ${submitted}`
+              : "Choose a theme and submit the sample form."}
+          </Typography.Text>
+        </Stack>
+      </Form>
+    </Stack>
   );
 }

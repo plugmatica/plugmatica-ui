@@ -66,3 +66,5 @@ For repeated runtime instances, keep the public extension identity stable and pa
 - Preserve a logical DOM order for page sections even when visual layouts use grids.
 - Keep interactive controls reachable in their natural tab order. Reordering owner sections changes DOM/reading order, not just CSS presentation.
 - Do not rely on extension placement to repair an otherwise confusing reading or keyboard order.
+
+The live Page examples use public Select controls for reporting period and section ordering, with Stack for control groups and Typography for associated labels. No utility classes are needed.

@@ -31,7 +31,7 @@ The `Slider` component allows users to make a quick selection from a range of va
 
 For a controlled slider, keep a numeric **array** in state (`[50]` or `[min, max]`) and pass both `value` and `onValueChange`. In uncontrolled use, supply `defaultValue`. Every thumb must have a meaningful accessible name: use `aria-label` or `aria-labelledby` for a single thumb and `thumbAriaLabels={["Minimum price", "Maximum price"]}` for a two-thumb range. These labels must be supplied by the caller in its locale.
 
-`onValueChange` is suitable for live previews; `onValueCommit` is for work that should happen after interaction completes. The demonstration's committed value updates **local state**, not a server. Avoid implying a disabled slider saves anything. The range's thumb count is derived from the length of `value` or `defaultValue`, and the existing thumb, track, disabled, focus and orientation appearance comes from `--pm-slider-*` tokens; this checkpoint does not change their defaults. No extra size variants are introduced.
+`onValueChange` is suitable for live previews; `onValueCommit` is for work that should happen after interaction completes. The demonstration's committed value updates **local state**, not a server. Avoid implying a disabled slider saves anything. The range's thumb count is derived from the length of `value` or `defaultValue`, and the existing thumb, track, disabled, focus and orientation appearance comes from `--pm-slider-*` tokens; their defaults are unchanged. The thumb size token describes the full border box, including its border, whether or not Tailwind preflight is loaded. No extra size variants are introduced.
 
 ### API reference
 

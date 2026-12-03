@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Textarea } from "@plugmatica/ui-kit";
+import { Textarea, Stack, Typography } from "@plugmatica/ui-kit";
 
 const App = () => {
   const fieldId = React.useId();
@@ -9,13 +9,14 @@ const App = () => {
   const isReady = feedback.length >= 20;
 
   return (
-    <div className="flex max-w-md flex-col gap-2">
-      <label className="text-sm font-medium text-foreground" htmlFor={fieldId}>
+    <Stack width={448} gap="sm">
+      <Typography.Text as="label" size="sm" weight="medium" htmlFor={fieldId}>
         Feedback
-      </label>
-      <p id={hintId} className="text-xs text-muted-foreground">
-        Enter at least 20 characters; leave the field to see its validation message.
-      </p>
+      </Typography.Text>
+      <Typography.Text id={hintId} as="p" size="xs" color="muted">
+        Enter at least 20 characters; leave the field to see its validation
+        message.
+      </Typography.Text>
       <Textarea
         id={fieldId}
         value={feedback}
@@ -26,11 +27,11 @@ const App = () => {
         placeholder="Describe what happened…"
       />
       {touched && isReady && (
-        <p role="status" className="text-xs text-success">
+        <Typography.Text role="status" as="p" size="xs" color="success">
           Minimum length met. The error state has cleared.
-        </p>
+        </Typography.Text>
       )}
-    </div>
+    </Stack>
   );
 };
 

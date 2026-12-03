@@ -1,26 +1,46 @@
-import { Upload, Button, type UploadFile, type UploadRejection } from "@plugmatica/ui-kit";
+import {
+  Upload,
+  Button,
+  type UploadFile,
+  type UploadRejection,
+  Stack,
+  Typography,
+} from "@plugmatica/ui-kit";
 import * as React from "react";
 
 export default function BasicUploadDemo() {
   const [files, setFiles] = React.useState<UploadFile[]>([]);
   const [rejected, setRejected] = React.useState<UploadRejection[]>([]);
   return (
-    <div className="max-w-md space-y-3">
+    <Stack width={448} shrink gap="md">
       <Upload
         value={files}
-        onValueChange={(next) => { setFiles(next); setRejected([]); }}
+        onValueChange={(next) => {
+          setFiles(next);
+          setRejected([]);
+        }}
         onReject={setRejected}
         accept="image/*,.pdf"
         maxSize={10 * 1024 * 1024}
       />
-      <p role="status" className="text-sm text-muted-foreground">
-        {files[0] ? `Selected ${files[0].name} (${files[0].size ?? 0} bytes)` : "No attachment selected"}.
-        File selection is local; no upload starts automatically.
-      </p>
-      {rejected.length ? <p role="alert" className="text-sm">{rejected[0].message}</p> : null}
+      <Typography.Text as="p" size="sm" color="muted" role="status">
+        {files[0]
+          ? `Selected ${files[0].name} (${files[0].size ?? 0} bytes)`
+          : "No attachment selected"}
+        . File selection is local; no upload starts automatically.
+      </Typography.Text>
+      {rejected.length ? (
+        <Typography.Text as="p" size="sm" color="danger" role="alert">
+          {rejected[0].message}
+        </Typography.Text>
+      ) : null}
       {files.length > 0 && (
-        <Button size="sm" variant="outlined" onClick={() => setFiles([])}>Clear attachment</Button>
+        <Stack direction="row" wrap>
+          <Button size="sm" variant="outlined" onClick={() => setFiles([])}>
+            Clear attachment
+          </Button>
+        </Stack>
       )}
-    </div>
+    </Stack>
   );
 }

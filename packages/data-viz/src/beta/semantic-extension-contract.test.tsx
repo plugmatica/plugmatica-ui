@@ -166,7 +166,9 @@ describe("Data Viz semantic extension contract", () => {
     ).toBe("customer-42");
 
     // These values remain observable even on a chart's empty-state path.
-    const line = view.container.querySelector('[data-pm-extension-key="viz.line"]');
+    const line = view.container.querySelector(
+      '[data-pm-extension-key="viz.line"]',
+    );
     expect(line?.getAttribute("data-pm-extension-component")).toBe("LineChart");
     expect(line?.querySelector('[role="status"]')).toBeTruthy();
     expect(renderedPoints).toHaveBeenCalledWith("before");

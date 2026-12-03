@@ -1,4 +1,6 @@
 import {
+  Stack,
+  Typography,
   Button,
   Calendar,
   Dialog,
@@ -52,15 +54,17 @@ export default function SchedulingDemo() {
     setOpen(true);
   };
   return (
-    <div className="space-y-4">
-      <p>
+    <Stack gap="lg">
+      <Typography.Text as="p">
         Manage a local plugin schedule: add an event, open it to edit or delete,
         and move it by dragging or Alt+Arrow. Changes remain when switching
         views. This preview has no backend.
-      </p>
-      <Button onClick={() => create(setHours(startOfDay(date), 9))}>
-        Add event
-      </Button>
+      </Typography.Text>
+      <Stack direction="row" wrap>
+        <Button onClick={() => create(setHours(startOfDay(date), 9))}>
+          Add event
+        </Button>
+      </Stack>
       <Calendar
         date={date}
         view={view}
@@ -132,9 +136,9 @@ export default function SchedulingDemo() {
           </Form.Actions>
         </Form>
       </Dialog>
-      <p role="status">
+      <Typography.Text as="p" role="status">
         {status || `${events.length} events in the local schedule.`}
-      </p>
-    </div>
+      </Typography.Text>
+    </Stack>
   );
 }

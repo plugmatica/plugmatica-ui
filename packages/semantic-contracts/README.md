@@ -13,7 +13,7 @@ pnpm add @plugmatica/semantic-contracts@beta
 ```
 
 The package is ESM and has no runtime or peer dependencies. The coordinated UI
-release targets `0.1.1` under npm's `beta` tag without changing the protocol pin.
+release targets `0.1.2` under npm's `beta` tag without changing the protocol pin.
 See npm for published availability. The public entry point is
 `@plugmatica/semantic-contracts`; no deep source imports are supported.
 

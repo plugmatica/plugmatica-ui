@@ -2,7 +2,10 @@
 
 @layer components {
   .pm-btn {
-    /* Base Reset */
+    /* Base Reset: native buttons and asChild anchors share the same box and font. */
+    box-sizing: border-box;
+    font-family: var(--pm-font-sans);
+    text-decoration: none;
     -webkit-appearance: none;
     appearance: none;
     border-width: var(--pm-border-width-1);
@@ -117,7 +120,9 @@
     border-color: hsl(var(--btn-border));
   }
   .pm-btn[data-variant="outlined"]:not(:disabled):hover {
-    background-color: hsl(var(--btn-accent) / var(--pm-btn-outline-hover-alpha));
+    background-color: hsl(
+      var(--btn-accent) / var(--pm-btn-outline-hover-alpha)
+    );
     border-color: hsl(var(--btn-accent));
     color: hsl(var(--btn-main));
   }
@@ -130,7 +135,9 @@
     border-style: dashed;
   }
   .pm-btn[data-variant="dashed"]:not(:disabled):hover {
-    background-color: hsl(var(--btn-accent) / var(--pm-btn-outline-hover-alpha));
+    background-color: hsl(
+      var(--btn-accent) / var(--pm-btn-outline-hover-alpha)
+    );
     border-color: hsl(var(--btn-accent));
     color: hsl(var(--btn-main));
   }
@@ -328,8 +335,15 @@
   }
 
   /* Include padding and borders in the width even without Tailwind preflight. */
-  .pm-btn[data-full-width] { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
-  .pm-btn[data-full-width] .pm-btn-content { inline-size: 100%; min-inline-size: 0; }
+  .pm-btn[data-full-width] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .pm-btn[data-full-width] .pm-btn-content {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
   /* Keep a single-line action inside its control without clipping multiline rows. */
   .pm-btn[data-full-width]:not([data-multiline]) .pm-btn-label {
     min-inline-size: 0;
@@ -337,8 +351,19 @@
     text-overflow: ellipsis;
   }
   .pm-btn[data-justify="between"],
-  .pm-btn-content[data-justify="between"] { justify-content: space-between; }
-  .pm-btn[data-justify="between"] .pm-btn-label { min-inline-size: 0; text-align: start; }
-  .pm-btn[data-multiline] { height: auto; padding-block: var(--pm-space-2); }
-  .pm-btn[data-multiline] .pm-btn-label { white-space: normal; overflow-wrap: anywhere; }
+  .pm-btn-content[data-justify="between"] {
+    justify-content: space-between;
+  }
+  .pm-btn[data-justify="between"] .pm-btn-label {
+    min-inline-size: 0;
+    text-align: start;
+  }
+  .pm-btn[data-multiline] {
+    height: auto;
+    padding-block: var(--pm-space-2);
+  }
+  .pm-btn[data-multiline] .pm-btn-label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

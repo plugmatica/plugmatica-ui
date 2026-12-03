@@ -1,4 +1,4 @@
-import { Banner, Button } from "@plugmatica/ui-kit";
+import { Banner, Button, Stack, Typography, Slider } from "@plugmatica/ui-kit";
 import * as React from "react";
 
 /** Adjustable *container* width. The viewport need not change. */
@@ -9,38 +9,51 @@ export default function BannerResponsiveDemo() {
   const widthControlId = React.useId();
 
   return (
-    <div>
-      <label htmlFor={widthControlId}>Banner container width</label>{" "}
-      <input
-        id={widthControlId}
-        type="range"
+    <Stack gap="md">
+      <Typography.Text id={widthControlId} weight="medium" size="sm">
+        Banner container width
+      </Typography.Text>
+      <Slider
+        aria-labelledby={widthControlId}
+        value={[width]}
         min={240}
         max={720}
         step={20}
-        value={width}
-        onChange={(event) => setWidth(Number(event.target.value))}
-      />{" "}
-      <output htmlFor={widthControlId}>{width} px</output>
+        onValueChange={([value]) => setWidth(value)}
+      />
+      <Typography.Text size="sm" color="muted">
+        {width} px
+      </Typography.Text>
       {visible ? (
-        <div style={{ width, maxWidth: "100%" }}>
+        <Stack width={width} shrink>
           <Banner
             variant="info"
             title="Connection configuration changed"
             description="Review the example endpoint before publishing a production configuration."
             action={
-              <Button size="sm" variant="outlined" onClick={() => setReviewed((value) => !value)}>
+              <Button
+                size="sm"
+                variant="outlined"
+                onClick={() => setReviewed((value) => !value)}
+              >
                 {reviewed ? "Hide review" : "Review configuration"}
               </Button>
             }
             onClose={() => setVisible(false)}
           />
-        </div>
+        </Stack>
       ) : (
-        <Button size="sm" onClick={() => setVisible(true)}>Show banner again</Button>
+        <Stack direction="row">
+          <Button size="sm" onClick={() => setVisible(true)}>
+            Show banner again
+          </Button>
+        </Stack>
       )}
       {reviewed && visible && (
-        <p role="status">Sample endpoint: https://example.invalid/api (no request is made).</p>
+        <Typography.Text as="p" role="status">
+          Sample endpoint: https://example.invalid/api (no request is made).
+        </Typography.Text>
       )}
-    </div>
+    </Stack>
   );
 }

@@ -15,6 +15,7 @@
     color: var(--pm-input-fg);
     border-color: var(--pm-input-border);
 
+    font-family: var(--pm-font-sans);
     font-size: var(--pm-input-font-size-md);
     line-height: var(--pm-leading-base);
 
@@ -114,6 +115,9 @@
 
     --pm-action-size: var(--pm-input-action-size-md);
     --pm-icon-size: var(--pm-input-icon-size-md);
+    font-family: var(--pm-font-sans);
+    font-size: var(--pm-input-font-size-md);
+    line-height: var(--pm-leading-base);
 
     /* Reserve space = action size (simple, predictable) */
     --pm-reserve: var(--pm-action-size);
@@ -122,11 +126,13 @@
   .pm-input-wrap[data-size="sm"] {
     --pm-action-size: var(--pm-input-action-size-sm);
     --pm-icon-size: var(--pm-input-icon-size-sm);
+    font-size: var(--pm-input-font-size-sm);
   }
 
   .pm-input-wrap[data-size="lg"] {
     --pm-action-size: var(--pm-input-action-size-lg);
     --pm-icon-size: var(--pm-input-icon-size-lg);
+    font-size: var(--pm-input-font-size-lg);
   }
 
   :where(.pm-input-affix, .pm-input-action) {
@@ -142,6 +148,7 @@
   .pm-input-affix {
     color: var(--pm-input-affix-fg, var(--pm-input-placeholder));
     pointer-events: none;
+    white-space: nowrap;
   }
 
   .pm-input-prefix {
@@ -173,10 +180,16 @@
     inset-inline-end: var(--pm-action-inset);
   }
 
-  /* Default styling for raw button actions */
+  /* Actions share the reserved slot, including public Button icon actions. */
   .pm-input-action > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
     border: 0;
     background: transparent;
     color: inherit;
@@ -184,6 +197,14 @@
     margin: 0;
     border-radius: var(--pm-radius-sm);
     cursor: pointer;
+  }
+
+  /* The adornment slot owns icon-only action dimensions, not the standalone
+   * Button size preset. Keep the public Button's semantics and interaction. */
+  .pm-input-wrap .pm-input-action > .pm-btn[data-icon-only] {
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
   }
 
   .pm-input-action > button:disabled {
@@ -208,18 +229,12 @@
     );
   }
 
-  /* ============================
-     Opt-in compact alignment (NumberInput etc.)
-     ============================ */
-
-  /* Only when you explicitly opt-in, pull affixes inward to make room for actions */
-  .pm-input-wrap[data-adornments="compact"][data-has-end-action]
-    .pm-input-suffix {
+  /* Keep decorative affixes clear of interactive actions on the same side. */
+  .pm-input-wrap[data-has-end-action] .pm-input-suffix {
     inset-inline-end: calc(var(--pm-action-inset) + var(--pm-reserve));
   }
 
-  .pm-input-wrap[data-adornments="compact"][data-has-start-action]
-    .pm-input-prefix {
+  .pm-input-wrap[data-has-start-action] .pm-input-prefix {
     inset-inline-start: calc(var(--pm-action-inset) + var(--pm-reserve));
   }
 
