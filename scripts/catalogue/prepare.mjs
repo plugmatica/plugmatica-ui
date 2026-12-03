@@ -9,6 +9,16 @@ import { collectCatalogue, root } from "../../.storybook/demo-catalogue.mjs";
 const here = fileURLToPath(new URL("./", import.meta.url));
 export const modes = Object.freeze(["components", "styles"]);
 export const themes = Object.freeze(["light", "dark"]);
+// JSON serialization quotes strings, but does not escape HTML delimiters or
+// Unicode line separators. Escape these too when emitting executable source.
+// Keep this separate from ordinary JSON data serialization.
+export function javascriptString(value) {
+  assert.equal(typeof value, "string");
+  return JSON.stringify(value).replace(
+    /[<>\u2028\u2029]/g,
+    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
+}
 export function prepareCatalogue(project, repository = root) {
   const demos = collectCatalogue(repository).flatMap((group) => group.demos);
   assert(demos.length > 0, "Empty standalone catalogue");
@@ -40,11 +50,11 @@ export function prepareCatalogue(project, repository = root) {
     path.join(folder, "main.tsx"),
   );
   const entries = demos.map((demo) => {
-    const specifier = JSON.stringify(
+    const specifier = javascriptString(
       `./sources/${demo.source.replace(/\.tsx$/, "")}`,
     );
     assert(/^(?:default|[A-Za-z_$][\w$]*)$/.test(demo.exportName));
-    return `  ${JSON.stringify(demo.id)}: () => import(${specifier}).then(m => ({ default: m.${demo.exportName} })),`;
+    return `  ${javascriptString(demo.id)}: () => import(${specifier}).then(m => ({ default: m.${demo.exportName} })),`;
   });
   fs.writeFileSync(
     path.join(folder, "entries.ts"),
@@ -55,7 +65,7 @@ export function prepareCatalogue(project, repository = root) {
   for (const mode of modes) {
     fs.writeFileSync(
       path.join(folder, `${mode}.tsx`),
-      `import "@plugmatica/ui-kit/${mode}.css";\nimport "@xyflow/react/dist/style.css";\nimport "@plugmatica/graph/styles.css";\nimport { startCatalogue } from "./main";\nstartCatalogue(${JSON.stringify(mode)});\n`,
+      `import "@plugmatica/ui-kit/${mode}.css";\nimport "@xyflow/react/dist/style.css";\nimport "@plugmatica/graph/styles.css";\nimport { startCatalogue } from "./main";\nstartCatalogue(${javascriptString(mode)});\n`,
     );
     fs.writeFileSync(
       path.join(project, `catalogue-${mode}.html`),

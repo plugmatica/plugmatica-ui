@@ -6,6 +6,12 @@ import { execFileSync } from "node:child_process";
 import { npmEnvironment } from "./npm-environment.mjs";
 import { test } from "node:test";
 import {
+  javascriptString,
+  prepareCatalogue,
+  modes,
+} from "./catalogue/prepare.mjs";
+import { collectCatalogue } from "../.storybook/demo-catalogue.mjs";
+import {
   collectExportTargets,
   verifyMetadata,
   verifyFileList,
@@ -305,4 +311,57 @@ test("all ten real consumer test names must pass without skips", () => {
     .join("\n");
   for (const title of NATIVE_CASES)
     assert(actual.includes(title), `Missing actual consumer test: ${title}`);
+});
+
+test("catalogue source literals escape HTML delimiters and line separators", () => {
+  const values = [
+    "./sources/packages/ui-kit/src/components/ui/button/demo/basic",
+    'quotes " and backslash \\',
+    "</script><script>",
+    "&<>\u2028\u2029\n\r\t\b\f\0",
+    "\ud800",
+    "",
+  ];
+  for (const value of values) {
+    const literal = javascriptString(value);
+    assert.equal(JSON.parse(literal), value, "Literal must preserve its value");
+    assert.doesNotMatch(literal, /[<>\u2028\u2029]/u);
+    assert.equal(literal[0], '"');
+    assert.equal(literal.at(-1), '"');
+  }
+  assert.equal(javascriptString("</script>"), '"\\u003c/script\\u003e"');
+  assert.throws(() => javascriptString(null));
+});
+
+test("packed catalogue preserves every canonical lazy import and export", () => {
+  const project = fs.mkdtempSync(path.join(os.tmpdir(), "ui-catalogue-test-"));
+  try {
+    const expected = collectCatalogue()
+      .flatMap((group) => group.demos)
+      .map(({ id, source, exportName }) => ({ id, source, exportName }));
+    const demos = prepareCatalogue(project);
+    assert.deepEqual(demos, expected);
+    const folder = path.join(project, "catalogue");
+    const entries = fs.readFileSync(path.join(folder, "entries.ts"), "utf8");
+    const rows = entries.split("\n").filter((line) => line.startsWith("  "));
+    assert.equal(rows.length, demos.length);
+    for (const [index, demo] of demos.entries()) {
+      const match = rows[index].match(
+        /^  ("(?:\\.|[^"\\])*"): \(\) => import\(("(?:\\.|[^"\\])*")\)\.then\(m => \(\{ default: m\.([\w$]+) \}\)\),$/u,
+      );
+      assert(match, `Invalid lazy import: ${demo.id}`);
+      assert.equal(JSON.parse(match[1]), demo.id);
+      assert.equal(JSON.parse(match[2]), `./sources/${demo.source.slice(0, -4)}`);
+      assert.equal(match[3], demo.exportName);
+      assert(fs.statSync(path.join(folder, "sources", demo.source)).isFile());
+    }
+    for (const mode of modes) {
+      const entry = fs.readFileSync(path.join(folder, `${mode}.tsx`), "utf8");
+      assert(entry.includes(`import "@plugmatica/ui-kit/${mode}.css";`));
+      assert(entry.includes(`startCatalogue("${mode}");`));
+      assert(fs.statSync(path.join(project, `catalogue-${mode}.html`)).isFile());
+    }
+  } finally {
+    fs.rmSync(project, { recursive: true, force: true });
+  }
 });

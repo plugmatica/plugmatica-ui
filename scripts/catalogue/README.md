@@ -16,8 +16,12 @@ The existing packed acceptance verifies the exact five archives and lockfile,
 installed identities, native tests, TypeScript, ordinary application build,
 security and licences. The additional catalogue lane copies only the demo
 modules, the designated semantic host fixture and public providers into that
-isolated npm consumer. It typechecks their actual public imports and builds two
-separate Vite documents with no source aliases or Tailwind compiler:
+isolated npm consumer. Generated lazy imports use quoted, additionally escaped
+JavaScript string literals for demo IDs, module paths and mode arguments; named
+exports retain identifier validation. The source gate checks literal round trips
+and coverage of the canonical imports. The consumer typechecks the actual public
+imports and builds two separate Vite documents with no source aliases or
+Tailwind compiler:
 
 - `@plugmatica/ui-kit/components.css` (no preflight)
 - `@plugmatica/ui-kit/styles.css` (with preflight)
